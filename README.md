@@ -1,0 +1,2 @@
+# SpartanAtlas
+Discover. Visualize. Understand.
