@@ -1,0 +1,178 @@
+#!/usr/bin/env node
+// SpartanAtlas command line. Runs locally; contacts no network service.
+
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
+import { resolve, relative, dirname, basename, join, sep } from 'node:path';
+import { parseArgs } from 'node:util';
+import { normalizeAzureInventory } from '../src/providers/azure/normalize.mjs';
+import { AZURE_ICON_PACKAGE, AZURE_TYPES } from '../src/providers/azure/types.mjs';
+import { validateGraph } from '../src/graph/graph.mjs';
+import { graphToArchify } from '../src/render/archify-ir.mjs';
+import { openIconPackage } from '../src/render/icons.mjs';
+import { renderWithArchify, runArchify, archifyPath, REPO_ROOT, ARCHIFY_PIN } from '../src/render/archify.mjs';
+
+const pkg = JSON.parse(readFileSync(join(REPO_ROOT, 'package.json'), 'utf8'));
+const DEFAULT_AZURE_ICONS = join(REPO_ROOT, 'vendor', 'icons', 'azure', AZURE_ICON_PACKAGE.file);
+
+const USAGE = `SpartanAtlas ${pkg.version}
+
+Usage:
+  spartanatlas render <inventory.json> [--out <diagram.html>] [--azure-icons <zip-or-folder>] [--title <text>]
+  spartanatlas graph <inventory.json> [--out <graph.json>]
+  spartanatlas validate <graph.json>
+  spartanatlas doctor
+
+render   Normalize an Azure inventory, validate the graph, and render an interactive
+         Archify HTML diagram. Writes <name>.html, <name>.graph.json and
+         <name>.archify.json side by side.
+graph    Write only the provider-neutral graph.
+validate Check a graph file against the SpartanAtlas graph rules.
+doctor   Report Node, Archify and icon package status.
+
+Icons default to ${relative(process.cwd(), DEFAULT_AZURE_ICONS) || DEFAULT_AZURE_ICONS} when present.`;
+
+const posix = (p) => p.split(sep).join('/');
+
+function loadGraph(inventoryPath) {
+  const abs = resolve(inventoryPath);
+  if (!existsSync(abs)) fail(`Inventory not found: ${inventoryPath}`);
+  const shown = posix(relative(process.cwd(), abs)) || basename(abs);
+  const text = readFileSync(abs, 'utf8');
+  try {
+    JSON.parse(text);
+  } catch (err) {
+    fail(`${inventoryPath} is not valid JSON: ${err.message}`);
+  }
+  return normalizeAzureInventory(text, { sourcePath: shown });
+}
+
+function fail(message, code = 1) {
+  process.stderr.write(`spartanatlas: ${message}\n`);
+  process.exit(code);
+}
+
+function render(positionals, values) {
+  const [inventoryPath] = positionals;
+  if (!inventoryPath) fail('render needs an inventory file.\n\n' + USAGE);
+  const graph = loadGraph(inventoryPath);
+  if (graph.nodes.length === 0) {
+    const scope = graph.sources[0].scope ?? {};
+    const where = [scope.resourceGroup && `resource group ${scope.resourceGroup}`, scope.subscriptionId && `subscription ${scope.subscriptionId}`].filter(Boolean).join(' in ') || 'the selected scope';
+    fail(`${inventoryPath} lists no resources for ${where}, so there is nothing to draw.\n` +
+      'If you expected resources, confirm the scope and that your account has Reader on it. Azure Resource Graph leaves out what you cannot read.', 3);
+  }
+
+  const htmlPath = resolve(values.out ?? join('out', basename(inventoryPath).replace(/\.json$/i, '') + '.html'));
+  if (!/\.html$/i.test(htmlPath)) fail('--out must end in .html');
+  mkdirSync(dirname(htmlPath), { recursive: true });
+  const stem = htmlPath.replace(/\.html$/i, '');
+
+  const iconSource = values['azure-icons'] ?? (existsSync(DEFAULT_AZURE_ICONS) ? DEFAULT_AZURE_ICONS : null);
+  const icons = iconSource ? openIconPackage(resolve(iconSource)) : null;
+  if (values['azure-icons'] && !icons) fail(`Icon package not found: ${values['azure-icons']}`);
+  let iconNote = 'Icons: Microsoft icon package not supplied, so each resource shows its readable type.';
+  if (icons) {
+    const matches = icons.sha256 && icons.sha256 === AZURE_ICON_PACKAGE.sha256;
+    iconNote = `Icons: Microsoft Azure architecture icons, ${matches ? `package ${AZURE_ICON_PACKAGE.version}` : 'local copy'}, used under the Microsoft icon terms.`;
+  }
+
+  const scope = graph.sources[0].scope ?? {};
+  const title = values.title ?? `Azure: ${scope.resourceGroup ?? scope.subscriptionId ?? 'inventory'}`;
+  const subtitle = graph.sources[0].kind === 'fixture'
+    ? 'Fictional sample. Select a resource to see the field behind each link.'
+    : 'Read-only Azure Resource Graph export. Select a resource to see the field behind each link.';
+  const { ir, ids } = graphToArchify(graph, { output: basename(htmlPath), title, subtitle, iconNote });
+
+  const iconsByComponent = new Map();
+  const missing = [];
+  for (const n of graph.nodes) {
+    const rel = AZURE_TYPES[n.type]?.icon;
+    const svg = rel && icons ? icons.lookup(rel) : null;
+    if (svg) iconsByComponent.set(ids.get(n.id), { svg, title: n.typeLabel });
+    else missing.push(`${n.name} (${n.typeLabel})`);
+  }
+
+  writeFileSync(`${stem}.graph.json`, JSON.stringify(graph, null, 2) + '\n');
+  writeFileSync(`${stem}.archify.json`, JSON.stringify(ir, null, 2) + '\n');
+  const { replaced } = renderWithArchify({
+    irPath: `${stem}.archify.json`,
+    htmlPath,
+    iconsByComponent,
+    brandPng: join(REPO_ROOT, 'assets', 'brand', 'spartanatlas-helm.png'),
+    generator: `SpartanAtlas ${pkg.version} with Archify ${ARCHIFY_PIN.version}`,
+    description: `${graph.nodes.length} Azure resources and the source field behind each of their ${graph.edges.length} links.`,
+  });
+
+  const counts = `${graph.nodes.length} resources, ${graph.edges.length} links, ${graph.groups.length} resource group(s)`;
+  const unresolved = graph.nodes.filter((n) => n.status === 'unresolved').length;
+  const inferred = graph.edges.filter((e) => e.derivation === 'inferred').length;
+  process.stdout.write([
+    `Wrote ${posix(relative(process.cwd(), htmlPath))}`,
+    `  ${counts}; ${unresolved} unresolved, ${inferred} inferred`,
+    `  icons: ${replaced.size} official, ${missing.length} shown as type labels${missing.length ? ` (${missing.join(', ')})` : ''}`,
+    `  graph: ${posix(relative(process.cwd(), stem))}.graph.json`,
+    '',
+  ].join('\n'));
+}
+
+function graphCmd(positionals, values) {
+  const [inventoryPath] = positionals;
+  if (!inventoryPath) fail('graph needs an inventory file.');
+  const graph = loadGraph(inventoryPath);
+  const text = JSON.stringify(graph, null, 2) + '\n';
+  if (values.out) { mkdirSync(dirname(resolve(values.out)), { recursive: true }); writeFileSync(values.out, text); }
+  else process.stdout.write(text);
+}
+
+function validateCmd(positionals) {
+  const [graphPath] = positionals;
+  if (!graphPath) fail('validate needs a graph file.');
+  const problems = validateGraph(JSON.parse(readFileSync(graphPath, 'utf8')));
+  if (problems.length) fail(`${graphPath} is not a valid graph:\n  - ${problems.join('\n  - ')}`);
+  process.stdout.write(`${graphPath}: valid ${'spartanatlas.graph/v1'}\n`);
+}
+
+function doctor() {
+  const lines = [];
+  let ok = true;
+  const major = Number(process.versions.node.split('.')[0]);
+  lines.push(`${major >= 20 ? 'ok  ' : 'FAIL'} Node.js ${process.versions.node} (20 or later required)`);
+  ok &&= major >= 20;
+  if (existsSync(archifyPath())) {
+    const r = runArchify(['doctor'], { allowFailure: true });
+    lines.push(`${r.ok ? 'ok  ' : 'FAIL'} Archify at ${posix(relative(process.cwd(), archifyPath()))} (pinned ${ARCHIFY_PIN.tag})`);
+    ok &&= r.ok;
+  } else {
+    lines.push('FAIL Archify missing: run "npm run setup"');
+    ok = false;
+  }
+  const icons = existsSync(DEFAULT_AZURE_ICONS) ? openIconPackage(DEFAULT_AZURE_ICONS) : null;
+  if (!icons) lines.push(`info Azure icons not installed (optional): see docs/icons.md`);
+  else lines.push(`${icons.sha256 === AZURE_ICON_PACKAGE.sha256 ? 'ok  ' : 'warn'} Azure icons ${AZURE_ICON_PACKAGE.version}, sha256 ${icons.sha256}`);
+  process.stdout.write(lines.join('\n') + '\n');
+  if (!ok) process.exit(1);
+}
+
+const { positionals, values } = parseArgs({
+  allowPositionals: true,
+  options: {
+    out: { type: 'string', short: 'o' },
+    'azure-icons': { type: 'string' },
+    title: { type: 'string' },
+    help: { type: 'boolean', short: 'h' },
+    version: { type: 'boolean' },
+  },
+});
+
+const [command, ...rest] = positionals;
+try {
+  if (values.version) process.stdout.write(`${pkg.version}\n`);
+  else if (values.help || !command) process.stdout.write(USAGE + '\n');
+  else if (command === 'render') render(rest, values);
+  else if (command === 'graph') graphCmd(rest, values);
+  else if (command === 'validate') validateCmd(rest);
+  else if (command === 'doctor') doctor();
+  else fail(`unknown command "${command}"\n\n${USAGE}`);
+} catch (err) {
+  fail(err.message);
+}

@@ -1,0 +1,101 @@
+# Azure discovery
+
+`discovery/azure/` exports the resources in one Azure subscription, or one resource group in it, from Azure Resource Graph to a local JSON inventory. It only reads. It never changes Azure resources.
+
+## Prerequisites
+
+| Requirement | Version tested | Why this version |
+|---|---|---|
+| PowerShell | 7.6.6 | Current LTS release. PowerShell 7.4 LTS reached end of support on 10 November 2026. |
+| Az.Accounts | 5.5.5 | Latest release on the PowerShell Gallery on 3 December 2026 |
+| Az.ResourceGraph | 1.3.0 | Latest release on the PowerShell Gallery on 3 December 2026 |
+| Pester (tests only) | 6.2.0 | |
+
+Sources, checked on 3 December 2026:
+
+- [PowerShell support lifecycle](https://learn.microsoft.com/powershell/scripting/install/powershell-support-lifecycle). It names 7.6.6 as the current LTS release.
+- [Azure PowerShell support lifecycle](https://learn.microsoft.com/powershell/azure/azureps-support-lifecycle). Only the latest minor and patch version of the current Az major version is supported, so update the modules before a live run.
+
+The script needs at least Az.Accounts 5.0.0 and Az.ResourceGraph 1.0.0, and PowerShell 7.4 or later. Use a supported release.
+
+```powershell
+Install-PSResource Az.Accounts, Az.ResourceGraph -Scope CurrentUser
+```
+
+## Permissions
+
+The signed-in account needs the built-in **Reader** role on the subscription or resource group it reads. Reader is enough for Azure Resource Graph.
+
+Azure Resource Graph leaves out resources the account cannot read and does not report an error. An empty or partial inventory can therefore mean missing access. Discovery warns when the result is empty.
+
+## Run it
+
+```powershell
+Connect-AzAccount
+pwsh ./discovery/azure/Invoke-SpartanAtlasAzureDiscovery.ps1 `
+  -SubscriptionId <subscription-id> `
+  -ResourceGroupName <resource-group> `
+  -OutFile inventories/<name>.json
+node bin/spartanatlas.mjs render inventories/<name>.json --out out/<name>/<name>.html
+```
+
+- `-SubscriptionId` is required. Discovery never reads every subscription the account can see.
+- `-ResourceGroupName` is optional and narrows the query to one group.
+- `-OutFile` will not replace an existing file unless you add `-Force`.
+
+Run it from the repository root, as shown. The command prints the number of resources, the output path and the render command to run next. It never prints resource details.
+
+The script runs in a new `pwsh` process. It uses the sign-in that `Connect-AzAccount` saved, which works while Az context autosave is on (the default). If you turned autosave off, run `Connect-AzAccount` and the script in the same PowerShell session.
+
+## What it queries
+
+```kusto
+Resources
+| where subscriptionId =~ '<subscription-id>'
+| where resourceGroup =~ '<resource-group>'      // only with -ResourceGroupName
+| project id, name, type, location, resourceGroup, subscriptionId, properties
+| order by id asc
+```
+
+Results are read 1,000 rows per page. Discovery follows the skip token until there are no pages left. Subnets have no rows of their own in the `Resources` table. They are read from each virtual network's `properties.subnets`.
+
+## Endpoints contacted
+
+| Endpoint | When |
+|---|---|
+| Microsoft Entra ID (`login.microsoftonline.com`) | During `Connect-AzAccount` and token refresh, run by Az.Accounts |
+| Azure Resource Manager (`management.azure.com`) | The Resource Graph query: `POST /providers/Microsoft.ResourceGraph/resources` |
+
+Discovery runs `Update-AzConfig -CollectTelemetry $false -Scope Process`, so Az PowerShell data collection is off for its own process. Your saved Az settings do not change. The renderer contacts nothing.
+
+## What goes in the inventory
+
+The inventory holds each resource's `id`, `name`, `type`, `location`, `resourceGroup`, `subscriptionId` and `properties`. It also records the scope, retrieval time, PowerShell and module versions, and page count. It never records the tenant, account name or tokens.
+
+Resource properties can include names, IP addresses and tags. Treat an inventory as private, and keep it out of public issues, logs and agent memory. `inventories/` and `*.inventory.json` are ignored by Git.
+
+## Errors and empty results
+
+| Situation | Message starts with | Exit |
+|---|---|---|
+| No Azure session | `SpartanAtlas: no Azure session. Run Connect-AzAccount` | Terminating error |
+| Access denied (403, `AuthorizationFailed`) | `SpartanAtlas: Azure denied read access to ... Ask for the Reader role` | Error ID `SpartanAtlas.Discovery.permission` |
+| Expired session | `SpartanAtlas: the Azure session is missing or expired` | Error ID `SpartanAtlas.Discovery.authentication` |
+| Throttled (429) | `SpartanAtlas: Azure Resource Graph throttled the request` | Error ID `SpartanAtlas.Discovery.throttled` |
+| Invalid resource group name | `SpartanAtlas: '<name>' is not a valid Azure resource group name` | Argument error, before any query |
+| Nothing returned | Warning: `no resources returned for ...` | Writes a valid, empty inventory |
+
+Rendering an empty inventory stops with exit code 3 and explains that there is nothing to draw.
+
+Permission errors do not repeat the account or object ID that Azure includes in its message.
+
+## Tests
+
+`npm run test:pwsh` runs the Pester tests in `discovery/azure/tests/`. They mock `Get-AzContext` and `Search-AzGraph` with the fictional pages in `discovery/azure/tests/fixtures/`, covering two-page pagination, an empty result, permission, throttling, unknown-subscription and unrecognized errors, a missing session, an unsafe resource group name, and a round trip through `spartanatlas graph`.
+
+## Results
+
+| Run | Date | Result |
+|---|---|---|
+| Fixtures (Pester, PowerShell 7.6.6, Az.Accounts 5.5.5, Az.ResourceGraph 1.3.0) | 2026-12-03 | 11 of 11 passed |
+| Live Azure | Not run | Completed. Details of the subscription are not recorded. |

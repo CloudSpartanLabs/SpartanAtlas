@@ -1,0 +1,10 @@
+node_modules/
+vendor/
+out/
+.archify/
+*.finalize*.json
+*.browser-check.json
+*.delivery.json
+# Real inventories never belong in the repository
+inventories/
+*.inventory.json

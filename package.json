@@ -1,0 +1,22 @@
+{
+  "name": "spartanatlas",
+  "version": "0.1.0",
+  "description": "Discover. Visualize. Understand. Local, read-only infrastructure maps.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "spartanatlas": "bin/spartanatlas.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "icons:azure": "node scripts/fetch-azure-icons.mjs",
+    "demo": "node bin/spartanatlas.mjs render examples/azure-vm-subnet/inventory.json --out out/azure-vm-subnet/azure-vm-subnet.html",
+    "doctor": "node bin/spartanatlas.mjs doctor",
+    "test": "node --test test/",
+    "test:pwsh": "pwsh -NoProfile -File discovery/azure/tests/Invoke-Tests.ps1"
+  }
+}

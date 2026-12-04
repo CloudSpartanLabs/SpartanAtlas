@@ -1,0 +1,4 @@
+{
+  "note": "Shape of the error text Az.ResourceGraph surfaces when the account lacks read access. Fictional IDs.",
+  "message": "Operation returned an invalid status code 'Forbidden'\nCode: AuthorizationFailed\nMessage: The client 'user@example.invalid' with object id '11111111-1111-1111-1111-111111111111' does not have authorization to perform action 'Microsoft.ResourceGraph/resources/read' over scope '/subscriptions/00000000-0000-0000-0000-000000000000'."
+}

@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/CloudSpartanLabs/SpartanAtlas/schemas/spartanatlas-graph.schema.json",
+  "title": "SpartanAtlas graph (spartanatlas.graph/v1)",
+  "description": "Provider-neutral resource graph. src/graph/graph.mjs enforces these rules plus cross-references (edge endpoints, group members and evidence sources must exist).",
+  "type": "object",
+  "required": ["format", "sources", "nodes", "edges", "groups"],
+  "properties": {
+    "format": { "const": "spartanatlas.graph/v1" },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "provider"],
+        "properties": {
+          "id": { "type": "string" },
+          "provider": { "type": "string" },
+          "kind": { "description": "fixture or the discovery API that produced the inventory", "type": "string" },
+          "path": { "description": "Inventory file as shown to readers (relative path)", "type": "string" },
+          "scope": { "type": ["object", "null"] },
+          "retrievedAt": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "nodes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "provider", "type", "typeLabel", "category", "name", "status"],
+        "properties": {
+          "id": { "description": "Stable scoped ID: <provider>:<normalized native ID>", "type": "string", "pattern": "^[a-z][a-z0-9-]*:.+$" },
+          "provider": { "type": "string" },
+          "nativeId": { "type": "string" },
+          "type": { "description": "Provider resource type, lower case", "type": "string" },
+          "typeLabel": { "description": "Readable type, shown when no icon is available", "type": "string" },
+          "category": { "enum": ["compute", "network", "security", "storage", "identity", "data", "integration", "management", "other"] },
+          "name": { "type": "string" },
+          "status": { "enum": ["resolved", "unresolved"], "description": "unresolved: referenced by a field but absent from the inventory" },
+          "scope": {
+            "type": "object",
+            "properties": {
+              "account": { "description": "Subscription, account or project", "type": ["string", "null"] },
+              "group": { "description": "Resource group or equivalent", "type": ["string", "null"] },
+              "region": { "type": ["string", "null"] }
+            }
+          },
+          "details": { "type": "object" },
+          "evidence": { "$ref": "#/$defs/evidenceList" }
+        }
+      }
+    },
+    "edges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "from", "to", "kind", "derivation", "evidence"],
+        "properties": {
+          "id": { "description": "<from>|<kind>|<to>", "type": "string" },
+          "from": { "type": "string" },
+          "to": { "type": "string" },
+          "kind": { "type": "string" },
+          "derivation": { "enum": ["reference", "inferred"] },
+          "reason": { "description": "Required when derivation is inferred", "type": "string" },
+          "evidence": { "$ref": "#/$defs/evidenceList", "minItems": 1 }
+        }
+      }
+    },
+    "groups": {
+      "description": "Membership only. A shared group never implies an edge.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "kind", "name", "members"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]*:.+$" },
+          "kind": { "type": "string" },
+          "provider": { "type": "string" },
+          "name": { "type": "string" },
+          "members": { "type": "array", "items": { "type": "string" } },
+          "evidence": { "$ref": "#/$defs/evidenceList" },
+          "note": { "type": "string" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "evidenceList": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["source", "field"],
+        "properties": {
+          "source": { "description": "sources[].id", "type": "string" },
+          "record": { "description": "Node ID of the record that holds the field", "type": "string" },
+          "field": { "description": "Field path within the record, e.g. properties.networkProfile.networkInterfaces[0].id", "type": "string" },
+          "pointer": { "description": "JSON Pointer into the inventory file", "type": "string" },
+          "line": { "type": "integer", "minimum": 1 },
+          "value": { "type": "string" }
+        }
+      }
+    }
+  }
+}

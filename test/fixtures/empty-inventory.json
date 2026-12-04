@@ -1,0 +1,11 @@
+{
+  "format": "spartanatlas.azure-inventory/v1",
+  "provider": "azure",
+  "source": "fixture",
+  "scope": {
+    "subscriptionId": "00000000-0000-0000-0000-000000000000",
+    "resourceGroup": "rg-atlas-empty"
+  },
+  "retrievedAt": "2026-12-03T00:00:00Z",
+  "resources": []
+}

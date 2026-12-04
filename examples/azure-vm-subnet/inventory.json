@@ -1,0 +1,109 @@
+{
+  "format": "spartanatlas.azure-inventory/v1",
+  "provider": "azure",
+  "source": "fixture",
+  "note": "Fictional inventory. Every name, ID and address is invented for the SpartanAtlas sample.",
+  "scope": {
+    "subscriptionId": "00000000-0000-0000-0000-000000000000",
+    "resourceGroup": "rg-atlas-demo"
+  },
+  "retrievedAt": "2026-12-03T00:00:00Z",
+  "resources": [
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-demo/providers/Microsoft.Compute/virtualMachines/vm-web-01",
+      "name": "vm-web-01",
+      "type": "microsoft.compute/virtualmachines",
+      "location": "westus3",
+      "resourceGroup": "rg-atlas-demo",
+      "subscriptionId": "00000000-0000-0000-0000-000000000000",
+      "properties": {
+        "hardwareProfile": {
+          "vmSize": "Standard_B2s"
+        },
+        "networkProfile": {
+          "networkInterfaces": [
+            {
+              "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-demo/providers/Microsoft.Network/networkInterfaces/nic-web-01"
+            }
+          ]
+        },
+        "provisioningState": "Succeeded"
+      }
+    },
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-demo/providers/Microsoft.Compute/virtualMachines/vm-web-01/extensions/HealthMonitor",
+      "name": "vm-web-01/HealthMonitor",
+      "type": "microsoft.compute/virtualmachines/extensions",
+      "location": "westus3",
+      "resourceGroup": "rg-atlas-demo",
+      "subscriptionId": "00000000-0000-0000-0000-000000000000",
+      "properties": {
+        "publisher": "Contoso.Sample",
+        "type": "HealthMonitor",
+        "provisioningState": "Succeeded"
+      }
+    },
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-demo/providers/Microsoft.Network/networkInterfaces/nic-web-01",
+      "name": "nic-web-01",
+      "type": "microsoft.network/networkinterfaces",
+      "location": "westus3",
+      "resourceGroup": "rg-atlas-demo",
+      "subscriptionId": "00000000-0000-0000-0000-000000000000",
+      "properties": {
+        "ipConfigurations": [
+          {
+            "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-demo/providers/Microsoft.Network/networkInterfaces/nic-web-01/ipConfigurations/ipconfig1",
+            "name": "ipconfig1",
+            "properties": {
+              "privateIPAddress": "10.20.1.4",
+              "privateIPAllocationMethod": "Dynamic",
+              "subnet": {
+                "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-demo/providers/Microsoft.Network/virtualNetworks/vnet-atlas-demo/subnets/snet-web"
+              }
+            }
+          }
+        ],
+        "networkSecurityGroup": {
+          "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-shared/providers/Microsoft.Network/networkSecurityGroups/nsg-web"
+        },
+        "virtualMachine": {
+          "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-demo/providers/Microsoft.Compute/virtualMachines/vm-web-01"
+        },
+        "provisioningState": "Succeeded"
+      }
+    },
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-demo/providers/Microsoft.Network/virtualNetworks/vnet-atlas-demo",
+      "name": "vnet-atlas-demo",
+      "type": "microsoft.network/virtualnetworks",
+      "location": "westus3",
+      "resourceGroup": "rg-atlas-demo",
+      "subscriptionId": "00000000-0000-0000-0000-000000000000",
+      "properties": {
+        "addressSpace": {
+          "addressPrefixes": [
+            "10.20.0.0/16"
+          ]
+        },
+        "subnets": [
+          {
+            "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-demo/providers/Microsoft.Network/virtualNetworks/vnet-atlas-demo/subnets/snet-web",
+            "name": "snet-web",
+            "properties": {
+              "addressPrefix": "10.20.1.0/24"
+            }
+          },
+          {
+            "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-demo/providers/Microsoft.Network/virtualNetworks/vnet-atlas-demo/subnets/snet-data",
+            "name": "snet-data",
+            "properties": {
+              "addressPrefix": "10.20.2.0/24"
+            }
+          }
+        ],
+        "provisioningState": "Succeeded"
+      }
+    }
+  ]
+}

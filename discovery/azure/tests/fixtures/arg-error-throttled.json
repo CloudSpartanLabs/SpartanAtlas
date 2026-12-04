@@ -1,0 +1,4 @@
+{
+  "note": "Shape of a throttling error. Fictional.",
+  "message": "Operation returned an invalid status code 'TooManyRequests'\nCode: RateLimiting"
+}

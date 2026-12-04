@@ -1,0 +1,170 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, existsSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { execFileSync, spawnSync } from 'node:child_process';
+import { validateGraph } from '../src/graph/graph.mjs';
+import { parseWithLines, fieldPath } from '../src/util/json-locate.mjs';
+import { normalizeAzureInventory } from '../src/providers/azure/normalize.mjs';
+import { graphToArchify } from '../src/render/archify-ir.mjs';
+import { injectIcons, archifyPath } from '../src/render/archify.mjs';
+import { readZipEntries } from '../src/util/zip.mjs';
+import { deflateRawSync } from 'node:zlib';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = fileURLToPath(new URL('..', import.meta.url));
+const SAMPLE = 'examples/azure-vm-subnet/inventory.json';
+const graph = normalizeAzureInventory(readFileSync(join(ROOT, SAMPLE), 'utf8'), { sourcePath: SAMPLE });
+
+test('json-locate maps pointers to lines', () => {
+  const { lines } = parseWithLines('{\n  "a": [\n    {"b": "x\\"y"},\n    2\n  ]\n}');
+  assert.equal(lines.get('/a'), 2);
+  assert.equal(lines.get('/a/0/b'), 3);
+  assert.equal(lines.get('/a/1'), 4);
+  assert.equal(fieldPath(['properties', 'list', 0, 'id']), 'properties.list[0].id');
+});
+
+test('graph validation catches broken graphs', () => {
+  const bad = structuredClone(graph);
+  bad.nodes.push({ ...bad.nodes[0] });
+  bad.edges.push({ ...bad.edges[0], id: 'x', to: 'azure:/missing' });
+  bad.edges.push({ ...bad.edges[1], id: 'y', derivation: 'inferred', reason: undefined });
+  bad.nodes[1] = { ...bad.nodes[1], id: 'no-scope' };
+  const problems = validateGraph(bad).join('\n');
+  assert.match(problems, /duplicate/);
+  assert.match(problems, /unknown node "azure:\/missing"/);
+  assert.match(problems, /inferred links must say why/);
+  assert.match(problems, /not a scoped ID/);
+});
+
+test('Archify IR carries evidence, membership, unresolved and inferred marks', () => {
+  const { ir, ids } = graphToArchify(graph, { output: 'x.html', title: 't', subtitle: 's', iconNote: 'Icons: test' });
+  const comp = (name) => ir.components.find((c) => c.id === ids.get(graph.nodes.find((n) => n.name === name).id));
+  const conn = (a, b) => ir.connections.find((c) => c.from === comp(a).id && c.to === comp(b).id);
+
+  assert.equal(conn('vm-web-01', 'nic-web-01').label, 'networkProfile.networkInterfaces[0].id');
+  assert.equal(conn('nic-web-01', 'snet-web').label, 'ipConfigurations[0].properties.subnet.id');
+  assert.equal(conn('nic-web-01', 'nsg-web').variant, 'dashed');
+  assert.match(conn('nic-web-01', 'nsg-web').label, /unresolved/);
+  assert.equal(conn('HealthMonitor', 'vm-web-01').variant, 'dashed');
+  assert.match(conn('HealthMonitor', 'vm-web-01').label, /inferred/);
+
+  assert.equal(comp('nsg-web').type, 'external');
+  assert.match(comp('vm-web-01').explanation, /properties\.networkProfile\.networkInterfaces\[0\]\.id on vm-web-01 \(examples\/azure-vm-subnet\/inventory\.json line \d+\)/);
+  assert.match(comp('nic-web-01').explanation, /connects to subnet snet-web/);
+  assert.ok(ir.components.every((c) => c.explanation.length <= 1200));
+
+  assert.equal(ir.boundaries.length, 1);
+  assert.match(ir.boundaries[0].label, /membership only/);
+  assert.ok(!ir.boundaries[0].wraps.includes(comp('nsg-web').id));
+});
+
+test('icon injection replaces only the matching node symbol', () => {
+  const html = [
+    '<g id="node-a" data-node-id="a"><rect/><g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(6 7) scale(0.6875)"><path d="M0"/></g><text>A</text></g>',
+    '<g id="node-b" data-node-id="b"><rect/><g aria-hidden="true" data-semantic-sigil="cloud" class="semantic-sigil s-cloud" transform="translate(16 17) scale(0.6875)"><path d="M1"/></g></g>',
+  ].join('\n');
+  const { html: out, replaced } = injectIcons(html, new Map([['a', { svg: '<svg/>', title: 'Virtual machine' }]]));
+  assert.deepEqual([...replaced], ['a']);
+  assert.match(out, /<image data-spartanatlas-icon="Virtual machine" aria-hidden="true" x="6" y="7"/);
+  assert.match(out, /data-semantic-sigil="cloud"/);
+  assert.doesNotMatch(out, /data-semantic-sigil="backend"/);
+});
+
+test('zip reader reads stored and deflated entries', () => {
+  const entries = [['a/Icons/x.svg', Buffer.from('<svg>x</svg>'), 8], ['b.txt', Buffer.from('plain'), 0]];
+  const locals = [];
+  const centrals = [];
+  let offset = 0;
+  for (const [name, data, method] of entries) {
+    const body = method === 8 ? deflateRawSync(data) : data;
+    const nameBuf = Buffer.from(name);
+    const local = Buffer.alloc(30); local.writeUInt32LE(0x04034b50, 0); local.writeUInt16LE(method, 8);
+    local.writeUInt32LE(body.length, 18); local.writeUInt32LE(data.length, 22); local.writeUInt16LE(nameBuf.length, 26);
+    const central = Buffer.alloc(46); central.writeUInt32LE(0x02014b50, 0); central.writeUInt16LE(method, 10);
+    central.writeUInt32LE(body.length, 20); central.writeUInt32LE(data.length, 24); central.writeUInt16LE(nameBuf.length, 28); central.writeUInt32LE(offset, 42);
+    locals.push(local, nameBuf, body); centrals.push(central, nameBuf);
+    offset += 30 + nameBuf.length + body.length;
+  }
+  const cd = Buffer.concat(centrals);
+  const eocd = Buffer.alloc(22); eocd.writeUInt32LE(0x06054b50, 0); eocd.writeUInt16LE(2, 8); eocd.writeUInt16LE(2, 10);
+  eocd.writeUInt32LE(cd.length, 12); eocd.writeUInt32LE(offset, 16);
+  const zip = readZipEntries(Buffer.concat([...locals, cd, eocd]));
+  assert.equal(zip.read('a/Icons/x.svg').toString(), '<svg>x</svg>');
+  assert.equal(zip.read('b.txt').toString(), 'plain');
+  assert.equal(zip.read('missing'), null);
+});
+
+const haveArchify = existsSync(archifyPath());
+test('end to end: the documented demo command renders a checked, offline diagram', { skip: !haveArchify && 'Archify not installed (npm run setup)' }, () => {
+  const dir = mkdtempSync(join(tmpdir(), 'spartanatlas-'));
+  try {
+    const out = join(dir, 'demo.html');
+    const stdout = execFileSync(process.execPath, ['bin/spartanatlas.mjs', 'render', SAMPLE, '--out', out], { cwd: ROOT, encoding: 'utf8' });
+    assert.match(stdout, /7 resources, 6 links/);
+    const html = readFileSync(out, 'utf8');
+    assert.match(html, /data-node-label="vm-web-01"/);
+    assert.match(html, /data-edge-label="ipConfigurations\[0\]\.properties\.subnet\.id"/);
+    assert.match(html, /<meta name="generator" content="SpartanAtlas/);
+    // Nothing in the page loads from another host.
+    assert.doesNotMatch(html, /<(script|img|link|image)[^>]+(src|href)="https?:/i);
+    assert.doesNotMatch(html, /url\(\s*['"]?https?:/i);
+    assert.deepEqual(validateGraph(JSON.parse(readFileSync(join(dir, 'demo.graph.json'), 'utf8'))), []);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('render refuses an empty inventory with guidance', () => {
+  const r = spawnSync(process.execPath, ['bin/spartanatlas.mjs', 'render', 'test/fixtures/empty-inventory.json', '--out', join(tmpdir(), 'never.html')], { cwd: ROOT, encoding: 'utf8' });
+  assert.equal(r.status, 3);
+  assert.match(r.stderr, /nothing to draw/);
+  assert.match(r.stderr, /Reader/);
+});
+
+const ICONS = join(ROOT, 'vendor', 'icons', 'azure', 'Azure_Public_Service_Icons_V25.zip');
+test('every mapped Azure icon exists in the verified package', { skip: !existsSync(ICONS) && 'Azure icon package not installed (docs/icons.md)' }, async () => {
+  const { AZURE_TYPES, AZURE_ICON_PACKAGE } = await import('../src/providers/azure/types.mjs');
+  const { openIconPackage } = await import('../src/render/icons.mjs');
+  const pkg = openIconPackage(ICONS);
+  assert.equal(pkg.sha256, AZURE_ICON_PACKAGE.sha256);
+  for (const [type, t] of Object.entries(AZURE_TYPES)) {
+    if (!t.icon) continue;
+    const svg = pkg.lookup(t.icon);
+    assert.ok(svg, `${type}: ${t.icon} missing from package`);
+    assert.match(svg.toString('utf8'), /<svg[\s>]/);
+  }
+});
+
+test('render explains malformed JSON and non-inventory files', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'spartanatlas-'));
+  try {
+    const bad = join(dir, 'bad.json');
+    writeFileSync(bad, '{"format": ');
+    let r = spawnSync(process.execPath, ['bin/spartanatlas.mjs', 'render', bad], { cwd: ROOT, encoding: 'utf8' });
+    assert.equal(r.status, 1);
+    assert.match(r.stderr, /bad\.json is not valid JSON/);
+    const other = join(dir, 'other.json');
+    writeFileSync(other, '[]');
+    r = spawnSync(process.execPath, ['bin/spartanatlas.mjs', 'render', other], { cwd: ROOT, encoding: 'utf8' });
+    assert.equal(r.status, 1);
+    assert.match(r.stderr, /Not a SpartanAtlas Azure inventory/);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('long explanations keep whole sentences and point to the graph file', () => {
+  const big = structuredClone(graph);
+  const vnet = big.nodes.find((n) => n.name === 'vnet-atlas-demo');
+  for (let i = 0; i < 40; i++) {
+    const id = `${vnet.id}/subnets/extra-${i}`;
+    big.nodes.push({ ...big.nodes.find((n) => n.name === 'snet-data'), id, name: `extra-${i}` });
+    big.edges.push({ ...big.edges.find((e) => e.kind === 'contains'), id: `x${i}`, to: id });
+  }
+  const { ir, ids } = graphToArchify(big, { output: 'x.html', title: 't', subtitle: 's', iconNote: 'i' });
+  const text = ir.components.find((c) => c.id === ids.get(vnet.id)).explanation;
+  assert.ok(text.length <= 1200);
+  assert.match(text, /more statement\(s\) are in the \.graph\.json file\.$/);
+});

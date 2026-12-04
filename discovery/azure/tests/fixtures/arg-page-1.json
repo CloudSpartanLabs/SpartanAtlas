@@ -1,0 +1,40 @@
+{
+  "note": "Fictional Azure Resource Graph page 1 of 2.",
+  "skipToken": "fictional-skip-token-page-2",
+  "data": [
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-demo/providers/Microsoft.Compute/virtualMachines/vm-web-01",
+      "name": "vm-web-01",
+      "type": "microsoft.compute/virtualmachines",
+      "location": "westus3",
+      "resourceGroup": "rg-atlas-demo",
+      "subscriptionId": "00000000-0000-0000-0000-000000000000",
+      "properties": {
+        "hardwareProfile": {
+          "vmSize": "Standard_B2s"
+        },
+        "networkProfile": {
+          "networkInterfaces": [
+            {
+              "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-demo/providers/Microsoft.Network/networkInterfaces/nic-web-01"
+            }
+          ]
+        },
+        "provisioningState": "Succeeded"
+      }
+    },
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-demo/providers/Microsoft.Compute/virtualMachines/vm-web-01/extensions/HealthMonitor",
+      "name": "vm-web-01/HealthMonitor",
+      "type": "microsoft.compute/virtualmachines/extensions",
+      "location": "westus3",
+      "resourceGroup": "rg-atlas-demo",
+      "subscriptionId": "00000000-0000-0000-0000-000000000000",
+      "properties": {
+        "publisher": "Contoso.Sample",
+        "type": "HealthMonitor",
+        "provisioningState": "Succeeded"
+      }
+    }
+  ]
+}

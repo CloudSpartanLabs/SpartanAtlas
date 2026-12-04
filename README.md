@@ -1,32 +1,135 @@
+<p align="center"><img src="assets/brand/spartanatlas-helm.png" alt="SpartanAtlas Spartan Helm mark" width="128" height="128"></p>
+
 # SpartanAtlas
 
 By CloudSpartan
 
 **Discover. Visualize. Understand.**
 
-**Free forever. Open to everyone.** SpartanAtlas is a community-driven, open-source project for discovering infrastructure, mapping dependencies, and documenting how systems fit together. The project starts with Azure and aims to make infrastructure visibility accessible to teams of every size, without subscriptions or paywalls.
+**Free forever. Open to everyone.** SpartanAtlas helps an administrator answer two questions: what resources do I have, and how are they connected? It reads an inventory, records the field behind every connection, and draws an interactive diagram you open locally. It starts with Azure and is designed to add other platforms.
 
 ## Project status
 
-SpartanAtlas is in the planning stage. This repository starts with the project charter and roadmap. Discovery, interactive rendering, and other capabilities below are planned.
+Milestone 1, "trace a VM to its subnet", is working on `main`:
+
+- A fictional Azure sample renders to an interactive diagram with one command.
+- Read-only Azure discovery for one subscription or resource group exports an inventory that the same command renders. It has been tested only against recorded fixtures. It has not yet been run against a live Azure subscription.
+
+Everything under [Roadmap](#roadmap) is planned, not built.
+
+## Try the sample
+
+You need Node.js 20 or later and Git. Run these from the repository root:
+
+```bash
+npm run setup   # one time: fetches the pinned Archify 3.3.4 renderer into vendor/archify
+npm run demo
+```
+
+`npm run demo` runs:
+
+```bash
+node bin/spartanatlas.mjs render examples/azure-vm-subnet/inventory.json --out out/azure-vm-subnet/azure-vm-subnet.html
+```
+
+It writes three files to `out/azure-vm-subnet/`:
+
+| File | Contents |
+|---|---|
+| `azure-vm-subnet.html` | The interactive diagram. Open it in a browser. It works without a network connection. |
+| `azure-vm-subnet.graph.json` | The provider-neutral graph, with the evidence for every link |
+| `azure-vm-subnet.archify.json` | The diagram input passed to Archify |
+
+Only `npm run setup` and the optional icon download use the network. Rendering needs no cloud credentials, AI account or hosted service, and SpartanAtlas sends no telemetry.
+
+### What the sample shows
+
+The sample inventory (`examples/azure-vm-subnet/inventory.json`) is fictional. It holds a virtual machine, its network interface, a virtual network with two subnets, and a VM extension.
+
+To follow the virtual machine to its subnet:
+
+1. Select **vm-web-01**, or press Tab until it is focused and press Enter. The semantic passport opens.
+2. Under **Outgoing**, select **nic-web-01**. Its label is the source field, `networkProfile.networkInterfaces[0].id`.
+3. In the network interface's passport, select **snet-web**. Its label is `ipConfigurations[0].properties.subnet.id`.
+4. Choose **Explain** on any resource to read each link's full field path and its line number in the inventory file.
+
+On narrow screens, the passport folds its links behind a **relations** button. With a keyboard, the passport's controls come after every resource and toolbar control, so expect about 15 Tab presses per link. This is how Archify's viewer orders focus today.
+
+The diagram marks three other cases:
+
+- **Not in inventory.** The network interface references `nsg-web`, which is in a resource group outside the sample. It appears with a dashed arrow labelled `(unresolved)`.
+- **Inferred.** No field on the VM extension names its virtual machine. The link comes from the resource ID path, so its arrow is dashed and labelled `inferred from resource ID`.
+- **Membership only.** The shaded area is the resource group. Sharing a group never creates an arrow.
+
+Resources show official Azure icons if you install them (see below). Without icons, or for a type with no mapped icon such as the VM extension, a resource shows a generic symbol and its readable type, for example "Virtual machine extension".
+
+## Discover your own Azure resources
+
+Discovery is read-only and needs PowerShell 7.6 (the current LTS release), Az.Accounts and Az.ResourceGraph, and the Reader role on the scope you choose. You must name a subscription, and you can narrow it to one resource group.
+
+```powershell
+Connect-AzAccount
+pwsh ./discovery/azure/Invoke-SpartanAtlasAzureDiscovery.ps1 -SubscriptionId <subscription-id> -ResourceGroupName <resource-group> -OutFile inventories/my-rg.json
+node bin/spartanatlas.mjs render inventories/my-rg.json --out out/my-rg/my-rg.html
+```
+
+Real inventories contain your resource names and addresses. The `inventories/` folder and any `*.inventory.json` file are ignored by Git. Keep real inventories out of issues and pull requests.
+
+[docs/azure-discovery.md](docs/azure-discovery.md) covers prerequisites, tested versions, permissions, the endpoints discovery contacts, and the empty and error cases.
+
+## Official Azure icons
+
+Microsoft permits use of its Azure architecture icons in architectural diagrams, training materials and documentation. Its terms do not clearly cover bundling the icons in this repository, so you supply them:
+
+```bash
+npm run icons:azure   # shows the terms; rerun with -- --accept-microsoft-icon-terms to download
+```
+
+You can also pass your own copy of the ZIP or extracted folder with `--azure-icons <path>`. Icons are embedded in the HTML you generate, so it never fetches them from another host. See [docs/icons.md](docs/icons.md).
+
+## How it works
+
+```
+inventory.json ──▶ normalize ──▶ graph (spartanatlas.graph/v1) ──▶ Archify diagram input ──▶ Archify render ──▶ diagram.html
+(Azure discovery    (src/providers/   (src/graph/)                    (src/render/archify-ir.mjs)   + official icons
+ or a fixture)       azure/)
+```
+
+- **Discovery** (`discovery/azure/`) only talks to Azure. It knows nothing about graphs or diagrams.
+- **The graph** ([docs/graph-format.md](docs/graph-format.md)) has stable scoped IDs, types, display names, directed links, and evidence for each link: the field, its JSON pointer and its line in the inventory.
+- **Rendering** uses the official [Archify](https://github.com/tt-a1i/archify) renderer. SpartanAtlas validates the diagram input with Archify before rendering, then runs Archify's output check after adding icons.
+
+## Develop and test
+
+```bash
+npm test              # graph, normalizer, renderer and end-to-end render tests (Node)
+npm run test:pwsh     # discovery tests with Pester; no Azure access, uses fixtures
+npm run doctor        # checks Node, Archify and the icon package
+```
+
+How to contribute is in [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Privacy
+
+SpartanAtlas runs on your machine. Discovery contacts only Microsoft Entra ID (to sign in) and Azure Resource Manager (to query Azure Resource Graph). Inventories and diagrams stay where you write them. Discovery turns off Az PowerShell data collection for its own process. AI features are not part of SpartanAtlas. If they are added, they will be off unless you turn them on, and the documentation will say what data would leave your machine.
 
 ## Origins and attribution
 
 
-## Technical direction
+Diagrams are rendered by [Archify](https://github.com/tt-a1i/archify) (Apache License 2.0). Azure icons are Microsoft's and are used under [Microsoft's icon terms](https://learn.microsoft.com/en-us/azure/architecture/icons/). See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
-- **Read-only Azure discovery.** Target currently supported PowerShell 7 releases and supported Microsoft Az modules, starting with `Az.Accounts`, `Az.ResourceGraph`, and `Az.Resources`. Use least-privilege Azure access and keep dependencies within Microsoft's support lifecycle. [PowerShell support](https://learn.microsoft.com/powershell/scripting/install/powershell-support-lifecycle) · [Azure PowerShell support](https://learn.microsoft.com/powershell/azure/azureps-support-lifecycle)
-- **Interactive diagrams.** Plan to integrate [Archify](https://github.com/tt-a1i/archify) to render discovered resources and dependencies as interactive diagrams that can be opened locally.
-- **Official Azure icons.** Plan to use official Microsoft Azure architecture icons where their terms permit. Microsoft’s icon terms apply separately, including to any proposed bundling or redistribution. [Microsoft Azure architecture icons and terms](https://learn.microsoft.com/en-us/azure/architecture/icons/)
-- **Local-first privacy.** Design discovery, processing, and rendering to run on a user's machine or self-hosted infrastructure. Azure discovery will authenticate to Azure and query its APIs. Inventory and diagrams are intended to stay local by default, without mandatory telemetry or uploads to a SpartanAtlas service. AI integrations, if added, will be optional and explicitly enabled.
+SpartanAtlas is released under the [MIT License](LICENSE).
 
 ## Roadmap
 
-1. Build read-only Azure inventory and dependency discovery using current Microsoft modules.
-2. Define a provider-neutral graph format and prototype local Archify rendering with Azure icons used under Microsoft's terms.
-3. Add diagram exports, sample inventories, cross-platform tests, and setup and privacy documentation.
-4. Explore additional cloud providers and optional AI-assisted explanations after the Azure workflow is established.
+These are proposals, not shipped features:
+
+1. **Azure, continued.** Run and record a live, authorized discovery. Add fixtures for the public IP address and managed disk references the normalizer already reads, then add load balancers and private endpoints with their icon mappings.
+2. **AWS accounts**, **Google Cloud projects**, **Microsoft 365 services** and **Microsoft Entra ID directory objects and relationships**. Each will be a separate, read-only adapter using supported provider APIs or Microsoft Graph, with explicit scopes, least-privilege permissions, fictional fixtures and official icon mappings.
+3. **Cross-platform links** where a source states the relationship, for example an Azure resource and its Entra ID identity.
+4. **Exports** and more sample inventories.
+5. **Optional AI explanations**, off by default, with documentation of exactly what data would leave the machine.
 
 ## Contributing
 
-Feedback, use cases, and contributions are welcome. Use GitHub Issues to share ideas and use sanitized or fictional infrastructure data in public examples.
+Feedback, use cases and contributions are welcome through GitHub Issues. Use only sanitized or fictional infrastructure data in public examples.

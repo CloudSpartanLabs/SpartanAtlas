@@ -1,0 +1,175 @@
+#Requires -Version 7.4
+# SpartanAtlas read-only Azure discovery.
+# Queries Azure Resource Graph for one explicitly selected subscription, optionally
+# narrowed to one resource group, and returns a spartanatlas.azure-inventory/v1 object.
+# It never writes to Azure and never records tenant, account or credential details.
+
+Set-StrictMode -Version Latest
+
+$script:InventoryFormat = 'spartanatlas.azure-inventory/v1'
+$script:MaxPageSize = 1000
+
+function New-SpartanAtlasResourceGraphQuery {
+    [CmdletBinding()]
+    [OutputType([string])]
+    param(
+        [Parameter(Mandatory)] [guid] $SubscriptionId,
+        [string] $ResourceGroupName
+    )
+    $lines = @(
+        'Resources'
+        "| where subscriptionId =~ '$SubscriptionId'"
+    )
+    if ($ResourceGroupName) {
+        Assert-SpartanAtlasResourceGroupName -Name $ResourceGroupName
+        $lines += "| where resourceGroup =~ '$ResourceGroupName'"
+    }
+    $lines += '| project id, name, type, location, resourceGroup, subscriptionId, properties'
+    $lines += '| order by id asc'
+    $lines -join "`n"
+}
+
+function Assert-SpartanAtlasResourceGroupName {
+    [CmdletBinding()]
+    param([Parameter(Mandatory)] [string] $Name)
+    # Azure resource group names: 1-90 chars of letters, digits, '_', '-', '.', '(' and ')', not ending in '.'.
+    if ($Name.Length -gt 90 -or $Name -notmatch '^[\p{L}\p{Nd}_\-\.\(\)]+$' -or $Name.EndsWith('.')) {
+        throw [System.ArgumentException]::new("SpartanAtlas: '$Name' is not a valid Azure resource group name.")
+    }
+}
+
+function Get-SpartanAtlasErrorKind {
+    [CmdletBinding()]
+    [OutputType([string])]
+    param([Parameter(Mandatory)] [System.Management.Automation.ErrorRecord] $ErrorRecord)
+    $text = @($ErrorRecord.Exception.Message, "$($ErrorRecord.Exception.InnerException)", "$($ErrorRecord.ErrorDetails)") -join ' '
+    if ($text -match 'AuthorizationFailed|AuthorizationPermissionMismatch|Forbidden|\b403\b|does not have (the )?authorization|InsufficientPermissions') { return 'permission' }
+    if ($text -match 'Run Connect-AzAccount|No (Azure )?(subscription|account)s? (found|context)|AADSTS|token .*expired|Unauthorized|\b401\b') { return 'authentication' }
+    if ($text -match 'SubscriptionNotFound|InvalidSubscriptionId') { return 'subscription' }
+    if ($text -match 'RateLimiting|TooManyRequests|\b429\b|throttl') { return 'throttled' }
+    'other'
+}
+
+function Get-SpartanAtlasAzureInventory {
+    <#
+    .SYNOPSIS
+    Read the resources in one Azure subscription or resource group through Azure Resource Graph.
+    .DESCRIPTION
+    Read-only. Requires an existing Az session (Connect-AzAccount) with Reader access to the scope.
+    Returns an ordered dictionary in spartanatlas.azure-inventory/v1 format.
+    #>
+    [CmdletBinding()]
+    param(
+        [Parameter(Mandatory)] [guid] $SubscriptionId,
+        [string] $ResourceGroupName,
+        [ValidateRange(1, 1000)] [int] $PageSize = $script:MaxPageSize
+    )
+
+    if (-not (Get-AzContext -ErrorAction SilentlyContinue)) {
+        throw [System.InvalidOperationException]::new('SpartanAtlas: no Azure session. Run Connect-AzAccount, then try again.')
+    }
+
+    $query = New-SpartanAtlasResourceGraphQuery -SubscriptionId $SubscriptionId -ResourceGroupName $ResourceGroupName
+    $scopeText = if ($ResourceGroupName) { "resource group '$ResourceGroupName' in subscription $SubscriptionId" } else { "subscription $SubscriptionId" }
+
+    $rows = [System.Collections.Generic.List[object]]::new()
+    $skipToken = $null
+    $page = 0
+    do {
+        $page++
+        $params = @{
+            Query        = $query
+            First        = $PageSize
+            Subscription = @("$SubscriptionId")
+            ErrorAction  = 'Stop'
+        }
+        if ($skipToken) { $params.SkipToken = $skipToken }
+        try {
+            $response = Search-AzGraph @params
+        }
+        catch {
+            $caught = $_
+            $kind = Get-SpartanAtlasErrorKind -ErrorRecord $caught
+            $message = switch ($kind) {
+                'permission'     { "SpartanAtlas: Azure denied read access to $scopeText. Ask for the Reader role on that scope." }
+                'authentication' { 'SpartanAtlas: the Azure session is missing or expired. Run Connect-AzAccount, then try again.' }
+                'subscription'   { "SpartanAtlas: subscription $SubscriptionId was not found for the signed-in account." }
+                'throttled'      { 'SpartanAtlas: Azure Resource Graph throttled the request. Wait a minute and try again.' }
+                default          { "SpartanAtlas: Azure Resource Graph query failed on page ${page}: $($caught.Exception.Message)" }
+            }
+            $err = [System.Management.Automation.ErrorRecord]::new(
+                [System.InvalidOperationException]::new($message, $caught.Exception),
+                "SpartanAtlas.Discovery.$kind",
+                [System.Management.Automation.ErrorCategory]::ReadError,
+                $scopeText)
+            $PSCmdlet.ThrowTerminatingError($err)
+        }
+        if ($null -ne $response) {
+            $data = if ($response.PSObject.Properties['Data']) { $response.Data } else { $response }
+            foreach ($row in @($data)) { if ($null -ne $row) { $rows.Add($row) } }
+            $skipToken = if ($response.PSObject.Properties['SkipToken']) { $response.SkipToken } else { $null }
+        }
+        else { $skipToken = $null }
+        Write-Verbose "SpartanAtlas: page $page, $($rows.Count) resources so far."
+    } while ($skipToken)
+
+    if ($rows.Count -eq 0) {
+        Write-Warning "SpartanAtlas: no resources returned for $scopeText. The scope may be empty, or the signed-in account may lack Reader access (Azure Resource Graph omits what you cannot read)."
+    }
+
+    $scope = [ordered]@{ subscriptionId = "$SubscriptionId" }
+    if ($ResourceGroupName) { $scope.resourceGroup = $ResourceGroupName }
+
+    [ordered]@{
+        format        = $script:InventoryFormat
+        provider      = 'azure'
+        source        = 'azure-resource-graph'
+        scope         = $scope
+        retrievedAt   = [DateTime]::UtcNow.ToString('yyyy-MM-ddTHH:mm:ssZ')
+        collectedWith = [ordered]@{
+            powershell       = "$($PSVersionTable.PSVersion)"
+            azAccounts       = "$((Get-Module Az.Accounts | Select-Object -First 1).Version)"
+            azResourceGraph  = "$((Get-Module Az.ResourceGraph | Select-Object -First 1).Version)"
+            pages            = $page
+        }
+        resources     = @($rows | ForEach-Object {
+            [ordered]@{
+                id             = $_.id
+                name           = $_.name
+                type           = $_.type
+                location       = $_.location
+                resourceGroup  = $_.resourceGroup
+                subscriptionId = $_.subscriptionId
+                properties     = $_.properties
+            }
+        })
+    }
+}
+
+function Export-SpartanAtlasAzureInventory {
+    <#
+    .SYNOPSIS
+    Write an inventory to a JSON file (UTF-8, no BOM). Refuses to overwrite unless -Force.
+    #>
+    [CmdletBinding(SupportsShouldProcess)]
+    param(
+        [Parameter(Mandatory, ValueFromPipeline)] [System.Collections.IDictionary] $Inventory,
+        [Parameter(Mandatory)] [string] $Path,
+        [switch] $Force
+    )
+    process {
+        $full = [System.IO.Path]::GetFullPath($Path, (Get-Location).Path)
+        if ((Test-Path -LiteralPath $full) -and -not $Force) {
+            throw [System.IO.IOException]::new("SpartanAtlas: $Path exists. Use -Force to replace it.")
+        }
+        if ($PSCmdlet.ShouldProcess($full, 'Write SpartanAtlas inventory')) {
+            $dir = Split-Path -Parent $full
+            if ($dir -and -not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir | Out-Null }
+            $json = $Inventory | ConvertTo-Json -Depth 100
+            [System.IO.File]::WriteAllText($full, $json + "`n", [System.Text.UTF8Encoding]::new($false))
+            Get-Item -LiteralPath $full
+        }
+    }
+}
+
+Export-ModuleMember -Function New-SpartanAtlasResourceGraphQuery, Get-SpartanAtlasAzureInventory, Export-SpartanAtlasAzureInventory, Get-SpartanAtlasErrorKind

@@ -1,0 +1,190 @@
+// Graph -> Archify "architecture" diagram IR (schema_version 1).
+// This is the only module that knows Archify's input format.
+
+import { createHash } from 'node:crypto';
+
+const ARCHIFY_TYPE_BY_CATEGORY = {
+  compute: 'backend',
+  network: 'cloud',
+  security: 'security',
+  identity: 'security',
+  storage: 'database',
+  data: 'database',
+  integration: 'messagebus',
+  management: 'backend',
+  other: 'backend',
+};
+
+// Verb phrases read as "<this resource> <verb> <other type> <other name>".
+const RELATION = {
+  'network-interface': ['uses', 'is used by'],
+  subnet: ['connects to', 'hosts'],
+  'public-ip': ['uses', 'is used by'],
+  'network-security-group': ['is filtered by', 'filters'],
+  disk: ['uses', 'is used by'],
+  contains: ['contains', 'is contained by'],
+  parent: ['is a child resource of', 'has child resource'],
+};
+
+const short = (s) => createHash('sha256').update(s).digest('hex').slice(0, 6);
+
+export function componentIds(graph) {
+  const ids = new Map();
+  for (const n of graph.nodes) {
+    const slug = n.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40) || 'node';
+    ids.set(n.id, `r-${slug}-${short(n.id)}`);
+  }
+  return ids;
+}
+
+/** Field label shown on an arrow: the source field, without the ARM "properties." prefix. */
+export function arrowField(field) {
+  return field.replace(/^properties\./, '');
+}
+
+function cite(e, sourcePath) {
+  return `${e.field} (${sourcePath}${e.line ? ` line ${e.line}` : ''})`;
+}
+
+function clamp(text, max = 1200) {
+  return text.length <= max ? text : text.slice(0, max - 1) + '…';
+}
+
+function explainNode(node, graph, byId, sourcePath) {
+  const parts = [];
+  const where = [];
+  if (node.scope.group) where.push(`resource group ${node.scope.group}`);
+  if (node.scope.account) where.push(`subscription ${node.scope.account}`);
+  if (node.scope.region) where.push(`region ${node.scope.region}${node.details?.regionFrom ? `, from its ${node.details.regionFrom}` : ''}`);
+  if (node.status === 'unresolved') {
+    parts.push(`${node.typeLabel} ${node.name} is not in this inventory. Its name and type come from the reference below.${where.length ? ` The reference places it in ${where.join(', ')}.` : ''}`);
+  } else {
+    parts.push(`${node.typeLabel} ${node.name}${where.length ? ` in ${where.join(', ')}` : ''}.`);
+    const d = node.details ?? {};
+    if (d.size) parts.push(`Size ${d.size}.`);
+    if (d.privateIp) parts.push(`Private IP ${d.privateIp}.`);
+    if (d.addressSpace) parts.push(`Address space ${d.addressSpace}.`);
+    if (d.addressPrefix) parts.push(`Address prefix ${d.addressPrefix}.`);
+  }
+  for (const e of graph.edges) {
+    const outgoing = e.from === node.id;
+    if (!outgoing && e.to !== node.id) continue;
+    const other = byId.get(outgoing ? e.to : e.from);
+    const [fwd, back] = RELATION[e.kind] ?? [`has a ${e.kind} link to`, `has a ${e.kind} link from`];
+    const verb = outgoing ? fwd : back;
+    const how = e.derivation === 'inferred'
+      ? `Inferred: ${e.reason} Field ${e.evidence.map((x) => cite(x, sourcePath)).join('; ')}.`
+      : `Source: ${e.evidence.map((x) => `${x.field} on ${byId.get(x.record)?.name ?? 'the record'} (${sourcePath}${x.line ? ` line ${x.line}` : ''})`).join('; also ')}.`;
+    const flag = other.status === 'unresolved' ? ' (not in inventory)' : '';
+    parts.push(`It ${verb} ${other.typeLabel.toLowerCase()} ${other.name}${flag}. ${how}`);
+  }
+  // Archify allows 1200 characters. Keep whole sentences and say what was left out.
+  let text = '';
+  for (let k = 0; k < parts.length; k++) {
+    const next = (text ? text + ' ' : '') + parts[k];
+    if (next.length > 1130) {
+      return clamp(`${text} ${parts.length - k} more statement(s) are in the .graph.json file.`.trim());
+    }
+    text = next;
+  }
+  return text;
+}
+
+/**
+ * @param graph        validated SpartanAtlas graph
+ * @param opts.output  HTML filename (portable relative path) recorded in the IR
+ * @param opts.title   diagram title
+ * @param opts.iconNote one line describing where icons came from
+ */
+export function graphToArchify(graph, { output, title, subtitle, iconNote }) {
+  const ids = componentIds(graph);
+  const byId = new Map(graph.nodes.map((n) => [n.id, n]));
+  const source = graph.sources[0];
+  const sourcePath = source?.path ?? 'inventory';
+
+  const components = graph.nodes.map((n) => {
+    const c = {
+      id: ids.get(n.id),
+      type: n.status === 'unresolved' ? 'external' : ARCHIFY_TYPE_BY_CATEGORY[n.category] ?? 'backend',
+      label: n.name,
+      sublabel: n.status === 'unresolved' ? `${n.typeLabel}, not in inventory` : n.typeLabel,
+      explanation: explainNode(n, graph, byId, sourcePath),
+    };
+    if (n.status === 'unresolved') c.tag = 'unresolved';
+    return c;
+  });
+
+  const connections = graph.edges.map((e) => {
+    const target = byId.get(e.to);
+    const inferred = e.derivation === 'inferred';
+    const unresolved = target.status === 'unresolved';
+    let label = arrowField(e.evidence[0].field);
+    if (inferred) label = 'inferred from resource ID';
+    else if (unresolved) label = `${label} (unresolved)`;
+    const c = { from: ids.get(e.from), to: ids.get(e.to), label };
+    if (inferred || unresolved) c.variant = 'dashed';
+    return c;
+  });
+
+  const boundaries = graph.groups
+    .map((g) => ({
+      kind: 'region',
+      label: `Resource group ${g.name} (membership only)`,
+      wraps: g.members.filter((m) => byId.get(m)?.status === 'resolved').map((m) => ids.get(m)),
+    }))
+    .filter((b) => b.wraps.length > 0);
+
+  const scope = source?.scope ?? {};
+  const scopeText = [scope.subscriptionId && `subscription ${scope.subscriptionId}`, scope.resourceGroup && `resource group ${scope.resourceGroup}`].filter(Boolean).join(', ');
+  const cards = [
+    {
+      dot: 'emerald',
+      title: 'How to read this map',
+      items: [
+        'Solid arrow: a field on one resource names the other. The label is that field.',
+        'Dashed arrow: the link is inferred, or its target is not in the inventory. The label says which.',
+        'Shaded area: resources in one resource group. Sharing a group is not a connection.',
+        'Select a resource and choose Explain to see the field and line behind each link.',
+      ],
+    },
+    {
+      dot: 'cyan',
+      title: 'Where this came from',
+      items: [
+        `${source?.kind === 'fixture' ? 'Fictional sample' : 'Azure Resource Graph export'}: ${sourcePath}`,
+        scopeText ? `Scope: ${scopeText}` : 'Scope: not recorded',
+        iconNote,
+      ].filter(Boolean),
+    },
+  ];
+
+  const ir = {
+    schema_version: 1,
+    diagram_type: 'architecture',
+    meta: {
+      title,
+      subtitle,
+      locale: 'en',
+      output,
+      quality_profile: 'showcase',
+      feedback_links: false,
+      legend: {
+        mode: 'auto',
+        entries: {
+          backend: { label: 'Compute and other' },
+          cloud: { label: 'Networking' },
+          security: { label: 'Security and identity' },
+          database: { label: 'Storage and data' },
+          messagebus: { label: 'Integration' },
+          external: { label: 'Not in inventory' },
+        },
+      },
+    },
+    layout: { mode: 'auto' },
+    components,
+    connections,
+    cards,
+  };
+  if (boundaries.length) ir.boundaries = boundaries;
+  return { ir, ids };
+}
