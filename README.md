@@ -119,6 +119,8 @@ npm run doctor        # checks Node, Archify, the icon package and discovery rea
 
 GitHub Actions runs `npm test` and `npm run demo` on Node 20, 24 and 26, and the Pester tests, on every push to `main` and every pull request ([.github/workflows/ci.yml](.github/workflows/ci.yml)). CI uses no cloud credentials.
 
+The [wiki](https://github.com/CloudSpartanLabs/SpartanAtlas/wiki) is generated from `docs/` on every push to `main` ([.github/workflows/wiki.yml](.github/workflows/wiki.yml)). Edit the files in `docs/`, not the wiki.
+
 How to contribute is in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Privacy

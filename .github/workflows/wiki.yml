@@ -1,0 +1,57 @@
+# Publishes docs/ to the GitHub wiki. docs/ is the source of truth: every push to
+# main that changes the published docs regenerates the wiki, and hand edits on the
+# wiki are replaced. The wiki must exist first: create any page in the Wiki tab once.
+name: Wiki
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'docs/azure-discovery.md'
+      - 'docs/graph-format.md'
+      - 'docs/icons.md'
+      - 'scripts/build-wiki.mjs'
+      - '.github/workflows/wiki.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: wiki
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26
+      - name: Check out the wiki
+        id: wiki
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git clone --depth 1 "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.wiki.git" wiki; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning title=Wiki not created::Create the first page in the repository's Wiki tab, then run this workflow again."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Build pages from docs/
+        if: steps.wiki.outputs.ready == 'true'
+        run: node scripts/build-wiki.mjs wiki
+      - name: Publish
+        if: steps.wiki.outputs.ready == 'true'
+        working-directory: wiki
+        run: |
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Wiki already matches docs/."
+            exit 0
+          fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -m "Update from docs/ at ${GITHUB_SHA::7}"
+          git push

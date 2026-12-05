@@ -9,6 +9,7 @@ import { parseWithLines, fieldPath } from '../src/util/json-locate.mjs';
 import { normalizeAzureInventory } from '../src/providers/azure/normalize.mjs';
 import { graphToArchify } from '../src/render/archify-ir.mjs';
 import { injectIcons, archifyPath } from '../src/render/archify.mjs';
+import { rewriteLinks, buildPages } from '../scripts/build-wiki.mjs';
 import { adjustViewer, diagramViewBox, VIEWER_STYLE_ID, VIEWER_SCRIPT_ID } from '../src/render/viewer.mjs';
 import { readZipEntries } from '../src/util/zip.mjs';
 import { deflateRawSync } from 'node:zlib';
@@ -201,4 +202,13 @@ test('doctor reports missing PowerShell as information, not a failure', { skip: 
   });
   assert.equal(r.status, 0, r.stderr);
   assert.match(r.stdout, /^info PowerShell not found as ".*spartanatlas-no-such-pwsh" \(needed only for Azure discovery/m);
+});
+
+test('wiki pages link to wiki pages, repository files and anchors correctly', () => {
+  const md = '[Graph](graph-format.md#links) [ADR](decisions/0002-user-supplied-icons.md) [Readme](../README.md) [Top](#top) [Web](https://example.com/a.md) ![Mark](../assets/brand/spartanatlas-helm.png)';
+  assert.equal(rewriteLinks(md, 'docs/icons.md'),
+    '[Graph](Graph-format#links) [ADR](https://github.com/CloudSpartanLabs/SpartanAtlas/blob/main/docs/decisions/0002-user-supplied-icons.md) [Readme](https://github.com/CloudSpartanLabs/SpartanAtlas/blob/main/README.md) [Top](#top) [Web](https://example.com/a.md) ![Mark](https://github.com/CloudSpartanLabs/SpartanAtlas/raw/main/assets/brand/spartanatlas-helm.png)');
+  const pages = buildPages();
+  assert.deepEqual([...pages.keys()].sort(), ['Azure-discovery.md', 'Graph-format.md', 'Home.md', 'Icons.md', '_Footer.md', '_Sidebar.md']);
+  assert.ok(![...pages.keys()].some((name) => /handoff|decision/i.test(name)), 'contributor documents are not published');
 });
