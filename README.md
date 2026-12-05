@@ -67,9 +67,10 @@ Resources show official Azure icons if you install them (see below). Without ico
 
 Discovery is read-only and needs PowerShell 7.6 (the current LTS release), Az.Accounts and Az.ResourceGraph, and the Reader role on the scope you choose. You must name a subscription, and you can narrow it to one resource group.
 
-```powershell
-Connect-AzAccount
-pwsh ./discovery/azure/Invoke-SpartanAtlasAzureDiscovery.ps1 -SubscriptionId <subscription-id> -ResourceGroupName <resource-group> -OutFile inventories/my-rg.json
+```bash
+npm run doctor   # also reports PowerShell, the Az modules and whether you are signed in
+pwsh -c 'Connect-AzAccount -Subscription <subscription-id>'   # add -UseDeviceAuthentication without a browser
+npm run discover -- -SubscriptionId <subscription-id> -ResourceGroupName <resource-group> -OutFile inventories/my-rg.json
 node bin/spartanatlas.mjs render inventories/my-rg.json --out out/my-rg/my-rg.html
 ```
 
@@ -104,7 +105,7 @@ inventory.json ──▶ normalize ──▶ graph (spartanatlas.graph/v1) ─�
 ```bash
 npm test              # graph, normalizer, renderer and end-to-end render tests (Node)
 npm run test:pwsh     # discovery tests with Pester; no Azure access, uses fixtures
-npm run doctor        # checks Node, Archify and the icon package
+npm run doctor        # checks Node, Archify, the icon package and discovery readiness
 ```
 
 How to contribute is in [CONTRIBUTING.md](CONTRIBUTING.md).

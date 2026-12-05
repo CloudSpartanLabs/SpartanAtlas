@@ -4,6 +4,7 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { resolve, relative, dirname, basename, join, sep } from 'node:path';
 import { parseArgs } from 'node:util';
+import { spawnSync } from 'node:child_process';
 import { normalizeAzureInventory } from '../src/providers/azure/normalize.mjs';
 import { AZURE_ICON_PACKAGE, AZURE_TYPES } from '../src/providers/azure/types.mjs';
 import { validateGraph } from '../src/graph/graph.mjs';
@@ -27,7 +28,8 @@ render   Normalize an Azure inventory, validate the graph, and render an interac
          <name>.archify.json side by side.
 graph    Write only the provider-neutral graph.
 validate Check a graph file against the SpartanAtlas graph rules.
-doctor   Report Node, Archify and icon package status.
+doctor   Report Node, Archify and icon package status, and whether Azure discovery
+         is ready (PowerShell, Az modules, a saved sign-in). Contacts nothing.
 
 Icons default to ${relative(process.cwd(), DEFAULT_AZURE_ICONS) || DEFAULT_AZURE_ICONS} when present.`;
 
@@ -149,8 +151,52 @@ function doctor() {
   const icons = existsSync(DEFAULT_AZURE_ICONS) ? openIconPackage(DEFAULT_AZURE_ICONS) : null;
   if (!icons) lines.push(`info Azure icons not installed (optional): see docs/icons.md`);
   else lines.push(`${icons.sha256 === AZURE_ICON_PACKAGE.sha256 ? 'ok  ' : 'warn'} Azure icons ${AZURE_ICON_PACKAGE.version}, sha256 ${icons.sha256}`);
+  lines.push(...discoveryReadiness());
   process.stdout.write(lines.join('\n') + '\n');
   if (!ok) process.exit(1);
+}
+
+// Versions tested with live-ready discovery (docs/azure-discovery.md). Discovery is
+// optional for rendering, so these lines are information and warnings, not failures.
+const DISCOVERY_TESTED = { powershell: '7.6', 'Az.Accounts': '5.5.5', 'Az.ResourceGraph': '1.3.0' };
+
+function versionAtLeast(have, want) {
+  const a = String(have).split('.').map(Number);
+  const b = String(want).split('.').map(Number);
+  for (let i = 0; i < b.length; i++) {
+    if ((a[i] ?? 0) !== b[i]) return (a[i] ?? 0) > b[i];
+  }
+  return true;
+}
+
+/** Report PowerShell, the Az modules and whether an Az sign-in is saved. Contacts nothing. */
+function discoveryReadiness() {
+  const pwsh = process.env.SPARTANATLAS_PWSH || 'pwsh';
+  // Get-AzContext reads the locally saved context only. Only true/false is reported:
+  // never the account, tenant or subscription.
+  const script = [
+    "$m = @{}",
+    "foreach ($n in 'Az.Accounts','Az.ResourceGraph') { $v = Get-Module -ListAvailable $n | Sort-Object Version -Descending | Select-Object -First 1; $m[$n] = if ($v) { $v.Version.ToString() } else { $null } }",
+    "$signedIn = $false",
+    "if ($m['Az.Accounts']) { try { Import-Module Az.Accounts -ErrorAction Stop; $signedIn = [bool](Get-AzContext -ErrorAction SilentlyContinue) } catch { } }",
+    "[pscustomobject]@{ powershell = $PSVersionTable.PSVersion.ToString(); modules = $m; signedIn = $signedIn } | ConvertTo-Json -Compress",
+  ].join('; ');
+  const r = spawnSync(pwsh, ['-NoProfile', '-NonInteractive', '-Command', script], { encoding: 'utf8', timeout: 60000 });
+  if (r.error || r.status !== 0) {
+    return [`info PowerShell not found as "${pwsh}" (needed only for Azure discovery; set SPARTANATLAS_PWSH to its path): see docs/azure-discovery.md`];
+  }
+  let info;
+  try { info = JSON.parse(r.stdout.trim().split('\n').pop()); } catch { return ['warn Could not read the PowerShell environment for discovery']; }
+  const lines = [];
+  const ps = info.powershell;
+  lines.push(`${versionAtLeast(ps, DISCOVERY_TESTED.powershell) ? 'ok  ' : 'warn'} PowerShell ${ps} for discovery (use the latest 7.6 LTS patch)`);
+  for (const name of ['Az.Accounts', 'Az.ResourceGraph']) {
+    const v = info.modules?.[name];
+    if (!v) lines.push(`warn ${name} not installed (needed for discovery): Install-PSResource ${name} -Scope CurrentUser`);
+    else lines.push(`${versionAtLeast(v, DISCOVERY_TESTED[name]) ? 'ok  ' : 'warn'} ${name} ${v} (tested ${DISCOVERY_TESTED[name]})`);
+  }
+  lines.push(info.signedIn ? 'ok   Azure sign-in saved for discovery' : 'info No saved Azure sign-in: run Connect-AzAccount before discovery');
+  return lines;
 }
 
 const { positionals, values } = parseArgs({

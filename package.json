@@ -15,8 +15,9 @@
     "setup": "node scripts/setup.mjs",
     "icons:azure": "node scripts/fetch-azure-icons.mjs",
     "demo": "node bin/spartanatlas.mjs render examples/azure-vm-subnet/inventory.json --out out/azure-vm-subnet/azure-vm-subnet.html",
+    "discover": "node scripts/pwsh.mjs -NoProfile -File discovery/azure/Invoke-SpartanAtlasAzureDiscovery.ps1",
     "doctor": "node bin/spartanatlas.mjs doctor",
     "test": "node --test test/",
-    "test:pwsh": "pwsh -NoProfile -File discovery/azure/tests/Invoke-Tests.ps1"
+    "test:pwsh": "node scripts/pwsh.mjs -NoProfile -File discovery/azure/tests/Invoke-Tests.ps1"
   }
 }

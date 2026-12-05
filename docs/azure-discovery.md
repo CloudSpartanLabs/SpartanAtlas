@@ -6,14 +6,14 @@
 
 | Requirement | Version tested | Why this version |
 |---|---|---|
-| PowerShell | 7.6.6 | Current LTS release. PowerShell 7.4 LTS reached end of support on 10 November 2026. |
+| PowerShell | 7.6.6 | 7.6 is the current LTS release. Its latest patch on 4 December 2026 is 7.6.10 (released 10 November 2026); update to it before a live run. PowerShell 7.4 LTS reached end of support on 10 November 2026. |
 | Az.Accounts | 5.5.5 | Latest release on the PowerShell Gallery on 3 December 2026 |
 | Az.ResourceGraph | 1.3.0 | Latest release on the PowerShell Gallery on 3 December 2026 |
 | Pester (tests only) | 6.2.0 | |
 
 Sources, checked on 3 December 2026:
 
-- [PowerShell support lifecycle](https://learn.microsoft.com/powershell/scripting/install/powershell-support-lifecycle). It names 7.6.6 as the current LTS release.
+- [PowerShell support lifecycle](https://learn.microsoft.com/powershell/scripting/install/powershell-support-lifecycle). 7.6 is the current LTS release, and only its latest patch is supported. On 4 December 2026 that was 7.6.10, per the [PowerShell releases](https://github.com/PowerShell/PowerShell/releases).
 - [Azure PowerShell support lifecycle](https://learn.microsoft.com/powershell/azure/azureps-support-lifecycle). Only the latest minor and patch version of the current Az major version is supported, so update the modules before a live run.
 
 The script needs at least Az.Accounts 5.0.0 and Az.ResourceGraph 1.0.0, and PowerShell 7.4 or later. Use a supported release.
@@ -21,6 +21,23 @@ The script needs at least Az.Accounts 5.0.0 and Az.ResourceGraph 1.0.0, and Powe
 ```powershell
 Install-PSResource Az.Accounts, Az.ResourceGraph -Scope CurrentUser
 ```
+
+`npm run discover` and `npm run test:pwsh` start `pwsh` from your PATH. If PowerShell is installed somewhere else, set `SPARTANATLAS_PWSH` to the full path of `pwsh`.
+
+## Check that you are ready
+
+```bash
+npm run doctor
+```
+
+Besides the renderer, it reports the PowerShell version, the installed Az.Accounts and Az.ResourceGraph versions, and whether an Azure sign-in is saved. It reads only your machine and never prints the account, tenant or subscription. Discovery is optional for rendering, so these lines are information or warnings, never failures.
+
+Before a live run, confirm:
+
+1. `npm run doctor` shows PowerShell 7.6 on its latest patch, Az.Accounts and Az.ResourceGraph at their latest versions, and a saved sign-in.
+2. You have permission to read the subscription, and you have chosen one resource group to start with.
+3. The account has the **Reader** role on that scope.
+4. The output path is under `inventories/`, which Git ignores.
 
 ## Permissions
 
@@ -30,14 +47,22 @@ Azure Resource Graph leaves out resources the account cannot read and does not r
 
 ## Run it
 
+Sign in once, in PowerShell:
+
 ```powershell
-Connect-AzAccount
-pwsh ./discovery/azure/Invoke-SpartanAtlasAzureDiscovery.ps1 `
-  -SubscriptionId <subscription-id> `
-  -ResourceGroupName <resource-group> `
-  -OutFile inventories/<name>.json
+Connect-AzAccount -Subscription <subscription-id>
+# Without a browser on this machine (for example over SSH), sign in with a code instead:
+Connect-AzAccount -Subscription <subscription-id> -UseDeviceAuthentication
+```
+
+Then, from the repository root:
+
+```bash
+npm run discover -- -SubscriptionId <subscription-id> -ResourceGroupName <resource-group> -OutFile inventories/<name>.json
 node bin/spartanatlas.mjs render inventories/<name>.json --out out/<name>/<name>.html
 ```
+
+`npm run discover` runs `pwsh ./discovery/azure/Invoke-SpartanAtlasAzureDiscovery.ps1` with the same parameters, which you can also run directly.
 
 - `-SubscriptionId` is required. Discovery never reads every subscription the account can see.
 - `-ResourceGroupName` is optional and narrows the query to one group.
@@ -98,4 +123,7 @@ Permission errors do not repeat the account or object ID that Azure includes in 
 | Run | Date | Result |
 |---|---|---|
 | Fixtures (Pester, PowerShell 7.6.6, Az.Accounts 5.5.5, Az.ResourceGraph 1.3.0) | 2026-12-03 | 11 of 11 passed |
+| Readiness (`npm run doctor`, no-session error path with `npm run discover`) | 2026-12-04 | PowerShell 7.6.6, Az.Accounts 5.5.5, Az.ResourceGraph 1.3.0 found; no saved sign-in; discovery stopped with "no Azure session" before contacting Azure |
 | Live Azure | Not run | Completed. Details of the subscription are not recorded. |
+
+Record a live run here without identifiers or details of the subscription: the date, the scope type (subscription or one resource group), PowerShell and module versions, and whether discovery, rendering and the report completed.

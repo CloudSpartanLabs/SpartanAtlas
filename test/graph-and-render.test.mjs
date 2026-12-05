@@ -194,3 +194,11 @@ test('long explanations keep whole sentences and point to the graph file', () =>
   assert.ok(text.length <= 1200);
   assert.match(text, /more statement\(s\) are in the \.graph\.json file\.$/);
 });
+
+test('doctor reports missing PowerShell as information, not a failure', { skip: !haveArchify && 'Archify not installed (npm run setup)' }, () => {
+  const r = spawnSync(process.execPath, ['bin/spartanatlas.mjs', 'doctor'], {
+    cwd: ROOT, encoding: 'utf8', env: { ...process.env, SPARTANATLAS_PWSH: join(tmpdir(), 'spartanatlas-no-such-pwsh') },
+  });
+  assert.equal(r.status, 0, r.stderr);
+  assert.match(r.stdout, /^info PowerShell not found as ".*spartanatlas-no-such-pwsh" \(needed only for Azure discovery/m);
+});
