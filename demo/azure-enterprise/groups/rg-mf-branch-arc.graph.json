@@ -1,0 +1,1022 @@
+{
+  "format": "spartanatlas.graph/v1",
+  "sources": [
+    {
+      "id": "src-1",
+      "provider": "azure",
+      "kind": "fixture",
+      "path": "examples/azure-enterprise/inventory.json",
+      "scope": {
+        "subscriptionId": "00000000-0000-0000-0000-000000000000",
+        "subscriptionName": "Meridian Freight – Production (fictional)"
+      },
+      "retrievedAt": "2026-12-04T00:00:00Z"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.hybridcompute/machines/arc-mf-reno-fs01",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-branch-arc/providers/Microsoft.HybridCompute/machines/arc-mf-reno-fs01",
+      "type": "microsoft.hybridcompute/machines",
+      "typeLabel": "Azure Arc machine",
+      "category": "compute",
+      "name": "arc-mf-reno-fs01",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-mf-branch-arc",
+        "region": "westus3"
+      },
+      "details": {},
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/109/id",
+          "line": 4681
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.hybridcompute/machines/arc-mf-reno-fs01/extensions/azuremonitorwindowsagent",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-branch-arc/providers/Microsoft.HybridCompute/machines/arc-mf-reno-fs01/extensions/AzureMonitorWindowsAgent",
+      "type": "microsoft.hybridcompute/machines/extensions",
+      "typeLabel": "Azure Arc machine extension",
+      "category": "compute",
+      "name": "AzureMonitorWindowsAgent",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-mf-branch-arc",
+        "region": "westus3"
+      },
+      "details": {},
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/110/id",
+          "line": 4727
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.hybridcompute/machines/arc-mf-reno-sql01",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-branch-arc/providers/Microsoft.HybridCompute/machines/arc-mf-reno-sql01",
+      "type": "microsoft.hybridcompute/machines",
+      "typeLabel": "Azure Arc machine",
+      "category": "compute",
+      "name": "arc-mf-reno-sql01",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-mf-branch-arc",
+        "region": "westus3"
+      },
+      "details": {},
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/111/id",
+          "line": 4755
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.hybridcompute/machines/arc-mf-reno-sql01/extensions/azuremonitorwindowsagent",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-branch-arc/providers/Microsoft.HybridCompute/machines/arc-mf-reno-sql01/extensions/AzureMonitorWindowsAgent",
+      "type": "microsoft.hybridcompute/machines/extensions",
+      "typeLabel": "Azure Arc machine extension",
+      "category": "compute",
+      "name": "AzureMonitorWindowsAgent",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-mf-branch-arc",
+        "region": "westus3"
+      },
+      "details": {},
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/112/id",
+          "line": 4801
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.hybridcompute/machines/arc-mf-reno-sql01/extensions/windowsagent.sqlserver",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-branch-arc/providers/Microsoft.HybridCompute/machines/arc-mf-reno-sql01/extensions/WindowsAgent.SqlServer",
+      "type": "microsoft.hybridcompute/machines/extensions",
+      "typeLabel": "Azure Arc machine extension",
+      "category": "compute",
+      "name": "WindowsAgent.SqlServer",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-mf-branch-arc",
+        "region": "westus3"
+      },
+      "details": {},
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/113/id",
+          "line": 4829
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.azurearcdata/sqlserverinstances/arc-mf-reno-sql01_mssqlserver",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-branch-arc/providers/Microsoft.AzureArcData/sqlServerInstances/arc-mf-reno-sql01_MSSQLSERVER",
+      "type": "microsoft.azurearcdata/sqlserverinstances",
+      "typeLabel": "Arc-enabled SQL Server",
+      "category": "data",
+      "name": "arc-mf-reno-sql01_MSSQLSERVER",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-mf-branch-arc",
+        "region": "westus3"
+      },
+      "details": {},
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/114/id",
+          "line": 4857
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.azurearcdata/sqlserverinstances/arc-mf-reno-sql01_mssqlserver/databases/warehouseops",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-branch-arc/providers/Microsoft.AzureArcData/sqlServerInstances/arc-mf-reno-sql01_MSSQLSERVER/databases/WarehouseOps",
+      "type": "microsoft.azurearcdata/sqlserverinstances/databases",
+      "typeLabel": "Arc-enabled SQL database",
+      "category": "data",
+      "name": "WarehouseOps",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-mf-branch-arc",
+        "region": "westus3"
+      },
+      "details": {},
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/115/id",
+          "line": 4883
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.azurearcdata/sqlserverinstances/arc-mf-reno-sql01_mssqlserver/databases/dockschedule",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-branch-arc/providers/Microsoft.AzureArcData/sqlServerInstances/arc-mf-reno-sql01_MSSQLSERVER/databases/DockSchedule",
+      "type": "microsoft.azurearcdata/sqlserverinstances/databases",
+      "typeLabel": "Arc-enabled SQL database",
+      "category": "data",
+      "name": "DockSchedule",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-mf-branch-arc",
+        "region": "westus3"
+      },
+      "details": {},
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/116/id",
+          "line": 4906
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.hybridcompute/machines/arc-mf-tucson-fs01",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-branch-arc/providers/Microsoft.HybridCompute/machines/arc-mf-tucson-fs01",
+      "type": "microsoft.hybridcompute/machines",
+      "typeLabel": "Azure Arc machine",
+      "category": "compute",
+      "name": "arc-mf-tucson-fs01",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-mf-branch-arc",
+        "region": "westus3"
+      },
+      "details": {},
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/117/id",
+          "line": 4929
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.hybridcompute/machines/arc-mf-tucson-fs01/extensions/azuremonitorwindowsagent",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-branch-arc/providers/Microsoft.HybridCompute/machines/arc-mf-tucson-fs01/extensions/AzureMonitorWindowsAgent",
+      "type": "microsoft.hybridcompute/machines/extensions",
+      "typeLabel": "Azure Arc machine extension",
+      "category": "compute",
+      "name": "AzureMonitorWindowsAgent",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-mf-branch-arc",
+        "region": "westus3"
+      },
+      "details": {},
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/118/id",
+          "line": 4975
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.hybridcompute/machines/arc-mf-tucson-sql01",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-branch-arc/providers/Microsoft.HybridCompute/machines/arc-mf-tucson-sql01",
+      "type": "microsoft.hybridcompute/machines",
+      "typeLabel": "Azure Arc machine",
+      "category": "compute",
+      "name": "arc-mf-tucson-sql01",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-mf-branch-arc",
+        "region": "westus3"
+      },
+      "details": {},
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/119/id",
+          "line": 5003
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.hybridcompute/machines/arc-mf-tucson-sql01/extensions/azuremonitorwindowsagent",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-branch-arc/providers/Microsoft.HybridCompute/machines/arc-mf-tucson-sql01/extensions/AzureMonitorWindowsAgent",
+      "type": "microsoft.hybridcompute/machines/extensions",
+      "typeLabel": "Azure Arc machine extension",
+      "category": "compute",
+      "name": "AzureMonitorWindowsAgent",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-mf-branch-arc",
+        "region": "westus3"
+      },
+      "details": {},
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/120/id",
+          "line": 5049
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.hybridcompute/machines/arc-mf-tucson-sql01/extensions/windowsagent.sqlserver",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-branch-arc/providers/Microsoft.HybridCompute/machines/arc-mf-tucson-sql01/extensions/WindowsAgent.SqlServer",
+      "type": "microsoft.hybridcompute/machines/extensions",
+      "typeLabel": "Azure Arc machine extension",
+      "category": "compute",
+      "name": "WindowsAgent.SqlServer",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-mf-branch-arc",
+        "region": "westus3"
+      },
+      "details": {},
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/121/id",
+          "line": 5077
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.azurearcdata/sqlserverinstances/arc-mf-tucson-sql01_mssqlserver",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-branch-arc/providers/Microsoft.AzureArcData/sqlServerInstances/arc-mf-tucson-sql01_MSSQLSERVER",
+      "type": "microsoft.azurearcdata/sqlserverinstances",
+      "typeLabel": "Arc-enabled SQL Server",
+      "category": "data",
+      "name": "arc-mf-tucson-sql01_MSSQLSERVER",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-mf-branch-arc",
+        "region": "westus3"
+      },
+      "details": {},
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/122/id",
+          "line": 5105
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.azurearcdata/sqlserverinstances/arc-mf-tucson-sql01_mssqlserver/databases/warehouseops",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-branch-arc/providers/Microsoft.AzureArcData/sqlServerInstances/arc-mf-tucson-sql01_MSSQLSERVER/databases/WarehouseOps",
+      "type": "microsoft.azurearcdata/sqlserverinstances/databases",
+      "typeLabel": "Arc-enabled SQL database",
+      "category": "data",
+      "name": "WarehouseOps",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-mf-branch-arc",
+        "region": "westus3"
+      },
+      "details": {},
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/123/id",
+          "line": 5131
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.hybridcompute/machines/arc-mf-boise-fs01",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-branch-arc/providers/Microsoft.HybridCompute/machines/arc-mf-boise-fs01",
+      "type": "microsoft.hybridcompute/machines",
+      "typeLabel": "Azure Arc machine",
+      "category": "compute",
+      "name": "arc-mf-boise-fs01",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-mf-branch-arc",
+        "region": "westus3"
+      },
+      "details": {},
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/124/id",
+          "line": 5154
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.hybridcompute/machines/arc-mf-boise-fs01/extensions/azuremonitorwindowsagent",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-branch-arc/providers/Microsoft.HybridCompute/machines/arc-mf-boise-fs01/extensions/AzureMonitorWindowsAgent",
+      "type": "microsoft.hybridcompute/machines/extensions",
+      "typeLabel": "Azure Arc machine extension",
+      "category": "compute",
+      "name": "AzureMonitorWindowsAgent",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-mf-branch-arc",
+        "region": "westus3"
+      },
+      "details": {},
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/125/id",
+          "line": 5200
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.hybridcompute/machines/arc-mf-boise-sql01",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-branch-arc/providers/Microsoft.HybridCompute/machines/arc-mf-boise-sql01",
+      "type": "microsoft.hybridcompute/machines",
+      "typeLabel": "Azure Arc machine",
+      "category": "compute",
+      "name": "arc-mf-boise-sql01",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-mf-branch-arc",
+        "region": "westus3"
+      },
+      "details": {},
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/126/id",
+          "line": 5228
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.hybridcompute/machines/arc-mf-boise-sql01/extensions/azuremonitorwindowsagent",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-branch-arc/providers/Microsoft.HybridCompute/machines/arc-mf-boise-sql01/extensions/AzureMonitorWindowsAgent",
+      "type": "microsoft.hybridcompute/machines/extensions",
+      "typeLabel": "Azure Arc machine extension",
+      "category": "compute",
+      "name": "AzureMonitorWindowsAgent",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-mf-branch-arc",
+        "region": "westus3"
+      },
+      "details": {},
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/127/id",
+          "line": 5274
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.hybridcompute/machines/arc-mf-boise-sql01/extensions/windowsagent.sqlserver",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-branch-arc/providers/Microsoft.HybridCompute/machines/arc-mf-boise-sql01/extensions/WindowsAgent.SqlServer",
+      "type": "microsoft.hybridcompute/machines/extensions",
+      "typeLabel": "Azure Arc machine extension",
+      "category": "compute",
+      "name": "WindowsAgent.SqlServer",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-mf-branch-arc",
+        "region": "westus3"
+      },
+      "details": {},
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/128/id",
+          "line": 5302
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.azurearcdata/sqlserverinstances/arc-mf-boise-sql01_mssqlserver",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-branch-arc/providers/Microsoft.AzureArcData/sqlServerInstances/arc-mf-boise-sql01_MSSQLSERVER",
+      "type": "microsoft.azurearcdata/sqlserverinstances",
+      "typeLabel": "Arc-enabled SQL Server",
+      "category": "data",
+      "name": "arc-mf-boise-sql01_MSSQLSERVER",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-mf-branch-arc",
+        "region": "westus3"
+      },
+      "details": {},
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/129/id",
+          "line": 5330
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.azurearcdata/sqlserverinstances/arc-mf-boise-sql01_mssqlserver/databases/warehouseops",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-branch-arc/providers/Microsoft.AzureArcData/sqlServerInstances/arc-mf-boise-sql01_MSSQLSERVER/databases/WarehouseOps",
+      "type": "microsoft.azurearcdata/sqlserverinstances/databases",
+      "typeLabel": "Arc-enabled SQL database",
+      "category": "data",
+      "name": "WarehouseOps",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-mf-branch-arc",
+        "region": "westus3"
+      },
+      "details": {},
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/130/id",
+          "line": 5356
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.azurearcdata/sqlserverinstances/arc-mf-reno-sql01_mssqlserver|host|azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.hybridcompute/machines/arc-mf-reno-sql01",
+      "from": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.azurearcdata/sqlserverinstances/arc-mf-reno-sql01_mssqlserver",
+      "to": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.hybridcompute/machines/arc-mf-reno-sql01",
+      "kind": "host",
+      "derivation": "reference",
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "properties.containerResourceId",
+          "pointer": "/resources/114/properties/containerResourceId",
+          "line": 4876,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.azurearcdata/sqlserverinstances/arc-mf-reno-sql01_mssqlserver",
+          "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-branch-arc/providers/Microsoft.HybridCompute/machines/arc-mf-reno-sql01"
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.azurearcdata/sqlserverinstances/arc-mf-tucson-sql01_mssqlserver|host|azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.hybridcompute/machines/arc-mf-tucson-sql01",
+      "from": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.azurearcdata/sqlserverinstances/arc-mf-tucson-sql01_mssqlserver",
+      "to": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.hybridcompute/machines/arc-mf-tucson-sql01",
+      "kind": "host",
+      "derivation": "reference",
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "properties.containerResourceId",
+          "pointer": "/resources/122/properties/containerResourceId",
+          "line": 5124,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.azurearcdata/sqlserverinstances/arc-mf-tucson-sql01_mssqlserver",
+          "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-branch-arc/providers/Microsoft.HybridCompute/machines/arc-mf-tucson-sql01"
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.azurearcdata/sqlserverinstances/arc-mf-boise-sql01_mssqlserver|host|azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.hybridcompute/machines/arc-mf-boise-sql01",
+      "from": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.azurearcdata/sqlserverinstances/arc-mf-boise-sql01_mssqlserver",
+      "to": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.hybridcompute/machines/arc-mf-boise-sql01",
+      "kind": "host",
+      "derivation": "reference",
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "properties.containerResourceId",
+          "pointer": "/resources/129/properties/containerResourceId",
+          "line": 5349,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.azurearcdata/sqlserverinstances/arc-mf-boise-sql01_mssqlserver",
+          "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-branch-arc/providers/Microsoft.HybridCompute/machines/arc-mf-boise-sql01"
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.hybridcompute/machines/arc-mf-reno-fs01/extensions/azuremonitorwindowsagent|parent|azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.hybridcompute/machines/arc-mf-reno-fs01",
+      "from": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.hybridcompute/machines/arc-mf-reno-fs01/extensions/azuremonitorwindowsagent",
+      "to": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.hybridcompute/machines/arc-mf-reno-fs01",
+      "kind": "parent",
+      "derivation": "inferred",
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/110/id",
+          "line": 4727,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.hybridcompute/machines/arc-mf-reno-fs01/extensions/azuremonitorwindowsagent",
+          "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-branch-arc/providers/Microsoft.HybridCompute/machines/arc-mf-reno-fs01/extensions/AzureMonitorWindowsAgent"
+        }
+      ],
+      "reason": "The parent comes from the resource ID path. No property on the record names it."
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.hybridcompute/machines/arc-mf-reno-sql01/extensions/azuremonitorwindowsagent|parent|azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.hybridcompute/machines/arc-mf-reno-sql01",
+      "from": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.hybridcompute/machines/arc-mf-reno-sql01/extensions/azuremonitorwindowsagent",
+      "to": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.hybridcompute/machines/arc-mf-reno-sql01",
+      "kind": "parent",
+      "derivation": "inferred",
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/112/id",
+          "line": 4801,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.hybridcompute/machines/arc-mf-reno-sql01/extensions/azuremonitorwindowsagent",
+          "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-branch-arc/providers/Microsoft.HybridCompute/machines/arc-mf-reno-sql01/extensions/AzureMonitorWindowsAgent"
+        }
+      ],
+      "reason": "The parent comes from the resource ID path. No property on the record names it."
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.hybridcompute/machines/arc-mf-reno-sql01/extensions/windowsagent.sqlserver|parent|azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.hybridcompute/machines/arc-mf-reno-sql01",
+      "from": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.hybridcompute/machines/arc-mf-reno-sql01/extensions/windowsagent.sqlserver",
+      "to": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.hybridcompute/machines/arc-mf-reno-sql01",
+      "kind": "parent",
+      "derivation": "inferred",
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/113/id",
+          "line": 4829,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.hybridcompute/machines/arc-mf-reno-sql01/extensions/windowsagent.sqlserver",
+          "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-branch-arc/providers/Microsoft.HybridCompute/machines/arc-mf-reno-sql01/extensions/WindowsAgent.SqlServer"
+        }
+      ],
+      "reason": "The parent comes from the resource ID path. No property on the record names it."
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.azurearcdata/sqlserverinstances/arc-mf-reno-sql01_mssqlserver/databases/warehouseops|parent|azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.azurearcdata/sqlserverinstances/arc-mf-reno-sql01_mssqlserver",
+      "from": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.azurearcdata/sqlserverinstances/arc-mf-reno-sql01_mssqlserver/databases/warehouseops",
+      "to": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.azurearcdata/sqlserverinstances/arc-mf-reno-sql01_mssqlserver",
+      "kind": "parent",
+      "derivation": "inferred",
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/115/id",
+          "line": 4883,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.azurearcdata/sqlserverinstances/arc-mf-reno-sql01_mssqlserver/databases/warehouseops",
+          "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-branch-arc/providers/Microsoft.AzureArcData/sqlServerInstances/arc-mf-reno-sql01_MSSQLSERVER/databases/WarehouseOps"
+        }
+      ],
+      "reason": "The parent comes from the resource ID path. No property on the record names it."
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.azurearcdata/sqlserverinstances/arc-mf-reno-sql01_mssqlserver/databases/dockschedule|parent|azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.azurearcdata/sqlserverinstances/arc-mf-reno-sql01_mssqlserver",
+      "from": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.azurearcdata/sqlserverinstances/arc-mf-reno-sql01_mssqlserver/databases/dockschedule",
+      "to": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.azurearcdata/sqlserverinstances/arc-mf-reno-sql01_mssqlserver",
+      "kind": "parent",
+      "derivation": "inferred",
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/116/id",
+          "line": 4906,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.azurearcdata/sqlserverinstances/arc-mf-reno-sql01_mssqlserver/databases/dockschedule",
+          "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-branch-arc/providers/Microsoft.AzureArcData/sqlServerInstances/arc-mf-reno-sql01_MSSQLSERVER/databases/DockSchedule"
+        }
+      ],
+      "reason": "The parent comes from the resource ID path. No property on the record names it."
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.hybridcompute/machines/arc-mf-tucson-fs01/extensions/azuremonitorwindowsagent|parent|azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.hybridcompute/machines/arc-mf-tucson-fs01",
+      "from": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.hybridcompute/machines/arc-mf-tucson-fs01/extensions/azuremonitorwindowsagent",
+      "to": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.hybridcompute/machines/arc-mf-tucson-fs01",
+      "kind": "parent",
+      "derivation": "inferred",
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/118/id",
+          "line": 4975,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.hybridcompute/machines/arc-mf-tucson-fs01/extensions/azuremonitorwindowsagent",
+          "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-branch-arc/providers/Microsoft.HybridCompute/machines/arc-mf-tucson-fs01/extensions/AzureMonitorWindowsAgent"
+        }
+      ],
+      "reason": "The parent comes from the resource ID path. No property on the record names it."
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.hybridcompute/machines/arc-mf-tucson-sql01/extensions/azuremonitorwindowsagent|parent|azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.hybridcompute/machines/arc-mf-tucson-sql01",
+      "from": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.hybridcompute/machines/arc-mf-tucson-sql01/extensions/azuremonitorwindowsagent",
+      "to": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.hybridcompute/machines/arc-mf-tucson-sql01",
+      "kind": "parent",
+      "derivation": "inferred",
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/120/id",
+          "line": 5049,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.hybridcompute/machines/arc-mf-tucson-sql01/extensions/azuremonitorwindowsagent",
+          "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-branch-arc/providers/Microsoft.HybridCompute/machines/arc-mf-tucson-sql01/extensions/AzureMonitorWindowsAgent"
+        }
+      ],
+      "reason": "The parent comes from the resource ID path. No property on the record names it."
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.hybridcompute/machines/arc-mf-tucson-sql01/extensions/windowsagent.sqlserver|parent|azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.hybridcompute/machines/arc-mf-tucson-sql01",
+      "from": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.hybridcompute/machines/arc-mf-tucson-sql01/extensions/windowsagent.sqlserver",
+      "to": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.hybridcompute/machines/arc-mf-tucson-sql01",
+      "kind": "parent",
+      "derivation": "inferred",
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/121/id",
+          "line": 5077,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.hybridcompute/machines/arc-mf-tucson-sql01/extensions/windowsagent.sqlserver",
+          "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-branch-arc/providers/Microsoft.HybridCompute/machines/arc-mf-tucson-sql01/extensions/WindowsAgent.SqlServer"
+        }
+      ],
+      "reason": "The parent comes from the resource ID path. No property on the record names it."
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.azurearcdata/sqlserverinstances/arc-mf-tucson-sql01_mssqlserver/databases/warehouseops|parent|azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.azurearcdata/sqlserverinstances/arc-mf-tucson-sql01_mssqlserver",
+      "from": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.azurearcdata/sqlserverinstances/arc-mf-tucson-sql01_mssqlserver/databases/warehouseops",
+      "to": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.azurearcdata/sqlserverinstances/arc-mf-tucson-sql01_mssqlserver",
+      "kind": "parent",
+      "derivation": "inferred",
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/123/id",
+          "line": 5131,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.azurearcdata/sqlserverinstances/arc-mf-tucson-sql01_mssqlserver/databases/warehouseops",
+          "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-branch-arc/providers/Microsoft.AzureArcData/sqlServerInstances/arc-mf-tucson-sql01_MSSQLSERVER/databases/WarehouseOps"
+        }
+      ],
+      "reason": "The parent comes from the resource ID path. No property on the record names it."
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.hybridcompute/machines/arc-mf-boise-fs01/extensions/azuremonitorwindowsagent|parent|azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.hybridcompute/machines/arc-mf-boise-fs01",
+      "from": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.hybridcompute/machines/arc-mf-boise-fs01/extensions/azuremonitorwindowsagent",
+      "to": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.hybridcompute/machines/arc-mf-boise-fs01",
+      "kind": "parent",
+      "derivation": "inferred",
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/125/id",
+          "line": 5200,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.hybridcompute/machines/arc-mf-boise-fs01/extensions/azuremonitorwindowsagent",
+          "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-branch-arc/providers/Microsoft.HybridCompute/machines/arc-mf-boise-fs01/extensions/AzureMonitorWindowsAgent"
+        }
+      ],
+      "reason": "The parent comes from the resource ID path. No property on the record names it."
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.hybridcompute/machines/arc-mf-boise-sql01/extensions/azuremonitorwindowsagent|parent|azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.hybridcompute/machines/arc-mf-boise-sql01",
+      "from": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.hybridcompute/machines/arc-mf-boise-sql01/extensions/azuremonitorwindowsagent",
+      "to": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.hybridcompute/machines/arc-mf-boise-sql01",
+      "kind": "parent",
+      "derivation": "inferred",
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/127/id",
+          "line": 5274,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.hybridcompute/machines/arc-mf-boise-sql01/extensions/azuremonitorwindowsagent",
+          "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-branch-arc/providers/Microsoft.HybridCompute/machines/arc-mf-boise-sql01/extensions/AzureMonitorWindowsAgent"
+        }
+      ],
+      "reason": "The parent comes from the resource ID path. No property on the record names it."
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.hybridcompute/machines/arc-mf-boise-sql01/extensions/windowsagent.sqlserver|parent|azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.hybridcompute/machines/arc-mf-boise-sql01",
+      "from": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.hybridcompute/machines/arc-mf-boise-sql01/extensions/windowsagent.sqlserver",
+      "to": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.hybridcompute/machines/arc-mf-boise-sql01",
+      "kind": "parent",
+      "derivation": "inferred",
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/128/id",
+          "line": 5302,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.hybridcompute/machines/arc-mf-boise-sql01/extensions/windowsagent.sqlserver",
+          "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-branch-arc/providers/Microsoft.HybridCompute/machines/arc-mf-boise-sql01/extensions/WindowsAgent.SqlServer"
+        }
+      ],
+      "reason": "The parent comes from the resource ID path. No property on the record names it."
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.azurearcdata/sqlserverinstances/arc-mf-boise-sql01_mssqlserver/databases/warehouseops|parent|azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.azurearcdata/sqlserverinstances/arc-mf-boise-sql01_mssqlserver",
+      "from": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.azurearcdata/sqlserverinstances/arc-mf-boise-sql01_mssqlserver/databases/warehouseops",
+      "to": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.azurearcdata/sqlserverinstances/arc-mf-boise-sql01_mssqlserver",
+      "kind": "parent",
+      "derivation": "inferred",
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/130/id",
+          "line": 5356,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.azurearcdata/sqlserverinstances/arc-mf-boise-sql01_mssqlserver/databases/warehouseops",
+          "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-branch-arc/providers/Microsoft.AzureArcData/sqlServerInstances/arc-mf-boise-sql01_MSSQLSERVER/databases/WarehouseOps"
+        }
+      ],
+      "reason": "The parent comes from the resource ID path. No property on the record names it."
+    }
+  ],
+  "groups": [
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc",
+      "kind": "resource-group",
+      "provider": "azure",
+      "name": "rg-mf-branch-arc",
+      "members": [
+        "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.hybridcompute/machines/arc-mf-reno-fs01",
+        "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.hybridcompute/machines/arc-mf-reno-fs01/extensions/azuremonitorwindowsagent",
+        "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.hybridcompute/machines/arc-mf-reno-sql01",
+        "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.hybridcompute/machines/arc-mf-reno-sql01/extensions/azuremonitorwindowsagent",
+        "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.hybridcompute/machines/arc-mf-reno-sql01/extensions/windowsagent.sqlserver",
+        "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.azurearcdata/sqlserverinstances/arc-mf-reno-sql01_mssqlserver",
+        "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.azurearcdata/sqlserverinstances/arc-mf-reno-sql01_mssqlserver/databases/warehouseops",
+        "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.azurearcdata/sqlserverinstances/arc-mf-reno-sql01_mssqlserver/databases/dockschedule",
+        "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.hybridcompute/machines/arc-mf-tucson-fs01",
+        "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.hybridcompute/machines/arc-mf-tucson-fs01/extensions/azuremonitorwindowsagent",
+        "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.hybridcompute/machines/arc-mf-tucson-sql01",
+        "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.hybridcompute/machines/arc-mf-tucson-sql01/extensions/azuremonitorwindowsagent",
+        "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.hybridcompute/machines/arc-mf-tucson-sql01/extensions/windowsagent.sqlserver",
+        "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.azurearcdata/sqlserverinstances/arc-mf-tucson-sql01_mssqlserver",
+        "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.azurearcdata/sqlserverinstances/arc-mf-tucson-sql01_mssqlserver/databases/warehouseops",
+        "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.hybridcompute/machines/arc-mf-boise-fs01",
+        "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.hybridcompute/machines/arc-mf-boise-fs01/extensions/azuremonitorwindowsagent",
+        "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.hybridcompute/machines/arc-mf-boise-sql01",
+        "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.hybridcompute/machines/arc-mf-boise-sql01/extensions/azuremonitorwindowsagent",
+        "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.hybridcompute/machines/arc-mf-boise-sql01/extensions/windowsagent.sqlserver",
+        "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.azurearcdata/sqlserverinstances/arc-mf-boise-sql01_mssqlserver",
+        "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.azurearcdata/sqlserverinstances/arc-mf-boise-sql01_mssqlserver/databases/warehouseops"
+      ],
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "resourceGroup",
+          "pointer": "/resources/109/resourceGroup",
+          "line": 4685,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.hybridcompute/machines/arc-mf-reno-fs01"
+        },
+        {
+          "source": "src-1",
+          "field": "resourceGroup",
+          "pointer": "/resources/110/resourceGroup",
+          "line": 4731,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.hybridcompute/machines/arc-mf-reno-fs01/extensions/azuremonitorwindowsagent"
+        },
+        {
+          "source": "src-1",
+          "field": "resourceGroup",
+          "pointer": "/resources/111/resourceGroup",
+          "line": 4759,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.hybridcompute/machines/arc-mf-reno-sql01"
+        },
+        {
+          "source": "src-1",
+          "field": "resourceGroup",
+          "pointer": "/resources/112/resourceGroup",
+          "line": 4805,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.hybridcompute/machines/arc-mf-reno-sql01/extensions/azuremonitorwindowsagent"
+        },
+        {
+          "source": "src-1",
+          "field": "resourceGroup",
+          "pointer": "/resources/113/resourceGroup",
+          "line": 4833,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.hybridcompute/machines/arc-mf-reno-sql01/extensions/windowsagent.sqlserver"
+        },
+        {
+          "source": "src-1",
+          "field": "resourceGroup",
+          "pointer": "/resources/114/resourceGroup",
+          "line": 4861,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.azurearcdata/sqlserverinstances/arc-mf-reno-sql01_mssqlserver"
+        },
+        {
+          "source": "src-1",
+          "field": "resourceGroup",
+          "pointer": "/resources/115/resourceGroup",
+          "line": 4887,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.azurearcdata/sqlserverinstances/arc-mf-reno-sql01_mssqlserver/databases/warehouseops"
+        },
+        {
+          "source": "src-1",
+          "field": "resourceGroup",
+          "pointer": "/resources/116/resourceGroup",
+          "line": 4910,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.azurearcdata/sqlserverinstances/arc-mf-reno-sql01_mssqlserver/databases/dockschedule"
+        },
+        {
+          "source": "src-1",
+          "field": "resourceGroup",
+          "pointer": "/resources/117/resourceGroup",
+          "line": 4933,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.hybridcompute/machines/arc-mf-tucson-fs01"
+        },
+        {
+          "source": "src-1",
+          "field": "resourceGroup",
+          "pointer": "/resources/118/resourceGroup",
+          "line": 4979,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.hybridcompute/machines/arc-mf-tucson-fs01/extensions/azuremonitorwindowsagent"
+        },
+        {
+          "source": "src-1",
+          "field": "resourceGroup",
+          "pointer": "/resources/119/resourceGroup",
+          "line": 5007,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.hybridcompute/machines/arc-mf-tucson-sql01"
+        },
+        {
+          "source": "src-1",
+          "field": "resourceGroup",
+          "pointer": "/resources/120/resourceGroup",
+          "line": 5053,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.hybridcompute/machines/arc-mf-tucson-sql01/extensions/azuremonitorwindowsagent"
+        },
+        {
+          "source": "src-1",
+          "field": "resourceGroup",
+          "pointer": "/resources/121/resourceGroup",
+          "line": 5081,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.hybridcompute/machines/arc-mf-tucson-sql01/extensions/windowsagent.sqlserver"
+        },
+        {
+          "source": "src-1",
+          "field": "resourceGroup",
+          "pointer": "/resources/122/resourceGroup",
+          "line": 5109,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.azurearcdata/sqlserverinstances/arc-mf-tucson-sql01_mssqlserver"
+        },
+        {
+          "source": "src-1",
+          "field": "resourceGroup",
+          "pointer": "/resources/123/resourceGroup",
+          "line": 5135,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.azurearcdata/sqlserverinstances/arc-mf-tucson-sql01_mssqlserver/databases/warehouseops"
+        },
+        {
+          "source": "src-1",
+          "field": "resourceGroup",
+          "pointer": "/resources/124/resourceGroup",
+          "line": 5158,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.hybridcompute/machines/arc-mf-boise-fs01"
+        },
+        {
+          "source": "src-1",
+          "field": "resourceGroup",
+          "pointer": "/resources/125/resourceGroup",
+          "line": 5204,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.hybridcompute/machines/arc-mf-boise-fs01/extensions/azuremonitorwindowsagent"
+        },
+        {
+          "source": "src-1",
+          "field": "resourceGroup",
+          "pointer": "/resources/126/resourceGroup",
+          "line": 5232,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.hybridcompute/machines/arc-mf-boise-sql01"
+        },
+        {
+          "source": "src-1",
+          "field": "resourceGroup",
+          "pointer": "/resources/127/resourceGroup",
+          "line": 5278,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.hybridcompute/machines/arc-mf-boise-sql01/extensions/azuremonitorwindowsagent"
+        },
+        {
+          "source": "src-1",
+          "field": "resourceGroup",
+          "pointer": "/resources/128/resourceGroup",
+          "line": 5306,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.hybridcompute/machines/arc-mf-boise-sql01/extensions/windowsagent.sqlserver"
+        },
+        {
+          "source": "src-1",
+          "field": "resourceGroup",
+          "pointer": "/resources/129/resourceGroup",
+          "line": 5334,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.azurearcdata/sqlserverinstances/arc-mf-boise-sql01_mssqlserver"
+        },
+        {
+          "source": "src-1",
+          "field": "resourceGroup",
+          "pointer": "/resources/130/resourceGroup",
+          "line": 5360,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-branch-arc/providers/microsoft.azurearcdata/sqlserverinstances/arc-mf-boise-sql01_mssqlserver/databases/warehouseops"
+        }
+      ],
+      "note": "Membership only. Sharing a resource group does not connect resources."
+    }
+  ]
+}

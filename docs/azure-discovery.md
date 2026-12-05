@@ -22,7 +22,19 @@ The script needs at least Az.Accounts 5.0.0 and Az.ResourceGraph 1.0.0, and Powe
 Install-PSResource Az.Accounts, Az.ResourceGraph -Scope CurrentUser
 ```
 
-`npm run discover` and `npm run test:pwsh` start `pwsh` from your PATH. If PowerShell is installed somewhere else, set `SPARTANATLAS_PWSH` to the full path of `pwsh`.
+`npm run signin`, `npm run discover` and `npm run test:pwsh` start `pwsh` from your PATH. If PowerShell is installed somewhere else, set `SPARTANATLAS_PWSH` to the full path of `pwsh`. If it cannot be started, they stop with exit code 127 and print the install command for your OS.
+
+### Linux, macOS and Windows
+
+Discovery runs the same on all three. The differences:
+
+- **Install PowerShell 7.6.** Windows: `winget install --id Microsoft.PowerShell --source winget` (Windows PowerShell 5.1 is not enough). macOS: `brew install --cask powershell`. Linux: [Microsoft's package for your distribution](https://learn.microsoft.com/powershell/scripting/install/installing-powershell-on-linux).
+- **Sign-in.** On Windows, `npm run signin` uses the Windows sign-in window (the Web Account Manager broker, Microsoft's default), which can open behind the terminal. On macOS and on a Linux desktop, a browser opens. Over SSH on any OS, and on Linux without a display, you enter a code at https://microsoft.com/devicelogin. On Linux and macOS both scripts turn the broker off for their own process, because Az.Accounts does not ship its native library there.
+- **Options through npm.** `npm run discover -- -Full` works in bash, zsh, cmd.exe and PowerShell 7 (npm 10 or later). Without `--`, npm keeps the option and discovery never sees it.
+- **The `-Full` report** runs `bin/spartanatlas.mjs` with the same Node that started `npm run discover`, from the repository folder, so it works when Node is in a folder with spaces such as `C:\Program Files\nodejs`.
+- **Inventory names** contain only lowercase ASCII letters, digits and hyphens, so a subscription name with `: ? * < > | " \ /` still gives a valid Windows file name.
+
+See [Linux, macOS and Windows](platforms.md) for every prerequisite, browser discovery for PDF reports and the CI matrix.
 
 ## Check that you are ready
 
@@ -123,7 +135,7 @@ Permission errors do not repeat the account or object ID that Azure includes in 
 
 ## Tests
 
-`npm run test:pwsh` runs the Pester tests in `discovery/azure/tests/`. They mock `Get-AzContext` and `Search-AzGraph` with the fictional pages in `discovery/azure/tests/fixtures/`, covering two-page pagination, an empty result, permission, throttling, unknown-subscription and unrecognized errors, a missing session, an unsafe resource group name, and a round trip through `spartanatlas graph`.
+`npm run test:pwsh` runs the Pester tests in `discovery/azure/tests/`. They mock `Get-AzContext` and `Search-AzGraph` with the fictional pages in `discovery/azure/tests/fixtures/`, covering two-page pagination, an empty result, permission, throttling, unknown-subscription and unrecognized errors, a missing session, an unsafe resource group name, a round trip through `spartanatlas graph`, inventory file names that are valid on Windows (reserved characters, accented letters, device names, length), the Node path used by `-Full`, and that every script is UTF-8 without a byte order mark and parses.
 
 ## Results
 
@@ -131,6 +143,7 @@ Permission errors do not repeat the account or object ID that Azure includes in 
 |---|---|---|
 | Fixtures (Pester, PowerShell 7.6.6, Az.Accounts 5.5.5, Az.ResourceGraph 1.3.0) | 2026-12-03 | 11 of 11 passed |
 | Fixtures (Pester, PowerShell 7.6.10, Az.Accounts 5.5.5, Az.ResourceGraph 1.3.0) | 2026-12-04 | 11 of 11 passed |
+| Fixtures (Pester, PowerShell 7.6.10, Az.Accounts 5.5.5, Az.ResourceGraph 1.3.0, Linux), with the cross-platform file name, Node path and script encoding tests | 2026-12-04 | 26 of 26 passed |
 | Readiness (`npm run doctor`, no-session error path with `npm run discover`) | 2026-12-04 | PowerShell 7.6.6, Az.Accounts 5.5.5, Az.ResourceGraph 1.3.0 found; no saved sign-in; discovery stopped with "no Azure session" before contacting Azure |
 | Live Azure, whole subscription (PowerShell 7.6.10, Az.Accounts 5.5.5, Az.ResourceGraph 1.3.0) | 2026-12-04 | Completed. Details of the subscription are not recorded. |
 

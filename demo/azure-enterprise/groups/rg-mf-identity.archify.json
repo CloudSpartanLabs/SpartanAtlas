@@ -1,0 +1,352 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Azure: rg-mf-identity",
+    "subtitle": "Fictional sample. Select a resource to see the field behind each link.",
+    "locale": "en",
+    "output": "rg-mf-identity.html",
+    "quality_profile": "showcase",
+    "feedback_links": false,
+    "legend": {
+      "mode": "auto",
+      "entries": {
+        "backend": {
+          "label": "Compute and other"
+        },
+        "cloud": {
+          "label": "Networking"
+        },
+        "security": {
+          "label": "Security and identity"
+        },
+        "database": {
+          "label": "Storage and data"
+        },
+        "messagebus": {
+          "label": "Integration"
+        },
+        "external": {
+          "label": "Not in inventory or in another group"
+        }
+      }
+    }
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "r-nsg-mf-identity-wus3-584555",
+      "type": "security",
+      "label": "nsg-mf-identity-wus3",
+      "sublabel": "Network security group",
+      "explanation": "Network security group nsg-mf-identity-wus3 in resource group rg-mf-identity, subscription 00000000-0000-0000-0000-000000000000, region westus3. Rules: 100 allow-ldaps-corp: Allow Inbound Tcp 10.0.0.0/8 → *:636, 110 allow-psremoting: Allow Inbound Tcp AzureActiveDirector…; Provisioning state: Succeeded; Tags: env=prod, costCenter=CC-1100, owner=identity-platform, dataClassification=confidential, workload=identity. It filters subnet snet-aadds. Source: properties.subnets[0].properties.networkSecurityGroup.id on vnet-mf-identity-wus3 (examples/azure-enterprise/inventory.json line 739). It filters subnet snet-domain-ctrl. Source: properties.subnets[1].properties.networkSecurityGroup.id on vnet-mf-identity-wus3 (examples/azure-enterprise/inventory.json line 750).",
+      "drilldowns": [
+        {
+          "href": "rg-mf-identity.details.html#r-nsg-mf-identity-wus3-2dfb43",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-identity.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-vnet-mf-hub-wus3-747324",
+      "type": "external",
+      "label": "vnet-mf-hub-wus3",
+      "sublabel": "Virtual network, other group",
+      "explanation": "Virtual network vnet-mf-hub-wus3 in resource group rg-mf-connectivity-hub, subscription 00000000-0000-0000-0000-000000000000, region westus3. Address space: 10.10.0.0/22; Subnets: GatewaySubnet 10.10.0.0/26, AzureFirewallSubnet 10.10.0.64/26, AzureBastionSubnet 10.10.0.128/26; DNS servers: Azure-provided; Peerings: peer-hub-to-identity → vnet-mf-identity-wus3 (Connected), peer-hub-to-prod → vnet-mf-prod-wus3 (Connected), peer-hub-to…; DDoS protection: Yes; Provisioning state: Succeeded. It is peered with virtual network vnet-mf-identity-wus3. Source: properties.virtualNetworkPeerings[0].properties.remoteVirtualNetwork.id on vnet-mf-hub-wus3 (examples/azure-enterprise/inventory.json line 631). It is the target of (is peered with) virtual network vnet-mf-identity-wus3. Source: properties.virtualNetworkPeerings[0].properties.remoteVirtualNetwork.id on vnet-mf-identity-wus3 (examples/azure-enterprise/inventory.json line 760). It is drawn in full in the diagram for resource group rg-mf-connectivity-hub.",
+      "tag": "rg-mf-connectivity-hub",
+      "drilldowns": [
+        {
+          "href": "rg-mf-connectivity-hub.details.html#r-vnet-mf-hub-wus3-0efae5",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-connectivity-hub.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-vnet-mf-identity-wus3-16af2f",
+      "type": "cloud",
+      "label": "vnet-mf-identity-wus3",
+      "sublabel": "Virtual network · 10.11.0.0/24",
+      "explanation": "Virtual network vnet-mf-identity-wus3 in resource group rg-mf-identity, subscription 00000000-0000-0000-0000-000000000000, region westus3. Address space: 10.11.0.0/24; Subnets: snet-aadds 10.11.0.0/26, snet-domain-ctrl 10.11.0.64/26; DNS servers: 10.11.0.4, 10.11.0.5; Peerings: peer-identity-to-hub → vnet-mf-hub-wus3 (Connected); DDoS protection: No; Provisioning state: Succeeded; Tags: env=prod, costCenter=CC-1100, owner=identity-platform, dataClassification=confidential, workload=identity. It is the target of (is peered with) virtual network vnet-mf-hub-wus3. Source: properties.virtualNetworkPeerings[0].properties.remoteVirtualNetwork.id on vnet-mf-hub-wus3 (examples/azure-enterprise/inventory.json line 631). It is peered with virtual network vnet-mf-hub-wus3. Source: properties.virtualNetworkPeerings[0].properties.remoteVirtualNetwork.id on vnet-mf-identity-wus3 (examples/azure-enterprise/inventory.json line 760). It contains subnet snet-aadds. Source: properties.subnets[0].id on vnet-mf-identity-wus3 (examples/azure-enterprise/inventory.json line 733). 1 more statement(s) are in the .graph.json file.",
+      "drilldowns": [
+        {
+          "href": "rg-mf-identity.details.html#r-vnet-mf-identity-wus3-0a96e3",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-identity.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-snet-aadds-cdaa20",
+      "type": "cloud",
+      "label": "snet-aadds",
+      "sublabel": "Subnet",
+      "explanation": "Subnet snet-aadds in resource group rg-mf-identity, subscription 00000000-0000-0000-0000-000000000000, region westus3, from its virtual network vnet-mf-identity-wus3. Provisioning state: Succeeded. It is contained by virtual network vnet-mf-identity-wus3. Source: properties.subnets[0].id on vnet-mf-identity-wus3 (examples/azure-enterprise/inventory.json line 733). It is filtered by network security group nsg-mf-identity-wus3. Source: properties.subnets[0].properties.networkSecurityGroup.id on vnet-mf-identity-wus3 (examples/azure-enterprise/inventory.json line 739). It hosts microsoft entra domain services corp.meridian.example. Source: properties.replicaSets[0].subnetId on corp.meridian.example (examples/azure-enterprise/inventory.json line 2048).",
+      "drilldowns": [
+        {
+          "href": "rg-mf-identity.details.html#r-snet-aadds-3c6f34",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-identity.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-snet-domain-ctrl-ea711b",
+      "type": "cloud",
+      "label": "snet-domain-ctrl",
+      "sublabel": "Subnet",
+      "explanation": "Subnet snet-domain-ctrl in resource group rg-mf-identity, subscription 00000000-0000-0000-0000-000000000000, region westus3, from its virtual network vnet-mf-identity-wus3. Provisioning state: Succeeded. It is contained by virtual network vnet-mf-identity-wus3. Source: properties.subnets[1].id on vnet-mf-identity-wus3 (examples/azure-enterprise/inventory.json line 744). It is filtered by network security group nsg-mf-identity-wus3. Source: properties.subnets[1].properties.networkSecurityGroup.id on vnet-mf-identity-wus3 (examples/azure-enterprise/inventory.json line 750). It hosts network interface nic-mf-dc01. Source: properties.ipConfigurations[0].properties.subnet.id on nic-mf-dc01 (examples/azure-enterprise/inventory.json line 2089). It hosts network interface nic-mf-dc02. Source: properties.ipConfigurations[0].properties.subnet.id on nic-mf-dc02 (examples/azure-enterprise/inventory.json line 2248).",
+      "drilldowns": [
+        {
+          "href": "rg-mf-identity.details.html#r-snet-domain-ctrl-13c42a",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-identity.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-corp-meridian-example-276d8e",
+      "type": "security",
+      "label": "corp.meridian.example",
+      "sublabel": "Microsoft Entra Domain Services",
+      "explanation": "Microsoft Entra Domain Services corp.meridian.example in resource group rg-mf-identity, subscription 00000000-0000-0000-0000-000000000000, region westus3. Domain name: corp.meridian.example; SKU: Enterprise; Domain controller IPs: 10.11.0.4, 10.11.0.5; NTLM v1: Disabled; TLS 1.0: Disabled; Provisioning state: Succeeded; Tags: env=prod, costCenter=CC-1100, owner=identity-platform, dataClassification=confidential, workload=identity. It connects to subnet snet-aadds. Source: properties.replicaSets[0].subnetId on corp.meridian.example (examples/azure-enterprise/inventory.json line 2048).",
+      "drilldowns": [
+        {
+          "href": "rg-mf-identity.details.html#r-corp-meridian-example-c761cd",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-identity.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-nic-mf-dc01-94dc48",
+      "type": "cloud",
+      "label": "nic-mf-dc01",
+      "sublabel": "Network interface · 10.11.0.68",
+      "explanation": "Network interface nic-mf-dc01 in resource group rg-mf-identity, subscription 00000000-0000-0000-0000-000000000000, region westus3. Private IP addresses: 10.11.0.68 (Static); Subnet: vnet-mf-identity-wus3 / snet-domain-ctrl; Attached to: vm-mf-dc01; MAC address: 00-0D-3A-0B-00-44; Accelerated networking: Yes; IP forwarding: No; Provisioning state: Succeeded; Tags: env=prod, costCenter=CC-1100, owner=identity-platform, dataClassification=confidential, workload=identity. It is used by virtual machine vm-mf-dc01. Source: properties.virtualMachine.id on nic-mf-dc01 (examples/azure-enterprise/inventory.json line 2078); also properties.networkProfile.networkInterfaces[0].id on vm-mf-dc01 (examples/azure-enterprise/inventory.json line 2187). It connects to subnet snet-domain-ctrl. Source: properties.ipConfigurations[0].properties.subnet.id on nic-mf-dc01 (examples/azure-enterprise/inventory.json line 2089).",
+      "drilldowns": [
+        {
+          "href": "rg-mf-identity.details.html#r-nic-mf-dc01-d92a1e",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-identity.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-osdisk-mf-dc01-72afd9",
+      "type": "database",
+      "label": "osdisk-mf-dc01",
+      "sublabel": "Managed disk · 128 GB",
+      "explanation": "Managed disk osdisk-mf-dc01 in resource group rg-mf-identity, subscription 00000000-0000-0000-0000-000000000000, region westus3. Size (GB): 128; Disk type: Premium_LRS; State: Attached; Operating system: Windows; Attached to: vm-mf-dc01; Encryption: EncryptionAtRestWithPlatformKey; Availability zone: 1; Provisioning state: Succeeded; Tags: env=prod, costCenter=CC-1100, owner=identity-platform, dataClassification=confidential, workload=identity. It is used by virtual machine vm-mf-dc01. Source: properties.storageProfile.osDisk.managedDisk.id on vm-mf-dc01 (examples/azure-enterprise/inventory.json line 2167).",
+      "drilldowns": [
+        {
+          "href": "rg-mf-identity.details.html#r-osdisk-mf-dc01-65f8c5",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-identity.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-vm-mf-dc01-99261a",
+      "type": "backend",
+      "label": "vm-mf-dc01",
+      "sublabel": "Virtual machine · Standard_D2s_v5",
+      "explanation": "Virtual machine vm-mf-dc01 in resource group rg-mf-identity, subscription 00000000-0000-0000-0000-000000000000, region westus3. Size: Standard_D2s_v5; Operating system: Windows; Image: MicrosoftWindowsServer / WindowsServer / 2022-datacenter-azure-edition / latest; Computer name: mfdc01; Admin user name: mfadmin; Availability zone: 1; License type: Windows_Server; OS disk: osdisk-mf-dc01; Network interfaces: nic-mf-dc01; Boot diagnostics: Yes; Power state: VM running; Managed identity: SystemAssigned; Provisioning state: Succeeded. It uses network interface nic-mf-dc01. Source: properties.virtualMachine.id on nic-mf-dc01 (examples/azure-enterprise/inventory.json line 2078); also properties.networkProfile.networkInterfaces[0].id on vm-mf-dc01 (examples/azure-enterprise/inventory.json line 2187). It uses managed disk osdisk-mf-dc01. Source: properties.storageProfile.osDisk.managedDisk.id on vm-mf-dc01 (examples/azure-enterprise/inventory.json line 2167).",
+      "drilldowns": [
+        {
+          "href": "rg-mf-identity.details.html#r-vm-mf-dc01-259501",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-identity.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-nic-mf-dc02-3cce67",
+      "type": "cloud",
+      "label": "nic-mf-dc02",
+      "sublabel": "Network interface · 10.11.0.69",
+      "explanation": "Network interface nic-mf-dc02 in resource group rg-mf-identity, subscription 00000000-0000-0000-0000-000000000000, region westus3. Private IP addresses: 10.11.0.69 (Static); Subnet: vnet-mf-identity-wus3 / snet-domain-ctrl; Attached to: vm-mf-dc02; MAC address: 00-0D-3A-0B-00-45; Accelerated networking: Yes; IP forwarding: No; Provisioning state: Succeeded; Tags: env=prod, costCenter=CC-1100, owner=identity-platform, dataClassification=confidential, workload=identity. It is used by virtual machine vm-mf-dc02. Source: properties.virtualMachine.id on nic-mf-dc02 (examples/azure-enterprise/inventory.json line 2237); also properties.networkProfile.networkInterfaces[0].id on vm-mf-dc02 (examples/azure-enterprise/inventory.json line 2346). It connects to subnet snet-domain-ctrl. Source: properties.ipConfigurations[0].properties.subnet.id on nic-mf-dc02 (examples/azure-enterprise/inventory.json line 2248).",
+      "drilldowns": [
+        {
+          "href": "rg-mf-identity.details.html#r-nic-mf-dc02-da2a1f",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-identity.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-osdisk-mf-dc02-9c20a7",
+      "type": "database",
+      "label": "osdisk-mf-dc02",
+      "sublabel": "Managed disk · 128 GB",
+      "explanation": "Managed disk osdisk-mf-dc02 in resource group rg-mf-identity, subscription 00000000-0000-0000-0000-000000000000, region westus3. Size (GB): 128; Disk type: Premium_LRS; State: Attached; Operating system: Windows; Attached to: vm-mf-dc02; Encryption: EncryptionAtRestWithPlatformKey; Availability zone: 2; Provisioning state: Succeeded; Tags: env=prod, costCenter=CC-1100, owner=identity-platform, dataClassification=confidential, workload=identity. It is used by virtual machine vm-mf-dc02. Source: properties.storageProfile.osDisk.managedDisk.id on vm-mf-dc02 (examples/azure-enterprise/inventory.json line 2326).",
+      "drilldowns": [
+        {
+          "href": "rg-mf-identity.details.html#r-osdisk-mf-dc02-66f8c7",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-identity.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-vm-mf-dc02-28d252",
+      "type": "backend",
+      "label": "vm-mf-dc02",
+      "sublabel": "Virtual machine · Standard_D2s_v5",
+      "explanation": "Virtual machine vm-mf-dc02 in resource group rg-mf-identity, subscription 00000000-0000-0000-0000-000000000000, region westus3. Size: Standard_D2s_v5; Operating system: Windows; Image: MicrosoftWindowsServer / WindowsServer / 2022-datacenter-azure-edition / latest; Computer name: mfdc02; Admin user name: mfadmin; Availability zone: 2; License type: Windows_Server; OS disk: osdisk-mf-dc02; Network interfaces: nic-mf-dc02; Boot diagnostics: Yes; Power state: VM running; Managed identity: SystemAssigned; Provisioning state: Succeeded. It uses network interface nic-mf-dc02. Source: properties.virtualMachine.id on nic-mf-dc02 (examples/azure-enterprise/inventory.json line 2237); also properties.networkProfile.networkInterfaces[0].id on vm-mf-dc02 (examples/azure-enterprise/inventory.json line 2346). It uses managed disk osdisk-mf-dc02. Source: properties.storageProfile.osDisk.managedDisk.id on vm-mf-dc02 (examples/azure-enterprise/inventory.json line 2326).",
+      "drilldowns": [
+        {
+          "href": "rg-mf-identity.details.html#r-vm-mf-dc02-289506",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-identity.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "from": "r-vnet-mf-hub-wus3-747324",
+      "to": "r-vnet-mf-identity-wus3-16af2f",
+      "label": "virtualNetworkPeerings[0].properties.remoteVirtualNetwork.id"
+    },
+    {
+      "from": "r-vnet-mf-identity-wus3-16af2f",
+      "to": "r-vnet-mf-hub-wus3-747324",
+      "label": "virtualNetworkPeerings[0].properties.remoteVirtualNetwork.id"
+    },
+    {
+      "from": "r-vnet-mf-identity-wus3-16af2f",
+      "to": "r-snet-aadds-cdaa20",
+      "label": "subnets[0].id"
+    },
+    {
+      "from": "r-snet-aadds-cdaa20",
+      "to": "r-nsg-mf-identity-wus3-584555",
+      "label": "subnets[0].properties.networkSecurityGroup.id"
+    },
+    {
+      "from": "r-vnet-mf-identity-wus3-16af2f",
+      "to": "r-snet-domain-ctrl-ea711b",
+      "label": "subnets[1].id"
+    },
+    {
+      "from": "r-snet-domain-ctrl-ea711b",
+      "to": "r-nsg-mf-identity-wus3-584555",
+      "label": "subnets[1].properties.networkSecurityGroup.id"
+    },
+    {
+      "from": "r-corp-meridian-example-276d8e",
+      "to": "r-snet-aadds-cdaa20",
+      "label": "replicaSets[0].subnetId"
+    },
+    {
+      "from": "r-vm-mf-dc01-99261a",
+      "to": "r-nic-mf-dc01-94dc48",
+      "label": "virtualMachine.id"
+    },
+    {
+      "from": "r-nic-mf-dc01-94dc48",
+      "to": "r-snet-domain-ctrl-ea711b",
+      "label": "ipConfigurations[0].properties.subnet.id"
+    },
+    {
+      "from": "r-vm-mf-dc01-99261a",
+      "to": "r-osdisk-mf-dc01-72afd9",
+      "label": "storageProfile.osDisk.managedDisk.id"
+    },
+    {
+      "from": "r-vm-mf-dc02-28d252",
+      "to": "r-nic-mf-dc02-3cce67",
+      "label": "virtualMachine.id"
+    },
+    {
+      "from": "r-nic-mf-dc02-3cce67",
+      "to": "r-snet-domain-ctrl-ea711b",
+      "label": "ipConfigurations[0].properties.subnet.id"
+    },
+    {
+      "from": "r-vm-mf-dc02-28d252",
+      "to": "r-osdisk-mf-dc02-9c20a7",
+      "label": "storageProfile.osDisk.managedDisk.id"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "How to read this map",
+      "items": [
+        "Solid arrow: a field on one resource names the other. The label is that field.",
+        "Dashed arrow: the link is inferred, or its target is not in the inventory. The label says which.",
+        "Shaded area: resources in one resource group. Sharing a group is not a connection.",
+        "Select a resource and choose Explain to see the field and line behind each link."
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "Where this came from",
+      "items": [
+        "Fictional sample: examples/azure-enterprise/inventory.json",
+        "Scope: subscription 00000000-0000-0000-0000-000000000000",
+        "Icons: Microsoft Azure architecture icons, package V25, used under the Microsoft icon terms."
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Resource group rg-mf-identity (membership only)",
+      "wraps": [
+        "r-nsg-mf-identity-wus3-584555",
+        "r-vnet-mf-identity-wus3-16af2f",
+        "r-snet-aadds-cdaa20",
+        "r-snet-domain-ctrl-ea711b",
+        "r-corp-meridian-example-276d8e",
+        "r-nic-mf-dc01-94dc48",
+        "r-osdisk-mf-dc01-72afd9",
+        "r-vm-mf-dc01-99261a",
+        "r-nic-mf-dc02-3cce67",
+        "r-osdisk-mf-dc02-9c20a7",
+        "r-vm-mf-dc02-28d252"
+      ]
+    }
+  ]
+}

@@ -101,6 +101,83 @@ export const AZURE_TYPES = {
     label: 'Local network gateway', category: 'network',
     icon: 'Icons/networking/10077-icon-service-Local-Network-Gateways.svg',
   },
+  'microsoft.compute/virtualmachinescalesets': {
+    label: 'Virtual machine scale set', category: 'compute',
+    icon: 'Icons/compute/10034-icon-service-VM-Scale-Sets.svg',
+  },
+  'microsoft.network/applicationgateways': {
+    label: 'Application gateway', category: 'network',
+    icon: 'Icons/networking/10076-icon-service-Application-Gateways.svg',
+  },
+  'microsoft.network/applicationgatewaywebapplicationfirewallpolicies': {
+    label: 'Web application firewall policy', category: 'security',
+    icon: 'Icons/networking/10362-icon-service-Web-Application-Firewall-Policies(WAF).svg',
+  },
+  'microsoft.network/azurefirewalls': {
+    label: 'Azure Firewall', category: 'security',
+    icon: 'Icons/networking/10084-icon-service-Firewalls.svg',
+  },
+  'microsoft.network/firewallpolicies': {
+    label: 'Firewall policy', category: 'security',
+    icon: 'Icons/networking/00272-icon-service-Azure-Firewall-Policy.svg',
+  },
+  'microsoft.network/bastionhosts': {
+    label: 'Azure Bastion', category: 'security',
+    icon: 'Icons/networking/02422-icon-service-Bastions.svg',
+  },
+  'microsoft.network/connections': {
+    label: 'VPN connection', category: 'network',
+    icon: 'Icons/networking/10081-icon-service-Connections.svg',
+  },
+  'microsoft.network/routetables': {
+    label: 'Route table', category: 'network',
+    icon: 'Icons/networking/10082-icon-service-Route-Tables.svg',
+  },
+  'microsoft.network/ddosprotectionplans': {
+    label: 'DDoS protection plan', category: 'security',
+    icon: 'Icons/networking/10072-icon-service-DDoS-Protection-Plans.svg',
+  },
+  'microsoft.network/privatednszones': {
+    label: 'Private DNS zone', category: 'network',
+    icon: 'Icons/networking/10064-icon-service-DNS-Zones.svg',
+  },
+  'microsoft.network/privateendpoints': {
+    label: 'Private endpoint', category: 'network',
+    icon: 'Icons/other/02579-icon-service-Private-Endpoints.svg',
+  },
+  'microsoft.sql/servers': {
+    label: 'Azure SQL logical server', category: 'data',
+    icon: 'Icons/databases/10132-icon-service-SQL-Server.svg',
+  },
+  'microsoft.sql/servers/databases': {
+    label: 'Azure SQL database', category: 'data',
+    icon: 'Icons/databases/10130-icon-service-SQL-Database.svg',
+  },
+  'microsoft.documentdb/databaseaccounts': {
+    label: 'Azure Cosmos DB account', category: 'data',
+    icon: 'Icons/databases/10121-icon-service-Azure-Cosmos-DB.svg',
+  },
+  'microsoft.servicebus/namespaces': {
+    label: 'Service Bus namespace', category: 'integration',
+    icon: 'Icons/integration/10836-icon-service-Azure-Service-Bus.svg',
+  },
+  'microsoft.apimanagement/service': {
+    label: 'API Management service', category: 'integration',
+    icon: 'Icons/integration/10042-icon-service-API-Management-Services.svg',
+  },
+  'microsoft.automation/automationaccounts': {
+    label: 'Automation account', category: 'management',
+    icon: 'Icons/management + governance/00022-icon-service-Automation-Accounts.svg',
+  },
+  'microsoft.recoveryservices/vaults': {
+    label: 'Recovery Services vault', category: 'management',
+    icon: 'Icons/management + governance/00017-icon-service-Recovery-Services-Vaults.svg',
+  },
+  'microsoft.operationsmanagement/solutions': {
+    // Covers Microsoft Sentinel (SecurityInsights) and other workspace solutions, so no
+    // single product icon fits; the readable label is shown instead.
+    label: 'Log Analytics solution', category: 'management',
+  },
   'microsoft.keyvault/vaults': {
     label: 'Key vault', category: 'security',
     icon: 'Icons/security/10245-icon-service-Key-Vaults.svg',

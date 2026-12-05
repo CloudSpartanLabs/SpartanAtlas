@@ -131,6 +131,7 @@ function render(positionals, values) {
       `Wrote ${posix(relative(process.cwd(), htmlPath))}`,
       `  details: ${posix(relative(process.cwd(), join(dirname(htmlPath), details)))}`,
       `  ${summaryLine(graph)}`,
+      ...(r.layout !== 'full' ? [`  compact layout, to stay readable: ${r.layout}`] : []),
       `  icons: ${r.replaced} official, ${r.missing.length} shown as type labels${r.missing.length ? ` (${r.missing.join(', ')})` : ''}`,
       `  graph: ${posix(relative(process.cwd(), stem))}.graph.json`,
       '',
@@ -146,6 +147,7 @@ function render(positionals, values) {
   const subscriptionLabel = scope.subscriptionName ?? scope.subscriptionId ?? 'inventory';
   const parts = splitByGroup(graph);
   let replaced = 0;
+  const compacted = [];
   const missingTypes = new Set();
   const slugOf = new Map(parts.map((p) => [p.group.name, p.slug]));
   for (const part of parts) {
@@ -169,6 +171,7 @@ function render(positionals, values) {
     });
     replaced += r.replaced;
     for (const m of r.missingTypes) missingTypes.add(m);
+    if (r.layout !== 'full') compacted.push(`${part.group.name} (${r.layout})`);
   }
   writeFileSync(join(dirname(htmlPath), 'details.html'), detailsPage({
     graph, inventory, title: `${values.title ?? `Azure: ${subscriptionLabel}`}: resource details`,
@@ -189,6 +192,7 @@ function render(positionals, values) {
     `Wrote ${posix(relative(process.cwd(), htmlPath))} and ${parts.length} resource group diagrams in ${posix(relative(process.cwd(), groupDir))}/`,
     `  details: ${posix(relative(process.cwd(), join(dirname(htmlPath), 'details.html')))} (all resources) and one per group`,
     `  ${summaryLine(graph)}`,
+    ...(compacted.length ? [`  compact layout, to stay readable: ${compacted.join(', ')}`] : []),
     `  icons: ${replaced} official across all diagrams; types without an icon: ${missingTypes.size ? [...missingTypes].sort().join(', ') : 'none'}`,
     `  graph: ${posix(relative(process.cwd(), stem))}.graph.json`,
     '',
@@ -202,10 +206,46 @@ function summaryLine(graph) {
   return `${resources} resources, ${graph.edges.length} links, ${graph.groups.length} resource group(s); ${unresolved} unresolved, ${inferred} inferred`;
 }
 
-/** Render one graph to one Archify diagram. Returns icon counts. */
-function renderDiagram(graph, { htmlPath, title, subtitle, icons, iconNote, backLink, facts, headline, detailsHref }) {
+// Layouts to try, in order, when Archify finds a diagram too wide or its text too
+// small to read: first without the fact under each type, then also with shorter
+// arrow labels. The facts and full field names stay in the passport, the Explain
+// text and the details page.
+const LAYOUTS = [
+  { name: 'full', headline: true, compact: false },
+  { name: 'no headline facts', headline: false, compact: false },
+  { name: 'compact arrow labels', headline: false, compact: true },
+  // Last resort: leave out resources from other groups. Their links are still
+  // listed in each resource's passport and on the details pages.
+  { name: 'own resources only, links to other groups listed in details', headline: false, compact: true, ownOnly: true },
+];
+
+/** The graph without resolved nodes from other groups, and without their links. */
+function ownResourcesOnly(graph) {
+  if (graph.groups.length === 0) return graph;
+  const members = new Set(graph.groups.flatMap((g) => g.members));
+  const keep = new Set(graph.nodes.filter((n) => n.status !== 'resolved' || members.has(n.id)).map((n) => n.id));
+  return { ...graph, nodes: graph.nodes.filter((n) => keep.has(n.id)), edges: graph.edges.filter((e) => keep.has(e.from) && keep.has(e.to)) };
+}
+const READABILITY = /composition\/desktop-readability|architecture\/component-label-overflow|label-overflow/;
+
+/** Render one graph to one Archify diagram, falling back to more compact layouts. Returns icon counts. */
+function renderDiagram(graph, opts) {
+  let lastErr;
+  for (const layout of LAYOUTS) {
+    try {
+      const r = renderDiagramOnce(layout.ownOnly ? ownResourcesOnly(graph) : graph, { ...opts, headline: layout.headline ? opts.headline : null, compact: layout.compact });
+      return { ...r, layout: layout.name };
+    } catch (err) {
+      if (!READABILITY.test(err.message)) throw err;
+      lastErr = err;
+    }
+  }
+  throw lastErr;
+}
+
+function renderDiagramOnce(graph, { htmlPath, title, subtitle, icons, iconNote, backLink, facts, headline, detailsHref, compact }) {
   const stem = htmlPath.replace(/\.html$/i, '');
-  const { ir, ids } = graphToArchify(graph, { output: basename(htmlPath), title, subtitle, iconNote, facts, headline, detailsHref });
+  const { ir, ids } = graphToArchify(graph, { output: basename(htmlPath), title, subtitle, iconNote, facts, headline, detailsHref, compact });
   const iconsByComponent = new Map();
   const missing = [];
   const missingTypes = new Set();

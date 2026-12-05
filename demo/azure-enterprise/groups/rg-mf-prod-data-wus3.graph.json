@@ -1,0 +1,934 @@
+{
+  "format": "spartanatlas.graph/v1",
+  "sources": [
+    {
+      "id": "src-1",
+      "provider": "azure",
+      "kind": "fixture",
+      "path": "examples/azure-enterprise/inventory.json",
+      "scope": {
+        "subscriptionId": "00000000-0000-0000-0000-000000000000",
+        "subscriptionName": "Meridian Freight – Production (fictional)"
+      },
+      "retrievedAt": "2026-12-04T00:00:00Z"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-data-wus3/providers/microsoft.network/networksecuritygroups/nsg-mf-data-wus3",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-prod-data-wus3/providers/Microsoft.Network/networkSecurityGroups/nsg-mf-data-wus3",
+      "type": "microsoft.network/networksecuritygroups",
+      "typeLabel": "Network security group",
+      "category": "security",
+      "name": "nsg-mf-data-wus3",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-mf-prod-data-wus3",
+        "region": "westus3"
+      },
+      "details": {},
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/3/id",
+          "line": 177
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-connectivity-hub/providers/microsoft.network/virtualnetworks/vnet-mf-hub-wus3",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-connectivity-hub/providers/Microsoft.Network/virtualNetworks/vnet-mf-hub-wus3",
+      "type": "microsoft.network/virtualnetworks",
+      "typeLabel": "Virtual network",
+      "category": "network",
+      "name": "vnet-mf-hub-wus3",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-mf-connectivity-hub",
+        "region": "westus3"
+      },
+      "details": {
+        "addressSpace": "10.10.0.0/22"
+      },
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/14/id",
+          "line": 580
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-data-wus3/providers/microsoft.network/virtualnetworks/vnet-mf-data-wus3",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-prod-data-wus3/providers/Microsoft.Network/virtualNetworks/vnet-mf-data-wus3",
+      "type": "microsoft.network/virtualnetworks",
+      "typeLabel": "Virtual network",
+      "category": "network",
+      "name": "vnet-mf-data-wus3",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-mf-prod-data-wus3",
+        "region": "westus3"
+      },
+      "details": {
+        "addressSpace": "10.20.8.0/24"
+      },
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/17/id",
+          "line": 865
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-data-wus3/providers/microsoft.network/virtualnetworks/vnet-mf-data-wus3/subnets/snet-private-endpoints",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-prod-data-wus3/providers/Microsoft.Network/virtualNetworks/vnet-mf-data-wus3/subnets/snet-private-endpoints",
+      "type": "microsoft.network/virtualnetworks/subnets",
+      "typeLabel": "Subnet",
+      "category": "network",
+      "name": "snet-private-endpoints",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-mf-prod-data-wus3",
+        "region": "westus3"
+      },
+      "details": {
+        "addressPrefix": "10.20.8.0/26",
+        "regionFrom": "virtual network vnet-mf-data-wus3"
+      },
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "properties.subnets[0].id",
+          "pointer": "/resources/17/properties/subnets/0/id",
+          "line": 893,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-data-wus3/providers/microsoft.network/virtualnetworks/vnet-mf-data-wus3"
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-data-wus3/providers/microsoft.sql/servers/sql-mf-portal-wus3",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-prod-data-wus3/providers/Microsoft.Sql/servers/sql-mf-portal-wus3",
+      "type": "microsoft.sql/servers",
+      "typeLabel": "Azure SQL logical server",
+      "category": "data",
+      "name": "sql-mf-portal-wus3",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-mf-prod-data-wus3",
+        "region": "westus3"
+      },
+      "details": {},
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/73/id",
+          "line": 3210
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-data-wus3/providers/microsoft.sql/servers/sql-mf-portal-wus3/databases/sqldb-mf-orders",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-prod-data-wus3/providers/Microsoft.Sql/servers/sql-mf-portal-wus3/databases/sqldb-mf-orders",
+      "type": "microsoft.sql/servers/databases",
+      "typeLabel": "Azure SQL database",
+      "category": "data",
+      "name": "sqldb-mf-orders",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-mf-prod-data-wus3",
+        "region": "westus3"
+      },
+      "details": {},
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/74/id",
+          "line": 3242
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-data-wus3/providers/microsoft.sql/servers/sql-mf-portal-wus3/databases/sqldb-mf-tracking",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-prod-data-wus3/providers/Microsoft.Sql/servers/sql-mf-portal-wus3/databases/sqldb-mf-tracking",
+      "type": "microsoft.sql/servers/databases",
+      "typeLabel": "Azure SQL database",
+      "category": "data",
+      "name": "sqldb-mf-tracking",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-mf-prod-data-wus3",
+        "region": "westus3"
+      },
+      "details": {},
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/75/id",
+          "line": 3273
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-data-wus3/providers/microsoft.sql/servers/sql-mf-portal-wus3/databases/sqldb-mf-billing",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-prod-data-wus3/providers/Microsoft.Sql/servers/sql-mf-portal-wus3/databases/sqldb-mf-billing",
+      "type": "microsoft.sql/servers/databases",
+      "typeLabel": "Azure SQL database",
+      "category": "data",
+      "name": "sqldb-mf-billing",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-mf-prod-data-wus3",
+        "region": "westus3"
+      },
+      "details": {},
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/76/id",
+          "line": 3304
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-data-wus3/providers/microsoft.documentdb/databaseaccounts/cosmos-mf-telemetry",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-prod-data-wus3/providers/Microsoft.DocumentDB/databaseAccounts/cosmos-mf-telemetry",
+      "type": "microsoft.documentdb/databaseaccounts",
+      "typeLabel": "Azure Cosmos DB account",
+      "category": "data",
+      "name": "cosmos-mf-telemetry",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-mf-prod-data-wus3",
+        "region": "westus3"
+      },
+      "details": {},
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/77/id",
+          "line": 3335
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-data-wus3/providers/microsoft.storage/storageaccounts/stmfdocswus3",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-prod-data-wus3/providers/Microsoft.Storage/storageAccounts/stmfdocswus3",
+      "type": "microsoft.storage/storageaccounts",
+      "typeLabel": "Storage account",
+      "category": "storage",
+      "name": "stmfdocswus3",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-mf-prod-data-wus3",
+        "region": "westus3"
+      },
+      "details": {},
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/78/id",
+          "line": 3381
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-data-wus3/providers/microsoft.storage/storageaccounts/stmfarchivewus3",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-prod-data-wus3/providers/Microsoft.Storage/storageAccounts/stmfarchivewus3",
+      "type": "microsoft.storage/storageaccounts",
+      "typeLabel": "Storage account",
+      "category": "storage",
+      "name": "stmfarchivewus3",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-mf-prod-data-wus3",
+        "region": "westus3"
+      },
+      "details": {},
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/79/id",
+          "line": 3426
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-data-wus3/providers/microsoft.network/networkinterfaces/pe-mf-sql-portal.nic",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-prod-data-wus3/providers/Microsoft.Network/networkInterfaces/pe-mf-sql-portal.nic",
+      "type": "microsoft.network/networkinterfaces",
+      "typeLabel": "Network interface",
+      "category": "network",
+      "name": "pe-mf-sql-portal.nic",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-mf-prod-data-wus3",
+        "region": "westus3"
+      },
+      "details": {
+        "privateIp": "10.20.8.4"
+      },
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/80/id",
+          "line": 3470
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-data-wus3/providers/microsoft.network/privateendpoints/pe-mf-sql-portal",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-prod-data-wus3/providers/Microsoft.Network/privateEndpoints/pe-mf-sql-portal",
+      "type": "microsoft.network/privateendpoints",
+      "typeLabel": "Private endpoint",
+      "category": "network",
+      "name": "pe-mf-sql-portal",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-mf-prod-data-wus3",
+        "region": "westus3"
+      },
+      "details": {},
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/81/id",
+          "line": 3504
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-data-wus3/providers/microsoft.network/networkinterfaces/pe-mf-cosmos-telemetry.nic",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-prod-data-wus3/providers/Microsoft.Network/networkInterfaces/pe-mf-cosmos-telemetry.nic",
+      "type": "microsoft.network/networkinterfaces",
+      "typeLabel": "Network interface",
+      "category": "network",
+      "name": "pe-mf-cosmos-telemetry.nic",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-mf-prod-data-wus3",
+        "region": "westus3"
+      },
+      "details": {
+        "privateIp": "10.20.8.5"
+      },
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/82/id",
+          "line": 3553
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-data-wus3/providers/microsoft.network/privateendpoints/pe-mf-cosmos-telemetry",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-prod-data-wus3/providers/Microsoft.Network/privateEndpoints/pe-mf-cosmos-telemetry",
+      "type": "microsoft.network/privateendpoints",
+      "typeLabel": "Private endpoint",
+      "category": "network",
+      "name": "pe-mf-cosmos-telemetry",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-mf-prod-data-wus3",
+        "region": "westus3"
+      },
+      "details": {},
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/83/id",
+          "line": 3587
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-data-wus3/providers/microsoft.network/networkinterfaces/pe-mf-st-docs-blob.nic",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-prod-data-wus3/providers/Microsoft.Network/networkInterfaces/pe-mf-st-docs-blob.nic",
+      "type": "microsoft.network/networkinterfaces",
+      "typeLabel": "Network interface",
+      "category": "network",
+      "name": "pe-mf-st-docs-blob.nic",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-mf-prod-data-wus3",
+        "region": "westus3"
+      },
+      "details": {
+        "privateIp": "10.20.8.6"
+      },
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/84/id",
+          "line": 3636
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-data-wus3/providers/microsoft.network/privateendpoints/pe-mf-st-docs-blob",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-prod-data-wus3/providers/Microsoft.Network/privateEndpoints/pe-mf-st-docs-blob",
+      "type": "microsoft.network/privateendpoints",
+      "typeLabel": "Private endpoint",
+      "category": "network",
+      "name": "pe-mf-st-docs-blob",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-mf-prod-data-wus3",
+        "region": "westus3"
+      },
+      "details": {},
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/85/id",
+          "line": 3670
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-shared-services/providers/microsoft.network/networkinterfaces/pe-mf-kv-shared.nic",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-shared-services/providers/Microsoft.Network/networkInterfaces/pe-mf-kv-shared.nic",
+      "type": "microsoft.network/networkinterfaces",
+      "typeLabel": "Network interface",
+      "category": "network",
+      "name": "pe-mf-kv-shared.nic",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-mf-shared-services",
+        "region": "westus3"
+      },
+      "details": {
+        "privateIp": "10.20.8.7"
+      },
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/86/id",
+          "line": 3719
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-shared-services/providers/microsoft.network/privateendpoints/pe-mf-kv-shared",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-shared-services/providers/Microsoft.Network/privateEndpoints/pe-mf-kv-shared",
+      "type": "microsoft.network/privateendpoints",
+      "typeLabel": "Private endpoint",
+      "category": "network",
+      "name": "pe-mf-kv-shared",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-mf-shared-services",
+        "region": "westus3"
+      },
+      "details": {},
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/87/id",
+          "line": 3753
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-connectivity-hub/providers/microsoft.network/virtualnetworks/vnet-mf-hub-wus3|peering|azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-data-wus3/providers/microsoft.network/virtualnetworks/vnet-mf-data-wus3",
+      "from": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-connectivity-hub/providers/microsoft.network/virtualnetworks/vnet-mf-hub-wus3",
+      "to": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-data-wus3/providers/microsoft.network/virtualnetworks/vnet-mf-data-wus3",
+      "kind": "peering",
+      "derivation": "reference",
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "properties.virtualNetworkPeerings[2].properties.remoteVirtualNetwork.id",
+          "pointer": "/resources/14/properties/virtualNetworkPeerings/2/properties/remoteVirtualNetwork/id",
+          "line": 659,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-connectivity-hub/providers/microsoft.network/virtualnetworks/vnet-mf-hub-wus3",
+          "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-prod-data-wus3/providers/Microsoft.Network/virtualNetworks/vnet-mf-data-wus3"
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-data-wus3/providers/microsoft.network/virtualnetworks/vnet-mf-data-wus3|peering|azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-connectivity-hub/providers/microsoft.network/virtualnetworks/vnet-mf-hub-wus3",
+      "from": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-data-wus3/providers/microsoft.network/virtualnetworks/vnet-mf-data-wus3",
+      "to": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-connectivity-hub/providers/microsoft.network/virtualnetworks/vnet-mf-hub-wus3",
+      "kind": "peering",
+      "derivation": "reference",
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "properties.virtualNetworkPeerings[0].properties.remoteVirtualNetwork.id",
+          "pointer": "/resources/17/properties/virtualNetworkPeerings/0/properties/remoteVirtualNetwork/id",
+          "line": 910,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-data-wus3/providers/microsoft.network/virtualnetworks/vnet-mf-data-wus3",
+          "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-connectivity-hub/providers/Microsoft.Network/virtualNetworks/vnet-mf-hub-wus3"
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-data-wus3/providers/microsoft.network/virtualnetworks/vnet-mf-data-wus3|contains|azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-data-wus3/providers/microsoft.network/virtualnetworks/vnet-mf-data-wus3/subnets/snet-private-endpoints",
+      "from": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-data-wus3/providers/microsoft.network/virtualnetworks/vnet-mf-data-wus3",
+      "to": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-data-wus3/providers/microsoft.network/virtualnetworks/vnet-mf-data-wus3/subnets/snet-private-endpoints",
+      "kind": "contains",
+      "derivation": "reference",
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "properties.subnets[0].id",
+          "pointer": "/resources/17/properties/subnets/0/id",
+          "line": 893,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-data-wus3/providers/microsoft.network/virtualnetworks/vnet-mf-data-wus3"
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-data-wus3/providers/microsoft.network/virtualnetworks/vnet-mf-data-wus3/subnets/snet-private-endpoints|network-security-group|azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-data-wus3/providers/microsoft.network/networksecuritygroups/nsg-mf-data-wus3",
+      "from": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-data-wus3/providers/microsoft.network/virtualnetworks/vnet-mf-data-wus3/subnets/snet-private-endpoints",
+      "to": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-data-wus3/providers/microsoft.network/networksecuritygroups/nsg-mf-data-wus3",
+      "kind": "network-security-group",
+      "derivation": "reference",
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "properties.subnets[0].properties.networkSecurityGroup.id",
+          "pointer": "/resources/17/properties/subnets/0/properties/networkSecurityGroup/id",
+          "line": 899,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-data-wus3/providers/microsoft.network/virtualnetworks/vnet-mf-data-wus3",
+          "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-prod-data-wus3/providers/Microsoft.Network/networkSecurityGroups/nsg-mf-data-wus3"
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-data-wus3/providers/microsoft.network/networkinterfaces/pe-mf-sql-portal.nic|subnet|azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-data-wus3/providers/microsoft.network/virtualnetworks/vnet-mf-data-wus3/subnets/snet-private-endpoints",
+      "from": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-data-wus3/providers/microsoft.network/networkinterfaces/pe-mf-sql-portal.nic",
+      "to": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-data-wus3/providers/microsoft.network/virtualnetworks/vnet-mf-data-wus3/subnets/snet-private-endpoints",
+      "kind": "subnet",
+      "derivation": "reference",
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "properties.ipConfigurations[0].properties.subnet.id",
+          "pointer": "/resources/80/properties/ipConfigurations/0/properties/subnet/id",
+          "line": 3496,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-data-wus3/providers/microsoft.network/networkinterfaces/pe-mf-sql-portal.nic",
+          "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-prod-data-wus3/providers/Microsoft.Network/virtualNetworks/vnet-mf-data-wus3/subnets/snet-private-endpoints"
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-data-wus3/providers/microsoft.network/privateendpoints/pe-mf-sql-portal|subnet|azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-data-wus3/providers/microsoft.network/virtualnetworks/vnet-mf-data-wus3/subnets/snet-private-endpoints",
+      "from": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-data-wus3/providers/microsoft.network/privateendpoints/pe-mf-sql-portal",
+      "to": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-data-wus3/providers/microsoft.network/virtualnetworks/vnet-mf-data-wus3/subnets/snet-private-endpoints",
+      "kind": "subnet",
+      "derivation": "reference",
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "properties.subnet.id",
+          "pointer": "/resources/81/properties/subnet/id",
+          "line": 3520,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-data-wus3/providers/microsoft.network/privateendpoints/pe-mf-sql-portal",
+          "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-prod-data-wus3/providers/Microsoft.Network/virtualNetworks/vnet-mf-data-wus3/subnets/snet-private-endpoints"
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-data-wus3/providers/microsoft.network/privateendpoints/pe-mf-sql-portal|private-link|azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-data-wus3/providers/microsoft.sql/servers/sql-mf-portal-wus3",
+      "from": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-data-wus3/providers/microsoft.network/privateendpoints/pe-mf-sql-portal",
+      "to": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-data-wus3/providers/microsoft.sql/servers/sql-mf-portal-wus3",
+      "kind": "private-link",
+      "derivation": "reference",
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "properties.privateLinkServiceConnections[0].properties.privateLinkServiceId",
+          "pointer": "/resources/81/properties/privateLinkServiceConnections/0/properties/privateLinkServiceId",
+          "line": 3531,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-data-wus3/providers/microsoft.network/privateendpoints/pe-mf-sql-portal",
+          "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-prod-data-wus3/providers/Microsoft.Sql/servers/sql-mf-portal-wus3"
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-data-wus3/providers/microsoft.network/networkinterfaces/pe-mf-cosmos-telemetry.nic|subnet|azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-data-wus3/providers/microsoft.network/virtualnetworks/vnet-mf-data-wus3/subnets/snet-private-endpoints",
+      "from": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-data-wus3/providers/microsoft.network/networkinterfaces/pe-mf-cosmos-telemetry.nic",
+      "to": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-data-wus3/providers/microsoft.network/virtualnetworks/vnet-mf-data-wus3/subnets/snet-private-endpoints",
+      "kind": "subnet",
+      "derivation": "reference",
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "properties.ipConfigurations[0].properties.subnet.id",
+          "pointer": "/resources/82/properties/ipConfigurations/0/properties/subnet/id",
+          "line": 3579,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-data-wus3/providers/microsoft.network/networkinterfaces/pe-mf-cosmos-telemetry.nic",
+          "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-prod-data-wus3/providers/Microsoft.Network/virtualNetworks/vnet-mf-data-wus3/subnets/snet-private-endpoints"
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-data-wus3/providers/microsoft.network/privateendpoints/pe-mf-cosmos-telemetry|subnet|azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-data-wus3/providers/microsoft.network/virtualnetworks/vnet-mf-data-wus3/subnets/snet-private-endpoints",
+      "from": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-data-wus3/providers/microsoft.network/privateendpoints/pe-mf-cosmos-telemetry",
+      "to": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-data-wus3/providers/microsoft.network/virtualnetworks/vnet-mf-data-wus3/subnets/snet-private-endpoints",
+      "kind": "subnet",
+      "derivation": "reference",
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "properties.subnet.id",
+          "pointer": "/resources/83/properties/subnet/id",
+          "line": 3603,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-data-wus3/providers/microsoft.network/privateendpoints/pe-mf-cosmos-telemetry",
+          "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-prod-data-wus3/providers/Microsoft.Network/virtualNetworks/vnet-mf-data-wus3/subnets/snet-private-endpoints"
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-data-wus3/providers/microsoft.network/privateendpoints/pe-mf-cosmos-telemetry|private-link|azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-data-wus3/providers/microsoft.documentdb/databaseaccounts/cosmos-mf-telemetry",
+      "from": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-data-wus3/providers/microsoft.network/privateendpoints/pe-mf-cosmos-telemetry",
+      "to": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-data-wus3/providers/microsoft.documentdb/databaseaccounts/cosmos-mf-telemetry",
+      "kind": "private-link",
+      "derivation": "reference",
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "properties.privateLinkServiceConnections[0].properties.privateLinkServiceId",
+          "pointer": "/resources/83/properties/privateLinkServiceConnections/0/properties/privateLinkServiceId",
+          "line": 3614,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-data-wus3/providers/microsoft.network/privateendpoints/pe-mf-cosmos-telemetry",
+          "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-prod-data-wus3/providers/Microsoft.DocumentDB/databaseAccounts/cosmos-mf-telemetry"
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-data-wus3/providers/microsoft.network/networkinterfaces/pe-mf-st-docs-blob.nic|subnet|azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-data-wus3/providers/microsoft.network/virtualnetworks/vnet-mf-data-wus3/subnets/snet-private-endpoints",
+      "from": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-data-wus3/providers/microsoft.network/networkinterfaces/pe-mf-st-docs-blob.nic",
+      "to": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-data-wus3/providers/microsoft.network/virtualnetworks/vnet-mf-data-wus3/subnets/snet-private-endpoints",
+      "kind": "subnet",
+      "derivation": "reference",
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "properties.ipConfigurations[0].properties.subnet.id",
+          "pointer": "/resources/84/properties/ipConfigurations/0/properties/subnet/id",
+          "line": 3662,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-data-wus3/providers/microsoft.network/networkinterfaces/pe-mf-st-docs-blob.nic",
+          "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-prod-data-wus3/providers/Microsoft.Network/virtualNetworks/vnet-mf-data-wus3/subnets/snet-private-endpoints"
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-data-wus3/providers/microsoft.network/privateendpoints/pe-mf-st-docs-blob|subnet|azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-data-wus3/providers/microsoft.network/virtualnetworks/vnet-mf-data-wus3/subnets/snet-private-endpoints",
+      "from": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-data-wus3/providers/microsoft.network/privateendpoints/pe-mf-st-docs-blob",
+      "to": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-data-wus3/providers/microsoft.network/virtualnetworks/vnet-mf-data-wus3/subnets/snet-private-endpoints",
+      "kind": "subnet",
+      "derivation": "reference",
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "properties.subnet.id",
+          "pointer": "/resources/85/properties/subnet/id",
+          "line": 3686,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-data-wus3/providers/microsoft.network/privateendpoints/pe-mf-st-docs-blob",
+          "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-prod-data-wus3/providers/Microsoft.Network/virtualNetworks/vnet-mf-data-wus3/subnets/snet-private-endpoints"
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-data-wus3/providers/microsoft.network/privateendpoints/pe-mf-st-docs-blob|private-link|azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-data-wus3/providers/microsoft.storage/storageaccounts/stmfdocswus3",
+      "from": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-data-wus3/providers/microsoft.network/privateendpoints/pe-mf-st-docs-blob",
+      "to": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-data-wus3/providers/microsoft.storage/storageaccounts/stmfdocswus3",
+      "kind": "private-link",
+      "derivation": "reference",
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "properties.privateLinkServiceConnections[0].properties.privateLinkServiceId",
+          "pointer": "/resources/85/properties/privateLinkServiceConnections/0/properties/privateLinkServiceId",
+          "line": 3697,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-data-wus3/providers/microsoft.network/privateendpoints/pe-mf-st-docs-blob",
+          "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-prod-data-wus3/providers/Microsoft.Storage/storageAccounts/stmfdocswus3"
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-shared-services/providers/microsoft.network/networkinterfaces/pe-mf-kv-shared.nic|subnet|azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-data-wus3/providers/microsoft.network/virtualnetworks/vnet-mf-data-wus3/subnets/snet-private-endpoints",
+      "from": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-shared-services/providers/microsoft.network/networkinterfaces/pe-mf-kv-shared.nic",
+      "to": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-data-wus3/providers/microsoft.network/virtualnetworks/vnet-mf-data-wus3/subnets/snet-private-endpoints",
+      "kind": "subnet",
+      "derivation": "reference",
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "properties.ipConfigurations[0].properties.subnet.id",
+          "pointer": "/resources/86/properties/ipConfigurations/0/properties/subnet/id",
+          "line": 3745,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-shared-services/providers/microsoft.network/networkinterfaces/pe-mf-kv-shared.nic",
+          "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-prod-data-wus3/providers/Microsoft.Network/virtualNetworks/vnet-mf-data-wus3/subnets/snet-private-endpoints"
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-shared-services/providers/microsoft.network/privateendpoints/pe-mf-kv-shared|subnet|azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-data-wus3/providers/microsoft.network/virtualnetworks/vnet-mf-data-wus3/subnets/snet-private-endpoints",
+      "from": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-shared-services/providers/microsoft.network/privateendpoints/pe-mf-kv-shared",
+      "to": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-data-wus3/providers/microsoft.network/virtualnetworks/vnet-mf-data-wus3/subnets/snet-private-endpoints",
+      "kind": "subnet",
+      "derivation": "reference",
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "properties.subnet.id",
+          "pointer": "/resources/87/properties/subnet/id",
+          "line": 3769,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-shared-services/providers/microsoft.network/privateendpoints/pe-mf-kv-shared",
+          "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-prod-data-wus3/providers/Microsoft.Network/virtualNetworks/vnet-mf-data-wus3/subnets/snet-private-endpoints"
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-data-wus3/providers/microsoft.sql/servers/sql-mf-portal-wus3/databases/sqldb-mf-orders|parent|azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-data-wus3/providers/microsoft.sql/servers/sql-mf-portal-wus3",
+      "from": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-data-wus3/providers/microsoft.sql/servers/sql-mf-portal-wus3/databases/sqldb-mf-orders",
+      "to": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-data-wus3/providers/microsoft.sql/servers/sql-mf-portal-wus3",
+      "kind": "parent",
+      "derivation": "inferred",
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/74/id",
+          "line": 3242,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-data-wus3/providers/microsoft.sql/servers/sql-mf-portal-wus3/databases/sqldb-mf-orders",
+          "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-prod-data-wus3/providers/Microsoft.Sql/servers/sql-mf-portal-wus3/databases/sqldb-mf-orders"
+        }
+      ],
+      "reason": "The parent comes from the resource ID path. No property on the record names it."
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-data-wus3/providers/microsoft.sql/servers/sql-mf-portal-wus3/databases/sqldb-mf-tracking|parent|azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-data-wus3/providers/microsoft.sql/servers/sql-mf-portal-wus3",
+      "from": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-data-wus3/providers/microsoft.sql/servers/sql-mf-portal-wus3/databases/sqldb-mf-tracking",
+      "to": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-data-wus3/providers/microsoft.sql/servers/sql-mf-portal-wus3",
+      "kind": "parent",
+      "derivation": "inferred",
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/75/id",
+          "line": 3273,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-data-wus3/providers/microsoft.sql/servers/sql-mf-portal-wus3/databases/sqldb-mf-tracking",
+          "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-prod-data-wus3/providers/Microsoft.Sql/servers/sql-mf-portal-wus3/databases/sqldb-mf-tracking"
+        }
+      ],
+      "reason": "The parent comes from the resource ID path. No property on the record names it."
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-data-wus3/providers/microsoft.sql/servers/sql-mf-portal-wus3/databases/sqldb-mf-billing|parent|azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-data-wus3/providers/microsoft.sql/servers/sql-mf-portal-wus3",
+      "from": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-data-wus3/providers/microsoft.sql/servers/sql-mf-portal-wus3/databases/sqldb-mf-billing",
+      "to": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-data-wus3/providers/microsoft.sql/servers/sql-mf-portal-wus3",
+      "kind": "parent",
+      "derivation": "inferred",
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/76/id",
+          "line": 3304,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-data-wus3/providers/microsoft.sql/servers/sql-mf-portal-wus3/databases/sqldb-mf-billing",
+          "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-prod-data-wus3/providers/Microsoft.Sql/servers/sql-mf-portal-wus3/databases/sqldb-mf-billing"
+        }
+      ],
+      "reason": "The parent comes from the resource ID path. No property on the record names it."
+    }
+  ],
+  "groups": [
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-data-wus3",
+      "kind": "resource-group",
+      "provider": "azure",
+      "name": "rg-mf-prod-data-wus3",
+      "members": [
+        "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-data-wus3/providers/microsoft.network/networksecuritygroups/nsg-mf-data-wus3",
+        "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-data-wus3/providers/microsoft.network/virtualnetworks/vnet-mf-data-wus3",
+        "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-data-wus3/providers/microsoft.network/virtualnetworks/vnet-mf-data-wus3/subnets/snet-private-endpoints",
+        "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-data-wus3/providers/microsoft.sql/servers/sql-mf-portal-wus3",
+        "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-data-wus3/providers/microsoft.sql/servers/sql-mf-portal-wus3/databases/sqldb-mf-orders",
+        "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-data-wus3/providers/microsoft.sql/servers/sql-mf-portal-wus3/databases/sqldb-mf-tracking",
+        "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-data-wus3/providers/microsoft.sql/servers/sql-mf-portal-wus3/databases/sqldb-mf-billing",
+        "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-data-wus3/providers/microsoft.documentdb/databaseaccounts/cosmos-mf-telemetry",
+        "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-data-wus3/providers/microsoft.storage/storageaccounts/stmfdocswus3",
+        "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-data-wus3/providers/microsoft.storage/storageaccounts/stmfarchivewus3",
+        "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-data-wus3/providers/microsoft.network/networkinterfaces/pe-mf-sql-portal.nic",
+        "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-data-wus3/providers/microsoft.network/privateendpoints/pe-mf-sql-portal",
+        "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-data-wus3/providers/microsoft.network/networkinterfaces/pe-mf-cosmos-telemetry.nic",
+        "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-data-wus3/providers/microsoft.network/privateendpoints/pe-mf-cosmos-telemetry",
+        "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-data-wus3/providers/microsoft.network/networkinterfaces/pe-mf-st-docs-blob.nic",
+        "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-data-wus3/providers/microsoft.network/privateendpoints/pe-mf-st-docs-blob"
+      ],
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "resourceGroup",
+          "pointer": "/resources/3/resourceGroup",
+          "line": 181,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-data-wus3/providers/microsoft.network/networksecuritygroups/nsg-mf-data-wus3"
+        },
+        {
+          "source": "src-1",
+          "field": "resourceGroup",
+          "pointer": "/resources/17/resourceGroup",
+          "line": 869,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-data-wus3/providers/microsoft.network/virtualnetworks/vnet-mf-data-wus3"
+        },
+        {
+          "source": "src-1",
+          "field": "resourceGroup",
+          "pointer": "/resources/73/resourceGroup",
+          "line": 3214,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-data-wus3/providers/microsoft.sql/servers/sql-mf-portal-wus3"
+        },
+        {
+          "source": "src-1",
+          "field": "resourceGroup",
+          "pointer": "/resources/74/resourceGroup",
+          "line": 3246,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-data-wus3/providers/microsoft.sql/servers/sql-mf-portal-wus3/databases/sqldb-mf-orders"
+        },
+        {
+          "source": "src-1",
+          "field": "resourceGroup",
+          "pointer": "/resources/75/resourceGroup",
+          "line": 3277,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-data-wus3/providers/microsoft.sql/servers/sql-mf-portal-wus3/databases/sqldb-mf-tracking"
+        },
+        {
+          "source": "src-1",
+          "field": "resourceGroup",
+          "pointer": "/resources/76/resourceGroup",
+          "line": 3308,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-data-wus3/providers/microsoft.sql/servers/sql-mf-portal-wus3/databases/sqldb-mf-billing"
+        },
+        {
+          "source": "src-1",
+          "field": "resourceGroup",
+          "pointer": "/resources/77/resourceGroup",
+          "line": 3339,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-data-wus3/providers/microsoft.documentdb/databaseaccounts/cosmos-mf-telemetry"
+        },
+        {
+          "source": "src-1",
+          "field": "resourceGroup",
+          "pointer": "/resources/78/resourceGroup",
+          "line": 3385,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-data-wus3/providers/microsoft.storage/storageaccounts/stmfdocswus3"
+        },
+        {
+          "source": "src-1",
+          "field": "resourceGroup",
+          "pointer": "/resources/79/resourceGroup",
+          "line": 3430,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-data-wus3/providers/microsoft.storage/storageaccounts/stmfarchivewus3"
+        },
+        {
+          "source": "src-1",
+          "field": "resourceGroup",
+          "pointer": "/resources/80/resourceGroup",
+          "line": 3474,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-data-wus3/providers/microsoft.network/networkinterfaces/pe-mf-sql-portal.nic"
+        },
+        {
+          "source": "src-1",
+          "field": "resourceGroup",
+          "pointer": "/resources/81/resourceGroup",
+          "line": 3508,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-data-wus3/providers/microsoft.network/privateendpoints/pe-mf-sql-portal"
+        },
+        {
+          "source": "src-1",
+          "field": "resourceGroup",
+          "pointer": "/resources/82/resourceGroup",
+          "line": 3557,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-data-wus3/providers/microsoft.network/networkinterfaces/pe-mf-cosmos-telemetry.nic"
+        },
+        {
+          "source": "src-1",
+          "field": "resourceGroup",
+          "pointer": "/resources/83/resourceGroup",
+          "line": 3591,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-data-wus3/providers/microsoft.network/privateendpoints/pe-mf-cosmos-telemetry"
+        },
+        {
+          "source": "src-1",
+          "field": "resourceGroup",
+          "pointer": "/resources/84/resourceGroup",
+          "line": 3640,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-data-wus3/providers/microsoft.network/networkinterfaces/pe-mf-st-docs-blob.nic"
+        },
+        {
+          "source": "src-1",
+          "field": "resourceGroup",
+          "pointer": "/resources/85/resourceGroup",
+          "line": 3674,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-data-wus3/providers/microsoft.network/privateendpoints/pe-mf-st-docs-blob"
+        }
+      ],
+      "note": "Membership only. Sharing a resource group does not connect resources."
+    }
+  ]
+}

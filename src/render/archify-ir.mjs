@@ -2,6 +2,7 @@
 // This is the only module that knows Archify's input format.
 
 import { createHash } from 'node:crypto';
+import { RELATIONSHIP_TEXT } from '../providers/azure/normalize.mjs';
 
 const ARCHIFY_TYPE_BY_CATEGORY = {
   compute: 'backend',
@@ -62,6 +63,12 @@ export function arrowField(field) {
   return field.replace(/^properties\./, '');
 }
 
+/** A shorter arrow label for crowded diagrams: the last two segments, e.g. "subnet.id". The Explain text keeps the full field. */
+export function compactArrowField(field) {
+  const parts = arrowField(field).split('.');
+  return parts.length <= 2 ? parts.join('.') : `…${parts.slice(-2).join('.')}`;
+}
+
 function cite(e, sourcePath) {
   return `${e.field} (${sourcePath}${e.line ? ` line ${e.line}` : ''})`;
 }
@@ -70,7 +77,7 @@ function clamp(text, max = 1200) {
   return text.length <= max ? text : text.slice(0, max - 1) + '…';
 }
 
-function explainNode(node, graph, byId, sourcePath, facts = []) {
+function explainNode(node, graph, byId, sourcePath, facts = [], suffix = '') {
   const parts = [];
   const where = [];
   if (node.scope.group) where.push(`resource group ${node.scope.group}`);
@@ -100,7 +107,9 @@ function explainNode(node, graph, byId, sourcePath, facts = []) {
     const outgoing = e.from === node.id;
     if (!outgoing && e.to !== node.id) continue;
     const other = byId.get(outgoing ? e.to : e.from);
-    const [fwd, back] = RELATION[e.kind] ?? [`has a ${e.kind} link to`, `has a ${e.kind} link from`];
+    // Kinds without their own wording use the normalizer's phrase, read both ways.
+    const phrase = RELATIONSHIP_TEXT[e.kind];
+    const [fwd, back] = RELATION[e.kind] ?? (phrase ? [phrase, `is the target of (${phrase})`] : [`has a ${e.kind} link to`, `has a ${e.kind} link from`]);
     const verb = outgoing ? fwd : back;
     const how = e.derivation === 'inferred'
       ? `Inferred: ${e.reason} Field ${e.evidence.map((x) => cite(x, sourcePath)).join('; ')}.`
@@ -112,12 +121,12 @@ function explainNode(node, graph, byId, sourcePath, facts = []) {
   let text = '';
   for (let k = 0; k < parts.length; k++) {
     const next = (text ? text + ' ' : '') + parts[k];
-    if (next.length > 1130) {
-      return clamp(`${text} ${parts.length - k} more statement(s) are in the .graph.json file.`.trim());
+    if (next.length > 1130 - suffix.length) {
+      return clamp(`${text} ${parts.length - k} more statement(s) are in the .graph.json file.${suffix}`.trim());
     }
     text = next;
   }
-  return text;
+  return clamp(text + suffix);
 }
 
 /**
@@ -128,8 +137,9 @@ function explainNode(node, graph, byId, sourcePath, facts = []) {
  * @param opts.facts    optional Map node id -> [[label, text]] key facts (src/report/facts.mjs)
  * @param opts.headline optional Map node id -> short fact shown under the type
  * @param opts.detailsHref optional (node) => same-directory href of the node's details, or null
+ * @param opts.compact  shorter arrow labels, for a diagram too wide to read otherwise
  */
-export function graphToArchify(graph, { output, title, subtitle, iconNote, facts, headline, detailsHref }) {
+export function graphToArchify(graph, { output, title, subtitle, iconNote, facts, headline, detailsHref, compact = false }) {
   const ids = componentIds(graph);
   const byId = new Map(graph.nodes.map((n) => [n.id, n]));
   const source = graph.sources[0];
@@ -148,8 +158,8 @@ export function graphToArchify(graph, { output, title, subtitle, iconNote, facts
       sublabel: n.status === 'unresolved' ? `${n.typeLabel}, not in inventory`
         : elsewhere(n) ? `${n.typeLabel}, other group`
           : headline?.get(n.id) ? `${n.typeLabel} · ${headline.get(n.id)}` : n.typeLabel,
-      explanation: explainNode(n, graph, byId, sourcePath, facts?.get(n.id) ?? []) +
-        (elsewhere(n) ? ` It is drawn in full in the diagram for resource group ${n.scope.group}.` : ''),
+      explanation: explainNode(n, graph, byId, sourcePath, facts?.get(n.id) ?? [],
+        elsewhere(n) ? ` It is drawn in full in the diagram for resource group ${n.scope.group}.` : ''),
     };
     const size = labelSize(c.label);
     if (size) c.size = size;
@@ -170,7 +180,7 @@ export function graphToArchify(graph, { output, title, subtitle, iconNote, facts
     const target = byId.get(e.to);
     const inferred = e.derivation === 'inferred';
     const unresolved = target.status === 'unresolved';
-    let label = arrowField(e.evidence[0].field);
+    let label = (compact ? compactArrowField : arrowField)(e.evidence[0].field);
     if (inferred) label = 'inferred from resource ID';
     else if (unresolved) label = `${label} (unresolved)`;
     const c = { from: ids.get(e.from), to: ids.get(e.to), label };

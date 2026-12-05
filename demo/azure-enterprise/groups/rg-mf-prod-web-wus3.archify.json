@@ -1,0 +1,204 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Azure: rg-mf-prod-web-wus3",
+    "subtitle": "Fictional sample. Select a resource to see the field behind each link.",
+    "locale": "en",
+    "output": "rg-mf-prod-web-wus3.html",
+    "quality_profile": "showcase",
+    "feedback_links": false,
+    "legend": {
+      "mode": "auto",
+      "entries": {
+        "backend": {
+          "label": "Compute and other"
+        },
+        "cloud": {
+          "label": "Networking"
+        },
+        "security": {
+          "label": "Security and identity"
+        },
+        "database": {
+          "label": "Storage and data"
+        },
+        "messagebus": {
+          "label": "Integration"
+        },
+        "external": {
+          "label": "Not in inventory or in another group"
+        }
+      }
+    }
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "r-waf-mf-portal-349a60",
+      "type": "external",
+      "label": "waf-mf-portal",
+      "sublabel": "Web application firewall policy, other group",
+      "explanation": "Web application firewall policy waf-mf-portal in resource group rg-mf-security, subscription 00000000-0000-0000-0000-000000000000, region westus3. State: Enabled; Mode: Prevention; Managed rule sets: Microsoft_DefaultRuleSet 2.1, Microsoft_BotManagerRuleSet 1.0; Provisioning state: Succeeded; Tags: env=prod, costCenter=CC-1200, owner=security-operations, dataClassification=internal, workload=security. It is the target of (enforces firewall policy) application gateway agw-mf-portal-wus3. Source: properties.firewallPolicy.id on agw-mf-portal-wus3 (examples/azure-enterprise/inventory.json line 2575). It is drawn in full in the diagram for resource group rg-mf-security.",
+      "tag": "rg-mf-security",
+      "drilldowns": [
+        {
+          "href": "rg-mf-security.details.html#r-waf-mf-portal-2170bb",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-security.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-snet-appgw-8bb23c",
+      "type": "external",
+      "label": "snet-appgw",
+      "sublabel": "Subnet, other group",
+      "explanation": "Subnet snet-appgw in resource group rg-mf-prod-network-wus3, subscription 00000000-0000-0000-0000-000000000000, region westus3, from its virtual network vnet-mf-prod-wus3. Provisioning state: Succeeded. It hosts application gateway agw-mf-portal-wus3. Source: properties.gatewayIPConfigurations[0].properties.subnet.id on agw-mf-portal-wus3 (examples/azure-enterprise/inventory.json line 2583). It is drawn in full in the diagram for resource group rg-mf-prod-network-wus3.",
+      "tag": "rg-mf-prod-network-wus3",
+      "drilldowns": [
+        {
+          "href": "rg-mf-prod-network-wus3.details.html#r-snet-appgw-74d7cc",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-prod-network-wus3.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-snet-web-42169a",
+      "type": "external",
+      "label": "snet-web",
+      "sublabel": "Subnet, other group",
+      "explanation": "Subnet snet-web in resource group rg-mf-prod-network-wus3, subscription 00000000-0000-0000-0000-000000000000, region westus3, from its virtual network vnet-mf-prod-wus3. Provisioning state: Succeeded. It hosts virtual machine scale set vmss-mf-portal-web. Source: properties.virtualMachineProfile.networkProfile.networkInterfaceConfigurations[0].properties.ipConfigurations[0].properties.subnet.id on vmss-mf-portal-web (examples/azure-enterprise/inventory.json line 2502). It is drawn in full in the diagram for resource group rg-mf-prod-network-wus3.",
+      "tag": "rg-mf-prod-network-wus3",
+      "drilldowns": [
+        {
+          "href": "rg-mf-prod-network-wus3.details.html#r-snet-web-b0bbe5",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-prod-network-wus3.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-pip-mf-agw-portal-c80346",
+      "type": "cloud",
+      "label": "pip-mf-agw-portal",
+      "sublabel": "Public IP address · 203.0.113.20",
+      "explanation": "Public IP address pip-mf-agw-portal in resource group rg-mf-prod-web-wus3, subscription 00000000-0000-0000-0000-000000000000, region westus3. IP address: 203.0.113.20; Allocation: Static; IP version: IPv4; DNS name: mf-portal-sample.westus3.cloudapp.azure.com; Idle timeout (minutes): 4; SKU: Standard / Regional; Provisioning state: Succeeded; Tags: env=prod, costCenter=CC-2100, owner=freight-portal-team, dataClassification=internal, workload=freight-portal. It is used by application gateway agw-mf-portal-wus3. Source: properties.frontendIPConfigurations[0].properties.publicIPAddress.id on agw-mf-portal-wus3 (examples/azure-enterprise/inventory.json line 2594).",
+      "drilldowns": [
+        {
+          "href": "rg-mf-prod-web-wus3.details.html#r-pip-mf-agw-portal-766c59",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-prod-web-wus3.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-vmss-mf-portal-web-24327b",
+      "type": "backend",
+      "label": "vmss-mf-portal-web",
+      "sublabel": "Virtual machine scale set",
+      "explanation": "Virtual machine scale set vmss-mf-portal-web in resource group rg-mf-prod-web-wus3, subscription 00000000-0000-0000-0000-000000000000, region westus3. Size: Standard_D4s_v5; Instances: 4; Orchestration: Uniform; Upgrade policy: Rolling; Operating system: Linux; Image: Canonical / ubuntu-24_04-lts / server / latest; Availability zones: 1, 2, 3; Automatic repairs: Yes; Managed identity: SystemAssigned, UserAssigned; Provisioning state: Succeeded; Tags: env=prod, costCenter=CC-2100, owner=freight-portal-team, dataClassification=internal, workload=freight-portal. It connects to subnet snet-web. Source: properties.virtualMachineProfile.networkProfile.networkInterfaceConfigurations[0].properties.ipConfigurations[0].properties.subnet.id on vmss-mf-portal-web (examples/azure-enterprise/inventory.json line 2502). 1 more statement(s) are in the .graph.json file.",
+      "drilldowns": [
+        {
+          "href": "rg-mf-prod-web-wus3.details.html#r-vmss-mf-portal-web-86731b",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-prod-web-wus3.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-agw-mf-portal-wus3-28e357",
+      "type": "cloud",
+      "label": "agw-mf-portal-wus3",
+      "sublabel": "Application gateway · WAF_v2",
+      "explanation": "Application gateway agw-mf-portal-wus3 in resource group rg-mf-prod-web-wus3, subscription 00000000-0000-0000-0000-000000000000, region westus3. SKU: WAF_v2; Capacity: autoscale 2–10 instances; Listeners: 3: lst-portal-https (Https portal.meridian.example), lst-tracking-https (Https track.meridian.example), lst-http-redire…; Front-end IPs: pip-mf-agw-portal, 10.20.0.10; Back-end pools: bep-portal-web; WAF policy: waf-mf-portal; Availability zones: 1, 2, 3; Managed identity: UserAssigned; Provisioning state: Succeeded. It is the target of (is in the back-end pool of) virtual machine scale set vmss-mf-portal-web. Source: properties.virtualMachineProfile.networkProfile.networkInterfaceConfigurations[0].properties.ipConfigurations[0].properties.applicationGatewayBackendAddressPools[0].id on vmss-mf-portal-web (examples/azure-enterprise/inventory.json line 2506). It connects to subnet snet-appgw. Source: properties.gatewayIPConfigurations[0].properties.subnet.id on agw-mf-portal-wus3 (examples/azure-enterprise/inventory.json line 2583). 2 more statement(s) are in the .graph.json file.",
+      "drilldowns": [
+        {
+          "href": "rg-mf-prod-web-wus3.details.html#r-agw-mf-portal-wus3-b9f83b",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-prod-web-wus3.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "from": "r-vmss-mf-portal-web-24327b",
+      "to": "r-snet-web-42169a",
+      "label": "virtualMachineProfile.networkProfile.networkInterfaceConfigurations[0].properties.ipConfigurations[0].properties.subnet.id"
+    },
+    {
+      "from": "r-vmss-mf-portal-web-24327b",
+      "to": "r-agw-mf-portal-wus3-28e357",
+      "label": "virtualMachineProfile.networkProfile.networkInterfaceConfigurations[0].properties.ipConfigurations[0].properties.applicationGatewayBackendAddressPools[0].id"
+    },
+    {
+      "from": "r-agw-mf-portal-wus3-28e357",
+      "to": "r-snet-appgw-8bb23c",
+      "label": "gatewayIPConfigurations[0].properties.subnet.id"
+    },
+    {
+      "from": "r-agw-mf-portal-wus3-28e357",
+      "to": "r-pip-mf-agw-portal-c80346",
+      "label": "frontendIPConfigurations[0].properties.publicIPAddress.id"
+    },
+    {
+      "from": "r-agw-mf-portal-wus3-28e357",
+      "to": "r-waf-mf-portal-349a60",
+      "label": "firewallPolicy.id"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "How to read this map",
+      "items": [
+        "Solid arrow: a field on one resource names the other. The label is that field.",
+        "Dashed arrow: the link is inferred, or its target is not in the inventory. The label says which.",
+        "Shaded area: resources in one resource group. Sharing a group is not a connection.",
+        "Select a resource and choose Explain to see the field and line behind each link."
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "Where this came from",
+      "items": [
+        "Fictional sample: examples/azure-enterprise/inventory.json",
+        "Scope: subscription 00000000-0000-0000-0000-000000000000",
+        "Icons: Microsoft Azure architecture icons, package V25, used under the Microsoft icon terms."
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Resource group rg-mf-prod-web-wus3 (membership only)",
+      "wraps": [
+        "r-pip-mf-agw-portal-c80346",
+        "r-vmss-mf-portal-web-24327b",
+        "r-agw-mf-portal-wus3-28e357"
+      ]
+    }
+  ]
+}

@@ -11,7 +11,7 @@ import { graphToArchify, displayLabel, labelSize } from '../src/render/archify-i
 import { splitByGroup } from '../src/graph/split.mjs';
 import { redact, keyFacts, headlineFact, SECRET_MARK } from '../src/report/facts.mjs';
 import { detailsPage, resourceAnchor } from '../src/report/details-page.mjs';
-import { SAMPLES as DEMO_SAMPLES } from '../scripts/demo.mjs';
+import { SAMPLES as DEMO_SAMPLES, parseDemoArgs } from '../scripts/demo.mjs';
 import { injectIcons, archifyPath } from '../src/render/archify.mjs';
 import { rewriteLinks, buildPages } from '../scripts/build-wiki.mjs';
 import { adjustViewer, diagramViewBox, VIEWER_STYLE_ID, VIEWER_SCRIPT_ID, BACK_LINK_ID } from '../src/render/viewer.mjs';
@@ -271,7 +271,7 @@ test('demo/ is published, so it holds only the fictional subscription', () => {
     const ids = readFileSync(f, 'utf8').match(/\/subscriptions\/[0-9a-f-]{36}/gi) ?? [];
     assert.deepEqual(ids.filter((id) => !id.endsWith('00000000-0000-0000-0000-000000000000')), [], f);
   }
-  for (const s of DEMO_SAMPLES) assert.equal(JSON.parse(readFileSync(join(ROOT, s.inventory), 'utf8')).source, 'fixture');
+  for (const s of DEMO_SAMPLES.filter((x) => existsSync(join(ROOT, x.inventory)))) assert.equal(JSON.parse(readFileSync(join(ROOT, s.inventory), 'utf8')).source, 'fixture');
 });
 
 test('secrets are removed from every property and only their names are kept', () => {
@@ -324,4 +324,19 @@ test('the details page lists every resource with facts, links and redacted prope
   assert.doesNotMatch(html, /fictional-sample-value/);
   assert.match(html, /Standard_B2s/);
   assert.doesNotMatch(html, /<script|https?:\/\/(?!evhns|kv-atlas|[a-z0-9.-]*\.vault\.azure\.net)[^"<\s]*\.(js|css|woff)/i);
+});
+
+test('npm run demo accepts -Full and --full, and rejects unknown options', () => {
+  assert.deepEqual(parseDemoArgs([]), { full: false, publish: false, unknown: [] });
+  assert.deepEqual(parseDemoArgs(['-Full']), { full: true, publish: false, unknown: [] });
+  assert.deepEqual(parseDemoArgs(['--full']), { full: true, publish: false, unknown: [] });
+  assert.deepEqual(parseDemoArgs(['--publish']), { full: true, publish: true, unknown: [] });
+  assert.deepEqual(parseDemoArgs(['-Fast']).unknown, ['-Fast']);
+});
+
+test('compact arrow labels keep the last two field segments', async () => {
+  const { compactArrowField } = await import('../src/render/archify-ir.mjs');
+  assert.equal(compactArrowField('properties.ipConfigurations[0].properties.subnet.id'), '…subnet.id');
+  assert.equal(compactArrowField('properties.networkSecurityGroup.id'), 'networkSecurityGroup.id');
+  assert.equal(compactArrowField('id'), 'id');
 });

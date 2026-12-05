@@ -1,0 +1,222 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Azure: rg-mf-hub-perimeter",
+    "subtitle": "Fictional sample. Select a resource to see the field behind each link.",
+    "locale": "en",
+    "output": "rg-mf-hub-perimeter.html",
+    "quality_profile": "showcase",
+    "feedback_links": false,
+    "legend": {
+      "mode": "auto",
+      "entries": {
+        "backend": {
+          "label": "Compute and other"
+        },
+        "cloud": {
+          "label": "Networking"
+        },
+        "security": {
+          "label": "Security and identity"
+        },
+        "database": {
+          "label": "Storage and data"
+        },
+        "messagebus": {
+          "label": "Integration"
+        },
+        "external": {
+          "label": "Not in inventory or in another group"
+        }
+      }
+    }
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "r-azurefirewallsubnet-5c31ae",
+      "type": "external",
+      "label": "AzureFirewallSubnet",
+      "sublabel": "Subnet, other group",
+      "explanation": "Subnet AzureFirewallSubnet in resource group rg-mf-connectivity-hub, subscription 00000000-0000-0000-0000-000000000000, region westus3, from its virtual network vnet-mf-hub-wus3. Provisioning state: Succeeded. It hosts azure firewall afw-mf-hub-wus3. Source: properties.ipConfigurations[0].properties.subnet.id on afw-mf-hub-wus3 (examples/azure-enterprise/inventory.json line 1225). It is drawn in full in the diagram for resource group rg-mf-connectivity-hub.",
+      "tag": "rg-mf-connectivity-hub",
+      "drilldowns": [
+        {
+          "href": "rg-mf-connectivity-hub.details.html#r-azurefirewallsubnet-0bee39",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-connectivity-hub.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-azurebastionsubnet-be65ff",
+      "type": "external",
+      "label": "AzureBastionSubnet",
+      "sublabel": "Subnet, other group",
+      "explanation": "Subnet AzureBastionSubnet in resource group rg-mf-connectivity-hub, subscription 00000000-0000-0000-0000-000000000000, region westus3, from its virtual network vnet-mf-hub-wus3. Provisioning state: Succeeded. It hosts azure bastion bas-mf-hub-wus3. Source: properties.ipConfigurations[0].properties.subnet.id on bas-mf-hub-wus3 (examples/azure-enterprise/inventory.json line 1486). It is drawn in full in the diagram for resource group rg-mf-connectivity-hub.",
+      "tag": "rg-mf-connectivity-hub",
+      "drilldowns": [
+        {
+          "href": "rg-mf-connectivity-hub.details.html#r-azurebastionsubnet-827bb9",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-connectivity-hub.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-pip-mf-afw-wus3-5e39ac",
+      "type": "cloud",
+      "label": "pip-mf-afw-wus3",
+      "sublabel": "Public IP address · 203.0.113.10",
+      "explanation": "Public IP address pip-mf-afw-wus3 in resource group rg-mf-hub-perimeter, subscription 00000000-0000-0000-0000-000000000000, region westus3. IP address: 203.0.113.10; Allocation: Static; IP version: IPv4; Idle timeout (minutes): 4; SKU: Standard / Regional; Provisioning state: Succeeded; Tags: env=prod, costCenter=CC-1200, owner=network-security, dataClassification=internal, workload=connectivity. It is used by azure firewall afw-mf-hub-wus3. Source: properties.ipConfigurations[0].properties.publicIPAddress.id on afw-mf-hub-wus3 (examples/azure-enterprise/inventory.json line 1228).",
+      "drilldowns": [
+        {
+          "href": "rg-mf-hub-perimeter.details.html#r-pip-mf-afw-wus3-b6c1aa",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-hub-perimeter.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-pip-mf-bas-wus3-c408b5",
+      "type": "cloud",
+      "label": "pip-mf-bas-wus3",
+      "sublabel": "Public IP address · 203.0.113.12",
+      "explanation": "Public IP address pip-mf-bas-wus3 in resource group rg-mf-hub-perimeter, subscription 00000000-0000-0000-0000-000000000000, region westus3. IP address: 203.0.113.12; Allocation: Static; IP version: IPv4; Idle timeout (minutes): 4; SKU: Standard / Regional; Provisioning state: Succeeded; Tags: env=prod, costCenter=CC-1200, owner=network-security, dataClassification=internal, workload=connectivity. It is used by azure bastion bas-mf-hub-wus3. Source: properties.ipConfigurations[0].properties.publicIPAddress.id on bas-mf-hub-wus3 (examples/azure-enterprise/inventory.json line 1489).",
+      "drilldowns": [
+        {
+          "href": "rg-mf-hub-perimeter.details.html#r-pip-mf-bas-wus3-b2ec95",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-hub-perimeter.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-afwp-mf-baseline-32d762",
+      "type": "security",
+      "label": "afwp-mf-baseline",
+      "sublabel": "Firewall policy · Premium",
+      "explanation": "Firewall policy afwp-mf-baseline in resource group rg-mf-hub-perimeter, subscription 00000000-0000-0000-0000-000000000000, region westus3. SKU tier: Premium; Threat intelligence mode: Deny; Intrusion detection: Alert; DNS proxy: Yes; Rule collection groups: rcg-platform, rcg-freight-portal; Provisioning state: Succeeded; Tags: env=prod, costCenter=CC-1200, owner=network-security, dataClassification=internal, workload=connectivity. It is the target of (enforces firewall policy) azure firewall afw-mf-hub-wus3. Source: properties.firewallPolicy.id on afw-mf-hub-wus3 (examples/azure-enterprise/inventory.json line 1216).",
+      "drilldowns": [
+        {
+          "href": "rg-mf-hub-perimeter.details.html#r-afwp-mf-baseline-7e2549",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-hub-perimeter.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-afw-mf-hub-wus3-fcb24a",
+      "type": "security",
+      "label": "afw-mf-hub-wus3",
+      "sublabel": "Azure Firewall · 10.10.0.68",
+      "explanation": "Azure Firewall afw-mf-hub-wus3 in resource group rg-mf-hub-perimeter, subscription 00000000-0000-0000-0000-000000000000, region westus3. SKU tier: Premium; Threat intelligence mode: Deny; Firewall policy: afwp-mf-baseline; Private IP: 10.10.0.68; Public IPs: pip-mf-afw-wus3; Availability zones: 1, 2, 3; Provisioning state: Succeeded; Tags: env=prod, costCenter=CC-1200, owner=network-security, dataClassification=internal, workload=connectivity. It connects to subnet AzureFirewallSubnet. Source: properties.ipConfigurations[0].properties.subnet.id on afw-mf-hub-wus3 (examples/azure-enterprise/inventory.json line 1225). It uses public ip address pip-mf-afw-wus3. Source: properties.ipConfigurations[0].properties.publicIPAddress.id on afw-mf-hub-wus3 (examples/azure-enterprise/inventory.json line 1228). It enforces firewall policy firewall policy afwp-mf-baseline. Source: properties.firewallPolicy.id on afw-mf-hub-wus3 (examples/azure-enterprise/inventory.json line 1216).",
+      "drilldowns": [
+        {
+          "href": "rg-mf-hub-perimeter.details.html#r-afw-mf-hub-wus3-a59c24",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-hub-perimeter.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-bas-mf-hub-wus3-02bd40",
+      "type": "security",
+      "label": "bas-mf-hub-wus3",
+      "sublabel": "Azure Bastion · Standard",
+      "explanation": "Azure Bastion bas-mf-hub-wus3 in resource group rg-mf-hub-perimeter, subscription 00000000-0000-0000-0000-000000000000, region westus3. SKU: Standard; Scale units: 2; Native client tunneling: Yes; Public IP: pip-mf-bas-wus3; Provisioning state: Succeeded; Tags: env=prod, costCenter=CC-1200, owner=network-security, dataClassification=internal, workload=connectivity. It connects to subnet AzureBastionSubnet. Source: properties.ipConfigurations[0].properties.subnet.id on bas-mf-hub-wus3 (examples/azure-enterprise/inventory.json line 1486). It uses public ip address pip-mf-bas-wus3. Source: properties.ipConfigurations[0].properties.publicIPAddress.id on bas-mf-hub-wus3 (examples/azure-enterprise/inventory.json line 1489).",
+      "drilldowns": [
+        {
+          "href": "rg-mf-hub-perimeter.details.html#r-bas-mf-hub-wus3-35f558",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-hub-perimeter.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "from": "r-afw-mf-hub-wus3-fcb24a",
+      "to": "r-azurefirewallsubnet-5c31ae",
+      "label": "ipConfigurations[0].properties.subnet.id"
+    },
+    {
+      "from": "r-afw-mf-hub-wus3-fcb24a",
+      "to": "r-pip-mf-afw-wus3-5e39ac",
+      "label": "ipConfigurations[0].properties.publicIPAddress.id"
+    },
+    {
+      "from": "r-afw-mf-hub-wus3-fcb24a",
+      "to": "r-afwp-mf-baseline-32d762",
+      "label": "firewallPolicy.id"
+    },
+    {
+      "from": "r-bas-mf-hub-wus3-02bd40",
+      "to": "r-azurebastionsubnet-be65ff",
+      "label": "ipConfigurations[0].properties.subnet.id"
+    },
+    {
+      "from": "r-bas-mf-hub-wus3-02bd40",
+      "to": "r-pip-mf-bas-wus3-c408b5",
+      "label": "ipConfigurations[0].properties.publicIPAddress.id"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "How to read this map",
+      "items": [
+        "Solid arrow: a field on one resource names the other. The label is that field.",
+        "Dashed arrow: the link is inferred, or its target is not in the inventory. The label says which.",
+        "Shaded area: resources in one resource group. Sharing a group is not a connection.",
+        "Select a resource and choose Explain to see the field and line behind each link."
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "Where this came from",
+      "items": [
+        "Fictional sample: examples/azure-enterprise/inventory.json",
+        "Scope: subscription 00000000-0000-0000-0000-000000000000",
+        "Icons: Microsoft Azure architecture icons, package V25, used under the Microsoft icon terms."
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Resource group rg-mf-hub-perimeter (membership only)",
+      "wraps": [
+        "r-pip-mf-afw-wus3-5e39ac",
+        "r-pip-mf-bas-wus3-c408b5",
+        "r-afwp-mf-baseline-32d762",
+        "r-afw-mf-hub-wus3-fcb24a",
+        "r-bas-mf-hub-wus3-02bd40"
+      ]
+    }
+  ]
+}

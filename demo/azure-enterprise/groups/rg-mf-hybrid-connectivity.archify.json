@@ -1,0 +1,273 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Azure: rg-mf-hybrid-connectivity",
+    "subtitle": "Fictional sample. Select a resource to see the field behind each link.",
+    "locale": "en",
+    "output": "rg-mf-hybrid-connectivity.html",
+    "quality_profile": "showcase",
+    "feedback_links": false,
+    "legend": {
+      "mode": "auto",
+      "entries": {
+        "backend": {
+          "label": "Compute and other"
+        },
+        "cloud": {
+          "label": "Networking"
+        },
+        "security": {
+          "label": "Security and identity"
+        },
+        "database": {
+          "label": "Storage and data"
+        },
+        "messagebus": {
+          "label": "Integration"
+        },
+        "external": {
+          "label": "Not in inventory or in another group"
+        }
+      }
+    }
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "r-gatewaysubnet-161eb8",
+      "type": "external",
+      "label": "GatewaySubnet",
+      "sublabel": "Subnet, other group",
+      "explanation": "Subnet GatewaySubnet in resource group rg-mf-connectivity-hub, subscription 00000000-0000-0000-0000-000000000000, region westus3, from its virtual network vnet-mf-hub-wus3. Provisioning state: Succeeded. It hosts virtual network gateway vgw-mf-hub-wus3. Source: properties.ipConfigurations[0].properties.subnet.id on vgw-mf-hub-wus3 (examples/azure-enterprise/inventory.json line 1270). It is drawn in full in the diagram for resource group rg-mf-connectivity-hub.",
+      "tag": "rg-mf-connectivity-hub",
+      "drilldowns": [
+        {
+          "href": "rg-mf-connectivity-hub.details.html#r-gatewaysubnet-e14887",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-connectivity-hub.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-pip-mf-vgw-wus3-386fa1",
+      "type": "cloud",
+      "label": "pip-mf-vgw-wus3",
+      "sublabel": "Public IP address · 203.0.113.11",
+      "explanation": "Public IP address pip-mf-vgw-wus3 in resource group rg-mf-hybrid-connectivity, subscription 00000000-0000-0000-0000-000000000000, region westus3. IP address: 203.0.113.11; Allocation: Static; IP version: IPv4; Idle timeout (minutes): 4; SKU: Standard / Regional; Provisioning state: Succeeded; Tags: env=prod, costCenter=CC-1100, owner=network-platform, dataClassification=internal, workload=branch-connectivity. It is used by virtual network gateway vgw-mf-hub-wus3. Source: properties.ipConfigurations[0].properties.publicIPAddress.id on vgw-mf-hub-wus3 (examples/azure-enterprise/inventory.json line 1273).",
+      "drilldowns": [
+        {
+          "href": "rg-mf-hybrid-connectivity.details.html#r-pip-mf-vgw-wus3-3143db",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-hybrid-connectivity.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-vgw-mf-hub-wus3-1fdd01",
+      "type": "cloud",
+      "label": "vgw-mf-hub-wus3",
+      "sublabel": "Virtual network gateway · VpnGw2AZ",
+      "explanation": "Virtual network gateway vgw-mf-hub-wus3 in resource group rg-mf-hybrid-connectivity, subscription 00000000-0000-0000-0000-000000000000, region westus3. Gateway type: Vpn; VPN type: RouteBased; Gateway SKU: VpnGw2AZ; Active-active: No; BGP: Yes; Public IPs: pip-mf-vgw-wus3; Provisioning state: Succeeded; Tags: env=prod, costCenter=CC-1100, owner=network-platform, dataClassification=internal, workload=branch-connectivity. It connects to subnet GatewaySubnet. Source: properties.ipConfigurations[0].properties.subnet.id on vgw-mf-hub-wus3 (examples/azure-enterprise/inventory.json line 1270). It uses public ip address pip-mf-vgw-wus3. Source: properties.ipConfigurations[0].properties.publicIPAddress.id on vgw-mf-hub-wus3 (examples/azure-enterprise/inventory.json line 1273). It is the target of (terminates on virtual network gateway) vpn connection cn-mf-reno. Source: properties.virtualNetworkGateway1.id on cn-mf-reno (examples/azure-enterprise/inventory.json line 1330). 2 more statement(s) are in the .graph.json file.",
+      "drilldowns": [
+        {
+          "href": "rg-mf-hybrid-connectivity.details.html#r-vgw-mf-hub-wus3-6fa9d8",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-hybrid-connectivity.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-lgw-mf-reno-52760a",
+      "type": "cloud",
+      "label": "lgw-mf-reno",
+      "sublabel": "Local network gateway · 192.0.2.10",
+      "explanation": "Local network gateway lgw-mf-reno in resource group rg-mf-hybrid-connectivity, subscription 00000000-0000-0000-0000-000000000000, region westus3. Gateway IP: 192.0.2.10; On-premises address space: 172.16.10.0/24; Provisioning state: Succeeded; Tags: env=prod, costCenter=CC-1100, owner=network-platform, dataClassification=internal, workload=branch-connectivity. It is the target of (connects to on-premises gateway) vpn connection cn-mf-reno. Source: properties.localNetworkGateway2.id on cn-mf-reno (examples/azure-enterprise/inventory.json line 1333).",
+      "drilldowns": [
+        {
+          "href": "rg-mf-hybrid-connectivity.details.html#r-lgw-mf-reno-da6a8e",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-hybrid-connectivity.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-cn-mf-reno-1ba231",
+      "type": "cloud",
+      "label": "cn-mf-reno",
+      "sublabel": "VPN connection · Connected",
+      "explanation": "VPN connection cn-mf-reno in resource group rg-mf-hybrid-connectivity, subscription 00000000-0000-0000-0000-000000000000, region westus3. Connection type: IPsec; Status: Connected; Protocol: IKEv2; Virtual network gateway: vgw-mf-hub-wus3; Local network gateway: lgw-mf-reno; BGP: Yes; Provisioning state: Succeeded; Tags: env=prod, costCenter=CC-1100, owner=network-platform, dataClassification=internal, workload=branch-connectivity. It terminates on virtual network gateway virtual network gateway vgw-mf-hub-wus3. Source: properties.virtualNetworkGateway1.id on cn-mf-reno (examples/azure-enterprise/inventory.json line 1330). It connects to on-premises gateway local network gateway lgw-mf-reno. Source: properties.localNetworkGateway2.id on cn-mf-reno (examples/azure-enterprise/inventory.json line 1333).",
+      "drilldowns": [
+        {
+          "href": "rg-mf-hybrid-connectivity.details.html#r-cn-mf-reno-74262c",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-hybrid-connectivity.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-lgw-mf-tucson-2cfbeb",
+      "type": "cloud",
+      "label": "lgw-mf-tucson",
+      "sublabel": "Local network gateway · 192.0.2.20",
+      "explanation": "Local network gateway lgw-mf-tucson in resource group rg-mf-hybrid-connectivity, subscription 00000000-0000-0000-0000-000000000000, region westus3. Gateway IP: 192.0.2.20; On-premises address space: 172.16.20.0/24; Provisioning state: Succeeded; Tags: env=prod, costCenter=CC-1100, owner=network-platform, dataClassification=internal, workload=branch-connectivity. It is the target of (connects to on-premises gateway) vpn connection cn-mf-tucson. Source: properties.localNetworkGateway2.id on cn-mf-tucson (examples/azure-enterprise/inventory.json line 1392).",
+      "drilldowns": [
+        {
+          "href": "rg-mf-hybrid-connectivity.details.html#r-lgw-mf-tucson-413ce9",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-hybrid-connectivity.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-cn-mf-tucson-94edd1",
+      "type": "cloud",
+      "label": "cn-mf-tucson",
+      "sublabel": "VPN connection · Connected",
+      "explanation": "VPN connection cn-mf-tucson in resource group rg-mf-hybrid-connectivity, subscription 00000000-0000-0000-0000-000000000000, region westus3. Connection type: IPsec; Status: Connected; Protocol: IKEv2; Virtual network gateway: vgw-mf-hub-wus3; Local network gateway: lgw-mf-tucson; BGP: Yes; Provisioning state: Succeeded; Tags: env=prod, costCenter=CC-1100, owner=network-platform, dataClassification=internal, workload=branch-connectivity. It terminates on virtual network gateway virtual network gateway vgw-mf-hub-wus3. Source: properties.virtualNetworkGateway1.id on cn-mf-tucson (examples/azure-enterprise/inventory.json line 1389). It connects to on-premises gateway local network gateway lgw-mf-tucson. Source: properties.localNetworkGateway2.id on cn-mf-tucson (examples/azure-enterprise/inventory.json line 1392).",
+      "drilldowns": [
+        {
+          "href": "rg-mf-hybrid-connectivity.details.html#r-cn-mf-tucson-b5d118",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-hybrid-connectivity.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-lgw-mf-boise-d91ef4",
+      "type": "cloud",
+      "label": "lgw-mf-boise",
+      "sublabel": "Local network gateway · 192.0.2.30",
+      "explanation": "Local network gateway lgw-mf-boise in resource group rg-mf-hybrid-connectivity, subscription 00000000-0000-0000-0000-000000000000, region westus3. Gateway IP: 192.0.2.30; On-premises address space: 172.16.30.0/24; Provisioning state: Succeeded; Tags: env=prod, costCenter=CC-1100, owner=network-platform, dataClassification=internal, workload=branch-connectivity. It is the target of (connects to on-premises gateway) vpn connection cn-mf-boise. Source: properties.localNetworkGateway2.id on cn-mf-boise (examples/azure-enterprise/inventory.json line 1451).",
+      "drilldowns": [
+        {
+          "href": "rg-mf-hybrid-connectivity.details.html#r-lgw-mf-boise-3d61de",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-hybrid-connectivity.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-cn-mf-boise-818cc5",
+      "type": "cloud",
+      "label": "cn-mf-boise",
+      "sublabel": "VPN connection · Connected",
+      "explanation": "VPN connection cn-mf-boise in resource group rg-mf-hybrid-connectivity, subscription 00000000-0000-0000-0000-000000000000, region westus3. Connection type: IPsec; Status: Connected; Protocol: IKEv2; Virtual network gateway: vgw-mf-hub-wus3; Local network gateway: lgw-mf-boise; BGP: Yes; Provisioning state: Succeeded; Tags: env=prod, costCenter=CC-1100, owner=network-platform, dataClassification=internal, workload=branch-connectivity. It terminates on virtual network gateway virtual network gateway vgw-mf-hub-wus3. Source: properties.virtualNetworkGateway1.id on cn-mf-boise (examples/azure-enterprise/inventory.json line 1448). It connects to on-premises gateway local network gateway lgw-mf-boise. Source: properties.localNetworkGateway2.id on cn-mf-boise (examples/azure-enterprise/inventory.json line 1451).",
+      "drilldowns": [
+        {
+          "href": "rg-mf-hybrid-connectivity.details.html#r-cn-mf-boise-ea8fcb",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-hybrid-connectivity.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "from": "r-vgw-mf-hub-wus3-1fdd01",
+      "to": "r-gatewaysubnet-161eb8",
+      "label": "ipConfigurations[0].properties.subnet.id"
+    },
+    {
+      "from": "r-vgw-mf-hub-wus3-1fdd01",
+      "to": "r-pip-mf-vgw-wus3-386fa1",
+      "label": "ipConfigurations[0].properties.publicIPAddress.id"
+    },
+    {
+      "from": "r-cn-mf-reno-1ba231",
+      "to": "r-vgw-mf-hub-wus3-1fdd01",
+      "label": "virtualNetworkGateway1.id"
+    },
+    {
+      "from": "r-cn-mf-reno-1ba231",
+      "to": "r-lgw-mf-reno-52760a",
+      "label": "localNetworkGateway2.id"
+    },
+    {
+      "from": "r-cn-mf-tucson-94edd1",
+      "to": "r-vgw-mf-hub-wus3-1fdd01",
+      "label": "virtualNetworkGateway1.id"
+    },
+    {
+      "from": "r-cn-mf-tucson-94edd1",
+      "to": "r-lgw-mf-tucson-2cfbeb",
+      "label": "localNetworkGateway2.id"
+    },
+    {
+      "from": "r-cn-mf-boise-818cc5",
+      "to": "r-vgw-mf-hub-wus3-1fdd01",
+      "label": "virtualNetworkGateway1.id"
+    },
+    {
+      "from": "r-cn-mf-boise-818cc5",
+      "to": "r-lgw-mf-boise-d91ef4",
+      "label": "localNetworkGateway2.id"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "How to read this map",
+      "items": [
+        "Solid arrow: a field on one resource names the other. The label is that field.",
+        "Dashed arrow: the link is inferred, or its target is not in the inventory. The label says which.",
+        "Shaded area: resources in one resource group. Sharing a group is not a connection.",
+        "Select a resource and choose Explain to see the field and line behind each link."
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "Where this came from",
+      "items": [
+        "Fictional sample: examples/azure-enterprise/inventory.json",
+        "Scope: subscription 00000000-0000-0000-0000-000000000000",
+        "Icons: Microsoft Azure architecture icons, package V25, used under the Microsoft icon terms."
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Resource group rg-mf-hybrid-connectivity (membership only)",
+      "wraps": [
+        "r-pip-mf-vgw-wus3-386fa1",
+        "r-vgw-mf-hub-wus3-1fdd01",
+        "r-lgw-mf-reno-52760a",
+        "r-cn-mf-reno-1ba231",
+        "r-lgw-mf-tucson-2cfbeb",
+        "r-cn-mf-tucson-94edd1",
+        "r-lgw-mf-boise-d91ef4",
+        "r-cn-mf-boise-818cc5"
+      ]
+    }
+  ]
+}

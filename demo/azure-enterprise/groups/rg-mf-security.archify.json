@@ -1,0 +1,239 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Azure: rg-mf-security",
+    "subtitle": "Fictional sample. Select a resource to see the field behind each link.",
+    "locale": "en",
+    "output": "rg-mf-security.html",
+    "quality_profile": "showcase",
+    "feedback_links": false,
+    "legend": {
+      "mode": "auto",
+      "entries": {
+        "backend": {
+          "label": "Compute and other"
+        },
+        "cloud": {
+          "label": "Networking"
+        },
+        "security": {
+          "label": "Security and identity"
+        },
+        "database": {
+          "label": "Storage and data"
+        },
+        "messagebus": {
+          "label": "Integration"
+        },
+        "external": {
+          "label": "Not in inventory or in another group"
+        }
+      }
+    }
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "r-waf-mf-portal-349a60",
+      "type": "security",
+      "label": "waf-mf-portal",
+      "sublabel": "Web application firewall policy",
+      "explanation": "Web application firewall policy waf-mf-portal in resource group rg-mf-security, subscription 00000000-0000-0000-0000-000000000000, region westus3. State: Enabled; Mode: Prevention; Managed rule sets: Microsoft_DefaultRuleSet 2.1, Microsoft_BotManagerRuleSet 1.0; Provisioning state: Succeeded; Tags: env=prod, costCenter=CC-1200, owner=security-operations, dataClassification=internal, workload=security. It is the target of (enforces firewall policy) application gateway agw-mf-portal-wus3. Source: properties.firewallPolicy.id on agw-mf-portal-wus3 (examples/azure-enterprise/inventory.json line 2575).",
+      "drilldowns": [
+        {
+          "href": "rg-mf-security.details.html#r-waf-mf-portal-2170bb",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-security.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-ddos-mf-standard-34f740",
+      "type": "security",
+      "label": "ddos-mf-standard",
+      "sublabel": "DDoS protection plan",
+      "explanation": "DDoS protection plan ddos-mf-standard in resource group rg-mf-security, subscription 00000000-0000-0000-0000-000000000000, region westus3. Provisioning state: Succeeded; Tags: env=prod, costCenter=CC-1200, owner=security-operations, dataClassification=internal, workload=security. It is the target of (is protected by DDoS protection plan) virtual network vnet-mf-hub-wus3. Source: properties.ddosProtectionPlan.id on vnet-mf-hub-wus3 (examples/azure-enterprise/inventory.json line 700). It is the target of (is protected by DDoS protection plan) virtual network vnet-mf-prod-wus3. Source: properties.ddosProtectionPlan.id on vnet-mf-prod-wus3 (examples/azure-enterprise/inventory.json line 860).",
+      "drilldowns": [
+        {
+          "href": "rg-mf-security.details.html#r-ddos-mf-standard-edd96f",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-security.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-kv-mf-tls-certs-af6e71",
+      "type": "security",
+      "label": "kv-mf-tls-certs",
+      "sublabel": "Key vault",
+      "explanation": "Key vault kv-mf-tls-certs in resource group rg-mf-security, subscription 00000000-0000-0000-0000-000000000000, region westus3. Vault URI: https://kv-mf-tls-certs.vault.azure.net/; SKU: standard; Access model: Azure RBAC; Soft delete: Yes; Purge protection: Yes; Public network access: Enabled; Provisioning state: Succeeded; Tags: env=prod, costCenter=CC-1200, owner=security-operations, dataClassification=internal, workload=security.",
+      "drilldowns": [
+        {
+          "href": "rg-mf-security.details.html#r-kv-mf-tls-certs-a41fdb",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-security.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-vnet-mf-hub-wus3-747324",
+      "type": "external",
+      "label": "vnet-mf-hub-wus3",
+      "sublabel": "Virtual network, other group",
+      "explanation": "Virtual network vnet-mf-hub-wus3 in resource group rg-mf-connectivity-hub, subscription 00000000-0000-0000-0000-000000000000, region westus3. Address space: 10.10.0.0/22; Subnets: GatewaySubnet 10.10.0.0/26, AzureFirewallSubnet 10.10.0.64/26, AzureBastionSubnet 10.10.0.128/26; DNS servers: Azure-provided; Peerings: peer-hub-to-identity → vnet-mf-identity-wus3 (Connected), peer-hub-to-prod → vnet-mf-prod-wus3 (Connected), peer-hub-to…; DDoS protection: Yes; Provisioning state: Succeeded. It is protected by DDoS protection plan ddos protection plan ddos-mf-standard. Source: properties.ddosProtectionPlan.id on vnet-mf-hub-wus3 (examples/azure-enterprise/inventory.json line 700). It is drawn in full in the diagram for resource group rg-mf-connectivity-hub.",
+      "tag": "rg-mf-connectivity-hub",
+      "drilldowns": [
+        {
+          "href": "rg-mf-connectivity-hub.details.html#r-vnet-mf-hub-wus3-0efae5",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-connectivity-hub.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-vnet-mf-prod-wus3-4643a8",
+      "type": "external",
+      "label": "vnet-mf-prod-wus3",
+      "sublabel": "Virtual network, other group",
+      "explanation": "Virtual network vnet-mf-prod-wus3 in resource group rg-mf-prod-network-wus3, subscription 00000000-0000-0000-0000-000000000000, region westus3. Address space: 10.20.0.0/21; Subnets: snet-appgw 10.20.0.0/24, snet-web 10.20.1.0/24, snet-app 10.20.2.0/24; DNS servers: 10.11.0.4, 10.11.0.5; Peerings: peer-prod-to-hub → vnet-mf-hub-wus3 (Connected); DDoS protection: Yes; Provisioning state: Succeeded; Tags: env=prod, costCenter=CC-1100, owner=network-platform, dataClassification=internal, workload=freight-portal. It is protected by DDoS protection plan ddos protection plan ddos-mf-standard. Source: properties.ddosProtectionPlan.id on vnet-mf-prod-wus3 (examples/azure-enterprise/inventory.json line 860). It is drawn in full in the diagram for resource group rg-mf-prod-network-wus3.",
+      "tag": "rg-mf-prod-network-wus3",
+      "drilldowns": [
+        {
+          "href": "rg-mf-prod-network-wus3.details.html#r-vnet-mf-prod-wus3-414032",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-prod-network-wus3.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-log-mf-central-wus3-931c7d",
+      "type": "external",
+      "label": "log-mf-central-wus3",
+      "sublabel": "Log Analytics workspace, other group",
+      "explanation": "Log Analytics workspace log-mf-central-wus3 in resource group rg-mf-shared-services, subscription 00000000-0000-0000-0000-000000000000, region westus3. Pricing tier: PerGB2018; Retention (days): 90; Daily cap (GB): 50; Provisioning state: Succeeded; Tags: env=prod, costCenter=CC-1100, owner=cloud-operations, dataClassification=internal, workload=shared-services. It is the target of (sends data to workspace) log analytics solution SecurityInsights(log-mf-central-wus3). Source: properties.workspaceResourceId on SecurityInsights(log-mf-central-wus3) (examples/azure-enterprise/inventory.json line 1664). It is drawn in full in the diagram for resource group rg-mf-shared-services.",
+      "tag": "rg-mf-shared-services",
+      "drilldowns": [
+        {
+          "href": "rg-mf-shared-services.details.html#r-log-mf-central-wus3-c0d33e",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-shared-services.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-securityinsights-log-mf-central-wus3-689fb5",
+      "type": "backend",
+      "label": "SecurityInsights(log-mf-central-wus3)",
+      "sublabel": "Log Analytics solution",
+      "explanation": "Log Analytics solution SecurityInsights(log-mf-central-wus3) in resource group rg-mf-security, subscription 00000000-0000-0000-0000-000000000000, region westus3. Solution: OMSGallery/SecurityInsights; Workspace: log-mf-central-wus3; Provisioning state: Succeeded; Tags: env=prod, costCenter=CC-1200, owner=security-operations, dataClassification=internal, workload=security. It sends data to workspace log analytics workspace log-mf-central-wus3. Source: properties.workspaceResourceId on SecurityInsights(log-mf-central-wus3) (examples/azure-enterprise/inventory.json line 1664).",
+      "size": [
+        245,
+        60
+      ],
+      "drilldowns": [
+        {
+          "href": "rg-mf-security.details.html#r-securityinsights-log-mf-central-wus3-df77b7",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-security.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-agw-mf-portal-wus3-28e357",
+      "type": "external",
+      "label": "agw-mf-portal-wus3",
+      "sublabel": "Application gateway, other group",
+      "explanation": "Application gateway agw-mf-portal-wus3 in resource group rg-mf-prod-web-wus3, subscription 00000000-0000-0000-0000-000000000000, region westus3. SKU: WAF_v2; Capacity: autoscale 2–10 instances; Listeners: 3: lst-portal-https (Https portal.meridian.example), lst-tracking-https (Https track.meridian.example), lst-http-redire…; Front-end IPs: pip-mf-agw-portal, 10.20.0.10; Back-end pools: bep-portal-web; WAF policy: waf-mf-portal; Availability zones: 1, 2, 3; Managed identity: UserAssigned; Provisioning state: Succeeded. It enforces firewall policy web application firewall policy waf-mf-portal. Source: properties.firewallPolicy.id on agw-mf-portal-wus3 (examples/azure-enterprise/inventory.json line 2575). It is drawn in full in the diagram for resource group rg-mf-prod-web-wus3.",
+      "tag": "rg-mf-prod-web-wus3",
+      "drilldowns": [
+        {
+          "href": "rg-mf-prod-web-wus3.details.html#r-agw-mf-portal-wus3-b9f83b",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-prod-web-wus3.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "from": "r-vnet-mf-hub-wus3-747324",
+      "to": "r-ddos-mf-standard-34f740",
+      "label": "ddosProtectionPlan.id"
+    },
+    {
+      "from": "r-vnet-mf-prod-wus3-4643a8",
+      "to": "r-ddos-mf-standard-34f740",
+      "label": "ddosProtectionPlan.id"
+    },
+    {
+      "from": "r-securityinsights-log-mf-central-wus3-689fb5",
+      "to": "r-log-mf-central-wus3-931c7d",
+      "label": "workspaceResourceId"
+    },
+    {
+      "from": "r-agw-mf-portal-wus3-28e357",
+      "to": "r-waf-mf-portal-349a60",
+      "label": "firewallPolicy.id"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "How to read this map",
+      "items": [
+        "Solid arrow: a field on one resource names the other. The label is that field.",
+        "Dashed arrow: the link is inferred, or its target is not in the inventory. The label says which.",
+        "Shaded area: resources in one resource group. Sharing a group is not a connection.",
+        "Select a resource and choose Explain to see the field and line behind each link."
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "Where this came from",
+      "items": [
+        "Fictional sample: examples/azure-enterprise/inventory.json",
+        "Scope: subscription 00000000-0000-0000-0000-000000000000",
+        "Icons: Microsoft Azure architecture icons, package V25, used under the Microsoft icon terms."
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Resource group rg-mf-security (membership only)",
+      "wraps": [
+        "r-waf-mf-portal-349a60",
+        "r-ddos-mf-standard-34f740",
+        "r-kv-mf-tls-certs-af6e71",
+        "r-securityinsights-log-mf-central-wus3-689fb5"
+      ]
+    }
+  ]
+}

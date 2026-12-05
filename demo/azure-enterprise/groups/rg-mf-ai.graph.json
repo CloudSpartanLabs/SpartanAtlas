@@ -1,0 +1,147 @@
+{
+  "format": "spartanatlas.graph/v1",
+  "sources": [
+    {
+      "id": "src-1",
+      "provider": "azure",
+      "kind": "fixture",
+      "path": "examples/azure-enterprise/inventory.json",
+      "scope": {
+        "subscriptionId": "00000000-0000-0000-0000-000000000000",
+        "subscriptionName": "Meridian Freight – Production (fictional)"
+      },
+      "retrievedAt": "2026-12-04T00:00:00Z"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-ai/providers/microsoft.cognitiveservices/accounts/ais-mf-dispatch",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-ai/providers/Microsoft.CognitiveServices/accounts/ais-mf-dispatch",
+      "type": "microsoft.cognitiveservices/accounts",
+      "typeLabel": "Azure AI services account",
+      "category": "other",
+      "name": "ais-mf-dispatch",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-mf-ai",
+        "region": "westus3"
+      },
+      "details": {},
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/131/id",
+          "line": 5379
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-ai/providers/microsoft.cognitiveservices/accounts/ais-mf-dispatch/projects/proj-route-planning",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-ai/providers/Microsoft.CognitiveServices/accounts/ais-mf-dispatch/projects/proj-route-planning",
+      "type": "microsoft.cognitiveservices/accounts/projects",
+      "typeLabel": "Azure AI Foundry project",
+      "category": "other",
+      "name": "proj-route-planning",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-mf-ai",
+        "region": "westus3"
+      },
+      "details": {},
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/132/id",
+          "line": 5408
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-ai/providers/microsoft.maps/accounts/map-mf-fleet",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-ai/providers/Microsoft.Maps/accounts/map-mf-fleet",
+      "type": "microsoft.maps/accounts",
+      "typeLabel": "Azure Maps account",
+      "category": "other",
+      "name": "map-mf-fleet",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-mf-ai",
+        "region": "global"
+      },
+      "details": {},
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/133/id",
+          "line": 5432
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-ai/providers/microsoft.cognitiveservices/accounts/ais-mf-dispatch/projects/proj-route-planning|parent|azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-ai/providers/microsoft.cognitiveservices/accounts/ais-mf-dispatch",
+      "from": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-ai/providers/microsoft.cognitiveservices/accounts/ais-mf-dispatch/projects/proj-route-planning",
+      "to": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-ai/providers/microsoft.cognitiveservices/accounts/ais-mf-dispatch",
+      "kind": "parent",
+      "derivation": "inferred",
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/132/id",
+          "line": 5408,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-ai/providers/microsoft.cognitiveservices/accounts/ais-mf-dispatch/projects/proj-route-planning",
+          "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-ai/providers/Microsoft.CognitiveServices/accounts/ais-mf-dispatch/projects/proj-route-planning"
+        }
+      ],
+      "reason": "The parent comes from the resource ID path. No property on the record names it."
+    }
+  ],
+  "groups": [
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-ai",
+      "kind": "resource-group",
+      "provider": "azure",
+      "name": "rg-mf-ai",
+      "members": [
+        "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-ai/providers/microsoft.cognitiveservices/accounts/ais-mf-dispatch",
+        "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-ai/providers/microsoft.cognitiveservices/accounts/ais-mf-dispatch/projects/proj-route-planning",
+        "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-ai/providers/microsoft.maps/accounts/map-mf-fleet"
+      ],
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "resourceGroup",
+          "pointer": "/resources/131/resourceGroup",
+          "line": 5383,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-ai/providers/microsoft.cognitiveservices/accounts/ais-mf-dispatch"
+        },
+        {
+          "source": "src-1",
+          "field": "resourceGroup",
+          "pointer": "/resources/132/resourceGroup",
+          "line": 5412,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-ai/providers/microsoft.cognitiveservices/accounts/ais-mf-dispatch/projects/proj-route-planning"
+        },
+        {
+          "source": "src-1",
+          "field": "resourceGroup",
+          "pointer": "/resources/133/resourceGroup",
+          "line": 5436,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-ai/providers/microsoft.maps/accounts/map-mf-fleet"
+        }
+      ],
+      "note": "Membership only. Sharing a resource group does not connect resources."
+    }
+  ]
+}

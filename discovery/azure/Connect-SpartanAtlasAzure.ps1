@@ -8,8 +8,9 @@ subscription to read.
 Asks for your sign-in name (for example name@company.com) and signs you in with
 Microsoft Entra ID. The password and any multifactor prompt are handled by
 Microsoft's sign-in page, never by this script. With a desktop session, a browser
-opens with your name filled in; without one (for example over SSH), or with
--UseDeviceAuthentication, you enter a code at https://microsoft.com/devicelogin.
+opens with your name filled in (on Windows, the Windows sign-in window); without
+one (for example over SSH), or with -UseDeviceAuthentication, you enter a code at
+https://microsoft.com/devicelogin.
 
 After sign-in it lists the enabled subscriptions the account can see and saves the
 one you choose as the current Az context. npm run discover then reads only that
@@ -38,9 +39,13 @@ Import-Module (Join-Path $PSScriptRoot 'SpartanAtlas.AzureDiscovery.psm1') -Forc
 try { Update-AzConfig -CollectTelemetry $false -Scope Process | Out-Null } catch { Write-Verbose "Could not set Az telemetry off: $_" }
 try { Update-AzConfig -LoginExperienceV2 Off -Scope Process | Out-Null } catch { Write-Verbose "Could not turn off the Az login menu: $_" }
 # The Az 5 sign-in broker (WAM) needs a native library that Az.Accounts does not ship
-# for Linux and macOS, so browser and device-code sign-in fail with "Unable to load
-# shared library 'msalruntime'". Use the standard browser flow for this process.
-try { Update-AzConfig -EnableLoginByWam $false -Scope Process -WarningAction SilentlyContinue | Out-Null } catch { Write-Verbose "Could not turn off the sign-in broker: $_" }
+# for Linux and macOS, so browser and device-code sign-in fail there with "Unable to
+# load shared library 'msalruntime'". Use the standard browser flow on those systems.
+# On Windows the broker is Microsoft's default and supports device-based Conditional
+# Access, so it stays on. Discovery makes the same choice, so it can reuse the token.
+if (-not $IsWindows) {
+    try { Update-AzConfig -EnableLoginByWam $false -Scope Process -WarningAction SilentlyContinue | Out-Null } catch { Write-Verbose "Could not turn off the sign-in broker: $_" }
+}
 
 while (-not (Test-SpartanAtlasUserName $UserName)) {
     if ($UserName) { Write-Host "'$UserName' is not a sign-in name. Use the form name@company.com." }
@@ -49,12 +54,16 @@ while (-not (Test-SpartanAtlasUserName $UserName)) {
     $UserName = $line.Trim()
 }
 
-$noDesktop = $IsLinux -and -not $env:DISPLAY -and -not $env:WAYLAND_DISPLAY
+# No desktop to open a browser on: a Linux session without a display, or any SSH session.
+$overSsh = [bool]($env:SSH_CONNECTION -or $env:SSH_TTY)
+$noDesktop = $overSsh -or ($IsLinux -and -not $env:DISPLAY -and -not $env:WAYLAND_DISPLAY)
 $signIn = @{ AccountId = $UserName; SkipContextPopulation = $true }
 if ($Tenant) { $signIn.Tenant = $Tenant }
 if ($UseDeviceAuthentication -or $noDesktop) {
     $signIn.UseDeviceAuthentication = $true
     Write-Host "Sign in as $UserName with the code shown below."
+} elseif ($IsWindows) {
+    Write-Host "A Windows sign-in window will open (it can appear behind this terminal). Sign in as $UserName."
 } else {
     Write-Host "A browser window will open. Sign in as $UserName."
 }

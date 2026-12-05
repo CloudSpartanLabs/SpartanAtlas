@@ -1,0 +1,562 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Azure: rg-mf-dr-eastus2",
+    "subtitle": "Fictional sample. Select a resource to see the field behind each link.",
+    "locale": "en",
+    "output": "rg-mf-dr-eastus2.html",
+    "quality_profile": "showcase",
+    "feedback_links": false,
+    "legend": {
+      "mode": "auto",
+      "entries": {
+        "backend": {
+          "label": "Compute and other"
+        },
+        "cloud": {
+          "label": "Networking"
+        },
+        "security": {
+          "label": "Security and identity"
+        },
+        "database": {
+          "label": "Storage and data"
+        },
+        "messagebus": {
+          "label": "Integration"
+        },
+        "external": {
+          "label": "Not in inventory or in another group"
+        }
+      }
+    }
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "r-nsg-mf-web-eus2-733c03",
+      "type": "security",
+      "label": "nsg-mf-web-eus2",
+      "sublabel": "Network security group",
+      "explanation": "Network security group nsg-mf-web-eus2 in resource group rg-mf-dr-eastus2, subscription 00000000-0000-0000-0000-000000000000, region eastus2. Rules: 100 allow-https-internal: Allow Inbound Tcp 10.0.0.0/8 → *:443; Provisioning state: Succeeded; Tags: env=dr, costCenter=CC-2100, owner=cloud-operations, dataClassification=confidential, workload=freight-portal. It filters subnet snet-web. Source: properties.subnets[0].properties.networkSecurityGroup.id on vnet-mf-dr-eus2 (examples/azure-enterprise/inventory.json line 959).",
+      "drilldowns": [
+        {
+          "href": "rg-mf-dr-eastus2.details.html#r-nsg-mf-web-eus2-c5f770",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-dr-eastus2.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-nsg-mf-app-eus2-8d5497",
+      "type": "security",
+      "label": "nsg-mf-app-eus2",
+      "sublabel": "Network security group",
+      "explanation": "Network security group nsg-mf-app-eus2 in resource group rg-mf-dr-eastus2, subscription 00000000-0000-0000-0000-000000000000, region eastus2. Rules: 100 allow-web-to-app: Allow Inbound Tcp 10.30.1.0/24 → *:8443; Provisioning state: Succeeded; Tags: env=dr, costCenter=CC-2100, owner=cloud-operations, dataClassification=confidential, workload=freight-portal. It filters subnet snet-app. Source: properties.subnets[1].properties.networkSecurityGroup.id on vnet-mf-dr-eus2 (examples/azure-enterprise/inventory.json line 973).",
+      "drilldowns": [
+        {
+          "href": "rg-mf-dr-eastus2.details.html#r-nsg-mf-app-eus2-e11013",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-dr-eastus2.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-rt-mf-dr-eus2-c1b870",
+      "type": "cloud",
+      "label": "rt-mf-dr-eus2",
+      "sublabel": "Route table",
+      "explanation": "Route table rt-mf-dr-eus2 in resource group rg-mf-dr-eastus2, subscription 00000000-0000-0000-0000-000000000000, region eastus2. Routes: default-via-firewall: 0.0.0.0/0 → VirtualAppliance 10.10.0.68, branches-via-firewall: 172.16.0.0/16 → VirtualAppliance …; BGP route propagation: Disabled; Provisioning state: Succeeded; Tags: env=dr, costCenter=CC-2100, owner=cloud-operations, dataClassification=confidential, workload=freight-portal. It is the target of (routes traffic through route table) subnet snet-web. Source: properties.subnets[0].properties.routeTable.id on vnet-mf-dr-eus2 (examples/azure-enterprise/inventory.json line 962). It is the target of (routes traffic through route table) subnet snet-app. Source: properties.subnets[1].properties.routeTable.id on vnet-mf-dr-eus2 (examples/azure-enterprise/inventory.json line 976).",
+      "drilldowns": [
+        {
+          "href": "rg-mf-dr-eastus2.details.html#r-rt-mf-dr-eus2-989f33",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-dr-eastus2.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-vnet-mf-hub-wus3-747324",
+      "type": "external",
+      "label": "vnet-mf-hub-wus3",
+      "sublabel": "Virtual network, other group",
+      "explanation": "Virtual network vnet-mf-hub-wus3 in resource group rg-mf-connectivity-hub, subscription 00000000-0000-0000-0000-000000000000, region westus3. Address space: 10.10.0.0/22; Subnets: GatewaySubnet 10.10.0.0/26, AzureFirewallSubnet 10.10.0.64/26, AzureBastionSubnet 10.10.0.128/26; DNS servers: Azure-provided; Peerings: peer-hub-to-identity → vnet-mf-identity-wus3 (Connected), peer-hub-to-prod → vnet-mf-prod-wus3 (Connected), peer-hub-to…; DDoS protection: Yes; Provisioning state: Succeeded. It is peered with virtual network vnet-mf-dr-eus2. Source: properties.virtualNetworkPeerings[3].properties.remoteVirtualNetwork.id on vnet-mf-hub-wus3 (examples/azure-enterprise/inventory.json line 673). It is the target of (is peered with) virtual network vnet-mf-dr-eus2. Source: properties.virtualNetworkPeerings[0].properties.remoteVirtualNetwork.id on vnet-mf-dr-eus2 (examples/azure-enterprise/inventory.json line 986). It is drawn in full in the diagram for resource group rg-mf-connectivity-hub.",
+      "tag": "rg-mf-connectivity-hub",
+      "drilldowns": [
+        {
+          "href": "rg-mf-connectivity-hub.details.html#r-vnet-mf-hub-wus3-0efae5",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-connectivity-hub.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-vnet-mf-dr-eus2-1e9483",
+      "type": "cloud",
+      "label": "vnet-mf-dr-eus2",
+      "sublabel": "Virtual network · 10.30.0.0/20",
+      "explanation": "Virtual network vnet-mf-dr-eus2 in resource group rg-mf-dr-eastus2, subscription 00000000-0000-0000-0000-000000000000, region eastus2. Address space: 10.30.0.0/20; Subnets: snet-web 10.30.1.0/24, snet-app 10.30.2.0/24; DNS servers: 10.11.0.4, 10.11.0.5; Peerings: peer-dr-to-hub → vnet-mf-hub-wus3 (Connected); DDoS protection: No; Provisioning state: Succeeded; Tags: env=dr, costCenter=CC-2100, owner=cloud-operations, dataClassification=confidential, workload=freight-portal. It is the target of (is peered with) virtual network vnet-mf-hub-wus3. Source: properties.virtualNetworkPeerings[3].properties.remoteVirtualNetwork.id on vnet-mf-hub-wus3 (examples/azure-enterprise/inventory.json line 673). It is peered with virtual network vnet-mf-hub-wus3. Source: properties.virtualNetworkPeerings[0].properties.remoteVirtualNetwork.id on vnet-mf-dr-eus2 (examples/azure-enterprise/inventory.json line 986). It contains subnet snet-web. Source: properties.subnets[0].id on vnet-mf-dr-eus2 (examples/azure-enterprise/inventory.json line 953). 1 more statement(s) are in the .graph.json file.",
+      "drilldowns": [
+        {
+          "href": "rg-mf-dr-eastus2.details.html#r-vnet-mf-dr-eus2-bd15f9",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-dr-eastus2.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-snet-web-fd9b1f",
+      "type": "cloud",
+      "label": "snet-web",
+      "sublabel": "Subnet",
+      "explanation": "Subnet snet-web in resource group rg-mf-dr-eastus2, subscription 00000000-0000-0000-0000-000000000000, region eastus2, from its virtual network vnet-mf-dr-eus2. Provisioning state: Succeeded. It is contained by virtual network vnet-mf-dr-eus2. Source: properties.subnets[0].id on vnet-mf-dr-eus2 (examples/azure-enterprise/inventory.json line 953). It is filtered by network security group nsg-mf-web-eus2. Source: properties.subnets[0].properties.networkSecurityGroup.id on vnet-mf-dr-eus2 (examples/azure-enterprise/inventory.json line 959). It routes traffic through route table route table rt-mf-dr-eus2. Source: properties.subnets[0].properties.routeTable.id on vnet-mf-dr-eus2 (examples/azure-enterprise/inventory.json line 962). It hosts network interface nic-mf-dr-web01. Source: properties.ipConfigurations[0].properties.subnet.id on nic-mf-dr-web01 (examples/azure-enterprise/inventory.json line 3920).",
+      "drilldowns": [
+        {
+          "href": "rg-mf-dr-eastus2.details.html#r-snet-web-27a985",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-dr-eastus2.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-snet-app-459774",
+      "type": "cloud",
+      "label": "snet-app",
+      "sublabel": "Subnet",
+      "explanation": "Subnet snet-app in resource group rg-mf-dr-eastus2, subscription 00000000-0000-0000-0000-000000000000, region eastus2, from its virtual network vnet-mf-dr-eus2. Provisioning state: Succeeded. It is contained by virtual network vnet-mf-dr-eus2. Source: properties.subnets[1].id on vnet-mf-dr-eus2 (examples/azure-enterprise/inventory.json line 967). It is filtered by network security group nsg-mf-app-eus2. Source: properties.subnets[1].properties.networkSecurityGroup.id on vnet-mf-dr-eus2 (examples/azure-enterprise/inventory.json line 973). It routes traffic through route table route table rt-mf-dr-eus2. Source: properties.subnets[1].properties.routeTable.id on vnet-mf-dr-eus2 (examples/azure-enterprise/inventory.json line 976). It hosts network interface nic-mf-dr-app01. Source: properties.ipConfigurations[0].properties.subnet.id on nic-mf-dr-app01 (examples/azure-enterprise/inventory.json line 4079).",
+      "drilldowns": [
+        {
+          "href": "rg-mf-dr-eastus2.details.html#r-snet-app-e7ae9c",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-dr-eastus2.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-nw-mf-eastus2-08564f",
+      "type": "cloud",
+      "label": "nw-mf-eastus2",
+      "sublabel": "Network watcher",
+      "explanation": "Network watcher nw-mf-eastus2 in resource group rg-mf-dr-eastus2, subscription 00000000-0000-0000-0000-000000000000, region eastus2. Provisioning state: Succeeded; Tags: env=dr, costCenter=CC-2100, owner=cloud-operations, dataClassification=confidential, workload=freight-portal.",
+      "drilldowns": [
+        {
+          "href": "rg-mf-dr-eastus2.details.html#r-nw-mf-eastus2-97cdf6",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-dr-eastus2.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-vm-mf-app01-6162c5",
+      "type": "external",
+      "label": "vm-mf-app01",
+      "sublabel": "Virtual machine, other group",
+      "explanation": "Virtual machine vm-mf-app01 in resource group rg-mf-prod-app-wus3, subscription 00000000-0000-0000-0000-000000000000, region westus3. Size: Standard_E4s_v5; Operating system: Windows; Image: MicrosoftWindowsServer / WindowsServer / 2022-datacenter-azure-edition / latest; Computer name: mfapp01; Admin user name: mfadmin; Availability zone: 1; License type: Windows_Server; OS disk: osdisk-mf-app01; Data disks: LUN 0: datadisk-mf-app01-01 (256 GB); Network interfaces: nic-mf-app01; Boot diagnostics: Yes; Power state: VM running. It is the target of (holds restore points of) restore point collection rpc-mf-app01. Source: properties.source.id on rpc-mf-app01 (examples/azure-enterprise/inventory.json line 4312). It is drawn in full in the diagram for resource group rg-mf-prod-app-wus3.",
+      "tag": "rg-mf-prod-app-wus3",
+      "drilldowns": [
+        {
+          "href": "rg-mf-prod-app-wus3.details.html#r-vm-mf-app01-e6ab21",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-prod-app-wus3.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-vm-mf-app02-71a1a7",
+      "type": "external",
+      "label": "vm-mf-app02",
+      "sublabel": "Virtual machine, other group",
+      "explanation": "Virtual machine vm-mf-app02 in resource group rg-mf-prod-app-wus3, subscription 00000000-0000-0000-0000-000000000000, region westus3. Size: Standard_E4s_v5; Operating system: Windows; Image: MicrosoftWindowsServer / WindowsServer / 2022-datacenter-azure-edition / latest; Computer name: mfapp02; Admin user name: mfadmin; Availability zone: 2; License type: Windows_Server; OS disk: osdisk-mf-app02; Data disks: LUN 0: datadisk-mf-app02-01 (256 GB); Network interfaces: nic-mf-app02; Boot diagnostics: Yes; Power state: VM running. It is the target of (holds restore points of) restore point collection rpc-mf-app02. Source: properties.source.id on rpc-mf-app02 (examples/azure-enterprise/inventory.json line 4335). It is drawn in full in the diagram for resource group rg-mf-prod-app-wus3.",
+      "tag": "rg-mf-prod-app-wus3",
+      "drilldowns": [
+        {
+          "href": "rg-mf-prod-app-wus3.details.html#r-vm-mf-app02-e9ab25",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-prod-app-wus3.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-nic-mf-dr-web01-34facb",
+      "type": "cloud",
+      "label": "nic-mf-dr-web01",
+      "sublabel": "Network interface · 10.30.1.11",
+      "explanation": "Network interface nic-mf-dr-web01 in resource group rg-mf-dr-eastus2, subscription 00000000-0000-0000-0000-000000000000, region eastus2. Private IP addresses: 10.30.1.11 (Static); Subnet: vnet-mf-dr-eus2 / snet-web; Attached to: vm-mf-dr-web01; MAC address: 00-0D-3A-1E-01-0B; Accelerated networking: Yes; IP forwarding: No; Provisioning state: Succeeded; Tags: env=dr, costCenter=CC-2100, owner=cloud-operations, dataClassification=confidential, workload=freight-portal. It is used by virtual machine vm-mf-dr-web01. Source: properties.virtualMachine.id on nic-mf-dr-web01 (examples/azure-enterprise/inventory.json line 3909); also properties.networkProfile.networkInterfaces[0].id on vm-mf-dr-web01 (examples/azure-enterprise/inventory.json line 4019). It connects to subnet snet-web. Source: properties.ipConfigurations[0].properties.subnet.id on nic-mf-dr-web01 (examples/azure-enterprise/inventory.json line 3920).",
+      "drilldowns": [
+        {
+          "href": "rg-mf-dr-eastus2.details.html#r-nic-mf-dr-web01-05d284",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-dr-eastus2.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-osdisk-mf-dr-web01-0fa13a",
+      "type": "database",
+      "label": "osdisk-mf-dr-web01",
+      "sublabel": "Managed disk · 64 GB",
+      "explanation": "Managed disk osdisk-mf-dr-web01 in resource group rg-mf-dr-eastus2, subscription 00000000-0000-0000-0000-000000000000, region eastus2. Size (GB): 64; Disk type: Premium_LRS; State: Attached; Operating system: Linux; Attached to: vm-mf-dr-web01; Encryption: EncryptionAtRestWithPlatformKey; Provisioning state: Succeeded; Tags: env=dr, costCenter=CC-2100, owner=cloud-operations, dataClassification=confidential, workload=freight-portal. It is used by virtual machine vm-mf-dr-web01. Source: properties.storageProfile.osDisk.managedDisk.id on vm-mf-dr-web01 (examples/azure-enterprise/inventory.json line 3992).",
+      "drilldowns": [
+        {
+          "href": "rg-mf-dr-eastus2.details.html#r-osdisk-mf-dr-web01-f299ff",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-dr-eastus2.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-vm-mf-dr-web01-ed99a8",
+      "type": "backend",
+      "label": "vm-mf-dr-web01",
+      "sublabel": "Virtual machine · Standard_D4s_v5",
+      "explanation": "Virtual machine vm-mf-dr-web01 in resource group rg-mf-dr-eastus2, subscription 00000000-0000-0000-0000-000000000000, region eastus2. Size: Standard_D4s_v5; Operating system: Linux; Image: Canonical / ubuntu-24_04-lts / server / latest; Computer name: mfdr-web01; Admin user name: mfadmin; Password sign-in disabled: Yes; OS disk: osdisk-mf-dr-web01; Network interfaces: nic-mf-dr-web01; Boot diagnostics: Yes; Power state: VM deallocated; Managed identity: SystemAssigned; Provisioning state: Succeeded. It uses network interface nic-mf-dr-web01. Source: properties.virtualMachine.id on nic-mf-dr-web01 (examples/azure-enterprise/inventory.json line 3909); also properties.networkProfile.networkInterfaces[0].id on vm-mf-dr-web01 (examples/azure-enterprise/inventory.json line 4019). It uses managed disk osdisk-mf-dr-web01. Source: properties.storageProfile.osDisk.managedDisk.id on vm-mf-dr-web01 (examples/azure-enterprise/inventory.json line 3992).",
+      "drilldowns": [
+        {
+          "href": "rg-mf-dr-eastus2.details.html#r-vm-mf-dr-web01-c16f2b",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-dr-eastus2.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-nic-mf-dr-app01-3a4ab8",
+      "type": "cloud",
+      "label": "nic-mf-dr-app01",
+      "sublabel": "Network interface · 10.30.2.11",
+      "explanation": "Network interface nic-mf-dr-app01 in resource group rg-mf-dr-eastus2, subscription 00000000-0000-0000-0000-000000000000, region eastus2. Private IP addresses: 10.30.2.11 (Static); Subnet: vnet-mf-dr-eus2 / snet-app; Attached to: vm-mf-dr-app01; MAC address: 00-0D-3A-1E-02-0B; Accelerated networking: Yes; IP forwarding: No; Provisioning state: Succeeded; Tags: env=dr, costCenter=CC-2100, owner=cloud-operations, dataClassification=confidential, workload=freight-portal. It is used by virtual machine vm-mf-dr-app01. Source: properties.virtualMachine.id on nic-mf-dr-app01 (examples/azure-enterprise/inventory.json line 4068); also properties.networkProfile.networkInterfaces[0].id on vm-mf-dr-app01 (examples/azure-enterprise/inventory.json line 4209). It connects to subnet snet-app. Source: properties.ipConfigurations[0].properties.subnet.id on nic-mf-dr-app01 (examples/azure-enterprise/inventory.json line 4079).",
+      "drilldowns": [
+        {
+          "href": "rg-mf-dr-eastus2.details.html#r-nic-mf-dr-app01-ed94ec",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-dr-eastus2.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-osdisk-mf-dr-app01-bebf27",
+      "type": "database",
+      "label": "osdisk-mf-dr-app01",
+      "sublabel": "Managed disk · 128 GB",
+      "explanation": "Managed disk osdisk-mf-dr-app01 in resource group rg-mf-dr-eastus2, subscription 00000000-0000-0000-0000-000000000000, region eastus2. Size (GB): 128; Disk type: Premium_LRS; State: Attached; Operating system: Windows; Attached to: vm-mf-dr-app01; Encryption: EncryptionAtRestWithPlatformKey; Provisioning state: Succeeded; Tags: env=dr, costCenter=CC-2100, owner=cloud-operations, dataClassification=confidential, workload=freight-portal. It is used by virtual machine vm-mf-dr-app01. Source: properties.storageProfile.osDisk.managedDisk.id on vm-mf-dr-app01 (examples/azure-enterprise/inventory.json line 4178).",
+      "drilldowns": [
+        {
+          "href": "rg-mf-dr-eastus2.details.html#r-osdisk-mf-dr-app01-169404",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-dr-eastus2.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-datadisk-mf-dr-app01-01-c5579b",
+      "type": "database",
+      "label": "datadisk-mf-dr-app01-01",
+      "sublabel": "Managed disk · 256 GB",
+      "explanation": "Managed disk datadisk-mf-dr-app01-01 in resource group rg-mf-dr-eastus2, subscription 00000000-0000-0000-0000-000000000000, region eastus2. Size (GB): 256; Disk type: PremiumV2_LRS; State: Attached; Attached to: vm-mf-dr-app01; Encryption: EncryptionAtRestWithPlatformKey; Provisioning state: Succeeded; Tags: env=dr, costCenter=CC-2100, owner=cloud-operations, dataClassification=confidential, workload=freight-portal. It is used by virtual machine vm-mf-dr-app01. Source: properties.storageProfile.dataDisks[0].managedDisk.id on vm-mf-dr-app01 (examples/azure-enterprise/inventory.json line 4190). It is the target of (is a snapshot of) disk snapshot snap-mf-dr-app01-q1. Source: properties.creationData.sourceResourceId on snap-mf-dr-app01-q1 (examples/azure-enterprise/inventory.json line 4262). It is the target of (is a snapshot of) disk snapshot snap-mf-dr-app01-q2. Source: properties.creationData.sourceResourceId on snap-mf-dr-app01-q2 (examples/azure-enterprise/inventory.json line 4290).",
+      "drilldowns": [
+        {
+          "href": "rg-mf-dr-eastus2.details.html#r-datadisk-mf-dr-app01-01-5a5595",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-dr-eastus2.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-vm-mf-dr-app01-a9a2be",
+      "type": "backend",
+      "label": "vm-mf-dr-app01",
+      "sublabel": "Virtual machine · Standard_E4s_v5",
+      "explanation": "Virtual machine vm-mf-dr-app01 in resource group rg-mf-dr-eastus2, subscription 00000000-0000-0000-0000-000000000000, region eastus2. Size: Standard_E4s_v5; Operating system: Windows; Image: MicrosoftWindowsServer / WindowsServer / 2022-datacenter-azure-edition / latest; Computer name: mfdr-app01; Admin user name: mfadmin; License type: Windows_Server; OS disk: osdisk-mf-dr-app01; Data disks: LUN 0: datadisk-mf-dr-app01-01 (256 GB); Network interfaces: nic-mf-dr-app01; Boot diagnostics: Yes; Power state: VM deallocated. It uses network interface nic-mf-dr-app01. Source: properties.virtualMachine.id on nic-mf-dr-app01 (examples/azure-enterprise/inventory.json line 4068); also properties.networkProfile.networkInterfaces[0].id on vm-mf-dr-app01 (examples/azure-enterprise/inventory.json line 4209). It uses managed disk osdisk-mf-dr-app01. Source: properties.storageProfile.osDisk.managedDisk.id on vm-mf-dr-app01 (examples/azure-enterprise/inventory.json line 4178). 1 more statement(s) are in the .graph.json file.",
+      "drilldowns": [
+        {
+          "href": "rg-mf-dr-eastus2.details.html#r-vm-mf-dr-app01-694376",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-dr-eastus2.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-snap-mf-dr-app01-q1-fea763",
+      "type": "database",
+      "label": "snap-mf-dr-app01-q1",
+      "sublabel": "Disk snapshot",
+      "explanation": "Disk snapshot snap-mf-dr-app01-q1 in resource group rg-mf-dr-eastus2, subscription 00000000-0000-0000-0000-000000000000, region eastus2. Size (GB): 256; Source disk: datadisk-mf-dr-app01-01; Incremental: Yes; Created: 2026-09-12T06:00:00Z; SKU: Standard_ZRS; Provisioning state: Succeeded; Tags: env=dr, costCenter=CC-2100, owner=cloud-operations, dataClassification=confidential, workload=freight-portal. It is a snapshot of managed disk datadisk-mf-dr-app01-01. Source: properties.creationData.sourceResourceId on snap-mf-dr-app01-q1 (examples/azure-enterprise/inventory.json line 4262).",
+      "drilldowns": [
+        {
+          "href": "rg-mf-dr-eastus2.details.html#r-snap-mf-dr-app01-q1-9809ef",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-dr-eastus2.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-snap-mf-dr-app01-q2-18eb02",
+      "type": "database",
+      "label": "snap-mf-dr-app01-q2",
+      "sublabel": "Disk snapshot",
+      "explanation": "Disk snapshot snap-mf-dr-app01-q2 in resource group rg-mf-dr-eastus2, subscription 00000000-0000-0000-0000-000000000000, region eastus2. Size (GB): 256; Source disk: datadisk-mf-dr-app01-01; Incremental: Yes; Created: 2026-12-03T06:00:00Z; SKU: Standard_ZRS; Provisioning state: Succeeded; Tags: env=dr, costCenter=CC-2100, owner=cloud-operations, dataClassification=confidential, workload=freight-portal. It is a snapshot of managed disk datadisk-mf-dr-app01-01. Source: properties.creationData.sourceResourceId on snap-mf-dr-app01-q2 (examples/azure-enterprise/inventory.json line 4290).",
+      "drilldowns": [
+        {
+          "href": "rg-mf-dr-eastus2.details.html#r-snap-mf-dr-app01-q2-9509ea",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-dr-eastus2.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-rpc-mf-app01-5683aa",
+      "type": "database",
+      "label": "rpc-mf-app01",
+      "sublabel": "Restore point collection",
+      "explanation": "Restore point collection rpc-mf-app01 in resource group rg-mf-dr-eastus2, subscription 00000000-0000-0000-0000-000000000000, region eastus2. Source virtual machine: vm-mf-app01; Source region: westus3; Provisioning state: Succeeded; Tags: env=dr, costCenter=CC-2100, owner=cloud-operations, dataClassification=confidential, workload=freight-portal. It holds restore points of virtual machine vm-mf-app01. Source: properties.source.id on rpc-mf-app01 (examples/azure-enterprise/inventory.json line 4312).",
+      "drilldowns": [
+        {
+          "href": "rg-mf-dr-eastus2.details.html#r-rpc-mf-app01-479210",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-dr-eastus2.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-rpc-mf-app02-d3b2da",
+      "type": "database",
+      "label": "rpc-mf-app02",
+      "sublabel": "Restore point collection",
+      "explanation": "Restore point collection rpc-mf-app02 in resource group rg-mf-dr-eastus2, subscription 00000000-0000-0000-0000-000000000000, region eastus2. Source virtual machine: vm-mf-app02; Source region: westus3; Provisioning state: Succeeded; Tags: env=dr, costCenter=CC-2100, owner=cloud-operations, dataClassification=confidential, workload=freight-portal. It holds restore points of virtual machine vm-mf-app02. Source: properties.source.id on rpc-mf-app02 (examples/azure-enterprise/inventory.json line 4335).",
+      "drilldowns": [
+        {
+          "href": "rg-mf-dr-eastus2.details.html#r-rpc-mf-app02-4a9214",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-dr-eastus2.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-rsv-mf-site-recovery-2702f1",
+      "type": "backend",
+      "label": "rsv-mf-site-recovery",
+      "sublabel": "Recovery Services vault · ZoneRedundant",
+      "explanation": "Recovery Services vault rsv-mf-site-recovery in resource group rg-mf-dr-eastus2, subscription 00000000-0000-0000-0000-000000000000, region eastus2. SKU: Standard; Storage redundancy: ZoneRedundant; Cross-region restore: Disabled; Public network access: Disabled; Provisioning state: Succeeded; Tags: env=dr, costCenter=CC-2100, owner=cloud-operations, dataClassification=confidential, workload=freight-portal.",
+      "drilldowns": [
+        {
+          "href": "rg-mf-dr-eastus2.details.html#r-rsv-mf-site-recovery-23d04a",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-dr-eastus2.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "from": "r-vnet-mf-hub-wus3-747324",
+      "to": "r-vnet-mf-dr-eus2-1e9483",
+      "label": "virtualNetworkPeerings[3].properties.remoteVirtualNetwork.id"
+    },
+    {
+      "from": "r-vnet-mf-dr-eus2-1e9483",
+      "to": "r-vnet-mf-hub-wus3-747324",
+      "label": "virtualNetworkPeerings[0].properties.remoteVirtualNetwork.id"
+    },
+    {
+      "from": "r-vnet-mf-dr-eus2-1e9483",
+      "to": "r-snet-web-fd9b1f",
+      "label": "subnets[0].id"
+    },
+    {
+      "from": "r-snet-web-fd9b1f",
+      "to": "r-nsg-mf-web-eus2-733c03",
+      "label": "subnets[0].properties.networkSecurityGroup.id"
+    },
+    {
+      "from": "r-snet-web-fd9b1f",
+      "to": "r-rt-mf-dr-eus2-c1b870",
+      "label": "subnets[0].properties.routeTable.id"
+    },
+    {
+      "from": "r-vnet-mf-dr-eus2-1e9483",
+      "to": "r-snet-app-459774",
+      "label": "subnets[1].id"
+    },
+    {
+      "from": "r-snet-app-459774",
+      "to": "r-nsg-mf-app-eus2-8d5497",
+      "label": "subnets[1].properties.networkSecurityGroup.id"
+    },
+    {
+      "from": "r-snet-app-459774",
+      "to": "r-rt-mf-dr-eus2-c1b870",
+      "label": "subnets[1].properties.routeTable.id"
+    },
+    {
+      "from": "r-vm-mf-dr-web01-ed99a8",
+      "to": "r-nic-mf-dr-web01-34facb",
+      "label": "virtualMachine.id"
+    },
+    {
+      "from": "r-nic-mf-dr-web01-34facb",
+      "to": "r-snet-web-fd9b1f",
+      "label": "ipConfigurations[0].properties.subnet.id"
+    },
+    {
+      "from": "r-vm-mf-dr-web01-ed99a8",
+      "to": "r-osdisk-mf-dr-web01-0fa13a",
+      "label": "storageProfile.osDisk.managedDisk.id"
+    },
+    {
+      "from": "r-vm-mf-dr-app01-a9a2be",
+      "to": "r-nic-mf-dr-app01-3a4ab8",
+      "label": "virtualMachine.id"
+    },
+    {
+      "from": "r-nic-mf-dr-app01-3a4ab8",
+      "to": "r-snet-app-459774",
+      "label": "ipConfigurations[0].properties.subnet.id"
+    },
+    {
+      "from": "r-vm-mf-dr-app01-a9a2be",
+      "to": "r-osdisk-mf-dr-app01-bebf27",
+      "label": "storageProfile.osDisk.managedDisk.id"
+    },
+    {
+      "from": "r-vm-mf-dr-app01-a9a2be",
+      "to": "r-datadisk-mf-dr-app01-01-c5579b",
+      "label": "storageProfile.dataDisks[0].managedDisk.id"
+    },
+    {
+      "from": "r-snap-mf-dr-app01-q1-fea763",
+      "to": "r-datadisk-mf-dr-app01-01-c5579b",
+      "label": "creationData.sourceResourceId"
+    },
+    {
+      "from": "r-snap-mf-dr-app01-q2-18eb02",
+      "to": "r-datadisk-mf-dr-app01-01-c5579b",
+      "label": "creationData.sourceResourceId"
+    },
+    {
+      "from": "r-rpc-mf-app01-5683aa",
+      "to": "r-vm-mf-app01-6162c5",
+      "label": "source.id"
+    },
+    {
+      "from": "r-rpc-mf-app02-d3b2da",
+      "to": "r-vm-mf-app02-71a1a7",
+      "label": "source.id"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "How to read this map",
+      "items": [
+        "Solid arrow: a field on one resource names the other. The label is that field.",
+        "Dashed arrow: the link is inferred, or its target is not in the inventory. The label says which.",
+        "Shaded area: resources in one resource group. Sharing a group is not a connection.",
+        "Select a resource and choose Explain to see the field and line behind each link."
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "Where this came from",
+      "items": [
+        "Fictional sample: examples/azure-enterprise/inventory.json",
+        "Scope: subscription 00000000-0000-0000-0000-000000000000",
+        "Icons: Microsoft Azure architecture icons, package V25, used under the Microsoft icon terms."
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Resource group rg-mf-dr-eastus2 (membership only)",
+      "wraps": [
+        "r-nsg-mf-web-eus2-733c03",
+        "r-nsg-mf-app-eus2-8d5497",
+        "r-rt-mf-dr-eus2-c1b870",
+        "r-vnet-mf-dr-eus2-1e9483",
+        "r-snet-web-fd9b1f",
+        "r-snet-app-459774",
+        "r-nw-mf-eastus2-08564f",
+        "r-nic-mf-dr-web01-34facb",
+        "r-osdisk-mf-dr-web01-0fa13a",
+        "r-vm-mf-dr-web01-ed99a8",
+        "r-nic-mf-dr-app01-3a4ab8",
+        "r-osdisk-mf-dr-app01-bebf27",
+        "r-datadisk-mf-dr-app01-01-c5579b",
+        "r-vm-mf-dr-app01-a9a2be",
+        "r-snap-mf-dr-app01-q1-fea763",
+        "r-snap-mf-dr-app01-q2-18eb02",
+        "r-rpc-mf-app01-5683aa",
+        "r-rpc-mf-app02-d3b2da",
+        "r-rsv-mf-site-recovery-2702f1"
+      ]
+    }
+  ]
+}

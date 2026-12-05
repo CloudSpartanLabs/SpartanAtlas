@@ -81,6 +81,44 @@ export const REFERENCE_RULES = [
   { type: 'microsoft.network/virtualnetworks/subnets', path: ['properties', 'networkSecurityGroup', 'id'], kind: 'network-security-group' },
   { type: 'microsoft.compute/virtualmachines', path: ['properties', 'storageProfile', 'osDisk', 'managedDisk', 'id'], kind: 'disk' },
   { type: 'microsoft.compute/virtualmachines', path: ['properties', 'storageProfile', 'dataDisks', '*', 'managedDisk', 'id'], kind: 'disk' },
+  // Hub-and-spoke networking. Peerings are recorded on both networks, so a pair
+  // yields one link in each direction.
+  { type: 'microsoft.network/virtualnetworks', path: ['properties', 'virtualNetworkPeerings', '*', 'properties', 'remoteVirtualNetwork', 'id'], kind: 'peering' },
+  { type: 'microsoft.network/virtualnetworks/subnets', path: ['properties', 'routeTable', 'id'], kind: 'route-table' },
+  { type: 'microsoft.network/virtualnetworks', path: ['properties', 'ddosProtectionPlan', 'id'], kind: 'ddos-protection' },
+  { type: 'microsoft.network/virtualnetworkgateways', path: ['properties', 'ipConfigurations', '*', 'properties', 'subnet', 'id'], kind: 'subnet' },
+  { type: 'microsoft.network/virtualnetworkgateways', path: ['properties', 'ipConfigurations', '*', 'properties', 'publicIPAddress', 'id'], kind: 'public-ip' },
+  { type: 'microsoft.network/connections', path: ['properties', 'virtualNetworkGateway1', 'id'], kind: 'gateway' },
+  { type: 'microsoft.network/connections', path: ['properties', 'localNetworkGateway2', 'id'], kind: 'local-gateway' },
+  { type: 'microsoft.network/azurefirewalls', path: ['properties', 'ipConfigurations', '*', 'properties', 'subnet', 'id'], kind: 'subnet' },
+  { type: 'microsoft.network/azurefirewalls', path: ['properties', 'ipConfigurations', '*', 'properties', 'publicIPAddress', 'id'], kind: 'public-ip' },
+  { type: 'microsoft.network/azurefirewalls', path: ['properties', 'firewallPolicy', 'id'], kind: 'firewall-policy' },
+  { type: 'microsoft.network/bastionhosts', path: ['properties', 'ipConfigurations', '*', 'properties', 'subnet', 'id'], kind: 'subnet' },
+  { type: 'microsoft.network/bastionhosts', path: ['properties', 'ipConfigurations', '*', 'properties', 'publicIPAddress', 'id'], kind: 'public-ip' },
+  // Load balancing. A back-end pool is a child of its load balancer or gateway, so
+  // `toParent` links to the load balancer itself (the field still records the pool).
+  { type: 'microsoft.network/loadbalancers', path: ['properties', 'frontendIPConfigurations', '*', 'properties', 'publicIPAddress', 'id'], kind: 'public-ip' },
+  { type: 'microsoft.network/loadbalancers', path: ['properties', 'frontendIPConfigurations', '*', 'properties', 'subnet', 'id'], kind: 'subnet' },
+  { type: 'microsoft.network/networkinterfaces', path: ['properties', 'ipConfigurations', '*', 'properties', 'loadBalancerBackendAddressPools', '*', 'id'], kind: 'backend-pool', toParent: true },
+  { type: 'microsoft.network/applicationgateways', path: ['properties', 'gatewayIPConfigurations', '*', 'properties', 'subnet', 'id'], kind: 'subnet' },
+  { type: 'microsoft.network/applicationgateways', path: ['properties', 'frontendIPConfigurations', '*', 'properties', 'publicIPAddress', 'id'], kind: 'public-ip' },
+  { type: 'microsoft.network/applicationgateways', path: ['properties', 'firewallPolicy', 'id'], kind: 'firewall-policy' },
+  // Private endpoints: the subnet they sit in and the resource they expose. (Their NIC
+  // already links to the same subnet; a PE-to-NIC link made sample diagrams too wide.)
+  { type: 'microsoft.network/privateendpoints', path: ['properties', 'subnet', 'id'], kind: 'subnet' },
+  { type: 'microsoft.network/privateendpoints', path: ['properties', 'privateLinkServiceConnections', '*', 'properties', 'privateLinkServiceId'], kind: 'private-link' },
+  { type: 'microsoft.aad/domainservices', path: ['properties', 'replicaSets', '*', 'subnetId'], kind: 'subnet' },
+  // Scale sets declare their NICs inline, so the subnet and back-end pools are on the scale set.
+  { type: 'microsoft.compute/virtualmachinescalesets', path: ['properties', 'virtualMachineProfile', 'networkProfile', 'networkInterfaceConfigurations', '*', 'properties', 'ipConfigurations', '*', 'properties', 'subnet', 'id'], kind: 'subnet' },
+  { type: 'microsoft.compute/virtualmachinescalesets', path: ['properties', 'virtualMachineProfile', 'networkProfile', 'networkInterfaceConfigurations', '*', 'properties', 'ipConfigurations', '*', 'properties', 'applicationGatewayBackendAddressPools', '*', 'id'], kind: 'backend-pool', toParent: true },
+  { type: 'microsoft.compute/virtualmachinescalesets', path: ['properties', 'virtualMachineProfile', 'networkProfile', 'networkInterfaceConfigurations', '*', 'properties', 'ipConfigurations', '*', 'properties', 'loadBalancerBackendAddressPools', '*', 'id'], kind: 'backend-pool', toParent: true },
+  // Recovery and hybrid hosting.
+  { type: 'microsoft.compute/snapshots', path: ['properties', 'creationData', 'sourceResourceId'], kind: 'snapshot-source' },
+  { type: 'microsoft.compute/restorepointcollections', path: ['properties', 'source', 'id'], kind: 'restore-source' },
+  { type: 'microsoft.azurearcdata/sqlserverinstances', path: ['properties', 'containerResourceId'], kind: 'host' },
+  // Monitoring.
+  { type: 'microsoft.operationsmanagement/solutions', path: ['properties', 'workspaceResourceId'], kind: 'workspace' },
+  { type: 'microsoft.insights/datacollectionrules', path: ['properties', 'destinations', 'logAnalytics', '*', 'workspaceResourceId'], kind: 'workspace' },
 ];
 
 /** Plain-language phrasing for each relationship kind, used by renderers. */
@@ -92,6 +130,18 @@ export const RELATIONSHIP_TEXT = {
   disk: 'uses disk',
   contains: 'contains',
   parent: 'is a child resource of',
+  peering: 'is peered with',
+  'route-table': 'routes traffic through route table',
+  'ddos-protection': 'is protected by DDoS protection plan',
+  gateway: 'terminates on virtual network gateway',
+  'local-gateway': 'connects to on-premises gateway',
+  'firewall-policy': 'enforces firewall policy',
+  'backend-pool': 'is in the back-end pool of',
+  'private-link': 'gives private access to',
+  'snapshot-source': 'is a snapshot of',
+  'restore-source': 'holds restore points of',
+  host: 'runs on machine',
+  workspace: 'sends data to workspace',
 };
 
 function expand(obj, path, prefix = []) {
@@ -268,7 +318,9 @@ export function normalizeAzureInventory(text, { sourcePath = 'inventory.json' } 
         const tokens = [...rec.tokens, ...rel];
         const recordTokens = rec.embeddedIn ? records.find((x) => x.nodeId === rec.embeddedIn).tokens : rec.tokens;
         const evidence = [ev(tokens, recordTokens, { record: rec.embeddedIn ?? rec.nodeId, value })];
-        const other = ensureTarget(value);
+        // `toParent`: the field names a child (a load balancer's back-end pool, a NIC's
+        // IP configuration); the link goes to the resource that owns it.
+        const other = ensureTarget(rule.toParent ? (parseArmId(value)?.parentId ?? value) : value);
         if (other === rec.nodeId) continue;
         if (rule.reverse) addEdge(other, rec.nodeId, rule.kind, 'reference', evidence);
         else addEdge(rec.nodeId, other, rule.kind, 'reference', evidence);

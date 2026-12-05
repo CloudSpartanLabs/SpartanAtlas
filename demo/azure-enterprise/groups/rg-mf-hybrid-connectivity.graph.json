@@ -1,0 +1,453 @@
+{
+  "format": "spartanatlas.graph/v1",
+  "sources": [
+    {
+      "id": "src-1",
+      "provider": "azure",
+      "kind": "fixture",
+      "path": "examples/azure-enterprise/inventory.json",
+      "scope": {
+        "subscriptionId": "00000000-0000-0000-0000-000000000000",
+        "subscriptionName": "Meridian Freight – Production (fictional)"
+      },
+      "retrievedAt": "2026-12-04T00:00:00Z"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-connectivity-hub/providers/microsoft.network/virtualnetworks/vnet-mf-hub-wus3/subnets/gatewaysubnet",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-connectivity-hub/providers/Microsoft.Network/virtualNetworks/vnet-mf-hub-wus3/subnets/GatewaySubnet",
+      "type": "microsoft.network/virtualnetworks/subnets",
+      "typeLabel": "Subnet",
+      "category": "network",
+      "name": "GatewaySubnet",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-mf-connectivity-hub",
+        "region": "westus3"
+      },
+      "details": {
+        "addressPrefix": "10.10.0.0/26",
+        "regionFrom": "virtual network vnet-mf-hub-wus3"
+      },
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "properties.subnets[0].id",
+          "pointer": "/resources/14/properties/subnets/0/id",
+          "line": 602,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-connectivity-hub/providers/microsoft.network/virtualnetworks/vnet-mf-hub-wus3"
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-hybrid-connectivity/providers/microsoft.network/publicipaddresses/pip-mf-vgw-wus3",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-hybrid-connectivity/providers/Microsoft.Network/publicIPAddresses/pip-mf-vgw-wus3",
+      "type": "microsoft.network/publicipaddresses",
+      "typeLabel": "Public IP address",
+      "category": "network",
+      "name": "pip-mf-vgw-wus3",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-mf-hybrid-connectivity",
+        "region": "westus3"
+      },
+      "details": {},
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/21/id",
+          "line": 1088
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-hybrid-connectivity/providers/microsoft.network/virtualnetworkgateways/vgw-mf-hub-wus3",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-hybrid-connectivity/providers/Microsoft.Network/virtualNetworkGateways/vgw-mf-hub-wus3",
+      "type": "microsoft.network/virtualnetworkgateways",
+      "typeLabel": "Virtual network gateway",
+      "category": "network",
+      "name": "vgw-mf-hub-wus3",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-mf-hybrid-connectivity",
+        "region": "westus3"
+      },
+      "details": {},
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/25/id",
+          "line": 1236
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-hybrid-connectivity/providers/microsoft.network/localnetworkgateways/lgw-mf-reno",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-hybrid-connectivity/providers/Microsoft.Network/localNetworkGateways/lgw-mf-reno",
+      "type": "microsoft.network/localnetworkgateways",
+      "typeLabel": "Local network gateway",
+      "category": "network",
+      "name": "lgw-mf-reno",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-mf-hybrid-connectivity",
+        "region": "westus3"
+      },
+      "details": {},
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/26/id",
+          "line": 1281
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-hybrid-connectivity/providers/microsoft.network/connections/cn-mf-reno",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-hybrid-connectivity/providers/Microsoft.Network/connections/cn-mf-reno",
+      "type": "microsoft.network/connections",
+      "typeLabel": "VPN connection",
+      "category": "network",
+      "name": "cn-mf-reno",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-mf-hybrid-connectivity",
+        "region": "westus3"
+      },
+      "details": {},
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/27/id",
+          "line": 1308
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-hybrid-connectivity/providers/microsoft.network/localnetworkgateways/lgw-mf-tucson",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-hybrid-connectivity/providers/Microsoft.Network/localNetworkGateways/lgw-mf-tucson",
+      "type": "microsoft.network/localnetworkgateways",
+      "typeLabel": "Local network gateway",
+      "category": "network",
+      "name": "lgw-mf-tucson",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-mf-hybrid-connectivity",
+        "region": "westus3"
+      },
+      "details": {},
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/28/id",
+          "line": 1340
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-hybrid-connectivity/providers/microsoft.network/connections/cn-mf-tucson",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-hybrid-connectivity/providers/Microsoft.Network/connections/cn-mf-tucson",
+      "type": "microsoft.network/connections",
+      "typeLabel": "VPN connection",
+      "category": "network",
+      "name": "cn-mf-tucson",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-mf-hybrid-connectivity",
+        "region": "westus3"
+      },
+      "details": {},
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/29/id",
+          "line": 1367
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-hybrid-connectivity/providers/microsoft.network/localnetworkgateways/lgw-mf-boise",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-hybrid-connectivity/providers/Microsoft.Network/localNetworkGateways/lgw-mf-boise",
+      "type": "microsoft.network/localnetworkgateways",
+      "typeLabel": "Local network gateway",
+      "category": "network",
+      "name": "lgw-mf-boise",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-mf-hybrid-connectivity",
+        "region": "westus3"
+      },
+      "details": {},
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/30/id",
+          "line": 1399
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-hybrid-connectivity/providers/microsoft.network/connections/cn-mf-boise",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-hybrid-connectivity/providers/Microsoft.Network/connections/cn-mf-boise",
+      "type": "microsoft.network/connections",
+      "typeLabel": "VPN connection",
+      "category": "network",
+      "name": "cn-mf-boise",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-mf-hybrid-connectivity",
+        "region": "westus3"
+      },
+      "details": {},
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/31/id",
+          "line": 1426
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-hybrid-connectivity/providers/microsoft.network/virtualnetworkgateways/vgw-mf-hub-wus3|subnet|azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-connectivity-hub/providers/microsoft.network/virtualnetworks/vnet-mf-hub-wus3/subnets/gatewaysubnet",
+      "from": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-hybrid-connectivity/providers/microsoft.network/virtualnetworkgateways/vgw-mf-hub-wus3",
+      "to": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-connectivity-hub/providers/microsoft.network/virtualnetworks/vnet-mf-hub-wus3/subnets/gatewaysubnet",
+      "kind": "subnet",
+      "derivation": "reference",
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "properties.ipConfigurations[0].properties.subnet.id",
+          "pointer": "/resources/25/properties/ipConfigurations/0/properties/subnet/id",
+          "line": 1270,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-hybrid-connectivity/providers/microsoft.network/virtualnetworkgateways/vgw-mf-hub-wus3",
+          "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-connectivity-hub/providers/Microsoft.Network/virtualNetworks/vnet-mf-hub-wus3/subnets/GatewaySubnet"
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-hybrid-connectivity/providers/microsoft.network/virtualnetworkgateways/vgw-mf-hub-wus3|public-ip|azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-hybrid-connectivity/providers/microsoft.network/publicipaddresses/pip-mf-vgw-wus3",
+      "from": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-hybrid-connectivity/providers/microsoft.network/virtualnetworkgateways/vgw-mf-hub-wus3",
+      "to": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-hybrid-connectivity/providers/microsoft.network/publicipaddresses/pip-mf-vgw-wus3",
+      "kind": "public-ip",
+      "derivation": "reference",
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "properties.ipConfigurations[0].properties.publicIPAddress.id",
+          "pointer": "/resources/25/properties/ipConfigurations/0/properties/publicIPAddress/id",
+          "line": 1273,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-hybrid-connectivity/providers/microsoft.network/virtualnetworkgateways/vgw-mf-hub-wus3",
+          "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-hybrid-connectivity/providers/Microsoft.Network/publicIPAddresses/pip-mf-vgw-wus3"
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-hybrid-connectivity/providers/microsoft.network/connections/cn-mf-reno|gateway|azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-hybrid-connectivity/providers/microsoft.network/virtualnetworkgateways/vgw-mf-hub-wus3",
+      "from": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-hybrid-connectivity/providers/microsoft.network/connections/cn-mf-reno",
+      "to": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-hybrid-connectivity/providers/microsoft.network/virtualnetworkgateways/vgw-mf-hub-wus3",
+      "kind": "gateway",
+      "derivation": "reference",
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "properties.virtualNetworkGateway1.id",
+          "pointer": "/resources/27/properties/virtualNetworkGateway1/id",
+          "line": 1330,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-hybrid-connectivity/providers/microsoft.network/connections/cn-mf-reno",
+          "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-hybrid-connectivity/providers/Microsoft.Network/virtualNetworkGateways/vgw-mf-hub-wus3"
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-hybrid-connectivity/providers/microsoft.network/connections/cn-mf-reno|local-gateway|azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-hybrid-connectivity/providers/microsoft.network/localnetworkgateways/lgw-mf-reno",
+      "from": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-hybrid-connectivity/providers/microsoft.network/connections/cn-mf-reno",
+      "to": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-hybrid-connectivity/providers/microsoft.network/localnetworkgateways/lgw-mf-reno",
+      "kind": "local-gateway",
+      "derivation": "reference",
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "properties.localNetworkGateway2.id",
+          "pointer": "/resources/27/properties/localNetworkGateway2/id",
+          "line": 1333,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-hybrid-connectivity/providers/microsoft.network/connections/cn-mf-reno",
+          "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-hybrid-connectivity/providers/Microsoft.Network/localNetworkGateways/lgw-mf-reno"
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-hybrid-connectivity/providers/microsoft.network/connections/cn-mf-tucson|gateway|azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-hybrid-connectivity/providers/microsoft.network/virtualnetworkgateways/vgw-mf-hub-wus3",
+      "from": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-hybrid-connectivity/providers/microsoft.network/connections/cn-mf-tucson",
+      "to": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-hybrid-connectivity/providers/microsoft.network/virtualnetworkgateways/vgw-mf-hub-wus3",
+      "kind": "gateway",
+      "derivation": "reference",
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "properties.virtualNetworkGateway1.id",
+          "pointer": "/resources/29/properties/virtualNetworkGateway1/id",
+          "line": 1389,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-hybrid-connectivity/providers/microsoft.network/connections/cn-mf-tucson",
+          "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-hybrid-connectivity/providers/Microsoft.Network/virtualNetworkGateways/vgw-mf-hub-wus3"
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-hybrid-connectivity/providers/microsoft.network/connections/cn-mf-tucson|local-gateway|azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-hybrid-connectivity/providers/microsoft.network/localnetworkgateways/lgw-mf-tucson",
+      "from": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-hybrid-connectivity/providers/microsoft.network/connections/cn-mf-tucson",
+      "to": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-hybrid-connectivity/providers/microsoft.network/localnetworkgateways/lgw-mf-tucson",
+      "kind": "local-gateway",
+      "derivation": "reference",
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "properties.localNetworkGateway2.id",
+          "pointer": "/resources/29/properties/localNetworkGateway2/id",
+          "line": 1392,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-hybrid-connectivity/providers/microsoft.network/connections/cn-mf-tucson",
+          "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-hybrid-connectivity/providers/Microsoft.Network/localNetworkGateways/lgw-mf-tucson"
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-hybrid-connectivity/providers/microsoft.network/connections/cn-mf-boise|gateway|azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-hybrid-connectivity/providers/microsoft.network/virtualnetworkgateways/vgw-mf-hub-wus3",
+      "from": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-hybrid-connectivity/providers/microsoft.network/connections/cn-mf-boise",
+      "to": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-hybrid-connectivity/providers/microsoft.network/virtualnetworkgateways/vgw-mf-hub-wus3",
+      "kind": "gateway",
+      "derivation": "reference",
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "properties.virtualNetworkGateway1.id",
+          "pointer": "/resources/31/properties/virtualNetworkGateway1/id",
+          "line": 1448,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-hybrid-connectivity/providers/microsoft.network/connections/cn-mf-boise",
+          "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-hybrid-connectivity/providers/Microsoft.Network/virtualNetworkGateways/vgw-mf-hub-wus3"
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-hybrid-connectivity/providers/microsoft.network/connections/cn-mf-boise|local-gateway|azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-hybrid-connectivity/providers/microsoft.network/localnetworkgateways/lgw-mf-boise",
+      "from": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-hybrid-connectivity/providers/microsoft.network/connections/cn-mf-boise",
+      "to": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-hybrid-connectivity/providers/microsoft.network/localnetworkgateways/lgw-mf-boise",
+      "kind": "local-gateway",
+      "derivation": "reference",
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "properties.localNetworkGateway2.id",
+          "pointer": "/resources/31/properties/localNetworkGateway2/id",
+          "line": 1451,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-hybrid-connectivity/providers/microsoft.network/connections/cn-mf-boise",
+          "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-hybrid-connectivity/providers/Microsoft.Network/localNetworkGateways/lgw-mf-boise"
+        }
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-hybrid-connectivity",
+      "kind": "resource-group",
+      "provider": "azure",
+      "name": "rg-mf-hybrid-connectivity",
+      "members": [
+        "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-hybrid-connectivity/providers/microsoft.network/publicipaddresses/pip-mf-vgw-wus3",
+        "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-hybrid-connectivity/providers/microsoft.network/virtualnetworkgateways/vgw-mf-hub-wus3",
+        "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-hybrid-connectivity/providers/microsoft.network/localnetworkgateways/lgw-mf-reno",
+        "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-hybrid-connectivity/providers/microsoft.network/connections/cn-mf-reno",
+        "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-hybrid-connectivity/providers/microsoft.network/localnetworkgateways/lgw-mf-tucson",
+        "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-hybrid-connectivity/providers/microsoft.network/connections/cn-mf-tucson",
+        "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-hybrid-connectivity/providers/microsoft.network/localnetworkgateways/lgw-mf-boise",
+        "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-hybrid-connectivity/providers/microsoft.network/connections/cn-mf-boise"
+      ],
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "resourceGroup",
+          "pointer": "/resources/21/resourceGroup",
+          "line": 1092,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-hybrid-connectivity/providers/microsoft.network/publicipaddresses/pip-mf-vgw-wus3"
+        },
+        {
+          "source": "src-1",
+          "field": "resourceGroup",
+          "pointer": "/resources/25/resourceGroup",
+          "line": 1240,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-hybrid-connectivity/providers/microsoft.network/virtualnetworkgateways/vgw-mf-hub-wus3"
+        },
+        {
+          "source": "src-1",
+          "field": "resourceGroup",
+          "pointer": "/resources/26/resourceGroup",
+          "line": 1285,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-hybrid-connectivity/providers/microsoft.network/localnetworkgateways/lgw-mf-reno"
+        },
+        {
+          "source": "src-1",
+          "field": "resourceGroup",
+          "pointer": "/resources/27/resourceGroup",
+          "line": 1312,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-hybrid-connectivity/providers/microsoft.network/connections/cn-mf-reno"
+        },
+        {
+          "source": "src-1",
+          "field": "resourceGroup",
+          "pointer": "/resources/28/resourceGroup",
+          "line": 1344,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-hybrid-connectivity/providers/microsoft.network/localnetworkgateways/lgw-mf-tucson"
+        },
+        {
+          "source": "src-1",
+          "field": "resourceGroup",
+          "pointer": "/resources/29/resourceGroup",
+          "line": 1371,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-hybrid-connectivity/providers/microsoft.network/connections/cn-mf-tucson"
+        },
+        {
+          "source": "src-1",
+          "field": "resourceGroup",
+          "pointer": "/resources/30/resourceGroup",
+          "line": 1403,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-hybrid-connectivity/providers/microsoft.network/localnetworkgateways/lgw-mf-boise"
+        },
+        {
+          "source": "src-1",
+          "field": "resourceGroup",
+          "pointer": "/resources/31/resourceGroup",
+          "line": 1430,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-hybrid-connectivity/providers/microsoft.network/connections/cn-mf-boise"
+        }
+      ],
+      "note": "Membership only. Sharing a resource group does not connect resources."
+    }
+  ]
+}

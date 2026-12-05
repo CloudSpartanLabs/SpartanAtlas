@@ -1,0 +1,506 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Azure: rg-mf-prod-data-wus3",
+    "subtitle": "Fictional sample. Select a resource to see the field behind each link.",
+    "locale": "en",
+    "output": "rg-mf-prod-data-wus3.html",
+    "quality_profile": "showcase",
+    "feedback_links": false,
+    "legend": {
+      "mode": "auto",
+      "entries": {
+        "backend": {
+          "label": "Compute and other"
+        },
+        "cloud": {
+          "label": "Networking"
+        },
+        "security": {
+          "label": "Security and identity"
+        },
+        "database": {
+          "label": "Storage and data"
+        },
+        "messagebus": {
+          "label": "Integration"
+        },
+        "external": {
+          "label": "Not in inventory or in another group"
+        }
+      }
+    }
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "r-nsg-mf-data-wus3-51c173",
+      "type": "security",
+      "label": "nsg-mf-data-wus3",
+      "sublabel": "Network security group",
+      "explanation": "Network security group nsg-mf-data-wus3 in resource group rg-mf-prod-data-wus3, subscription 00000000-0000-0000-0000-000000000000, region westus3. Rules: 100 allow-app-to-sql: Allow Inbound Tcp 10.20.2.0/24 → *:1433, 110 allow-app-to-https: Allow Inbound Tcp 10.20.2.0/24 →…; Provisioning state: Succeeded; Tags: env=prod, costCenter=CC-2200, owner=data-platform, dataClassification=confidential, workload=freight-portal. It filters subnet snet-private-endpoints. Source: properties.subnets[0].properties.networkSecurityGroup.id on vnet-mf-data-wus3 (examples/azure-enterprise/inventory.json line 899).",
+      "drilldowns": [
+        {
+          "href": "rg-mf-prod-data-wus3.details.html#r-nsg-mf-data-wus3-75a72d",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-prod-data-wus3.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-vnet-mf-hub-wus3-747324",
+      "type": "external",
+      "label": "vnet-mf-hub-wus3",
+      "sublabel": "Virtual network, other group",
+      "explanation": "Virtual network vnet-mf-hub-wus3 in resource group rg-mf-connectivity-hub, subscription 00000000-0000-0000-0000-000000000000, region westus3. Address space: 10.10.0.0/22; Subnets: GatewaySubnet 10.10.0.0/26, AzureFirewallSubnet 10.10.0.64/26, AzureBastionSubnet 10.10.0.128/26; DNS servers: Azure-provided; Peerings: peer-hub-to-identity → vnet-mf-identity-wus3 (Connected), peer-hub-to-prod → vnet-mf-prod-wus3 (Connected), peer-hub-to…; DDoS protection: Yes; Provisioning state: Succeeded. It is peered with virtual network vnet-mf-data-wus3. Source: properties.virtualNetworkPeerings[2].properties.remoteVirtualNetwork.id on vnet-mf-hub-wus3 (examples/azure-enterprise/inventory.json line 659). It is the target of (is peered with) virtual network vnet-mf-data-wus3. Source: properties.virtualNetworkPeerings[0].properties.remoteVirtualNetwork.id on vnet-mf-data-wus3 (examples/azure-enterprise/inventory.json line 910). It is drawn in full in the diagram for resource group rg-mf-connectivity-hub.",
+      "tag": "rg-mf-connectivity-hub",
+      "drilldowns": [
+        {
+          "href": "rg-mf-connectivity-hub.details.html#r-vnet-mf-hub-wus3-0efae5",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-connectivity-hub.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-vnet-mf-data-wus3-f5c933",
+      "type": "cloud",
+      "label": "vnet-mf-data-wus3",
+      "sublabel": "Virtual network · 10.20.8.0/24",
+      "explanation": "Virtual network vnet-mf-data-wus3 in resource group rg-mf-prod-data-wus3, subscription 00000000-0000-0000-0000-000000000000, region westus3. Address space: 10.20.8.0/24; Subnets: snet-private-endpoints 10.20.8.0/26; DNS servers: 10.11.0.4, 10.11.0.5; Peerings: peer-data-to-hub → vnet-mf-hub-wus3 (Connected); DDoS protection: No; Provisioning state: Succeeded; Tags: env=prod, costCenter=CC-2200, owner=data-platform, dataClassification=confidential, workload=freight-portal. It is the target of (is peered with) virtual network vnet-mf-hub-wus3. Source: properties.virtualNetworkPeerings[2].properties.remoteVirtualNetwork.id on vnet-mf-hub-wus3 (examples/azure-enterprise/inventory.json line 659). It is peered with virtual network vnet-mf-hub-wus3. Source: properties.virtualNetworkPeerings[0].properties.remoteVirtualNetwork.id on vnet-mf-data-wus3 (examples/azure-enterprise/inventory.json line 910). It contains subnet snet-private-endpoints. Source: properties.subnets[0].id on vnet-mf-data-wus3 (examples/azure-enterprise/inventory.json line 893).",
+      "drilldowns": [
+        {
+          "href": "rg-mf-prod-data-wus3.details.html#r-vnet-mf-data-wus3-790da6",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-prod-data-wus3.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-snet-private-endpoints-8f6d49",
+      "type": "cloud",
+      "label": "snet-private-endpoints",
+      "sublabel": "Subnet",
+      "explanation": "Subnet snet-private-endpoints in resource group rg-mf-prod-data-wus3, subscription 00000000-0000-0000-0000-000000000000, region westus3, from its virtual network vnet-mf-data-wus3. Provisioning state: Succeeded. It is contained by virtual network vnet-mf-data-wus3. Source: properties.subnets[0].id on vnet-mf-data-wus3 (examples/azure-enterprise/inventory.json line 893). It is filtered by network security group nsg-mf-data-wus3. Source: properties.subnets[0].properties.networkSecurityGroup.id on vnet-mf-data-wus3 (examples/azure-enterprise/inventory.json line 899). It hosts network interface pe-mf-sql-portal.nic. Source: properties.ipConfigurations[0].properties.subnet.id on pe-mf-sql-portal.nic (examples/azure-enterprise/inventory.json line 3496). It hosts private endpoint pe-mf-sql-portal. Source: properties.subnet.id on pe-mf-sql-portal (examples/azure-enterprise/inventory.json line 3520). It hosts network interface pe-mf-cosmos-telemetry.nic. Source: properties.ipConfigurations[0].properties.subnet.id on pe-mf-cosmos-telemetry.nic (examples/azure-enterprise/inventory.json line 3579). 5 more statement(s) are in the .graph.json file.",
+      "drilldowns": [
+        {
+          "href": "rg-mf-prod-data-wus3.details.html#r-snet-private-endpoints-dfb0fb",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-prod-data-wus3.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-sql-mf-portal-wus3-d95680",
+      "type": "database",
+      "label": "sql-mf-portal-wus3",
+      "sublabel": "Azure SQL logical server",
+      "explanation": "Azure SQL logical server sql-mf-portal-wus3 in resource group rg-mf-prod-data-wus3, subscription 00000000-0000-0000-0000-000000000000, region westus3. Version: 12.0; Admin login: mfsqladmin; Microsoft Entra admin: sg-mf-sql-admins; Microsoft Entra-only authentication: Yes; Public network access: Disabled; Minimum TLS: 1.2; Host name: sql-mf-portal-wus3.database.windows.net; Kind: v12.0; Managed identity: SystemAssigned; Provisioning state: Succeeded; Tags: env=prod, costCenter=CC-2200, owner=data-platform, dataClassification=confidential, workload=freight-portal. It is the target of (gives private access to) private endpoint pe-mf-sql-portal. Source: properties.privateLinkServiceConnections[0].properties.privateLinkServiceId on pe-mf-sql-portal (examples/azure-enterprise/inventory.json line 3531). It has child resource azure sql database sqldb-mf-orders. Inferred: The parent comes from the resource ID path. No property on the record names it. Field id (examples/azure-enterprise/inventory.json line 3242). 2 more statement(s) are in the .graph.json file.",
+      "drilldowns": [
+        {
+          "href": "rg-mf-prod-data-wus3.details.html#r-sql-mf-portal-wus3-c374fb",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-prod-data-wus3.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-sqldb-mf-orders-f223f6",
+      "type": "database",
+      "label": "sqldb-mf-orders",
+      "sublabel": "Azure SQL database · GP_Gen5, 8 vCores",
+      "explanation": "Azure SQL database sqldb-mf-orders in resource group rg-mf-prod-data-wus3, subscription 00000000-0000-0000-0000-000000000000, region westus3. SKU: GP_Gen5, 8 vCores; Tier: GeneralPurpose; Max size (GB): 512; Status: Online; Zone redundant: No; Backup storage: Geo; Kind: v12.0,user,vcore; Provisioning state: Succeeded; Tags: env=prod, costCenter=CC-2200, owner=data-platform, dataClassification=confidential, workload=freight-portal. It is a child resource of azure sql logical server sql-mf-portal-wus3. Inferred: The parent comes from the resource ID path. No property on the record names it. Field id (examples/azure-enterprise/inventory.json line 3242).",
+      "drilldowns": [
+        {
+          "href": "rg-mf-prod-data-wus3.details.html#r-sqldb-mf-orders-da6119",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-prod-data-wus3.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-sqldb-mf-tracking-0d12c9",
+      "type": "database",
+      "label": "sqldb-mf-tracking",
+      "sublabel": "Azure SQL database · GP_Gen5, 4 vCores",
+      "explanation": "Azure SQL database sqldb-mf-tracking in resource group rg-mf-prod-data-wus3, subscription 00000000-0000-0000-0000-000000000000, region westus3. SKU: GP_Gen5, 4 vCores; Tier: GeneralPurpose; Max size (GB): 256; Status: Online; Zone redundant: No; Backup storage: Geo; Kind: v12.0,user,vcore; Provisioning state: Succeeded; Tags: env=prod, costCenter=CC-2200, owner=data-platform, dataClassification=confidential, workload=freight-portal. It is a child resource of azure sql logical server sql-mf-portal-wus3. Inferred: The parent comes from the resource ID path. No property on the record names it. Field id (examples/azure-enterprise/inventory.json line 3273).",
+      "drilldowns": [
+        {
+          "href": "rg-mf-prod-data-wus3.details.html#r-sqldb-mf-tracking-7d12b8",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-prod-data-wus3.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-sqldb-mf-billing-36e77a",
+      "type": "database",
+      "label": "sqldb-mf-billing",
+      "sublabel": "Azure SQL database · BC_Gen5, 4 vCores",
+      "explanation": "Azure SQL database sqldb-mf-billing in resource group rg-mf-prod-data-wus3, subscription 00000000-0000-0000-0000-000000000000, region westus3. SKU: BC_Gen5, 4 vCores; Tier: BusinessCritical; Max size (GB): 256; Status: Online; Zone redundant: Yes; Backup storage: Geo; Kind: v12.0,user,vcore; Provisioning state: Succeeded; Tags: env=prod, costCenter=CC-2200, owner=data-platform, dataClassification=confidential, workload=freight-portal. It is a child resource of azure sql logical server sql-mf-portal-wus3. Inferred: The parent comes from the resource ID path. No property on the record names it. Field id (examples/azure-enterprise/inventory.json line 3304).",
+      "drilldowns": [
+        {
+          "href": "rg-mf-prod-data-wus3.details.html#r-sqldb-mf-billing-a5107d",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-prod-data-wus3.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-cosmos-mf-telemetry-c82c96",
+      "type": "database",
+      "label": "cosmos-mf-telemetry",
+      "sublabel": "Azure Cosmos DB account · Session",
+      "explanation": "Azure Cosmos DB account cosmos-mf-telemetry in resource group rg-mf-prod-data-wus3, subscription 00000000-0000-0000-0000-000000000000, region westus3. Kind: GlobalDocumentDB; Consistency: Session; Locations: West US 3 (priority 0), East US 2 (priority 1); Automatic failover: Yes; Backup: Continuous; Public network access: Disabled; Provisioning state: Succeeded; Tags: env=prod, costCenter=CC-2200, owner=data-platform, dataClassification=confidential, workload=freight-portal. It is the target of (gives private access to) private endpoint pe-mf-cosmos-telemetry. Source: properties.privateLinkServiceConnections[0].properties.privateLinkServiceId on pe-mf-cosmos-telemetry (examples/azure-enterprise/inventory.json line 3614).",
+      "drilldowns": [
+        {
+          "href": "rg-mf-prod-data-wus3.details.html#r-cosmos-mf-telemetry-3b3409",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-prod-data-wus3.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-stmfdocswus3-cb8762",
+      "type": "database",
+      "label": "stmfdocswus3",
+      "sublabel": "Storage account · Standard_ZRS",
+      "explanation": "Storage account stmfdocswus3 in resource group rg-mf-prod-data-wus3, subscription 00000000-0000-0000-0000-000000000000, region westus3. Kind: StorageV2; Replication: Standard_ZRS; Access tier: Hot; HTTPS only: Yes; Minimum TLS: TLS1_2; Public network access: Disabled; Anonymous blob access allowed: No; Blob endpoint: https://stmfdocswus3.blob.core.windows.net/; Provisioning state: Succeeded; Tags: env=prod, costCenter=CC-2200, owner=data-platform, dataClassification=confidential, workload=freight-portal, legacyConn…. It is the target of (gives private access to) private endpoint pe-mf-st-docs-blob. Source: properties.privateLinkServiceConnections[0].properties.privateLinkServiceId on pe-mf-st-docs-blob (examples/azure-enterprise/inventory.json line 3697).",
+      "drilldowns": [
+        {
+          "href": "rg-mf-prod-data-wus3.details.html#r-stmfdocswus3-260ef4",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-prod-data-wus3.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-stmfarchivewus3-9dffb2",
+      "type": "database",
+      "label": "stmfarchivewus3",
+      "sublabel": "Storage account · Standard_GRS",
+      "explanation": "Storage account stmfarchivewus3 in resource group rg-mf-prod-data-wus3, subscription 00000000-0000-0000-0000-000000000000, region westus3. Kind: StorageV2; Replication: Standard_GRS; Access tier: Cool; HTTPS only: Yes; Minimum TLS: TLS1_2; Public network access: Disabled; Anonymous blob access allowed: No; Blob endpoint: https://stmfarchivewus3.blob.core.windows.net/; Provisioning state: Succeeded; Tags: env=prod, costCenter=CC-2200, owner=data-platform, dataClassification=confidential, workload=freight-portal.",
+      "drilldowns": [
+        {
+          "href": "rg-mf-prod-data-wus3.details.html#r-stmfarchivewus3-b0db98",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-prod-data-wus3.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-pe-mf-sql-portal-nic-c702fe",
+      "type": "cloud",
+      "label": "pe-mf-sql-portal.nic",
+      "sublabel": "Network interface · 10.20.8.4",
+      "explanation": "Network interface pe-mf-sql-portal.nic in resource group rg-mf-prod-data-wus3, subscription 00000000-0000-0000-0000-000000000000, region westus3. Private IP addresses: 10.20.8.4 (Dynamic); Subnet: vnet-mf-data-wus3 / snet-private-endpoints; Provisioning state: Succeeded; Tags: env=prod, costCenter=CC-2200, owner=data-platform, dataClassification=confidential, workload=freight-portal. It connects to subnet snet-private-endpoints. Source: properties.ipConfigurations[0].properties.subnet.id on pe-mf-sql-portal.nic (examples/azure-enterprise/inventory.json line 3496).",
+      "drilldowns": [
+        {
+          "href": "rg-mf-prod-data-wus3.details.html#r-pe-mf-sql-portal-nic-53298e",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-prod-data-wus3.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-pe-mf-sql-portal-7f231e",
+      "type": "cloud",
+      "label": "pe-mf-sql-portal",
+      "sublabel": "Private endpoint · sqlServer",
+      "explanation": "Private endpoint pe-mf-sql-portal in resource group rg-mf-prod-data-wus3, subscription 00000000-0000-0000-0000-000000000000, region westus3. Target: sql-mf-portal-wus3; Target sub-resources: sqlServer; Connection state: Approved; Subnet: vnet-mf-data-wus3 / snet-private-endpoints; Private IPs: 10.20.8.4 (sql-mf-portal-wus3.database.windows.net); Provisioning state: Succeeded; Tags: env=prod, costCenter=CC-2200, owner=data-platform, dataClassification=confidential, workload=freight-portal. It connects to subnet snet-private-endpoints. Source: properties.subnet.id on pe-mf-sql-portal (examples/azure-enterprise/inventory.json line 3520). It gives private access to azure sql logical server sql-mf-portal-wus3. Source: properties.privateLinkServiceConnections[0].properties.privateLinkServiceId on pe-mf-sql-portal (examples/azure-enterprise/inventory.json line 3531).",
+      "drilldowns": [
+        {
+          "href": "rg-mf-prod-data-wus3.details.html#r-pe-mf-sql-portal-9f235e",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-prod-data-wus3.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-pe-mf-cosmos-telemetry-nic-3919c5",
+      "type": "cloud",
+      "label": "pe-mf-cosmos-telemetry.nic",
+      "sublabel": "Network interface · 10.20.8.5",
+      "explanation": "Network interface pe-mf-cosmos-telemetry.nic in resource group rg-mf-prod-data-wus3, subscription 00000000-0000-0000-0000-000000000000, region westus3. Private IP addresses: 10.20.8.5 (Dynamic); Subnet: vnet-mf-data-wus3 / snet-private-endpoints; Provisioning state: Succeeded; Tags: env=prod, costCenter=CC-2200, owner=data-platform, dataClassification=confidential, workload=freight-portal. It connects to subnet snet-private-endpoints. Source: properties.ipConfigurations[0].properties.subnet.id on pe-mf-cosmos-telemetry.nic (examples/azure-enterprise/inventory.json line 3579).",
+      "drilldowns": [
+        {
+          "href": "rg-mf-prod-data-wus3.details.html#r-pe-mf-cosmos-telemetry-nic-32af68",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-prod-data-wus3.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-pe-mf-cosmos-telemetry-fe00cf",
+      "type": "cloud",
+      "label": "pe-mf-cosmos-telemetry",
+      "sublabel": "Private endpoint · Sql",
+      "explanation": "Private endpoint pe-mf-cosmos-telemetry in resource group rg-mf-prod-data-wus3, subscription 00000000-0000-0000-0000-000000000000, region westus3. Target: cosmos-mf-telemetry; Target sub-resources: Sql; Connection state: Approved; Subnet: vnet-mf-data-wus3 / snet-private-endpoints; Private IPs: 10.20.8.5 (cosmos-mf-telemetry.documents.azure.com); Provisioning state: Succeeded; Tags: env=prod, costCenter=CC-2200, owner=data-platform, dataClassification=confidential, workload=freight-portal. It connects to subnet snet-private-endpoints. Source: properties.subnet.id on pe-mf-cosmos-telemetry (examples/azure-enterprise/inventory.json line 3603). It gives private access to azure cosmos db account cosmos-mf-telemetry. Source: properties.privateLinkServiceConnections[0].properties.privateLinkServiceId on pe-mf-cosmos-telemetry (examples/azure-enterprise/inventory.json line 3614).",
+      "drilldowns": [
+        {
+          "href": "rg-mf-prod-data-wus3.details.html#r-pe-mf-cosmos-telemetry-1d5df1",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-prod-data-wus3.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-pe-mf-st-docs-blob-nic-070175",
+      "type": "cloud",
+      "label": "pe-mf-st-docs-blob.nic",
+      "sublabel": "Network interface · 10.20.8.6",
+      "explanation": "Network interface pe-mf-st-docs-blob.nic in resource group rg-mf-prod-data-wus3, subscription 00000000-0000-0000-0000-000000000000, region westus3. Private IP addresses: 10.20.8.6 (Dynamic); Subnet: vnet-mf-data-wus3 / snet-private-endpoints; Provisioning state: Succeeded; Tags: env=prod, costCenter=CC-2200, owner=data-platform, dataClassification=confidential, workload=freight-portal. It connects to subnet snet-private-endpoints. Source: properties.ipConfigurations[0].properties.subnet.id on pe-mf-st-docs-blob.nic (examples/azure-enterprise/inventory.json line 3662).",
+      "drilldowns": [
+        {
+          "href": "rg-mf-prod-data-wus3.details.html#r-pe-mf-st-docs-blob-nic-a8e100",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-prod-data-wus3.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-pe-mf-st-docs-blob-d57558",
+      "type": "cloud",
+      "label": "pe-mf-st-docs-blob",
+      "sublabel": "Private endpoint · blob",
+      "explanation": "Private endpoint pe-mf-st-docs-blob in resource group rg-mf-prod-data-wus3, subscription 00000000-0000-0000-0000-000000000000, region westus3. Target: stmfdocswus3; Target sub-resources: blob; Connection state: Approved; Subnet: vnet-mf-data-wus3 / snet-private-endpoints; Private IPs: 10.20.8.6 (stmfdocswus3.blob.core.windows.net); Provisioning state: Succeeded; Tags: env=prod, costCenter=CC-2200, owner=data-platform, dataClassification=confidential, workload=freight-portal. It connects to subnet snet-private-endpoints. Source: properties.subnet.id on pe-mf-st-docs-blob (examples/azure-enterprise/inventory.json line 3686). It gives private access to storage account stmfdocswus3. Source: properties.privateLinkServiceConnections[0].properties.privateLinkServiceId on pe-mf-st-docs-blob (examples/azure-enterprise/inventory.json line 3697).",
+      "drilldowns": [
+        {
+          "href": "rg-mf-prod-data-wus3.details.html#r-pe-mf-st-docs-blob-5f10cc",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-prod-data-wus3.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-pe-mf-kv-shared-nic-bd8fed",
+      "type": "external",
+      "label": "pe-mf-kv-shared.nic",
+      "sublabel": "Network interface, other group",
+      "explanation": "Network interface pe-mf-kv-shared.nic in resource group rg-mf-shared-services, subscription 00000000-0000-0000-0000-000000000000, region westus3. Private IP addresses: 10.20.8.7 (Dynamic); Subnet: vnet-mf-data-wus3 / snet-private-endpoints; Provisioning state: Succeeded; Tags: env=prod, costCenter=CC-1100, owner=cloud-operations, dataClassification=internal, workload=shared-services. It connects to subnet snet-private-endpoints. Source: properties.ipConfigurations[0].properties.subnet.id on pe-mf-kv-shared.nic (examples/azure-enterprise/inventory.json line 3745). It is drawn in full in the diagram for resource group rg-mf-shared-services.",
+      "tag": "rg-mf-shared-services",
+      "drilldowns": [
+        {
+          "href": "rg-mf-shared-services.details.html#r-pe-mf-kv-shared-nic-fdd16e",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-shared-services.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-pe-mf-kv-shared-160d4b",
+      "type": "external",
+      "label": "pe-mf-kv-shared",
+      "sublabel": "Private endpoint, other group",
+      "explanation": "Private endpoint pe-mf-kv-shared in resource group rg-mf-shared-services, subscription 00000000-0000-0000-0000-000000000000, region westus3. Target: kv-mf-shared-wus3; Target sub-resources: vault; Connection state: Approved; Subnet: vnet-mf-data-wus3 / snet-private-endpoints; Private IPs: 10.20.8.7 (kv-mf-shared-wus3.vault.azure.net); Provisioning state: Succeeded; Tags: env=prod, costCenter=CC-1100, owner=cloud-operations, dataClassification=internal, workload=shared-services. It connects to subnet snet-private-endpoints. Source: properties.subnet.id on pe-mf-kv-shared (examples/azure-enterprise/inventory.json line 3769). It is drawn in full in the diagram for resource group rg-mf-shared-services.",
+      "tag": "rg-mf-shared-services",
+      "drilldowns": [
+        {
+          "href": "rg-mf-shared-services.details.html#r-pe-mf-kv-shared-2a3282",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-shared-services.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "from": "r-vnet-mf-hub-wus3-747324",
+      "to": "r-vnet-mf-data-wus3-f5c933",
+      "label": "virtualNetworkPeerings[2].properties.remoteVirtualNetwork.id"
+    },
+    {
+      "from": "r-vnet-mf-data-wus3-f5c933",
+      "to": "r-vnet-mf-hub-wus3-747324",
+      "label": "virtualNetworkPeerings[0].properties.remoteVirtualNetwork.id"
+    },
+    {
+      "from": "r-vnet-mf-data-wus3-f5c933",
+      "to": "r-snet-private-endpoints-8f6d49",
+      "label": "subnets[0].id"
+    },
+    {
+      "from": "r-snet-private-endpoints-8f6d49",
+      "to": "r-nsg-mf-data-wus3-51c173",
+      "label": "subnets[0].properties.networkSecurityGroup.id"
+    },
+    {
+      "from": "r-pe-mf-sql-portal-nic-c702fe",
+      "to": "r-snet-private-endpoints-8f6d49",
+      "label": "ipConfigurations[0].properties.subnet.id"
+    },
+    {
+      "from": "r-pe-mf-sql-portal-7f231e",
+      "to": "r-snet-private-endpoints-8f6d49",
+      "label": "subnet.id"
+    },
+    {
+      "from": "r-pe-mf-sql-portal-7f231e",
+      "to": "r-sql-mf-portal-wus3-d95680",
+      "label": "privateLinkServiceConnections[0].properties.privateLinkServiceId"
+    },
+    {
+      "from": "r-pe-mf-cosmos-telemetry-nic-3919c5",
+      "to": "r-snet-private-endpoints-8f6d49",
+      "label": "ipConfigurations[0].properties.subnet.id"
+    },
+    {
+      "from": "r-pe-mf-cosmos-telemetry-fe00cf",
+      "to": "r-snet-private-endpoints-8f6d49",
+      "label": "subnet.id"
+    },
+    {
+      "from": "r-pe-mf-cosmos-telemetry-fe00cf",
+      "to": "r-cosmos-mf-telemetry-c82c96",
+      "label": "privateLinkServiceConnections[0].properties.privateLinkServiceId"
+    },
+    {
+      "from": "r-pe-mf-st-docs-blob-nic-070175",
+      "to": "r-snet-private-endpoints-8f6d49",
+      "label": "ipConfigurations[0].properties.subnet.id"
+    },
+    {
+      "from": "r-pe-mf-st-docs-blob-d57558",
+      "to": "r-snet-private-endpoints-8f6d49",
+      "label": "subnet.id"
+    },
+    {
+      "from": "r-pe-mf-st-docs-blob-d57558",
+      "to": "r-stmfdocswus3-cb8762",
+      "label": "privateLinkServiceConnections[0].properties.privateLinkServiceId"
+    },
+    {
+      "from": "r-pe-mf-kv-shared-nic-bd8fed",
+      "to": "r-snet-private-endpoints-8f6d49",
+      "label": "ipConfigurations[0].properties.subnet.id"
+    },
+    {
+      "from": "r-pe-mf-kv-shared-160d4b",
+      "to": "r-snet-private-endpoints-8f6d49",
+      "label": "subnet.id"
+    },
+    {
+      "from": "r-sqldb-mf-orders-f223f6",
+      "to": "r-sql-mf-portal-wus3-d95680",
+      "label": "inferred from resource ID",
+      "variant": "dashed"
+    },
+    {
+      "from": "r-sqldb-mf-tracking-0d12c9",
+      "to": "r-sql-mf-portal-wus3-d95680",
+      "label": "inferred from resource ID",
+      "variant": "dashed"
+    },
+    {
+      "from": "r-sqldb-mf-billing-36e77a",
+      "to": "r-sql-mf-portal-wus3-d95680",
+      "label": "inferred from resource ID",
+      "variant": "dashed"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "How to read this map",
+      "items": [
+        "Solid arrow: a field on one resource names the other. The label is that field.",
+        "Dashed arrow: the link is inferred, or its target is not in the inventory. The label says which.",
+        "Shaded area: resources in one resource group. Sharing a group is not a connection.",
+        "Select a resource and choose Explain to see the field and line behind each link."
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "Where this came from",
+      "items": [
+        "Fictional sample: examples/azure-enterprise/inventory.json",
+        "Scope: subscription 00000000-0000-0000-0000-000000000000",
+        "Icons: Microsoft Azure architecture icons, package V25, used under the Microsoft icon terms."
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Resource group rg-mf-prod-data-wus3 (membership only)",
+      "wraps": [
+        "r-nsg-mf-data-wus3-51c173",
+        "r-vnet-mf-data-wus3-f5c933",
+        "r-snet-private-endpoints-8f6d49",
+        "r-sql-mf-portal-wus3-d95680",
+        "r-sqldb-mf-orders-f223f6",
+        "r-sqldb-mf-tracking-0d12c9",
+        "r-sqldb-mf-billing-36e77a",
+        "r-cosmos-mf-telemetry-c82c96",
+        "r-stmfdocswus3-cb8762",
+        "r-stmfarchivewus3-9dffb2",
+        "r-pe-mf-sql-portal-nic-c702fe",
+        "r-pe-mf-sql-portal-7f231e",
+        "r-pe-mf-cosmos-telemetry-nic-3919c5",
+        "r-pe-mf-cosmos-telemetry-fe00cf",
+        "r-pe-mf-st-docs-blob-nic-070175",
+        "r-pe-mf-st-docs-blob-d57558"
+      ]
+    }
+  ]
+}

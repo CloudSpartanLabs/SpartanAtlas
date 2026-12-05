@@ -1,0 +1,1060 @@
+{
+  "format": "spartanatlas.graph/v1",
+  "sources": [
+    {
+      "id": "src-1",
+      "provider": "azure",
+      "kind": "fixture",
+      "path": "examples/azure-enterprise/inventory.json",
+      "scope": {
+        "subscriptionId": "00000000-0000-0000-0000-000000000000",
+        "subscriptionName": "Meridian Freight – Production (fictional)"
+      },
+      "retrievedAt": "2026-12-04T00:00:00Z"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.network/networksecuritygroups/nsg-mf-web-eus2",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-dr-eastus2/providers/Microsoft.Network/networkSecurityGroups/nsg-mf-web-eus2",
+      "type": "microsoft.network/networksecuritygroups",
+      "typeLabel": "Network security group",
+      "category": "security",
+      "name": "nsg-mf-web-eus2",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-mf-dr-eastus2",
+        "region": "eastus2"
+      },
+      "details": {},
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/6/id",
+          "line": 315
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.network/networksecuritygroups/nsg-mf-app-eus2",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-dr-eastus2/providers/Microsoft.Network/networkSecurityGroups/nsg-mf-app-eus2",
+      "type": "microsoft.network/networksecuritygroups",
+      "typeLabel": "Network security group",
+      "category": "security",
+      "name": "nsg-mf-app-eus2",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-mf-dr-eastus2",
+        "region": "eastus2"
+      },
+      "details": {},
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/7/id",
+          "line": 348
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.network/routetables/rt-mf-dr-eus2",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-dr-eastus2/providers/Microsoft.Network/routeTables/rt-mf-dr-eus2",
+      "type": "microsoft.network/routetables",
+      "typeLabel": "Route table",
+      "category": "network",
+      "name": "rt-mf-dr-eus2",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-mf-dr-eastus2",
+        "region": "eastus2"
+      },
+      "details": {},
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/11/id",
+          "line": 491
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-connectivity-hub/providers/microsoft.network/virtualnetworks/vnet-mf-hub-wus3",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-connectivity-hub/providers/Microsoft.Network/virtualNetworks/vnet-mf-hub-wus3",
+      "type": "microsoft.network/virtualnetworks",
+      "typeLabel": "Virtual network",
+      "category": "network",
+      "name": "vnet-mf-hub-wus3",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-mf-connectivity-hub",
+        "region": "westus3"
+      },
+      "details": {
+        "addressSpace": "10.10.0.0/22"
+      },
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/14/id",
+          "line": 580
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.network/virtualnetworks/vnet-mf-dr-eus2",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-dr-eastus2/providers/Microsoft.Network/virtualNetworks/vnet-mf-dr-eus2",
+      "type": "microsoft.network/virtualnetworks",
+      "typeLabel": "Virtual network",
+      "category": "network",
+      "name": "vnet-mf-dr-eus2",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-mf-dr-eastus2",
+        "region": "eastus2"
+      },
+      "details": {
+        "addressSpace": "10.30.0.0/20"
+      },
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/18/id",
+          "line": 925
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.network/virtualnetworks/vnet-mf-dr-eus2/subnets/snet-web",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-dr-eastus2/providers/Microsoft.Network/virtualNetworks/vnet-mf-dr-eus2/subnets/snet-web",
+      "type": "microsoft.network/virtualnetworks/subnets",
+      "typeLabel": "Subnet",
+      "category": "network",
+      "name": "snet-web",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-mf-dr-eastus2",
+        "region": "eastus2"
+      },
+      "details": {
+        "addressPrefix": "10.30.1.0/24",
+        "regionFrom": "virtual network vnet-mf-dr-eus2"
+      },
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "properties.subnets[0].id",
+          "pointer": "/resources/18/properties/subnets/0/id",
+          "line": 953,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.network/virtualnetworks/vnet-mf-dr-eus2"
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.network/virtualnetworks/vnet-mf-dr-eus2/subnets/snet-app",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-dr-eastus2/providers/Microsoft.Network/virtualNetworks/vnet-mf-dr-eus2/subnets/snet-app",
+      "type": "microsoft.network/virtualnetworks/subnets",
+      "typeLabel": "Subnet",
+      "category": "network",
+      "name": "snet-app",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-mf-dr-eastus2",
+        "region": "eastus2"
+      },
+      "details": {
+        "addressPrefix": "10.30.2.0/24",
+        "regionFrom": "virtual network vnet-mf-dr-eus2"
+      },
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "properties.subnets[1].id",
+          "pointer": "/resources/18/properties/subnets/1/id",
+          "line": 967,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.network/virtualnetworks/vnet-mf-dr-eus2"
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.network/networkwatchers/nw-mf-eastus2",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-dr-eastus2/providers/Microsoft.Network/networkWatchers/nw-mf-eastus2",
+      "type": "microsoft.network/networkwatchers",
+      "typeLabel": "Network watcher",
+      "category": "network",
+      "name": "nw-mf-eastus2",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-mf-dr-eastus2",
+        "region": "eastus2"
+      },
+      "details": {},
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/38/id",
+          "line": 1599
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-app-wus3/providers/microsoft.compute/virtualmachines/vm-mf-app01",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-prod-app-wus3/providers/Microsoft.Compute/virtualMachines/vm-mf-app01",
+      "type": "microsoft.compute/virtualmachines",
+      "typeLabel": "Virtual machine",
+      "category": "compute",
+      "name": "vm-mf-app01",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-mf-prod-app-wus3",
+        "region": "westus3"
+      },
+      "details": {
+        "size": "Standard_E4s_v5"
+      },
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/66/id",
+          "line": 2853
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-app-wus3/providers/microsoft.compute/virtualmachines/vm-mf-app02",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-prod-app-wus3/providers/Microsoft.Compute/virtualMachines/vm-mf-app02",
+      "type": "microsoft.compute/virtualmachines",
+      "typeLabel": "Virtual machine",
+      "category": "compute",
+      "name": "vm-mf-app02",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-mf-prod-app-wus3",
+        "region": "westus3"
+      },
+      "details": {
+        "size": "Standard_E4s_v5"
+      },
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/71/id",
+          "line": 3084
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.network/networkinterfaces/nic-mf-dr-web01",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-dr-eastus2/providers/Microsoft.Network/networkInterfaces/nic-mf-dr-web01",
+      "type": "microsoft.network/networkinterfaces",
+      "typeLabel": "Network interface",
+      "category": "network",
+      "name": "nic-mf-dr-web01",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-mf-dr-eastus2",
+        "region": "eastus2"
+      },
+      "details": {
+        "privateIp": "10.30.1.11"
+      },
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/91/id",
+          "line": 3890
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.compute/disks/osdisk-mf-dr-web01",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-dr-eastus2/providers/Microsoft.Compute/disks/osdisk-mf-dr-web01",
+      "type": "microsoft.compute/disks",
+      "typeLabel": "Managed disk",
+      "category": "storage",
+      "name": "osdisk-mf-dr-web01",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-mf-dr-eastus2",
+        "region": "eastus2"
+      },
+      "details": {},
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/92/id",
+          "line": 3928
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.compute/virtualmachines/vm-mf-dr-web01",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-dr-eastus2/providers/Microsoft.Compute/virtualMachines/vm-mf-dr-web01",
+      "type": "microsoft.compute/virtualmachines",
+      "typeLabel": "Virtual machine",
+      "category": "compute",
+      "name": "vm-mf-dr-web01",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-mf-dr-eastus2",
+        "region": "eastus2"
+      },
+      "details": {
+        "size": "Standard_D4s_v5"
+      },
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/93/id",
+          "line": 3957
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.network/networkinterfaces/nic-mf-dr-app01",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-dr-eastus2/providers/Microsoft.Network/networkInterfaces/nic-mf-dr-app01",
+      "type": "microsoft.network/networkinterfaces",
+      "typeLabel": "Network interface",
+      "category": "network",
+      "name": "nic-mf-dr-app01",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-mf-dr-eastus2",
+        "region": "eastus2"
+      },
+      "details": {
+        "privateIp": "10.30.2.11"
+      },
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/94/id",
+          "line": 4049
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.compute/disks/osdisk-mf-dr-app01",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-dr-eastus2/providers/Microsoft.Compute/disks/osdisk-mf-dr-app01",
+      "type": "microsoft.compute/disks",
+      "typeLabel": "Managed disk",
+      "category": "storage",
+      "name": "osdisk-mf-dr-app01",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-mf-dr-eastus2",
+        "region": "eastus2"
+      },
+      "details": {},
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/95/id",
+          "line": 4087
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.compute/disks/datadisk-mf-dr-app01-01",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-dr-eastus2/providers/Microsoft.Compute/disks/datadisk-mf-dr-app01-01",
+      "type": "microsoft.compute/disks",
+      "typeLabel": "Managed disk",
+      "category": "storage",
+      "name": "datadisk-mf-dr-app01-01",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-mf-dr-eastus2",
+        "region": "eastus2"
+      },
+      "details": {},
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/96/id",
+          "line": 4116
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.compute/virtualmachines/vm-mf-dr-app01",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-dr-eastus2/providers/Microsoft.Compute/virtualMachines/vm-mf-dr-app01",
+      "type": "microsoft.compute/virtualmachines",
+      "typeLabel": "Virtual machine",
+      "category": "compute",
+      "name": "vm-mf-dr-app01",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-mf-dr-eastus2",
+        "region": "eastus2"
+      },
+      "details": {
+        "size": "Standard_E4s_v5"
+      },
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/97/id",
+          "line": 4143
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.compute/snapshots/snap-mf-dr-app01-q1",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-dr-eastus2/providers/Microsoft.Compute/snapshots/snap-mf-dr-app01-q1",
+      "type": "microsoft.compute/snapshots",
+      "typeLabel": "Disk snapshot",
+      "category": "storage",
+      "name": "snap-mf-dr-app01-q1",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-mf-dr-eastus2",
+        "region": "eastus2"
+      },
+      "details": {},
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/98/id",
+          "line": 4240
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.compute/snapshots/snap-mf-dr-app01-q2",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-dr-eastus2/providers/Microsoft.Compute/snapshots/snap-mf-dr-app01-q2",
+      "type": "microsoft.compute/snapshots",
+      "typeLabel": "Disk snapshot",
+      "category": "storage",
+      "name": "snap-mf-dr-app01-q2",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-mf-dr-eastus2",
+        "region": "eastus2"
+      },
+      "details": {},
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/99/id",
+          "line": 4268
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.compute/restorepointcollections/rpc-mf-app01",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-dr-eastus2/providers/Microsoft.Compute/restorePointCollections/rpc-mf-app01",
+      "type": "microsoft.compute/restorepointcollections",
+      "typeLabel": "Restore point collection",
+      "category": "storage",
+      "name": "rpc-mf-app01",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-mf-dr-eastus2",
+        "region": "eastus2"
+      },
+      "details": {},
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/100/id",
+          "line": 4296
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.compute/restorepointcollections/rpc-mf-app02",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-dr-eastus2/providers/Microsoft.Compute/restorePointCollections/rpc-mf-app02",
+      "type": "microsoft.compute/restorepointcollections",
+      "typeLabel": "Restore point collection",
+      "category": "storage",
+      "name": "rpc-mf-app02",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-mf-dr-eastus2",
+        "region": "eastus2"
+      },
+      "details": {},
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/101/id",
+          "line": 4319
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.recoveryservices/vaults/rsv-mf-site-recovery",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-dr-eastus2/providers/Microsoft.RecoveryServices/vaults/rsv-mf-site-recovery",
+      "type": "microsoft.recoveryservices/vaults",
+      "typeLabel": "Recovery Services vault",
+      "category": "management",
+      "name": "rsv-mf-site-recovery",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-mf-dr-eastus2",
+        "region": "eastus2"
+      },
+      "details": {},
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/102/id",
+          "line": 4342
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-connectivity-hub/providers/microsoft.network/virtualnetworks/vnet-mf-hub-wus3|peering|azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.network/virtualnetworks/vnet-mf-dr-eus2",
+      "from": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-connectivity-hub/providers/microsoft.network/virtualnetworks/vnet-mf-hub-wus3",
+      "to": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.network/virtualnetworks/vnet-mf-dr-eus2",
+      "kind": "peering",
+      "derivation": "reference",
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "properties.virtualNetworkPeerings[3].properties.remoteVirtualNetwork.id",
+          "pointer": "/resources/14/properties/virtualNetworkPeerings/3/properties/remoteVirtualNetwork/id",
+          "line": 673,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-connectivity-hub/providers/microsoft.network/virtualnetworks/vnet-mf-hub-wus3",
+          "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-dr-eastus2/providers/Microsoft.Network/virtualNetworks/vnet-mf-dr-eus2"
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.network/virtualnetworks/vnet-mf-dr-eus2|peering|azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-connectivity-hub/providers/microsoft.network/virtualnetworks/vnet-mf-hub-wus3",
+      "from": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.network/virtualnetworks/vnet-mf-dr-eus2",
+      "to": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-connectivity-hub/providers/microsoft.network/virtualnetworks/vnet-mf-hub-wus3",
+      "kind": "peering",
+      "derivation": "reference",
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "properties.virtualNetworkPeerings[0].properties.remoteVirtualNetwork.id",
+          "pointer": "/resources/18/properties/virtualNetworkPeerings/0/properties/remoteVirtualNetwork/id",
+          "line": 986,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.network/virtualnetworks/vnet-mf-dr-eus2",
+          "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-connectivity-hub/providers/Microsoft.Network/virtualNetworks/vnet-mf-hub-wus3"
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.network/virtualnetworks/vnet-mf-dr-eus2|contains|azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.network/virtualnetworks/vnet-mf-dr-eus2/subnets/snet-web",
+      "from": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.network/virtualnetworks/vnet-mf-dr-eus2",
+      "to": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.network/virtualnetworks/vnet-mf-dr-eus2/subnets/snet-web",
+      "kind": "contains",
+      "derivation": "reference",
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "properties.subnets[0].id",
+          "pointer": "/resources/18/properties/subnets/0/id",
+          "line": 953,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.network/virtualnetworks/vnet-mf-dr-eus2"
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.network/virtualnetworks/vnet-mf-dr-eus2/subnets/snet-web|network-security-group|azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.network/networksecuritygroups/nsg-mf-web-eus2",
+      "from": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.network/virtualnetworks/vnet-mf-dr-eus2/subnets/snet-web",
+      "to": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.network/networksecuritygroups/nsg-mf-web-eus2",
+      "kind": "network-security-group",
+      "derivation": "reference",
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "properties.subnets[0].properties.networkSecurityGroup.id",
+          "pointer": "/resources/18/properties/subnets/0/properties/networkSecurityGroup/id",
+          "line": 959,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.network/virtualnetworks/vnet-mf-dr-eus2",
+          "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-dr-eastus2/providers/Microsoft.Network/networkSecurityGroups/nsg-mf-web-eus2"
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.network/virtualnetworks/vnet-mf-dr-eus2/subnets/snet-web|route-table|azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.network/routetables/rt-mf-dr-eus2",
+      "from": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.network/virtualnetworks/vnet-mf-dr-eus2/subnets/snet-web",
+      "to": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.network/routetables/rt-mf-dr-eus2",
+      "kind": "route-table",
+      "derivation": "reference",
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "properties.subnets[0].properties.routeTable.id",
+          "pointer": "/resources/18/properties/subnets/0/properties/routeTable/id",
+          "line": 962,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.network/virtualnetworks/vnet-mf-dr-eus2",
+          "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-dr-eastus2/providers/Microsoft.Network/routeTables/rt-mf-dr-eus2"
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.network/virtualnetworks/vnet-mf-dr-eus2|contains|azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.network/virtualnetworks/vnet-mf-dr-eus2/subnets/snet-app",
+      "from": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.network/virtualnetworks/vnet-mf-dr-eus2",
+      "to": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.network/virtualnetworks/vnet-mf-dr-eus2/subnets/snet-app",
+      "kind": "contains",
+      "derivation": "reference",
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "properties.subnets[1].id",
+          "pointer": "/resources/18/properties/subnets/1/id",
+          "line": 967,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.network/virtualnetworks/vnet-mf-dr-eus2"
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.network/virtualnetworks/vnet-mf-dr-eus2/subnets/snet-app|network-security-group|azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.network/networksecuritygroups/nsg-mf-app-eus2",
+      "from": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.network/virtualnetworks/vnet-mf-dr-eus2/subnets/snet-app",
+      "to": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.network/networksecuritygroups/nsg-mf-app-eus2",
+      "kind": "network-security-group",
+      "derivation": "reference",
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "properties.subnets[1].properties.networkSecurityGroup.id",
+          "pointer": "/resources/18/properties/subnets/1/properties/networkSecurityGroup/id",
+          "line": 973,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.network/virtualnetworks/vnet-mf-dr-eus2",
+          "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-dr-eastus2/providers/Microsoft.Network/networkSecurityGroups/nsg-mf-app-eus2"
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.network/virtualnetworks/vnet-mf-dr-eus2/subnets/snet-app|route-table|azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.network/routetables/rt-mf-dr-eus2",
+      "from": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.network/virtualnetworks/vnet-mf-dr-eus2/subnets/snet-app",
+      "to": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.network/routetables/rt-mf-dr-eus2",
+      "kind": "route-table",
+      "derivation": "reference",
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "properties.subnets[1].properties.routeTable.id",
+          "pointer": "/resources/18/properties/subnets/1/properties/routeTable/id",
+          "line": 976,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.network/virtualnetworks/vnet-mf-dr-eus2",
+          "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-dr-eastus2/providers/Microsoft.Network/routeTables/rt-mf-dr-eus2"
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.compute/virtualmachines/vm-mf-dr-web01|network-interface|azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.network/networkinterfaces/nic-mf-dr-web01",
+      "from": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.compute/virtualmachines/vm-mf-dr-web01",
+      "to": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.network/networkinterfaces/nic-mf-dr-web01",
+      "kind": "network-interface",
+      "derivation": "reference",
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "properties.virtualMachine.id",
+          "pointer": "/resources/91/properties/virtualMachine/id",
+          "line": 3909,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.network/networkinterfaces/nic-mf-dr-web01",
+          "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-dr-eastus2/providers/Microsoft.Compute/virtualMachines/vm-mf-dr-web01"
+        },
+        {
+          "source": "src-1",
+          "field": "properties.networkProfile.networkInterfaces[0].id",
+          "pointer": "/resources/93/properties/networkProfile/networkInterfaces/0/id",
+          "line": 4019,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.compute/virtualmachines/vm-mf-dr-web01",
+          "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-dr-eastus2/providers/Microsoft.Network/networkInterfaces/nic-mf-dr-web01"
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.network/networkinterfaces/nic-mf-dr-web01|subnet|azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.network/virtualnetworks/vnet-mf-dr-eus2/subnets/snet-web",
+      "from": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.network/networkinterfaces/nic-mf-dr-web01",
+      "to": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.network/virtualnetworks/vnet-mf-dr-eus2/subnets/snet-web",
+      "kind": "subnet",
+      "derivation": "reference",
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "properties.ipConfigurations[0].properties.subnet.id",
+          "pointer": "/resources/91/properties/ipConfigurations/0/properties/subnet/id",
+          "line": 3920,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.network/networkinterfaces/nic-mf-dr-web01",
+          "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-dr-eastus2/providers/Microsoft.Network/virtualNetworks/vnet-mf-dr-eus2/subnets/snet-web"
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.compute/virtualmachines/vm-mf-dr-web01|disk|azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.compute/disks/osdisk-mf-dr-web01",
+      "from": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.compute/virtualmachines/vm-mf-dr-web01",
+      "to": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.compute/disks/osdisk-mf-dr-web01",
+      "kind": "disk",
+      "derivation": "reference",
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "properties.storageProfile.osDisk.managedDisk.id",
+          "pointer": "/resources/93/properties/storageProfile/osDisk/managedDisk/id",
+          "line": 3992,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.compute/virtualmachines/vm-mf-dr-web01",
+          "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-dr-eastus2/providers/Microsoft.Compute/disks/osdisk-mf-dr-web01"
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.compute/virtualmachines/vm-mf-dr-app01|network-interface|azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.network/networkinterfaces/nic-mf-dr-app01",
+      "from": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.compute/virtualmachines/vm-mf-dr-app01",
+      "to": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.network/networkinterfaces/nic-mf-dr-app01",
+      "kind": "network-interface",
+      "derivation": "reference",
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "properties.virtualMachine.id",
+          "pointer": "/resources/94/properties/virtualMachine/id",
+          "line": 4068,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.network/networkinterfaces/nic-mf-dr-app01",
+          "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-dr-eastus2/providers/Microsoft.Compute/virtualMachines/vm-mf-dr-app01"
+        },
+        {
+          "source": "src-1",
+          "field": "properties.networkProfile.networkInterfaces[0].id",
+          "pointer": "/resources/97/properties/networkProfile/networkInterfaces/0/id",
+          "line": 4209,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.compute/virtualmachines/vm-mf-dr-app01",
+          "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-dr-eastus2/providers/Microsoft.Network/networkInterfaces/nic-mf-dr-app01"
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.network/networkinterfaces/nic-mf-dr-app01|subnet|azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.network/virtualnetworks/vnet-mf-dr-eus2/subnets/snet-app",
+      "from": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.network/networkinterfaces/nic-mf-dr-app01",
+      "to": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.network/virtualnetworks/vnet-mf-dr-eus2/subnets/snet-app",
+      "kind": "subnet",
+      "derivation": "reference",
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "properties.ipConfigurations[0].properties.subnet.id",
+          "pointer": "/resources/94/properties/ipConfigurations/0/properties/subnet/id",
+          "line": 4079,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.network/networkinterfaces/nic-mf-dr-app01",
+          "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-dr-eastus2/providers/Microsoft.Network/virtualNetworks/vnet-mf-dr-eus2/subnets/snet-app"
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.compute/virtualmachines/vm-mf-dr-app01|disk|azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.compute/disks/osdisk-mf-dr-app01",
+      "from": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.compute/virtualmachines/vm-mf-dr-app01",
+      "to": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.compute/disks/osdisk-mf-dr-app01",
+      "kind": "disk",
+      "derivation": "reference",
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "properties.storageProfile.osDisk.managedDisk.id",
+          "pointer": "/resources/97/properties/storageProfile/osDisk/managedDisk/id",
+          "line": 4178,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.compute/virtualmachines/vm-mf-dr-app01",
+          "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-dr-eastus2/providers/Microsoft.Compute/disks/osdisk-mf-dr-app01"
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.compute/virtualmachines/vm-mf-dr-app01|disk|azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.compute/disks/datadisk-mf-dr-app01-01",
+      "from": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.compute/virtualmachines/vm-mf-dr-app01",
+      "to": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.compute/disks/datadisk-mf-dr-app01-01",
+      "kind": "disk",
+      "derivation": "reference",
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "properties.storageProfile.dataDisks[0].managedDisk.id",
+          "pointer": "/resources/97/properties/storageProfile/dataDisks/0/managedDisk/id",
+          "line": 4190,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.compute/virtualmachines/vm-mf-dr-app01",
+          "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-dr-eastus2/providers/Microsoft.Compute/disks/datadisk-mf-dr-app01-01"
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.compute/snapshots/snap-mf-dr-app01-q1|snapshot-source|azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.compute/disks/datadisk-mf-dr-app01-01",
+      "from": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.compute/snapshots/snap-mf-dr-app01-q1",
+      "to": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.compute/disks/datadisk-mf-dr-app01-01",
+      "kind": "snapshot-source",
+      "derivation": "reference",
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "properties.creationData.sourceResourceId",
+          "pointer": "/resources/98/properties/creationData/sourceResourceId",
+          "line": 4262,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.compute/snapshots/snap-mf-dr-app01-q1",
+          "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-dr-eastus2/providers/Microsoft.Compute/disks/datadisk-mf-dr-app01-01"
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.compute/snapshots/snap-mf-dr-app01-q2|snapshot-source|azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.compute/disks/datadisk-mf-dr-app01-01",
+      "from": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.compute/snapshots/snap-mf-dr-app01-q2",
+      "to": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.compute/disks/datadisk-mf-dr-app01-01",
+      "kind": "snapshot-source",
+      "derivation": "reference",
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "properties.creationData.sourceResourceId",
+          "pointer": "/resources/99/properties/creationData/sourceResourceId",
+          "line": 4290,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.compute/snapshots/snap-mf-dr-app01-q2",
+          "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-dr-eastus2/providers/Microsoft.Compute/disks/datadisk-mf-dr-app01-01"
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.compute/restorepointcollections/rpc-mf-app01|restore-source|azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-app-wus3/providers/microsoft.compute/virtualmachines/vm-mf-app01",
+      "from": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.compute/restorepointcollections/rpc-mf-app01",
+      "to": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-app-wus3/providers/microsoft.compute/virtualmachines/vm-mf-app01",
+      "kind": "restore-source",
+      "derivation": "reference",
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "properties.source.id",
+          "pointer": "/resources/100/properties/source/id",
+          "line": 4312,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.compute/restorepointcollections/rpc-mf-app01",
+          "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-prod-app-wus3/providers/Microsoft.Compute/virtualMachines/vm-mf-app01"
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.compute/restorepointcollections/rpc-mf-app02|restore-source|azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-app-wus3/providers/microsoft.compute/virtualmachines/vm-mf-app02",
+      "from": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.compute/restorepointcollections/rpc-mf-app02",
+      "to": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-app-wus3/providers/microsoft.compute/virtualmachines/vm-mf-app02",
+      "kind": "restore-source",
+      "derivation": "reference",
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "properties.source.id",
+          "pointer": "/resources/101/properties/source/id",
+          "line": 4335,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.compute/restorepointcollections/rpc-mf-app02",
+          "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-prod-app-wus3/providers/Microsoft.Compute/virtualMachines/vm-mf-app02"
+        }
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2",
+      "kind": "resource-group",
+      "provider": "azure",
+      "name": "rg-mf-dr-eastus2",
+      "members": [
+        "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.network/networksecuritygroups/nsg-mf-web-eus2",
+        "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.network/networksecuritygroups/nsg-mf-app-eus2",
+        "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.network/routetables/rt-mf-dr-eus2",
+        "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.network/virtualnetworks/vnet-mf-dr-eus2",
+        "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.network/virtualnetworks/vnet-mf-dr-eus2/subnets/snet-web",
+        "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.network/virtualnetworks/vnet-mf-dr-eus2/subnets/snet-app",
+        "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.network/networkwatchers/nw-mf-eastus2",
+        "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.network/networkinterfaces/nic-mf-dr-web01",
+        "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.compute/disks/osdisk-mf-dr-web01",
+        "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.compute/virtualmachines/vm-mf-dr-web01",
+        "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.network/networkinterfaces/nic-mf-dr-app01",
+        "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.compute/disks/osdisk-mf-dr-app01",
+        "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.compute/disks/datadisk-mf-dr-app01-01",
+        "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.compute/virtualmachines/vm-mf-dr-app01",
+        "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.compute/snapshots/snap-mf-dr-app01-q1",
+        "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.compute/snapshots/snap-mf-dr-app01-q2",
+        "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.compute/restorepointcollections/rpc-mf-app01",
+        "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.compute/restorepointcollections/rpc-mf-app02",
+        "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.recoveryservices/vaults/rsv-mf-site-recovery"
+      ],
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "resourceGroup",
+          "pointer": "/resources/6/resourceGroup",
+          "line": 319,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.network/networksecuritygroups/nsg-mf-web-eus2"
+        },
+        {
+          "source": "src-1",
+          "field": "resourceGroup",
+          "pointer": "/resources/7/resourceGroup",
+          "line": 352,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.network/networksecuritygroups/nsg-mf-app-eus2"
+        },
+        {
+          "source": "src-1",
+          "field": "resourceGroup",
+          "pointer": "/resources/11/resourceGroup",
+          "line": 495,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.network/routetables/rt-mf-dr-eus2"
+        },
+        {
+          "source": "src-1",
+          "field": "resourceGroup",
+          "pointer": "/resources/18/resourceGroup",
+          "line": 929,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.network/virtualnetworks/vnet-mf-dr-eus2"
+        },
+        {
+          "source": "src-1",
+          "field": "resourceGroup",
+          "pointer": "/resources/38/resourceGroup",
+          "line": 1603,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.network/networkwatchers/nw-mf-eastus2"
+        },
+        {
+          "source": "src-1",
+          "field": "resourceGroup",
+          "pointer": "/resources/91/resourceGroup",
+          "line": 3894,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.network/networkinterfaces/nic-mf-dr-web01"
+        },
+        {
+          "source": "src-1",
+          "field": "resourceGroup",
+          "pointer": "/resources/92/resourceGroup",
+          "line": 3932,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.compute/disks/osdisk-mf-dr-web01"
+        },
+        {
+          "source": "src-1",
+          "field": "resourceGroup",
+          "pointer": "/resources/93/resourceGroup",
+          "line": 3961,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.compute/virtualmachines/vm-mf-dr-web01"
+        },
+        {
+          "source": "src-1",
+          "field": "resourceGroup",
+          "pointer": "/resources/94/resourceGroup",
+          "line": 4053,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.network/networkinterfaces/nic-mf-dr-app01"
+        },
+        {
+          "source": "src-1",
+          "field": "resourceGroup",
+          "pointer": "/resources/95/resourceGroup",
+          "line": 4091,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.compute/disks/osdisk-mf-dr-app01"
+        },
+        {
+          "source": "src-1",
+          "field": "resourceGroup",
+          "pointer": "/resources/96/resourceGroup",
+          "line": 4120,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.compute/disks/datadisk-mf-dr-app01-01"
+        },
+        {
+          "source": "src-1",
+          "field": "resourceGroup",
+          "pointer": "/resources/97/resourceGroup",
+          "line": 4147,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.compute/virtualmachines/vm-mf-dr-app01"
+        },
+        {
+          "source": "src-1",
+          "field": "resourceGroup",
+          "pointer": "/resources/98/resourceGroup",
+          "line": 4244,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.compute/snapshots/snap-mf-dr-app01-q1"
+        },
+        {
+          "source": "src-1",
+          "field": "resourceGroup",
+          "pointer": "/resources/99/resourceGroup",
+          "line": 4272,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.compute/snapshots/snap-mf-dr-app01-q2"
+        },
+        {
+          "source": "src-1",
+          "field": "resourceGroup",
+          "pointer": "/resources/100/resourceGroup",
+          "line": 4300,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.compute/restorepointcollections/rpc-mf-app01"
+        },
+        {
+          "source": "src-1",
+          "field": "resourceGroup",
+          "pointer": "/resources/101/resourceGroup",
+          "line": 4323,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.compute/restorepointcollections/rpc-mf-app02"
+        },
+        {
+          "source": "src-1",
+          "field": "resourceGroup",
+          "pointer": "/resources/102/resourceGroup",
+          "line": 4346,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-dr-eastus2/providers/microsoft.recoveryservices/vaults/rsv-mf-site-recovery"
+        }
+      ],
+      "note": "Membership only. Sharing a resource group does not connect resources."
+    }
+  ]
+}

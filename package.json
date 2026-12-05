@@ -15,10 +15,13 @@
     "setup": "node scripts/setup.mjs",
     "icons:azure": "node scripts/fetch-azure-icons.mjs",
     "demo": "node scripts/demo.mjs",
+    "demo:full": "node scripts/demo.mjs -Full",
+    "demo:publish": "node scripts/demo.mjs --publish",
     "signin": "node scripts/pwsh.mjs -NoProfile -File discovery/azure/Connect-SpartanAtlasAzure.ps1",
     "discover": "node scripts/pwsh.mjs -NoProfile -File discovery/azure/Invoke-SpartanAtlasAzureDiscovery.ps1",
+    "discover:full": "node scripts/pwsh.mjs -NoProfile -File discovery/azure/Invoke-SpartanAtlasAzureDiscovery.ps1 -Full",
     "doctor": "node bin/spartanatlas.mjs doctor",
-    "test": "node --test test/*.test.mjs",
+    "test": "node scripts/run-tests.mjs",
     "test:pwsh": "node scripts/pwsh.mjs -NoProfile -File discovery/azure/tests/Invoke-Tests.ps1"
   }
 }

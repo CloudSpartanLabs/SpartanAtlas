@@ -79,8 +79,9 @@ function Get-SpartanAtlasDefaultInventoryPath {
     <#
     The inventory path used when -OutFile is not given:
     inventories/<subscription>[-<resource-group>]-<yyyyMMdd-HHmm>.json, under the
-    Git-ignored inventories/ folder. Names are reduced to lowercase letters, digits
-    and hyphens.
+    Git-ignored inventories/ folder. Names are reduced to lowercase ASCII letters,
+    digits and hyphens, so the file name is valid on Windows, macOS and Linux (no
+    : ? * < > | " \ /, and never a reserved device name such as CON or NUL).
     #>
     param(
         [Parameter(Mandatory)] [string] $SubscriptionLabel,
@@ -97,6 +98,20 @@ function Get-SpartanAtlasDefaultInventoryPath {
     $name = & $slug $SubscriptionLabel
     if ($ResourceGroupName) { $name += '-' + (& $slug $ResourceGroupName) }
     return Join-Path $Folder ('{0}-{1}.json' -f $name, $Now.ToString('yyyyMMdd-HHmm'))
+}
+
+function Get-SpartanAtlasNodePath {
+    <#
+    The Node.js executable to run bin/spartanatlas.mjs with: SPARTANATLAS_NODE (set by
+    scripts/pwsh.mjs), else npm_node_execpath (set by npm), else node on PATH. Paths
+    may contain spaces (C:\Program Files\nodejs\node.exe); call it with the & operator.
+    #>
+    [OutputType([string])]
+    param()
+    foreach ($candidate in @($env:SPARTANATLAS_NODE, $env:npm_node_execpath)) {
+        if ($candidate -and (Test-Path -LiteralPath $candidate -PathType Leaf)) { return $candidate }
+    }
+    'node'
 }
 
 function Get-SpartanAtlasAzureInventory {
@@ -224,4 +239,4 @@ function Export-SpartanAtlasAzureInventory {
     }
 }
 
-Export-ModuleMember -Function Get-SpartanAtlasDefaultInventoryPath, New-SpartanAtlasResourceGraphQuery, Get-SpartanAtlasAzureInventory, Export-SpartanAtlasAzureInventory, Get-SpartanAtlasErrorKind, Resolve-SpartanAtlasSubscription, Test-SpartanAtlasUserName
+Export-ModuleMember -Function Get-SpartanAtlasDefaultInventoryPath, Get-SpartanAtlasNodePath, New-SpartanAtlasResourceGraphQuery, Get-SpartanAtlasAzureInventory, Export-SpartanAtlasAzureInventory, Get-SpartanAtlasErrorKind, Resolve-SpartanAtlasSubscription, Test-SpartanAtlasUserName

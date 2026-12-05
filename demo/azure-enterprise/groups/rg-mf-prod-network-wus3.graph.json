@@ -1,0 +1,725 @@
+{
+  "format": "spartanatlas.graph/v1",
+  "sources": [
+    {
+      "id": "src-1",
+      "provider": "azure",
+      "kind": "fixture",
+      "path": "examples/azure-enterprise/inventory.json",
+      "scope": {
+        "subscriptionId": "00000000-0000-0000-0000-000000000000",
+        "subscriptionName": "Meridian Freight – Production (fictional)"
+      },
+      "retrievedAt": "2026-12-04T00:00:00Z"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-network-wus3/providers/microsoft.network/networksecuritygroups/nsg-mf-appgw-wus3",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-prod-network-wus3/providers/Microsoft.Network/networkSecurityGroups/nsg-mf-appgw-wus3",
+      "type": "microsoft.network/networksecuritygroups",
+      "typeLabel": "Network security group",
+      "category": "security",
+      "name": "nsg-mf-appgw-wus3",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-mf-prod-network-wus3",
+        "region": "westus3"
+      },
+      "details": {},
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/0/id",
+          "line": 13
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-network-wus3/providers/microsoft.network/networksecuritygroups/nsg-mf-web-wus3",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-prod-network-wus3/providers/Microsoft.Network/networkSecurityGroups/nsg-mf-web-wus3",
+      "type": "microsoft.network/networksecuritygroups",
+      "typeLabel": "Network security group",
+      "category": "security",
+      "name": "nsg-mf-web-wus3",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-mf-prod-network-wus3",
+        "region": "westus3"
+      },
+      "details": {},
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/1/id",
+          "line": 59
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-network-wus3/providers/microsoft.network/networksecuritygroups/nsg-mf-app-wus3",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-prod-network-wus3/providers/Microsoft.Network/networkSecurityGroups/nsg-mf-app-wus3",
+      "type": "microsoft.network/networksecuritygroups",
+      "typeLabel": "Network security group",
+      "category": "security",
+      "name": "nsg-mf-app-wus3",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-mf-prod-network-wus3",
+        "region": "westus3"
+      },
+      "details": {},
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/2/id",
+          "line": 118
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-network-wus3/providers/microsoft.network/routetables/rt-mf-prod-wus3",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-prod-network-wus3/providers/Microsoft.Network/routeTables/rt-mf-prod-wus3",
+      "type": "microsoft.network/routetables",
+      "typeLabel": "Route table",
+      "category": "network",
+      "name": "rt-mf-prod-wus3",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-mf-prod-network-wus3",
+        "region": "westus3"
+      },
+      "details": {},
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/9/id",
+          "line": 417
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-security/providers/microsoft.network/ddosprotectionplans/ddos-mf-standard",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-security/providers/Microsoft.Network/ddosProtectionPlans/ddos-mf-standard",
+      "type": "microsoft.network/ddosprotectionplans",
+      "typeLabel": "DDoS protection plan",
+      "category": "security",
+      "name": "ddos-mf-standard",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-mf-security",
+        "region": "westus3"
+      },
+      "details": {},
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/12/id",
+          "line": 528
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-connectivity-hub/providers/microsoft.network/virtualnetworks/vnet-mf-hub-wus3",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-connectivity-hub/providers/Microsoft.Network/virtualNetworks/vnet-mf-hub-wus3",
+      "type": "microsoft.network/virtualnetworks",
+      "typeLabel": "Virtual network",
+      "category": "network",
+      "name": "vnet-mf-hub-wus3",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-mf-connectivity-hub",
+        "region": "westus3"
+      },
+      "details": {
+        "addressSpace": "10.10.0.0/22"
+      },
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/14/id",
+          "line": 580
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-network-wus3/providers/microsoft.network/virtualnetworks/vnet-mf-prod-wus3",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-prod-network-wus3/providers/Microsoft.Network/virtualNetworks/vnet-mf-prod-wus3",
+      "type": "microsoft.network/virtualnetworks",
+      "typeLabel": "Virtual network",
+      "category": "network",
+      "name": "vnet-mf-prod-wus3",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-mf-prod-network-wus3",
+        "region": "westus3"
+      },
+      "details": {
+        "addressSpace": "10.20.0.0/21"
+      },
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/16/id",
+          "line": 775
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-network-wus3/providers/microsoft.network/virtualnetworks/vnet-mf-prod-wus3/subnets/snet-appgw",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-prod-network-wus3/providers/Microsoft.Network/virtualNetworks/vnet-mf-prod-wus3/subnets/snet-appgw",
+      "type": "microsoft.network/virtualnetworks/subnets",
+      "typeLabel": "Subnet",
+      "category": "network",
+      "name": "snet-appgw",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-mf-prod-network-wus3",
+        "region": "westus3"
+      },
+      "details": {
+        "addressPrefix": "10.20.0.0/24",
+        "regionFrom": "virtual network vnet-mf-prod-wus3"
+      },
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "properties.subnets[0].id",
+          "pointer": "/resources/16/properties/subnets/0/id",
+          "line": 803,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-network-wus3/providers/microsoft.network/virtualnetworks/vnet-mf-prod-wus3"
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-network-wus3/providers/microsoft.network/virtualnetworks/vnet-mf-prod-wus3/subnets/snet-web",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-prod-network-wus3/providers/Microsoft.Network/virtualNetworks/vnet-mf-prod-wus3/subnets/snet-web",
+      "type": "microsoft.network/virtualnetworks/subnets",
+      "typeLabel": "Subnet",
+      "category": "network",
+      "name": "snet-web",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-mf-prod-network-wus3",
+        "region": "westus3"
+      },
+      "details": {
+        "addressPrefix": "10.20.1.0/24",
+        "regionFrom": "virtual network vnet-mf-prod-wus3"
+      },
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "properties.subnets[1].id",
+          "pointer": "/resources/16/properties/subnets/1/id",
+          "line": 814,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-network-wus3/providers/microsoft.network/virtualnetworks/vnet-mf-prod-wus3"
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-network-wus3/providers/microsoft.network/virtualnetworks/vnet-mf-prod-wus3/subnets/snet-app",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-prod-network-wus3/providers/Microsoft.Network/virtualNetworks/vnet-mf-prod-wus3/subnets/snet-app",
+      "type": "microsoft.network/virtualnetworks/subnets",
+      "typeLabel": "Subnet",
+      "category": "network",
+      "name": "snet-app",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-mf-prod-network-wus3",
+        "region": "westus3"
+      },
+      "details": {
+        "addressPrefix": "10.20.2.0/24",
+        "regionFrom": "virtual network vnet-mf-prod-wus3"
+      },
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "properties.subnets[2].id",
+          "pointer": "/resources/16/properties/subnets/2/id",
+          "line": 828,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-network-wus3/providers/microsoft.network/virtualnetworks/vnet-mf-prod-wus3"
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-web-wus3/providers/microsoft.compute/virtualmachinescalesets/vmss-mf-portal-web",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-prod-web-wus3/providers/Microsoft.Compute/virtualMachineScaleSets/vmss-mf-portal-web",
+      "type": "microsoft.compute/virtualmachinescalesets",
+      "typeLabel": "Virtual machine scale set",
+      "category": "compute",
+      "name": "vmss-mf-portal-web",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-mf-prod-web-wus3",
+        "region": "westus3"
+      },
+      "details": {},
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/60/id",
+          "line": 2412
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-web-wus3/providers/microsoft.network/applicationgateways/agw-mf-portal-wus3",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-prod-web-wus3/providers/Microsoft.Network/applicationGateways/agw-mf-portal-wus3",
+      "type": "microsoft.network/applicationgateways",
+      "typeLabel": "Application gateway",
+      "category": "network",
+      "name": "agw-mf-portal-wus3",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-mf-prod-web-wus3",
+        "region": "westus3"
+      },
+      "details": {},
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/61/id",
+          "line": 2540
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-app-wus3/providers/microsoft.network/loadbalancers/lbi-mf-portal-app",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-prod-app-wus3/providers/Microsoft.Network/loadBalancers/lbi-mf-portal-app",
+      "type": "microsoft.network/loadbalancers",
+      "typeLabel": "Load balancer",
+      "category": "network",
+      "name": "lbi-mf-portal-app",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-mf-prod-app-wus3",
+        "region": "westus3"
+      },
+      "details": {},
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/62/id",
+          "line": 2681
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-app-wus3/providers/microsoft.network/networkinterfaces/nic-mf-app01",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-prod-app-wus3/providers/Microsoft.Network/networkInterfaces/nic-mf-app01",
+      "type": "microsoft.network/networkinterfaces",
+      "typeLabel": "Network interface",
+      "category": "network",
+      "name": "nic-mf-app01",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-mf-prod-app-wus3",
+        "region": "westus3"
+      },
+      "details": {
+        "privateIp": "10.20.2.11"
+      },
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/63/id",
+          "line": 2748
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-app-wus3/providers/microsoft.network/networkinterfaces/nic-mf-app02",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-prod-app-wus3/providers/Microsoft.Network/networkInterfaces/nic-mf-app02",
+      "type": "microsoft.network/networkinterfaces",
+      "typeLabel": "Network interface",
+      "category": "network",
+      "name": "nic-mf-app02",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-mf-prod-app-wus3",
+        "region": "westus3"
+      },
+      "details": {
+        "privateIp": "10.20.2.12"
+      },
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/68/id",
+          "line": 2979
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-connectivity-hub/providers/microsoft.network/virtualnetworks/vnet-mf-hub-wus3|peering|azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-network-wus3/providers/microsoft.network/virtualnetworks/vnet-mf-prod-wus3",
+      "from": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-connectivity-hub/providers/microsoft.network/virtualnetworks/vnet-mf-hub-wus3",
+      "to": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-network-wus3/providers/microsoft.network/virtualnetworks/vnet-mf-prod-wus3",
+      "kind": "peering",
+      "derivation": "reference",
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "properties.virtualNetworkPeerings[1].properties.remoteVirtualNetwork.id",
+          "pointer": "/resources/14/properties/virtualNetworkPeerings/1/properties/remoteVirtualNetwork/id",
+          "line": 645,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-connectivity-hub/providers/microsoft.network/virtualnetworks/vnet-mf-hub-wus3",
+          "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-prod-network-wus3/providers/Microsoft.Network/virtualNetworks/vnet-mf-prod-wus3"
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-network-wus3/providers/microsoft.network/virtualnetworks/vnet-mf-prod-wus3|peering|azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-connectivity-hub/providers/microsoft.network/virtualnetworks/vnet-mf-hub-wus3",
+      "from": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-network-wus3/providers/microsoft.network/virtualnetworks/vnet-mf-prod-wus3",
+      "to": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-connectivity-hub/providers/microsoft.network/virtualnetworks/vnet-mf-hub-wus3",
+      "kind": "peering",
+      "derivation": "reference",
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "properties.virtualNetworkPeerings[0].properties.remoteVirtualNetwork.id",
+          "pointer": "/resources/16/properties/virtualNetworkPeerings/0/properties/remoteVirtualNetwork/id",
+          "line": 847,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-network-wus3/providers/microsoft.network/virtualnetworks/vnet-mf-prod-wus3",
+          "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-connectivity-hub/providers/Microsoft.Network/virtualNetworks/vnet-mf-hub-wus3"
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-network-wus3/providers/microsoft.network/virtualnetworks/vnet-mf-prod-wus3|ddos-protection|azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-security/providers/microsoft.network/ddosprotectionplans/ddos-mf-standard",
+      "from": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-network-wus3/providers/microsoft.network/virtualnetworks/vnet-mf-prod-wus3",
+      "to": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-security/providers/microsoft.network/ddosprotectionplans/ddos-mf-standard",
+      "kind": "ddos-protection",
+      "derivation": "reference",
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "properties.ddosProtectionPlan.id",
+          "pointer": "/resources/16/properties/ddosProtectionPlan/id",
+          "line": 860,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-network-wus3/providers/microsoft.network/virtualnetworks/vnet-mf-prod-wus3",
+          "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-security/providers/Microsoft.Network/ddosProtectionPlans/ddos-mf-standard"
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-network-wus3/providers/microsoft.network/virtualnetworks/vnet-mf-prod-wus3|contains|azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-network-wus3/providers/microsoft.network/virtualnetworks/vnet-mf-prod-wus3/subnets/snet-appgw",
+      "from": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-network-wus3/providers/microsoft.network/virtualnetworks/vnet-mf-prod-wus3",
+      "to": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-network-wus3/providers/microsoft.network/virtualnetworks/vnet-mf-prod-wus3/subnets/snet-appgw",
+      "kind": "contains",
+      "derivation": "reference",
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "properties.subnets[0].id",
+          "pointer": "/resources/16/properties/subnets/0/id",
+          "line": 803,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-network-wus3/providers/microsoft.network/virtualnetworks/vnet-mf-prod-wus3"
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-network-wus3/providers/microsoft.network/virtualnetworks/vnet-mf-prod-wus3/subnets/snet-appgw|network-security-group|azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-network-wus3/providers/microsoft.network/networksecuritygroups/nsg-mf-appgw-wus3",
+      "from": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-network-wus3/providers/microsoft.network/virtualnetworks/vnet-mf-prod-wus3/subnets/snet-appgw",
+      "to": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-network-wus3/providers/microsoft.network/networksecuritygroups/nsg-mf-appgw-wus3",
+      "kind": "network-security-group",
+      "derivation": "reference",
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "properties.subnets[0].properties.networkSecurityGroup.id",
+          "pointer": "/resources/16/properties/subnets/0/properties/networkSecurityGroup/id",
+          "line": 809,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-network-wus3/providers/microsoft.network/virtualnetworks/vnet-mf-prod-wus3",
+          "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-prod-network-wus3/providers/Microsoft.Network/networkSecurityGroups/nsg-mf-appgw-wus3"
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-network-wus3/providers/microsoft.network/virtualnetworks/vnet-mf-prod-wus3|contains|azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-network-wus3/providers/microsoft.network/virtualnetworks/vnet-mf-prod-wus3/subnets/snet-web",
+      "from": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-network-wus3/providers/microsoft.network/virtualnetworks/vnet-mf-prod-wus3",
+      "to": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-network-wus3/providers/microsoft.network/virtualnetworks/vnet-mf-prod-wus3/subnets/snet-web",
+      "kind": "contains",
+      "derivation": "reference",
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "properties.subnets[1].id",
+          "pointer": "/resources/16/properties/subnets/1/id",
+          "line": 814,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-network-wus3/providers/microsoft.network/virtualnetworks/vnet-mf-prod-wus3"
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-network-wus3/providers/microsoft.network/virtualnetworks/vnet-mf-prod-wus3/subnets/snet-web|network-security-group|azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-network-wus3/providers/microsoft.network/networksecuritygroups/nsg-mf-web-wus3",
+      "from": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-network-wus3/providers/microsoft.network/virtualnetworks/vnet-mf-prod-wus3/subnets/snet-web",
+      "to": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-network-wus3/providers/microsoft.network/networksecuritygroups/nsg-mf-web-wus3",
+      "kind": "network-security-group",
+      "derivation": "reference",
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "properties.subnets[1].properties.networkSecurityGroup.id",
+          "pointer": "/resources/16/properties/subnets/1/properties/networkSecurityGroup/id",
+          "line": 820,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-network-wus3/providers/microsoft.network/virtualnetworks/vnet-mf-prod-wus3",
+          "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-prod-network-wus3/providers/Microsoft.Network/networkSecurityGroups/nsg-mf-web-wus3"
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-network-wus3/providers/microsoft.network/virtualnetworks/vnet-mf-prod-wus3/subnets/snet-web|route-table|azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-network-wus3/providers/microsoft.network/routetables/rt-mf-prod-wus3",
+      "from": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-network-wus3/providers/microsoft.network/virtualnetworks/vnet-mf-prod-wus3/subnets/snet-web",
+      "to": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-network-wus3/providers/microsoft.network/routetables/rt-mf-prod-wus3",
+      "kind": "route-table",
+      "derivation": "reference",
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "properties.subnets[1].properties.routeTable.id",
+          "pointer": "/resources/16/properties/subnets/1/properties/routeTable/id",
+          "line": 823,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-network-wus3/providers/microsoft.network/virtualnetworks/vnet-mf-prod-wus3",
+          "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-prod-network-wus3/providers/Microsoft.Network/routeTables/rt-mf-prod-wus3"
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-network-wus3/providers/microsoft.network/virtualnetworks/vnet-mf-prod-wus3|contains|azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-network-wus3/providers/microsoft.network/virtualnetworks/vnet-mf-prod-wus3/subnets/snet-app",
+      "from": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-network-wus3/providers/microsoft.network/virtualnetworks/vnet-mf-prod-wus3",
+      "to": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-network-wus3/providers/microsoft.network/virtualnetworks/vnet-mf-prod-wus3/subnets/snet-app",
+      "kind": "contains",
+      "derivation": "reference",
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "properties.subnets[2].id",
+          "pointer": "/resources/16/properties/subnets/2/id",
+          "line": 828,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-network-wus3/providers/microsoft.network/virtualnetworks/vnet-mf-prod-wus3"
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-network-wus3/providers/microsoft.network/virtualnetworks/vnet-mf-prod-wus3/subnets/snet-app|network-security-group|azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-network-wus3/providers/microsoft.network/networksecuritygroups/nsg-mf-app-wus3",
+      "from": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-network-wus3/providers/microsoft.network/virtualnetworks/vnet-mf-prod-wus3/subnets/snet-app",
+      "to": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-network-wus3/providers/microsoft.network/networksecuritygroups/nsg-mf-app-wus3",
+      "kind": "network-security-group",
+      "derivation": "reference",
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "properties.subnets[2].properties.networkSecurityGroup.id",
+          "pointer": "/resources/16/properties/subnets/2/properties/networkSecurityGroup/id",
+          "line": 834,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-network-wus3/providers/microsoft.network/virtualnetworks/vnet-mf-prod-wus3",
+          "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-prod-network-wus3/providers/Microsoft.Network/networkSecurityGroups/nsg-mf-app-wus3"
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-network-wus3/providers/microsoft.network/virtualnetworks/vnet-mf-prod-wus3/subnets/snet-app|route-table|azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-network-wus3/providers/microsoft.network/routetables/rt-mf-prod-wus3",
+      "from": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-network-wus3/providers/microsoft.network/virtualnetworks/vnet-mf-prod-wus3/subnets/snet-app",
+      "to": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-network-wus3/providers/microsoft.network/routetables/rt-mf-prod-wus3",
+      "kind": "route-table",
+      "derivation": "reference",
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "properties.subnets[2].properties.routeTable.id",
+          "pointer": "/resources/16/properties/subnets/2/properties/routeTable/id",
+          "line": 837,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-network-wus3/providers/microsoft.network/virtualnetworks/vnet-mf-prod-wus3",
+          "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-prod-network-wus3/providers/Microsoft.Network/routeTables/rt-mf-prod-wus3"
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-web-wus3/providers/microsoft.compute/virtualmachinescalesets/vmss-mf-portal-web|subnet|azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-network-wus3/providers/microsoft.network/virtualnetworks/vnet-mf-prod-wus3/subnets/snet-web",
+      "from": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-web-wus3/providers/microsoft.compute/virtualmachinescalesets/vmss-mf-portal-web",
+      "to": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-network-wus3/providers/microsoft.network/virtualnetworks/vnet-mf-prod-wus3/subnets/snet-web",
+      "kind": "subnet",
+      "derivation": "reference",
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "properties.virtualMachineProfile.networkProfile.networkInterfaceConfigurations[0].properties.ipConfigurations[0].properties.subnet.id",
+          "pointer": "/resources/60/properties/virtualMachineProfile/networkProfile/networkInterfaceConfigurations/0/properties/ipConfigurations/0/properties/subnet/id",
+          "line": 2502,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-web-wus3/providers/microsoft.compute/virtualmachinescalesets/vmss-mf-portal-web",
+          "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-prod-network-wus3/providers/Microsoft.Network/virtualNetworks/vnet-mf-prod-wus3/subnets/snet-web"
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-web-wus3/providers/microsoft.network/applicationgateways/agw-mf-portal-wus3|subnet|azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-network-wus3/providers/microsoft.network/virtualnetworks/vnet-mf-prod-wus3/subnets/snet-appgw",
+      "from": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-web-wus3/providers/microsoft.network/applicationgateways/agw-mf-portal-wus3",
+      "to": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-network-wus3/providers/microsoft.network/virtualnetworks/vnet-mf-prod-wus3/subnets/snet-appgw",
+      "kind": "subnet",
+      "derivation": "reference",
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "properties.gatewayIPConfigurations[0].properties.subnet.id",
+          "pointer": "/resources/61/properties/gatewayIPConfigurations/0/properties/subnet/id",
+          "line": 2583,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-web-wus3/providers/microsoft.network/applicationgateways/agw-mf-portal-wus3",
+          "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-prod-network-wus3/providers/Microsoft.Network/virtualNetworks/vnet-mf-prod-wus3/subnets/snet-appgw"
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-app-wus3/providers/microsoft.network/loadbalancers/lbi-mf-portal-app|subnet|azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-network-wus3/providers/microsoft.network/virtualnetworks/vnet-mf-prod-wus3/subnets/snet-app",
+      "from": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-app-wus3/providers/microsoft.network/loadbalancers/lbi-mf-portal-app",
+      "to": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-network-wus3/providers/microsoft.network/virtualnetworks/vnet-mf-prod-wus3/subnets/snet-app",
+      "kind": "subnet",
+      "derivation": "reference",
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "properties.frontendIPConfigurations[0].properties.subnet.id",
+          "pointer": "/resources/62/properties/frontendIPConfigurations/0/properties/subnet/id",
+          "line": 2713,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-app-wus3/providers/microsoft.network/loadbalancers/lbi-mf-portal-app",
+          "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-prod-network-wus3/providers/Microsoft.Network/virtualNetworks/vnet-mf-prod-wus3/subnets/snet-app"
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-app-wus3/providers/microsoft.network/networkinterfaces/nic-mf-app01|subnet|azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-network-wus3/providers/microsoft.network/virtualnetworks/vnet-mf-prod-wus3/subnets/snet-app",
+      "from": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-app-wus3/providers/microsoft.network/networkinterfaces/nic-mf-app01",
+      "to": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-network-wus3/providers/microsoft.network/virtualnetworks/vnet-mf-prod-wus3/subnets/snet-app",
+      "kind": "subnet",
+      "derivation": "reference",
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "properties.ipConfigurations[0].properties.subnet.id",
+          "pointer": "/resources/63/properties/ipConfigurations/0/properties/subnet/id",
+          "line": 2778,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-app-wus3/providers/microsoft.network/networkinterfaces/nic-mf-app01",
+          "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-prod-network-wus3/providers/Microsoft.Network/virtualNetworks/vnet-mf-prod-wus3/subnets/snet-app"
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-app-wus3/providers/microsoft.network/networkinterfaces/nic-mf-app02|subnet|azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-network-wus3/providers/microsoft.network/virtualnetworks/vnet-mf-prod-wus3/subnets/snet-app",
+      "from": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-app-wus3/providers/microsoft.network/networkinterfaces/nic-mf-app02",
+      "to": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-network-wus3/providers/microsoft.network/virtualnetworks/vnet-mf-prod-wus3/subnets/snet-app",
+      "kind": "subnet",
+      "derivation": "reference",
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "properties.ipConfigurations[0].properties.subnet.id",
+          "pointer": "/resources/68/properties/ipConfigurations/0/properties/subnet/id",
+          "line": 3009,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-app-wus3/providers/microsoft.network/networkinterfaces/nic-mf-app02",
+          "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-prod-network-wus3/providers/Microsoft.Network/virtualNetworks/vnet-mf-prod-wus3/subnets/snet-app"
+        }
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-network-wus3",
+      "kind": "resource-group",
+      "provider": "azure",
+      "name": "rg-mf-prod-network-wus3",
+      "members": [
+        "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-network-wus3/providers/microsoft.network/networksecuritygroups/nsg-mf-appgw-wus3",
+        "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-network-wus3/providers/microsoft.network/networksecuritygroups/nsg-mf-web-wus3",
+        "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-network-wus3/providers/microsoft.network/networksecuritygroups/nsg-mf-app-wus3",
+        "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-network-wus3/providers/microsoft.network/routetables/rt-mf-prod-wus3",
+        "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-network-wus3/providers/microsoft.network/virtualnetworks/vnet-mf-prod-wus3",
+        "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-network-wus3/providers/microsoft.network/virtualnetworks/vnet-mf-prod-wus3/subnets/snet-appgw",
+        "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-network-wus3/providers/microsoft.network/virtualnetworks/vnet-mf-prod-wus3/subnets/snet-web",
+        "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-network-wus3/providers/microsoft.network/virtualnetworks/vnet-mf-prod-wus3/subnets/snet-app"
+      ],
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "resourceGroup",
+          "pointer": "/resources/0/resourceGroup",
+          "line": 17,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-network-wus3/providers/microsoft.network/networksecuritygroups/nsg-mf-appgw-wus3"
+        },
+        {
+          "source": "src-1",
+          "field": "resourceGroup",
+          "pointer": "/resources/1/resourceGroup",
+          "line": 63,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-network-wus3/providers/microsoft.network/networksecuritygroups/nsg-mf-web-wus3"
+        },
+        {
+          "source": "src-1",
+          "field": "resourceGroup",
+          "pointer": "/resources/2/resourceGroup",
+          "line": 122,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-network-wus3/providers/microsoft.network/networksecuritygroups/nsg-mf-app-wus3"
+        },
+        {
+          "source": "src-1",
+          "field": "resourceGroup",
+          "pointer": "/resources/9/resourceGroup",
+          "line": 421,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-network-wus3/providers/microsoft.network/routetables/rt-mf-prod-wus3"
+        },
+        {
+          "source": "src-1",
+          "field": "resourceGroup",
+          "pointer": "/resources/16/resourceGroup",
+          "line": 779,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-network-wus3/providers/microsoft.network/virtualnetworks/vnet-mf-prod-wus3"
+        }
+      ],
+      "note": "Membership only. Sharing a resource group does not connect resources."
+    }
+  ]
+}

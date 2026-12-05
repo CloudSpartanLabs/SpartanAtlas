@@ -1,0 +1,480 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Azure: rg-mf-connectivity-hub",
+    "subtitle": "Fictional sample. Select a resource to see the field behind each link.",
+    "locale": "en",
+    "output": "rg-mf-connectivity-hub.html",
+    "quality_profile": "showcase",
+    "feedback_links": false,
+    "legend": {
+      "mode": "auto",
+      "entries": {
+        "backend": {
+          "label": "Compute and other"
+        },
+        "cloud": {
+          "label": "Networking"
+        },
+        "security": {
+          "label": "Security and identity"
+        },
+        "database": {
+          "label": "Storage and data"
+        },
+        "messagebus": {
+          "label": "Integration"
+        },
+        "external": {
+          "label": "Not in inventory or in another group"
+        }
+      }
+    }
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "r-ddos-mf-standard-34f740",
+      "type": "external",
+      "label": "ddos-mf-standard",
+      "sublabel": "DDoS protection plan, other group",
+      "explanation": "DDoS protection plan ddos-mf-standard in resource group rg-mf-security, subscription 00000000-0000-0000-0000-000000000000, region westus3. Provisioning state: Succeeded; Tags: env=prod, costCenter=CC-1200, owner=security-operations, dataClassification=internal, workload=security. It is the target of (is protected by DDoS protection plan) virtual network vnet-mf-hub-wus3. Source: properties.ddosProtectionPlan.id on vnet-mf-hub-wus3 (examples/azure-enterprise/inventory.json line 700). It is drawn in full in the diagram for resource group rg-mf-security.",
+      "tag": "rg-mf-security",
+      "drilldowns": [
+        {
+          "href": "rg-mf-security.details.html#r-ddos-mf-standard-edd96f",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-security.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-vnet-mf-hub-wus3-747324",
+      "type": "cloud",
+      "label": "vnet-mf-hub-wus3",
+      "sublabel": "Virtual network · 10.10.0.0/22",
+      "explanation": "Virtual network vnet-mf-hub-wus3 in resource group rg-mf-connectivity-hub, subscription 00000000-0000-0000-0000-000000000000, region westus3. Address space: 10.10.0.0/22; Subnets: GatewaySubnet 10.10.0.0/26, AzureFirewallSubnet 10.10.0.64/26, AzureBastionSubnet 10.10.0.128/26; DNS servers: Azure-provided; Peerings: peer-hub-to-identity → vnet-mf-identity-wus3 (Connected), peer-hub-to-prod → vnet-mf-prod-wus3 (Connected), peer-hub-to…; DDoS protection: Yes; Provisioning state: Succeeded. It is peered with virtual network vnet-mf-identity-wus3. Source: properties.virtualNetworkPeerings[0].properties.remoteVirtualNetwork.id on vnet-mf-hub-wus3 (examples/azure-enterprise/inventory.json line 631). It is peered with virtual network vnet-mf-prod-wus3. Source: properties.virtualNetworkPeerings[1].properties.remoteVirtualNetwork.id on vnet-mf-hub-wus3 (examples/azure-enterprise/inventory.json line 645). It is peered with virtual network vnet-mf-data-wus3. Source: properties.virtualNetworkPeerings[2].properties.remoteVirtualNetwork.id on vnet-mf-hub-wus3 (examples/azure-enterprise/inventory.json line 659). 11 more statement(s) are in the .graph.json file.",
+      "drilldowns": [
+        {
+          "href": "rg-mf-connectivity-hub.details.html#r-vnet-mf-hub-wus3-0efae5",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-connectivity-hub.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-gatewaysubnet-161eb8",
+      "type": "cloud",
+      "label": "GatewaySubnet",
+      "sublabel": "Subnet",
+      "explanation": "Subnet GatewaySubnet in resource group rg-mf-connectivity-hub, subscription 00000000-0000-0000-0000-000000000000, region westus3, from its virtual network vnet-mf-hub-wus3. Provisioning state: Succeeded. It is contained by virtual network vnet-mf-hub-wus3. Source: properties.subnets[0].id on vnet-mf-hub-wus3 (examples/azure-enterprise/inventory.json line 602). It hosts virtual network gateway vgw-mf-hub-wus3. Source: properties.ipConfigurations[0].properties.subnet.id on vgw-mf-hub-wus3 (examples/azure-enterprise/inventory.json line 1270).",
+      "drilldowns": [
+        {
+          "href": "rg-mf-connectivity-hub.details.html#r-gatewaysubnet-e14887",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-connectivity-hub.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-azurefirewallsubnet-5c31ae",
+      "type": "cloud",
+      "label": "AzureFirewallSubnet",
+      "sublabel": "Subnet",
+      "explanation": "Subnet AzureFirewallSubnet in resource group rg-mf-connectivity-hub, subscription 00000000-0000-0000-0000-000000000000, region westus3, from its virtual network vnet-mf-hub-wus3. Provisioning state: Succeeded. It is contained by virtual network vnet-mf-hub-wus3. Source: properties.subnets[1].id on vnet-mf-hub-wus3 (examples/azure-enterprise/inventory.json line 610). It hosts azure firewall afw-mf-hub-wus3. Source: properties.ipConfigurations[0].properties.subnet.id on afw-mf-hub-wus3 (examples/azure-enterprise/inventory.json line 1225).",
+      "drilldowns": [
+        {
+          "href": "rg-mf-connectivity-hub.details.html#r-azurefirewallsubnet-0bee39",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-connectivity-hub.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-azurebastionsubnet-be65ff",
+      "type": "cloud",
+      "label": "AzureBastionSubnet",
+      "sublabel": "Subnet",
+      "explanation": "Subnet AzureBastionSubnet in resource group rg-mf-connectivity-hub, subscription 00000000-0000-0000-0000-000000000000, region westus3, from its virtual network vnet-mf-hub-wus3. Provisioning state: Succeeded. It is contained by virtual network vnet-mf-hub-wus3. Source: properties.subnets[2].id on vnet-mf-hub-wus3 (examples/azure-enterprise/inventory.json line 618). It hosts azure bastion bas-mf-hub-wus3. Source: properties.ipConfigurations[0].properties.subnet.id on bas-mf-hub-wus3 (examples/azure-enterprise/inventory.json line 1486).",
+      "drilldowns": [
+        {
+          "href": "rg-mf-connectivity-hub.details.html#r-azurebastionsubnet-827bb9",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-connectivity-hub.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-vnet-mf-identity-wus3-16af2f",
+      "type": "external",
+      "label": "vnet-mf-identity-wus3",
+      "sublabel": "Virtual network, other group",
+      "explanation": "Virtual network vnet-mf-identity-wus3 in resource group rg-mf-identity, subscription 00000000-0000-0000-0000-000000000000, region westus3. Address space: 10.11.0.0/24; Subnets: snet-aadds 10.11.0.0/26, snet-domain-ctrl 10.11.0.64/26; DNS servers: 10.11.0.4, 10.11.0.5; Peerings: peer-identity-to-hub → vnet-mf-hub-wus3 (Connected); DDoS protection: No; Provisioning state: Succeeded; Tags: env=prod, costCenter=CC-1100, owner=identity-platform, dataClassification=confidential, workload=identity. It is the target of (is peered with) virtual network vnet-mf-hub-wus3. Source: properties.virtualNetworkPeerings[0].properties.remoteVirtualNetwork.id on vnet-mf-hub-wus3 (examples/azure-enterprise/inventory.json line 631). It is peered with virtual network vnet-mf-hub-wus3. Source: properties.virtualNetworkPeerings[0].properties.remoteVirtualNetwork.id on vnet-mf-identity-wus3 (examples/azure-enterprise/inventory.json line 760). It is drawn in full in the diagram for resource group rg-mf-identity.",
+      "tag": "rg-mf-identity",
+      "drilldowns": [
+        {
+          "href": "rg-mf-identity.details.html#r-vnet-mf-identity-wus3-0a96e3",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-identity.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-vnet-mf-prod-wus3-4643a8",
+      "type": "external",
+      "label": "vnet-mf-prod-wus3",
+      "sublabel": "Virtual network, other group",
+      "explanation": "Virtual network vnet-mf-prod-wus3 in resource group rg-mf-prod-network-wus3, subscription 00000000-0000-0000-0000-000000000000, region westus3. Address space: 10.20.0.0/21; Subnets: snet-appgw 10.20.0.0/24, snet-web 10.20.1.0/24, snet-app 10.20.2.0/24; DNS servers: 10.11.0.4, 10.11.0.5; Peerings: peer-prod-to-hub → vnet-mf-hub-wus3 (Connected); DDoS protection: Yes; Provisioning state: Succeeded; Tags: env=prod, costCenter=CC-1100, owner=network-platform, dataClassification=internal, workload=freight-portal. It is the target of (is peered with) virtual network vnet-mf-hub-wus3. Source: properties.virtualNetworkPeerings[1].properties.remoteVirtualNetwork.id on vnet-mf-hub-wus3 (examples/azure-enterprise/inventory.json line 645). It is peered with virtual network vnet-mf-hub-wus3. Source: properties.virtualNetworkPeerings[0].properties.remoteVirtualNetwork.id on vnet-mf-prod-wus3 (examples/azure-enterprise/inventory.json line 847). It is drawn in full in the diagram for resource group rg-mf-prod-network-wus3.",
+      "tag": "rg-mf-prod-network-wus3",
+      "drilldowns": [
+        {
+          "href": "rg-mf-prod-network-wus3.details.html#r-vnet-mf-prod-wus3-414032",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-prod-network-wus3.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-vnet-mf-data-wus3-f5c933",
+      "type": "external",
+      "label": "vnet-mf-data-wus3",
+      "sublabel": "Virtual network, other group",
+      "explanation": "Virtual network vnet-mf-data-wus3 in resource group rg-mf-prod-data-wus3, subscription 00000000-0000-0000-0000-000000000000, region westus3. Address space: 10.20.8.0/24; Subnets: snet-private-endpoints 10.20.8.0/26; DNS servers: 10.11.0.4, 10.11.0.5; Peerings: peer-data-to-hub → vnet-mf-hub-wus3 (Connected); DDoS protection: No; Provisioning state: Succeeded; Tags: env=prod, costCenter=CC-2200, owner=data-platform, dataClassification=confidential, workload=freight-portal. It is the target of (is peered with) virtual network vnet-mf-hub-wus3. Source: properties.virtualNetworkPeerings[2].properties.remoteVirtualNetwork.id on vnet-mf-hub-wus3 (examples/azure-enterprise/inventory.json line 659). It is peered with virtual network vnet-mf-hub-wus3. Source: properties.virtualNetworkPeerings[0].properties.remoteVirtualNetwork.id on vnet-mf-data-wus3 (examples/azure-enterprise/inventory.json line 910). It is drawn in full in the diagram for resource group rg-mf-prod-data-wus3.",
+      "tag": "rg-mf-prod-data-wus3",
+      "drilldowns": [
+        {
+          "href": "rg-mf-prod-data-wus3.details.html#r-vnet-mf-data-wus3-790da6",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-prod-data-wus3.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-vnet-mf-dr-eus2-1e9483",
+      "type": "external",
+      "label": "vnet-mf-dr-eus2",
+      "sublabel": "Virtual network, other group",
+      "explanation": "Virtual network vnet-mf-dr-eus2 in resource group rg-mf-dr-eastus2, subscription 00000000-0000-0000-0000-000000000000, region eastus2. Address space: 10.30.0.0/20; Subnets: snet-web 10.30.1.0/24, snet-app 10.30.2.0/24; DNS servers: 10.11.0.4, 10.11.0.5; Peerings: peer-dr-to-hub → vnet-mf-hub-wus3 (Connected); DDoS protection: No; Provisioning state: Succeeded; Tags: env=dr, costCenter=CC-2100, owner=cloud-operations, dataClassification=confidential, workload=freight-portal. It is the target of (is peered with) virtual network vnet-mf-hub-wus3. Source: properties.virtualNetworkPeerings[3].properties.remoteVirtualNetwork.id on vnet-mf-hub-wus3 (examples/azure-enterprise/inventory.json line 673). It is peered with virtual network vnet-mf-hub-wus3. Source: properties.virtualNetworkPeerings[0].properties.remoteVirtualNetwork.id on vnet-mf-dr-eus2 (examples/azure-enterprise/inventory.json line 986). It is drawn in full in the diagram for resource group rg-mf-dr-eastus2.",
+      "tag": "rg-mf-dr-eastus2",
+      "drilldowns": [
+        {
+          "href": "rg-mf-dr-eastus2.details.html#r-vnet-mf-dr-eus2-bd15f9",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-dr-eastus2.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-vnet-mf-dev-wus3-034ce3",
+      "type": "external",
+      "label": "vnet-mf-dev-wus3",
+      "sublabel": "Virtual network, other group",
+      "explanation": "Virtual network vnet-mf-dev-wus3 in resource group rg-mf-dev-test, subscription 00000000-0000-0000-0000-000000000000, region westus3. Address space: 10.40.0.0/22; Subnets: snet-dev 10.40.1.0/24; DNS servers: Azure-provided; Peerings: peer-dev-to-hub → vnet-mf-hub-wus3 (Connected); DDoS protection: No; Provisioning state: Succeeded; Tags: env=dev, costCenter=CC-2900, owner=freight-portal-team, dataClassification=internal, workload=freight-portal. It is the target of (is peered with) virtual network vnet-mf-hub-wus3. Source: properties.virtualNetworkPeerings[4].properties.remoteVirtualNetwork.id on vnet-mf-hub-wus3 (examples/azure-enterprise/inventory.json line 687). It is peered with virtual network vnet-mf-hub-wus3. Source: properties.virtualNetworkPeerings[0].properties.remoteVirtualNetwork.id on vnet-mf-dev-wus3 (examples/azure-enterprise/inventory.json line 1042). It is drawn in full in the diagram for resource group rg-mf-dev-test.",
+      "tag": "rg-mf-dev-test",
+      "drilldowns": [
+        {
+          "href": "rg-mf-dev-test.details.html#r-vnet-mf-dev-wus3-1a2b1e",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-dev-test.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-afw-mf-hub-wus3-fcb24a",
+      "type": "external",
+      "label": "afw-mf-hub-wus3",
+      "sublabel": "Azure Firewall, other group",
+      "explanation": "Azure Firewall afw-mf-hub-wus3 in resource group rg-mf-hub-perimeter, subscription 00000000-0000-0000-0000-000000000000, region westus3. SKU tier: Premium; Threat intelligence mode: Deny; Firewall policy: afwp-mf-baseline; Private IP: 10.10.0.68; Public IPs: pip-mf-afw-wus3; Availability zones: 1, 2, 3; Provisioning state: Succeeded; Tags: env=prod, costCenter=CC-1200, owner=network-security, dataClassification=internal, workload=connectivity. It connects to subnet AzureFirewallSubnet. Source: properties.ipConfigurations[0].properties.subnet.id on afw-mf-hub-wus3 (examples/azure-enterprise/inventory.json line 1225). It is drawn in full in the diagram for resource group rg-mf-hub-perimeter.",
+      "tag": "rg-mf-hub-perimeter",
+      "drilldowns": [
+        {
+          "href": "rg-mf-hub-perimeter.details.html#r-afw-mf-hub-wus3-a59c24",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-hub-perimeter.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-vgw-mf-hub-wus3-1fdd01",
+      "type": "external",
+      "label": "vgw-mf-hub-wus3",
+      "sublabel": "Virtual network gateway, other group",
+      "explanation": "Virtual network gateway vgw-mf-hub-wus3 in resource group rg-mf-hybrid-connectivity, subscription 00000000-0000-0000-0000-000000000000, region westus3. Gateway type: Vpn; VPN type: RouteBased; Gateway SKU: VpnGw2AZ; Active-active: No; BGP: Yes; Public IPs: pip-mf-vgw-wus3; Provisioning state: Succeeded; Tags: env=prod, costCenter=CC-1100, owner=network-platform, dataClassification=internal, workload=branch-connectivity. It connects to subnet GatewaySubnet. Source: properties.ipConfigurations[0].properties.subnet.id on vgw-mf-hub-wus3 (examples/azure-enterprise/inventory.json line 1270). It is drawn in full in the diagram for resource group rg-mf-hybrid-connectivity.",
+      "tag": "rg-mf-hybrid-connectivity",
+      "drilldowns": [
+        {
+          "href": "rg-mf-hybrid-connectivity.details.html#r-vgw-mf-hub-wus3-6fa9d8",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-hybrid-connectivity.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-bas-mf-hub-wus3-02bd40",
+      "type": "external",
+      "label": "bas-mf-hub-wus3",
+      "sublabel": "Azure Bastion, other group",
+      "explanation": "Azure Bastion bas-mf-hub-wus3 in resource group rg-mf-hub-perimeter, subscription 00000000-0000-0000-0000-000000000000, region westus3. SKU: Standard; Scale units: 2; Native client tunneling: Yes; Public IP: pip-mf-bas-wus3; Provisioning state: Succeeded; Tags: env=prod, costCenter=CC-1200, owner=network-security, dataClassification=internal, workload=connectivity. It connects to subnet AzureBastionSubnet. Source: properties.ipConfigurations[0].properties.subnet.id on bas-mf-hub-wus3 (examples/azure-enterprise/inventory.json line 1486). It is drawn in full in the diagram for resource group rg-mf-hub-perimeter.",
+      "tag": "rg-mf-hub-perimeter",
+      "drilldowns": [
+        {
+          "href": "rg-mf-hub-perimeter.details.html#r-bas-mf-hub-wus3-35f558",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-hub-perimeter.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-privatelink-blob-core-windows-net-9dafae",
+      "type": "cloud",
+      "label": "privatelink.blob.core.windows.net",
+      "sublabel": "Private DNS zone",
+      "explanation": "Private DNS zone privatelink.blob.core.windows.net in resource group rg-mf-connectivity-hub, subscription 00000000-0000-0000-0000-000000000000, region global. Record sets: 4; Virtual network links: 3; Provisioning state: Succeeded; Tags: env=prod, costCenter=CC-1100, owner=network-platform, dataClassification=internal, workload=connectivity.",
+      "drilldowns": [
+        {
+          "href": "rg-mf-connectivity-hub.details.html#r-privatelink-blob-core-windows-net-95370b",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-connectivity-hub.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-privatelink-database-windows-net-3a3126",
+      "type": "cloud",
+      "label": "privatelink.database.windows.net",
+      "sublabel": "Private DNS zone",
+      "explanation": "Private DNS zone privatelink.database.windows.net in resource group rg-mf-connectivity-hub, subscription 00000000-0000-0000-0000-000000000000, region global. Record sets: 4; Virtual network links: 3; Provisioning state: Succeeded; Tags: env=prod, costCenter=CC-1100, owner=network-platform, dataClassification=internal, workload=connectivity.",
+      "drilldowns": [
+        {
+          "href": "rg-mf-connectivity-hub.details.html#r-privatelink-database-windows-net-ac7dc2",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-connectivity-hub.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-privatelink-vaultcore-azure-net-5312ee",
+      "type": "cloud",
+      "label": "privatelink.vaultcore.azure.net",
+      "sublabel": "Private DNS zone",
+      "explanation": "Private DNS zone privatelink.vaultcore.azure.net in resource group rg-mf-connectivity-hub, subscription 00000000-0000-0000-0000-000000000000, region global. Record sets: 4; Virtual network links: 3; Provisioning state: Succeeded; Tags: env=prod, costCenter=CC-1100, owner=network-platform, dataClassification=internal, workload=connectivity.",
+      "drilldowns": [
+        {
+          "href": "rg-mf-connectivity-hub.details.html#r-privatelink-vaultcore-azure-net-0f3de3",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-connectivity-hub.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-privatelink-documents-azure-com-6d7462",
+      "type": "cloud",
+      "label": "privatelink.documents.azure.com",
+      "sublabel": "Private DNS zone",
+      "explanation": "Private DNS zone privatelink.documents.azure.com in resource group rg-mf-connectivity-hub, subscription 00000000-0000-0000-0000-000000000000, region global. Record sets: 4; Virtual network links: 3; Provisioning state: Succeeded; Tags: env=prod, costCenter=CC-1100, owner=network-platform, dataClassification=internal, workload=connectivity.",
+      "drilldowns": [
+        {
+          "href": "rg-mf-connectivity-hub.details.html#r-privatelink-documents-azure-com-2eb653",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-connectivity-hub.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-nw-mf-westus3-516dc7",
+      "type": "cloud",
+      "label": "nw-mf-westus3",
+      "sublabel": "Network watcher",
+      "explanation": "Network watcher nw-mf-westus3 in resource group rg-mf-connectivity-hub, subscription 00000000-0000-0000-0000-000000000000, region westus3. Provisioning state: Succeeded; Tags: env=prod, costCenter=CC-1100, owner=network-platform, dataClassification=internal, workload=connectivity.",
+      "drilldowns": [
+        {
+          "href": "rg-mf-connectivity-hub.details.html#r-nw-mf-westus3-6d793a",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-connectivity-hub.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "from": "r-vnet-mf-hub-wus3-747324",
+      "to": "r-vnet-mf-identity-wus3-16af2f",
+      "label": "virtualNetworkPeerings[0].properties.remoteVirtualNetwork.id"
+    },
+    {
+      "from": "r-vnet-mf-hub-wus3-747324",
+      "to": "r-vnet-mf-prod-wus3-4643a8",
+      "label": "virtualNetworkPeerings[1].properties.remoteVirtualNetwork.id"
+    },
+    {
+      "from": "r-vnet-mf-hub-wus3-747324",
+      "to": "r-vnet-mf-data-wus3-f5c933",
+      "label": "virtualNetworkPeerings[2].properties.remoteVirtualNetwork.id"
+    },
+    {
+      "from": "r-vnet-mf-hub-wus3-747324",
+      "to": "r-vnet-mf-dr-eus2-1e9483",
+      "label": "virtualNetworkPeerings[3].properties.remoteVirtualNetwork.id"
+    },
+    {
+      "from": "r-vnet-mf-hub-wus3-747324",
+      "to": "r-vnet-mf-dev-wus3-034ce3",
+      "label": "virtualNetworkPeerings[4].properties.remoteVirtualNetwork.id"
+    },
+    {
+      "from": "r-vnet-mf-hub-wus3-747324",
+      "to": "r-ddos-mf-standard-34f740",
+      "label": "ddosProtectionPlan.id"
+    },
+    {
+      "from": "r-vnet-mf-hub-wus3-747324",
+      "to": "r-gatewaysubnet-161eb8",
+      "label": "subnets[0].id"
+    },
+    {
+      "from": "r-vnet-mf-hub-wus3-747324",
+      "to": "r-azurefirewallsubnet-5c31ae",
+      "label": "subnets[1].id"
+    },
+    {
+      "from": "r-vnet-mf-hub-wus3-747324",
+      "to": "r-azurebastionsubnet-be65ff",
+      "label": "subnets[2].id"
+    },
+    {
+      "from": "r-vnet-mf-identity-wus3-16af2f",
+      "to": "r-vnet-mf-hub-wus3-747324",
+      "label": "virtualNetworkPeerings[0].properties.remoteVirtualNetwork.id"
+    },
+    {
+      "from": "r-vnet-mf-prod-wus3-4643a8",
+      "to": "r-vnet-mf-hub-wus3-747324",
+      "label": "virtualNetworkPeerings[0].properties.remoteVirtualNetwork.id"
+    },
+    {
+      "from": "r-vnet-mf-data-wus3-f5c933",
+      "to": "r-vnet-mf-hub-wus3-747324",
+      "label": "virtualNetworkPeerings[0].properties.remoteVirtualNetwork.id"
+    },
+    {
+      "from": "r-vnet-mf-dr-eus2-1e9483",
+      "to": "r-vnet-mf-hub-wus3-747324",
+      "label": "virtualNetworkPeerings[0].properties.remoteVirtualNetwork.id"
+    },
+    {
+      "from": "r-vnet-mf-dev-wus3-034ce3",
+      "to": "r-vnet-mf-hub-wus3-747324",
+      "label": "virtualNetworkPeerings[0].properties.remoteVirtualNetwork.id"
+    },
+    {
+      "from": "r-afw-mf-hub-wus3-fcb24a",
+      "to": "r-azurefirewallsubnet-5c31ae",
+      "label": "ipConfigurations[0].properties.subnet.id"
+    },
+    {
+      "from": "r-vgw-mf-hub-wus3-1fdd01",
+      "to": "r-gatewaysubnet-161eb8",
+      "label": "ipConfigurations[0].properties.subnet.id"
+    },
+    {
+      "from": "r-bas-mf-hub-wus3-02bd40",
+      "to": "r-azurebastionsubnet-be65ff",
+      "label": "ipConfigurations[0].properties.subnet.id"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "How to read this map",
+      "items": [
+        "Solid arrow: a field on one resource names the other. The label is that field.",
+        "Dashed arrow: the link is inferred, or its target is not in the inventory. The label says which.",
+        "Shaded area: resources in one resource group. Sharing a group is not a connection.",
+        "Select a resource and choose Explain to see the field and line behind each link."
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "Where this came from",
+      "items": [
+        "Fictional sample: examples/azure-enterprise/inventory.json",
+        "Scope: subscription 00000000-0000-0000-0000-000000000000",
+        "Icons: Microsoft Azure architecture icons, package V25, used under the Microsoft icon terms."
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Resource group rg-mf-connectivity-hub (membership only)",
+      "wraps": [
+        "r-vnet-mf-hub-wus3-747324",
+        "r-gatewaysubnet-161eb8",
+        "r-azurefirewallsubnet-5c31ae",
+        "r-azurebastionsubnet-be65ff",
+        "r-privatelink-blob-core-windows-net-9dafae",
+        "r-privatelink-database-windows-net-3a3126",
+        "r-privatelink-vaultcore-azure-net-5312ee",
+        "r-privatelink-documents-azure-com-6d7462",
+        "r-nw-mf-westus3-516dc7"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,560 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Azure: rg-mf-branch-arc",
+    "subtitle": "Fictional sample. Select a resource to see the field behind each link.",
+    "locale": "en",
+    "output": "rg-mf-branch-arc.html",
+    "quality_profile": "showcase",
+    "feedback_links": false,
+    "legend": {
+      "mode": "auto",
+      "entries": {
+        "backend": {
+          "label": "Compute and other"
+        },
+        "cloud": {
+          "label": "Networking"
+        },
+        "security": {
+          "label": "Security and identity"
+        },
+        "database": {
+          "label": "Storage and data"
+        },
+        "messagebus": {
+          "label": "Integration"
+        },
+        "external": {
+          "label": "Not in inventory or in another group"
+        }
+      }
+    }
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "r-arc-mf-reno-fs01-b78e0e",
+      "type": "backend",
+      "label": "arc-mf-reno-fs01",
+      "sublabel": "Azure Arc machine · windows 10.0.20348",
+      "explanation": "Azure Arc machine arc-mf-reno-fs01 in resource group rg-mf-branch-arc, subscription 00000000-0000-0000-0000-000000000000, region westus3. Operating system: windows 10.0.20348; Machine name: mf-reno-fs01.corp.meridian.example; Agent status: Connected; Agent version: 1.48.02881.1941; Last seen: 2026-12-03T22:15:00Z; Managed identity: SystemAssigned; Provisioning state: Succeeded; Tags: env=prod, costCenter=CC-3100, owner=branch-it, dataClassification=confidential, workload=branch-servers. It has child resource azure arc machine extension AzureMonitorWindowsAgent. Inferred: The parent comes from the resource ID path. No property on the record names it. Field id (examples/azure-enterprise/inventory.json line 4727).",
+      "drilldowns": [
+        {
+          "href": "rg-mf-branch-arc.details.html#r-arc-mf-reno-fs01-a28760",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-branch-arc.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-azuremonitorwindowsagent-7f1feb",
+      "type": "backend",
+      "label": "AzureMonitorWindowsAgent",
+      "sublabel": "Azure Arc machine extension",
+      "explanation": "Azure Arc machine extension AzureMonitorWindowsAgent in resource group rg-mf-branch-arc, subscription 00000000-0000-0000-0000-000000000000, region westus3. Provisioning state: Succeeded; Tags: env=prod, costCenter=CC-3100, owner=branch-it, dataClassification=confidential, workload=branch-servers. It is a child resource of azure arc machine arc-mf-reno-fs01. Inferred: The parent comes from the resource ID path. No property on the record names it. Field id (examples/azure-enterprise/inventory.json line 4727).",
+      "drilldowns": [
+        {
+          "href": "rg-mf-branch-arc.details.html#r-azuremonitorwindowsagent-40a859",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-branch-arc.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-arc-mf-reno-sql01-18c163",
+      "type": "backend",
+      "label": "arc-mf-reno-sql01",
+      "sublabel": "Azure Arc machine · windows 10.0.20348",
+      "explanation": "Azure Arc machine arc-mf-reno-sql01 in resource group rg-mf-branch-arc, subscription 00000000-0000-0000-0000-000000000000, region westus3. Operating system: windows 10.0.20348; Machine name: mf-reno-sql01.corp.meridian.example; Agent status: Connected; Agent version: 1.48.02881.1941; Last seen: 2026-12-03T22:15:00Z; Managed identity: SystemAssigned; Provisioning state: Succeeded; Tags: env=prod, costCenter=CC-3100, owner=branch-it, dataClassification=confidential, workload=branch-servers. It is the target of (runs on machine) arc-enabled sql server arc-mf-reno-sql01_MSSQLSERVER. Source: properties.containerResourceId on arc-mf-reno-sql01_MSSQLSERVER (examples/azure-enterprise/inventory.json line 4876). It has child resource azure arc machine extension AzureMonitorWindowsAgent. Inferred: The parent comes from the resource ID path. No property on the record names it. Field id (examples/azure-enterprise/inventory.json line 4801). 1 more statement(s) are in the .graph.json file.",
+      "drilldowns": [
+        {
+          "href": "rg-mf-branch-arc.details.html#r-arc-mf-reno-sql01-7e2ccc",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-branch-arc.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-azuremonitorwindowsagent-f3f8e2",
+      "type": "backend",
+      "label": "AzureMonitorWindowsAgent",
+      "sublabel": "Azure Arc machine extension",
+      "explanation": "Azure Arc machine extension AzureMonitorWindowsAgent in resource group rg-mf-branch-arc, subscription 00000000-0000-0000-0000-000000000000, region westus3. Provisioning state: Succeeded; Tags: env=prod, costCenter=CC-3100, owner=branch-it, dataClassification=confidential, workload=branch-servers. It is a child resource of azure arc machine arc-mf-reno-sql01. Inferred: The parent comes from the resource ID path. No property on the record names it. Field id (examples/azure-enterprise/inventory.json line 4801).",
+      "drilldowns": [
+        {
+          "href": "rg-mf-branch-arc.details.html#r-azuremonitorwindowsagent-c512f6",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-branch-arc.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-windowsagent-sqlserver-c05709",
+      "type": "backend",
+      "label": "WindowsAgent.SqlServer",
+      "sublabel": "Azure Arc machine extension",
+      "explanation": "Azure Arc machine extension WindowsAgent.SqlServer in resource group rg-mf-branch-arc, subscription 00000000-0000-0000-0000-000000000000, region westus3. Provisioning state: Succeeded; Tags: env=prod, costCenter=CC-3100, owner=branch-it, dataClassification=confidential, workload=branch-servers. It is a child resource of azure arc machine arc-mf-reno-sql01. Inferred: The parent comes from the resource ID path. No property on the record names it. Field id (examples/azure-enterprise/inventory.json line 4829).",
+      "drilldowns": [
+        {
+          "href": "rg-mf-branch-arc.details.html#r-windowsagent-sqlserver-a36cdd",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-branch-arc.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-arc-mf-reno-sql01-mssqlserver-08de19",
+      "type": "database",
+      "label": "arc-mf-reno-sql01_MSSQLSERVER",
+      "sublabel": "Arc-enabled SQL Server",
+      "explanation": "Arc-enabled SQL Server arc-mf-reno-sql01_MSSQLSERVER in resource group rg-mf-branch-arc, subscription 00000000-0000-0000-0000-000000000000, region westus3. Version: SQL Server 2022; Edition: Standard; vCores: 8; Status: Connected; Host: arc-mf-reno-sql01; Provisioning state: Succeeded; Tags: env=prod, costCenter=CC-3100, owner=branch-it, dataClassification=confidential, workload=branch-servers. It runs on machine azure arc machine arc-mf-reno-sql01. Source: properties.containerResourceId on arc-mf-reno-sql01_MSSQLSERVER (examples/azure-enterprise/inventory.json line 4876). It has child resource arc-enabled sql database WarehouseOps. Inferred: The parent comes from the resource ID path. No property on the record names it. Field id (examples/azure-enterprise/inventory.json line 4883). It has child resource arc-enabled sql database DockSchedule. Inferred: The parent comes from the resource ID path. No property on the record names it. Field id (examples/azure-enterprise/inventory.json line 4906).",
+      "drilldowns": [
+        {
+          "href": "rg-mf-branch-arc.details.html#r-arc-mf-reno-sql01-mssqlserver-112d52",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-branch-arc.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-warehouseops-b65022",
+      "type": "database",
+      "label": "WarehouseOps",
+      "sublabel": "Arc-enabled SQL database",
+      "explanation": "Arc-enabled SQL database WarehouseOps in resource group rg-mf-branch-arc, subscription 00000000-0000-0000-0000-000000000000, region westus3. Provisioning state: Succeeded; Tags: env=prod, costCenter=CC-3100, owner=branch-it, dataClassification=confidential, workload=branch-servers. It is a child resource of arc-enabled sql server arc-mf-reno-sql01_MSSQLSERVER. Inferred: The parent comes from the resource ID path. No property on the record names it. Field id (examples/azure-enterprise/inventory.json line 4883).",
+      "drilldowns": [
+        {
+          "href": "rg-mf-branch-arc.details.html#r-warehouseops-57feda",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-branch-arc.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-dockschedule-e1c28d",
+      "type": "database",
+      "label": "DockSchedule",
+      "sublabel": "Arc-enabled SQL database",
+      "explanation": "Arc-enabled SQL database DockSchedule in resource group rg-mf-branch-arc, subscription 00000000-0000-0000-0000-000000000000, region westus3. Provisioning state: Succeeded; Tags: env=prod, costCenter=CC-3100, owner=branch-it, dataClassification=confidential, workload=branch-servers. It is a child resource of arc-enabled sql server arc-mf-reno-sql01_MSSQLSERVER. Inferred: The parent comes from the resource ID path. No property on the record names it. Field id (examples/azure-enterprise/inventory.json line 4906).",
+      "drilldowns": [
+        {
+          "href": "rg-mf-branch-arc.details.html#r-dockschedule-fef8f9",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-branch-arc.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-arc-mf-tucson-fs01-267b33",
+      "type": "backend",
+      "label": "arc-mf-tucson-fs01",
+      "sublabel": "Azure Arc machine · windows 10.0.20348",
+      "explanation": "Azure Arc machine arc-mf-tucson-fs01 in resource group rg-mf-branch-arc, subscription 00000000-0000-0000-0000-000000000000, region westus3. Operating system: windows 10.0.20348; Machine name: mf-tucson-fs01.corp.meridian.example; Agent status: Connected; Agent version: 1.48.02881.1941; Last seen: 2026-12-03T22:15:00Z; Managed identity: SystemAssigned; Provisioning state: Succeeded; Tags: env=prod, costCenter=CC-3100, owner=branch-it, dataClassification=confidential, workload=branch-servers. It has child resource azure arc machine extension AzureMonitorWindowsAgent. Inferred: The parent comes from the resource ID path. No property on the record names it. Field id (examples/azure-enterprise/inventory.json line 4975).",
+      "drilldowns": [
+        {
+          "href": "rg-mf-branch-arc.details.html#r-arc-mf-tucson-fs01-1a6c71",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-branch-arc.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-azuremonitorwindowsagent-e69910",
+      "type": "backend",
+      "label": "AzureMonitorWindowsAgent",
+      "sublabel": "Azure Arc machine extension",
+      "explanation": "Azure Arc machine extension AzureMonitorWindowsAgent in resource group rg-mf-branch-arc, subscription 00000000-0000-0000-0000-000000000000, region westus3. Provisioning state: Succeeded; Tags: env=prod, costCenter=CC-3100, owner=branch-it, dataClassification=confidential, workload=branch-servers. It is a child resource of azure arc machine arc-mf-tucson-fs01. Inferred: The parent comes from the resource ID path. No property on the record names it. Field id (examples/azure-enterprise/inventory.json line 4975).",
+      "drilldowns": [
+        {
+          "href": "rg-mf-branch-arc.details.html#r-azuremonitorwindowsagent-f0cea1",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-branch-arc.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-arc-mf-tucson-sql01-b6407d",
+      "type": "backend",
+      "label": "arc-mf-tucson-sql01",
+      "sublabel": "Azure Arc machine · windows 10.0.20348",
+      "explanation": "Azure Arc machine arc-mf-tucson-sql01 in resource group rg-mf-branch-arc, subscription 00000000-0000-0000-0000-000000000000, region westus3. Operating system: windows 10.0.20348; Machine name: mf-tucson-sql01.corp.meridian.example; Agent status: Connected; Agent version: 1.48.02881.1941; Last seen: 2026-12-03T22:15:00Z; Managed identity: SystemAssigned; Provisioning state: Succeeded; Tags: env=prod, costCenter=CC-3100, owner=branch-it, dataClassification=confidential, workload=branch-servers. It is the target of (runs on machine) arc-enabled sql server arc-mf-tucson-sql01_MSSQLSERVER. Source: properties.containerResourceId on arc-mf-tucson-sql01_MSSQLSERVER (examples/azure-enterprise/inventory.json line 5124). It has child resource azure arc machine extension AzureMonitorWindowsAgent. Inferred: The parent comes from the resource ID path. No property on the record names it. Field id (examples/azure-enterprise/inventory.json line 5049). 1 more statement(s) are in the .graph.json file.",
+      "drilldowns": [
+        {
+          "href": "rg-mf-branch-arc.details.html#r-arc-mf-tucson-sql01-881811",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-branch-arc.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-azuremonitorwindowsagent-c8d4ae",
+      "type": "backend",
+      "label": "AzureMonitorWindowsAgent",
+      "sublabel": "Azure Arc machine extension",
+      "explanation": "Azure Arc machine extension AzureMonitorWindowsAgent in resource group rg-mf-branch-arc, subscription 00000000-0000-0000-0000-000000000000, region westus3. Provisioning state: Succeeded; Tags: env=prod, costCenter=CC-3100, owner=branch-it, dataClassification=confidential, workload=branch-servers. It is a child resource of azure arc machine arc-mf-tucson-sql01. Inferred: The parent comes from the resource ID path. No property on the record names it. Field id (examples/azure-enterprise/inventory.json line 5049).",
+      "drilldowns": [
+        {
+          "href": "rg-mf-branch-arc.details.html#r-azuremonitorwindowsagent-85f8b3",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-branch-arc.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-windowsagent-sqlserver-621c00",
+      "type": "backend",
+      "label": "WindowsAgent.SqlServer",
+      "sublabel": "Azure Arc machine extension",
+      "explanation": "Azure Arc machine extension WindowsAgent.SqlServer in resource group rg-mf-branch-arc, subscription 00000000-0000-0000-0000-000000000000, region westus3. Provisioning state: Succeeded; Tags: env=prod, costCenter=CC-3100, owner=branch-it, dataClassification=confidential, workload=branch-servers. It is a child resource of azure arc machine arc-mf-tucson-sql01. Inferred: The parent comes from the resource ID path. No property on the record names it. Field id (examples/azure-enterprise/inventory.json line 5077).",
+      "drilldowns": [
+        {
+          "href": "rg-mf-branch-arc.details.html#r-windowsagent-sqlserver-45dfb2",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-branch-arc.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-arc-mf-tucson-sql01-mssqlserver-601876",
+      "type": "database",
+      "label": "arc-mf-tucson-sql01_MSSQLSERVER",
+      "sublabel": "Arc-enabled SQL Server",
+      "explanation": "Arc-enabled SQL Server arc-mf-tucson-sql01_MSSQLSERVER in resource group rg-mf-branch-arc, subscription 00000000-0000-0000-0000-000000000000, region westus3. Version: SQL Server 2022; Edition: Standard; vCores: 8; Status: Connected; Host: arc-mf-tucson-sql01; Provisioning state: Succeeded; Tags: env=prod, costCenter=CC-3100, owner=branch-it, dataClassification=confidential, workload=branch-servers. It runs on machine azure arc machine arc-mf-tucson-sql01. Source: properties.containerResourceId on arc-mf-tucson-sql01_MSSQLSERVER (examples/azure-enterprise/inventory.json line 5124). It has child resource arc-enabled sql database WarehouseOps. Inferred: The parent comes from the resource ID path. No property on the record names it. Field id (examples/azure-enterprise/inventory.json line 5131).",
+      "drilldowns": [
+        {
+          "href": "rg-mf-branch-arc.details.html#r-arc-mf-tucson-sql01-mssqlserver-a39195",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-branch-arc.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-warehouseops-7c1aa8",
+      "type": "database",
+      "label": "WarehouseOps",
+      "sublabel": "Arc-enabled SQL database",
+      "explanation": "Arc-enabled SQL database WarehouseOps in resource group rg-mf-branch-arc, subscription 00000000-0000-0000-0000-000000000000, region westus3. Provisioning state: Succeeded; Tags: env=prod, costCenter=CC-3100, owner=branch-it, dataClassification=confidential, workload=branch-servers. It is a child resource of arc-enabled sql server arc-mf-tucson-sql01_MSSQLSERVER. Inferred: The parent comes from the resource ID path. No property on the record names it. Field id (examples/azure-enterprise/inventory.json line 5131).",
+      "drilldowns": [
+        {
+          "href": "rg-mf-branch-arc.details.html#r-warehouseops-ae333f",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-branch-arc.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-arc-mf-boise-fs01-7ff494",
+      "type": "backend",
+      "label": "arc-mf-boise-fs01",
+      "sublabel": "Azure Arc machine · windows 10.0.20348",
+      "explanation": "Azure Arc machine arc-mf-boise-fs01 in resource group rg-mf-branch-arc, subscription 00000000-0000-0000-0000-000000000000, region westus3. Operating system: windows 10.0.20348; Machine name: mf-boise-fs01.corp.meridian.example; Agent status: Connected; Agent version: 1.48.02881.1941; Last seen: 2026-12-03T22:15:00Z; Managed identity: SystemAssigned; Provisioning state: Succeeded; Tags: env=prod, costCenter=CC-3100, owner=branch-it, dataClassification=confidential, workload=branch-servers. It has child resource azure arc machine extension AzureMonitorWindowsAgent. Inferred: The parent comes from the resource ID path. No property on the record names it. Field id (examples/azure-enterprise/inventory.json line 5200).",
+      "drilldowns": [
+        {
+          "href": "rg-mf-branch-arc.details.html#r-arc-mf-boise-fs01-569f9d",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-branch-arc.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-azuremonitorwindowsagent-1d4309",
+      "type": "backend",
+      "label": "AzureMonitorWindowsAgent",
+      "sublabel": "Azure Arc machine extension",
+      "explanation": "Azure Arc machine extension AzureMonitorWindowsAgent in resource group rg-mf-branch-arc, subscription 00000000-0000-0000-0000-000000000000, region westus3. Provisioning state: Succeeded; Tags: env=prod, costCenter=CC-3100, owner=branch-it, dataClassification=confidential, workload=branch-servers. It is a child resource of azure arc machine arc-mf-boise-fs01. Inferred: The parent comes from the resource ID path. No property on the record names it. Field id (examples/azure-enterprise/inventory.json line 5200).",
+      "drilldowns": [
+        {
+          "href": "rg-mf-branch-arc.details.html#r-azuremonitorwindowsagent-ac5290",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-branch-arc.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-arc-mf-boise-sql01-1ac8ee",
+      "type": "backend",
+      "label": "arc-mf-boise-sql01",
+      "sublabel": "Azure Arc machine · windows 10.0.20348",
+      "explanation": "Azure Arc machine arc-mf-boise-sql01 in resource group rg-mf-branch-arc, subscription 00000000-0000-0000-0000-000000000000, region westus3. Operating system: windows 10.0.20348; Machine name: mf-boise-sql01.corp.meridian.example; Agent status: Connected; Agent version: 1.48.02881.1941; Last seen: 2026-12-03T22:15:00Z; Managed identity: SystemAssigned; Provisioning state: Succeeded; Tags: env=prod, costCenter=CC-3100, owner=branch-it, dataClassification=confidential, workload=branch-servers. It is the target of (runs on machine) arc-enabled sql server arc-mf-boise-sql01_MSSQLSERVER. Source: properties.containerResourceId on arc-mf-boise-sql01_MSSQLSERVER (examples/azure-enterprise/inventory.json line 5349). It has child resource azure arc machine extension AzureMonitorWindowsAgent. Inferred: The parent comes from the resource ID path. No property on the record names it. Field id (examples/azure-enterprise/inventory.json line 5274). 1 more statement(s) are in the .graph.json file.",
+      "drilldowns": [
+        {
+          "href": "rg-mf-branch-arc.details.html#r-arc-mf-boise-sql01-c7f1fc",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-branch-arc.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-azuremonitorwindowsagent-6722c7",
+      "type": "backend",
+      "label": "AzureMonitorWindowsAgent",
+      "sublabel": "Azure Arc machine extension",
+      "explanation": "Azure Arc machine extension AzureMonitorWindowsAgent in resource group rg-mf-branch-arc, subscription 00000000-0000-0000-0000-000000000000, region westus3. Provisioning state: Succeeded; Tags: env=prod, costCenter=CC-3100, owner=branch-it, dataClassification=confidential, workload=branch-servers. It is a child resource of azure arc machine arc-mf-boise-sql01. Inferred: The parent comes from the resource ID path. No property on the record names it. Field id (examples/azure-enterprise/inventory.json line 5274).",
+      "drilldowns": [
+        {
+          "href": "rg-mf-branch-arc.details.html#r-azuremonitorwindowsagent-62b6ee",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-branch-arc.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-windowsagent-sqlserver-7b559f",
+      "type": "backend",
+      "label": "WindowsAgent.SqlServer",
+      "sublabel": "Azure Arc machine extension",
+      "explanation": "Azure Arc machine extension WindowsAgent.SqlServer in resource group rg-mf-branch-arc, subscription 00000000-0000-0000-0000-000000000000, region westus3. Provisioning state: Succeeded; Tags: env=prod, costCenter=CC-3100, owner=branch-it, dataClassification=confidential, workload=branch-servers. It is a child resource of azure arc machine arc-mf-boise-sql01. Inferred: The parent comes from the resource ID path. No property on the record names it. Field id (examples/azure-enterprise/inventory.json line 5302).",
+      "drilldowns": [
+        {
+          "href": "rg-mf-branch-arc.details.html#r-windowsagent-sqlserver-c601d1",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-branch-arc.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-arc-mf-boise-sql01-mssqlserver-94e6aa",
+      "type": "database",
+      "label": "arc-mf-boise-sql01_MSSQLSERVER",
+      "sublabel": "Arc-enabled SQL Server",
+      "explanation": "Arc-enabled SQL Server arc-mf-boise-sql01_MSSQLSERVER in resource group rg-mf-branch-arc, subscription 00000000-0000-0000-0000-000000000000, region westus3. Version: SQL Server 2022; Edition: Standard; vCores: 8; Status: Connected; Host: arc-mf-boise-sql01; Provisioning state: Succeeded; Tags: env=prod, costCenter=CC-3100, owner=branch-it, dataClassification=confidential, workload=branch-servers. It runs on machine azure arc machine arc-mf-boise-sql01. Source: properties.containerResourceId on arc-mf-boise-sql01_MSSQLSERVER (examples/azure-enterprise/inventory.json line 5349). It has child resource arc-enabled sql database WarehouseOps. Inferred: The parent comes from the resource ID path. No property on the record names it. Field id (examples/azure-enterprise/inventory.json line 5356).",
+      "drilldowns": [
+        {
+          "href": "rg-mf-branch-arc.details.html#r-arc-mf-boise-sql01-mssqlserver-84133c",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-branch-arc.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-warehouseops-531084",
+      "type": "database",
+      "label": "WarehouseOps",
+      "sublabel": "Arc-enabled SQL database",
+      "explanation": "Arc-enabled SQL database WarehouseOps in resource group rg-mf-branch-arc, subscription 00000000-0000-0000-0000-000000000000, region westus3. Provisioning state: Succeeded; Tags: env=prod, costCenter=CC-3100, owner=branch-it, dataClassification=confidential, workload=branch-servers. It is a child resource of arc-enabled sql server arc-mf-boise-sql01_MSSQLSERVER. Inferred: The parent comes from the resource ID path. No property on the record names it. Field id (examples/azure-enterprise/inventory.json line 5356).",
+      "drilldowns": [
+        {
+          "href": "rg-mf-branch-arc.details.html#r-warehouseops-0b4730",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-branch-arc.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "from": "r-arc-mf-reno-sql01-mssqlserver-08de19",
+      "to": "r-arc-mf-reno-sql01-18c163",
+      "label": "containerResourceId"
+    },
+    {
+      "from": "r-arc-mf-tucson-sql01-mssqlserver-601876",
+      "to": "r-arc-mf-tucson-sql01-b6407d",
+      "label": "containerResourceId"
+    },
+    {
+      "from": "r-arc-mf-boise-sql01-mssqlserver-94e6aa",
+      "to": "r-arc-mf-boise-sql01-1ac8ee",
+      "label": "containerResourceId"
+    },
+    {
+      "from": "r-azuremonitorwindowsagent-7f1feb",
+      "to": "r-arc-mf-reno-fs01-b78e0e",
+      "label": "inferred from resource ID",
+      "variant": "dashed"
+    },
+    {
+      "from": "r-azuremonitorwindowsagent-f3f8e2",
+      "to": "r-arc-mf-reno-sql01-18c163",
+      "label": "inferred from resource ID",
+      "variant": "dashed"
+    },
+    {
+      "from": "r-windowsagent-sqlserver-c05709",
+      "to": "r-arc-mf-reno-sql01-18c163",
+      "label": "inferred from resource ID",
+      "variant": "dashed"
+    },
+    {
+      "from": "r-warehouseops-b65022",
+      "to": "r-arc-mf-reno-sql01-mssqlserver-08de19",
+      "label": "inferred from resource ID",
+      "variant": "dashed"
+    },
+    {
+      "from": "r-dockschedule-e1c28d",
+      "to": "r-arc-mf-reno-sql01-mssqlserver-08de19",
+      "label": "inferred from resource ID",
+      "variant": "dashed"
+    },
+    {
+      "from": "r-azuremonitorwindowsagent-e69910",
+      "to": "r-arc-mf-tucson-fs01-267b33",
+      "label": "inferred from resource ID",
+      "variant": "dashed"
+    },
+    {
+      "from": "r-azuremonitorwindowsagent-c8d4ae",
+      "to": "r-arc-mf-tucson-sql01-b6407d",
+      "label": "inferred from resource ID",
+      "variant": "dashed"
+    },
+    {
+      "from": "r-windowsagent-sqlserver-621c00",
+      "to": "r-arc-mf-tucson-sql01-b6407d",
+      "label": "inferred from resource ID",
+      "variant": "dashed"
+    },
+    {
+      "from": "r-warehouseops-7c1aa8",
+      "to": "r-arc-mf-tucson-sql01-mssqlserver-601876",
+      "label": "inferred from resource ID",
+      "variant": "dashed"
+    },
+    {
+      "from": "r-azuremonitorwindowsagent-1d4309",
+      "to": "r-arc-mf-boise-fs01-7ff494",
+      "label": "inferred from resource ID",
+      "variant": "dashed"
+    },
+    {
+      "from": "r-azuremonitorwindowsagent-6722c7",
+      "to": "r-arc-mf-boise-sql01-1ac8ee",
+      "label": "inferred from resource ID",
+      "variant": "dashed"
+    },
+    {
+      "from": "r-windowsagent-sqlserver-7b559f",
+      "to": "r-arc-mf-boise-sql01-1ac8ee",
+      "label": "inferred from resource ID",
+      "variant": "dashed"
+    },
+    {
+      "from": "r-warehouseops-531084",
+      "to": "r-arc-mf-boise-sql01-mssqlserver-94e6aa",
+      "label": "inferred from resource ID",
+      "variant": "dashed"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "How to read this map",
+      "items": [
+        "Solid arrow: a field on one resource names the other. The label is that field.",
+        "Dashed arrow: the link is inferred, or its target is not in the inventory. The label says which.",
+        "Shaded area: resources in one resource group. Sharing a group is not a connection.",
+        "Select a resource and choose Explain to see the field and line behind each link."
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "Where this came from",
+      "items": [
+        "Fictional sample: examples/azure-enterprise/inventory.json",
+        "Scope: subscription 00000000-0000-0000-0000-000000000000",
+        "Icons: Microsoft Azure architecture icons, package V25, used under the Microsoft icon terms."
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Resource group rg-mf-branch-arc (membership only)",
+      "wraps": [
+        "r-arc-mf-reno-fs01-b78e0e",
+        "r-azuremonitorwindowsagent-7f1feb",
+        "r-arc-mf-reno-sql01-18c163",
+        "r-azuremonitorwindowsagent-f3f8e2",
+        "r-windowsagent-sqlserver-c05709",
+        "r-arc-mf-reno-sql01-mssqlserver-08de19",
+        "r-warehouseops-b65022",
+        "r-dockschedule-e1c28d",
+        "r-arc-mf-tucson-fs01-267b33",
+        "r-azuremonitorwindowsagent-e69910",
+        "r-arc-mf-tucson-sql01-b6407d",
+        "r-azuremonitorwindowsagent-c8d4ae",
+        "r-windowsagent-sqlserver-621c00",
+        "r-arc-mf-tucson-sql01-mssqlserver-601876",
+        "r-warehouseops-7c1aa8",
+        "r-arc-mf-boise-fs01-7ff494",
+        "r-azuremonitorwindowsagent-1d4309",
+        "r-arc-mf-boise-sql01-1ac8ee",
+        "r-azuremonitorwindowsagent-6722c7",
+        "r-windowsagent-sqlserver-7b559f",
+        "r-arc-mf-boise-sql01-mssqlserver-94e6aa",
+        "r-warehouseops-531084"
+      ]
+    }
+  ]
+}

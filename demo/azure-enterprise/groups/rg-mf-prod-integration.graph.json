@@ -1,0 +1,128 @@
+{
+  "format": "spartanatlas.graph/v1",
+  "sources": [
+    {
+      "id": "src-1",
+      "provider": "azure",
+      "kind": "fixture",
+      "path": "examples/azure-enterprise/inventory.json",
+      "scope": {
+        "subscriptionId": "00000000-0000-0000-0000-000000000000",
+        "subscriptionName": "Meridian Freight – Production (fictional)"
+      },
+      "retrievedAt": "2026-12-04T00:00:00Z"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-integration/providers/microsoft.servicebus/namespaces/sbns-mf-shipments",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-prod-integration/providers/Microsoft.ServiceBus/namespaces/sbns-mf-shipments",
+      "type": "microsoft.servicebus/namespaces",
+      "typeLabel": "Service Bus namespace",
+      "category": "integration",
+      "name": "sbns-mf-shipments",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-mf-prod-integration",
+        "region": "westus3"
+      },
+      "details": {},
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/88/id",
+          "line": 3802
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-integration/providers/microsoft.eventhub/namespaces/evhns-mf-telemetry",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-prod-integration/providers/Microsoft.EventHub/namespaces/evhns-mf-telemetry",
+      "type": "microsoft.eventhub/namespaces",
+      "typeLabel": "Event Hubs namespace",
+      "category": "integration",
+      "name": "evhns-mf-telemetry",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-mf-prod-integration",
+        "region": "westus3"
+      },
+      "details": {},
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/89/id",
+          "line": 3830
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-integration/providers/microsoft.apimanagement/service/apim-mf-partners",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-prod-integration/providers/Microsoft.ApiManagement/service/apim-mf-partners",
+      "type": "microsoft.apimanagement/service",
+      "typeLabel": "API Management service",
+      "category": "integration",
+      "name": "apim-mf-partners",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-mf-prod-integration",
+        "region": "westus3"
+      },
+      "details": {},
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/90/id",
+          "line": 3858
+        }
+      ]
+    }
+  ],
+  "edges": [],
+  "groups": [
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-integration",
+      "kind": "resource-group",
+      "provider": "azure",
+      "name": "rg-mf-prod-integration",
+      "members": [
+        "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-integration/providers/microsoft.servicebus/namespaces/sbns-mf-shipments",
+        "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-integration/providers/microsoft.eventhub/namespaces/evhns-mf-telemetry",
+        "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-integration/providers/microsoft.apimanagement/service/apim-mf-partners"
+      ],
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "resourceGroup",
+          "pointer": "/resources/88/resourceGroup",
+          "line": 3806,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-integration/providers/microsoft.servicebus/namespaces/sbns-mf-shipments"
+        },
+        {
+          "source": "src-1",
+          "field": "resourceGroup",
+          "pointer": "/resources/89/resourceGroup",
+          "line": 3834,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-integration/providers/microsoft.eventhub/namespaces/evhns-mf-telemetry"
+        },
+        {
+          "source": "src-1",
+          "field": "resourceGroup",
+          "pointer": "/resources/90/resourceGroup",
+          "line": 3862,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-integration/providers/microsoft.apimanagement/service/apim-mf-partners"
+        }
+      ],
+      "note": "Membership only. Sharing a resource group does not connect resources."
+    }
+  ]
+}

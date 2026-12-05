@@ -1,0 +1,421 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Azure: rg-mf-prod-network-wus3",
+    "subtitle": "Fictional sample. Select a resource to see the field behind each link.",
+    "locale": "en",
+    "output": "rg-mf-prod-network-wus3.html",
+    "quality_profile": "showcase",
+    "feedback_links": false,
+    "legend": {
+      "mode": "auto",
+      "entries": {
+        "backend": {
+          "label": "Compute and other"
+        },
+        "cloud": {
+          "label": "Networking"
+        },
+        "security": {
+          "label": "Security and identity"
+        },
+        "database": {
+          "label": "Storage and data"
+        },
+        "messagebus": {
+          "label": "Integration"
+        },
+        "external": {
+          "label": "Not in inventory or in another group"
+        }
+      }
+    }
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "r-nsg-mf-appgw-wus3-e69d09",
+      "type": "security",
+      "label": "nsg-mf-appgw-wus3",
+      "sublabel": "Network security group",
+      "explanation": "Network security group nsg-mf-appgw-wus3 in resource group rg-mf-prod-network-wus3, subscription 00000000-0000-0000-0000-000000000000, region westus3. Rules: 100 allow-https-internet: Allow Inbound Tcp Internet → *:443, 110 allow-gateway-manager: Allow Inbound Tcp GatewayManag…; Provisioning state: Succeeded; Tags: env=prod, costCenter=CC-1100, owner=network-platform, dataClassification=internal, workload=freight-portal. It filters subnet snet-appgw. Source: properties.subnets[0].properties.networkSecurityGroup.id on vnet-mf-prod-wus3 (examples/azure-enterprise/inventory.json line 809).",
+      "drilldowns": [
+        {
+          "href": "rg-mf-prod-network-wus3.details.html#r-nsg-mf-appgw-wus3-4b4848",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-prod-network-wus3.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-nsg-mf-web-wus3-c57faf",
+      "type": "security",
+      "label": "nsg-mf-web-wus3",
+      "sublabel": "Network security group",
+      "explanation": "Network security group nsg-mf-web-wus3 in resource group rg-mf-prod-network-wus3, subscription 00000000-0000-0000-0000-000000000000, region westus3. Rules: 100 allow-appgw-https: Allow Inbound Tcp 10.20.0.0/24 → *:443, 120 allow-bastion-ssh: Allow Inbound Tcp 10.10.0.128/26 …; Provisioning state: Succeeded; Tags: env=prod, costCenter=CC-1100, owner=network-platform, dataClassification=internal, workload=freight-portal. It filters subnet snet-web. Source: properties.subnets[1].properties.networkSecurityGroup.id on vnet-mf-prod-wus3 (examples/azure-enterprise/inventory.json line 820).",
+      "drilldowns": [
+        {
+          "href": "rg-mf-prod-network-wus3.details.html#r-nsg-mf-web-wus3-5bcaba",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-prod-network-wus3.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-nsg-mf-app-wus3-d79ff5",
+      "type": "security",
+      "label": "nsg-mf-app-wus3",
+      "sublabel": "Network security group",
+      "explanation": "Network security group nsg-mf-app-wus3 in resource group rg-mf-prod-network-wus3, subscription 00000000-0000-0000-0000-000000000000, region westus3. Rules: 100 allow-web-to-app: Allow Inbound Tcp 10.20.1.0/24 → *:8443, 120 allow-bastion-rdp: Allow Inbound Tcp 10.10.0.128/26 …; Provisioning state: Succeeded; Tags: env=prod, costCenter=CC-1100, owner=network-platform, dataClassification=internal, workload=freight-portal. It filters subnet snet-app. Source: properties.subnets[2].properties.networkSecurityGroup.id on vnet-mf-prod-wus3 (examples/azure-enterprise/inventory.json line 834).",
+      "drilldowns": [
+        {
+          "href": "rg-mf-prod-network-wus3.details.html#r-nsg-mf-app-wus3-bff558",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-prod-network-wus3.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-rt-mf-prod-wus3-b81d8e",
+      "type": "cloud",
+      "label": "rt-mf-prod-wus3",
+      "sublabel": "Route table",
+      "explanation": "Route table rt-mf-prod-wus3 in resource group rg-mf-prod-network-wus3, subscription 00000000-0000-0000-0000-000000000000, region westus3. Routes: default-via-firewall: 0.0.0.0/0 → VirtualAppliance 10.10.0.68, branches-via-firewall: 172.16.0.0/16 → VirtualAppliance …; BGP route propagation: Disabled; Provisioning state: Succeeded; Tags: env=prod, costCenter=CC-1100, owner=network-platform, dataClassification=internal, workload=freight-portal. It is the target of (routes traffic through route table) subnet snet-web. Source: properties.subnets[1].properties.routeTable.id on vnet-mf-prod-wus3 (examples/azure-enterprise/inventory.json line 823). It is the target of (routes traffic through route table) subnet snet-app. Source: properties.subnets[2].properties.routeTable.id on vnet-mf-prod-wus3 (examples/azure-enterprise/inventory.json line 837).",
+      "drilldowns": [
+        {
+          "href": "rg-mf-prod-network-wus3.details.html#r-rt-mf-prod-wus3-389643",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-prod-network-wus3.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-ddos-mf-standard-34f740",
+      "type": "external",
+      "label": "ddos-mf-standard",
+      "sublabel": "DDoS protection plan, other group",
+      "explanation": "DDoS protection plan ddos-mf-standard in resource group rg-mf-security, subscription 00000000-0000-0000-0000-000000000000, region westus3. Provisioning state: Succeeded; Tags: env=prod, costCenter=CC-1200, owner=security-operations, dataClassification=internal, workload=security. It is the target of (is protected by DDoS protection plan) virtual network vnet-mf-prod-wus3. Source: properties.ddosProtectionPlan.id on vnet-mf-prod-wus3 (examples/azure-enterprise/inventory.json line 860). It is drawn in full in the diagram for resource group rg-mf-security.",
+      "tag": "rg-mf-security",
+      "drilldowns": [
+        {
+          "href": "rg-mf-security.details.html#r-ddos-mf-standard-edd96f",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-security.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-vnet-mf-hub-wus3-747324",
+      "type": "external",
+      "label": "vnet-mf-hub-wus3",
+      "sublabel": "Virtual network, other group",
+      "explanation": "Virtual network vnet-mf-hub-wus3 in resource group rg-mf-connectivity-hub, subscription 00000000-0000-0000-0000-000000000000, region westus3. Address space: 10.10.0.0/22; Subnets: GatewaySubnet 10.10.0.0/26, AzureFirewallSubnet 10.10.0.64/26, AzureBastionSubnet 10.10.0.128/26; DNS servers: Azure-provided; Peerings: peer-hub-to-identity → vnet-mf-identity-wus3 (Connected), peer-hub-to-prod → vnet-mf-prod-wus3 (Connected), peer-hub-to…; DDoS protection: Yes; Provisioning state: Succeeded. It is peered with virtual network vnet-mf-prod-wus3. Source: properties.virtualNetworkPeerings[1].properties.remoteVirtualNetwork.id on vnet-mf-hub-wus3 (examples/azure-enterprise/inventory.json line 645). It is the target of (is peered with) virtual network vnet-mf-prod-wus3. Source: properties.virtualNetworkPeerings[0].properties.remoteVirtualNetwork.id on vnet-mf-prod-wus3 (examples/azure-enterprise/inventory.json line 847). It is drawn in full in the diagram for resource group rg-mf-connectivity-hub.",
+      "tag": "rg-mf-connectivity-hub",
+      "drilldowns": [
+        {
+          "href": "rg-mf-connectivity-hub.details.html#r-vnet-mf-hub-wus3-0efae5",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-connectivity-hub.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-vnet-mf-prod-wus3-4643a8",
+      "type": "cloud",
+      "label": "vnet-mf-prod-wus3",
+      "sublabel": "Virtual network · 10.20.0.0/21",
+      "explanation": "Virtual network vnet-mf-prod-wus3 in resource group rg-mf-prod-network-wus3, subscription 00000000-0000-0000-0000-000000000000, region westus3. Address space: 10.20.0.0/21; Subnets: snet-appgw 10.20.0.0/24, snet-web 10.20.1.0/24, snet-app 10.20.2.0/24; DNS servers: 10.11.0.4, 10.11.0.5; Peerings: peer-prod-to-hub → vnet-mf-hub-wus3 (Connected); DDoS protection: Yes; Provisioning state: Succeeded; Tags: env=prod, costCenter=CC-1100, owner=network-platform, dataClassification=internal, workload=freight-portal. It is the target of (is peered with) virtual network vnet-mf-hub-wus3. Source: properties.virtualNetworkPeerings[1].properties.remoteVirtualNetwork.id on vnet-mf-hub-wus3 (examples/azure-enterprise/inventory.json line 645). It is peered with virtual network vnet-mf-hub-wus3. Source: properties.virtualNetworkPeerings[0].properties.remoteVirtualNetwork.id on vnet-mf-prod-wus3 (examples/azure-enterprise/inventory.json line 847). 4 more statement(s) are in the .graph.json file.",
+      "drilldowns": [
+        {
+          "href": "rg-mf-prod-network-wus3.details.html#r-vnet-mf-prod-wus3-414032",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-prod-network-wus3.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-snet-appgw-8bb23c",
+      "type": "cloud",
+      "label": "snet-appgw",
+      "sublabel": "Subnet",
+      "explanation": "Subnet snet-appgw in resource group rg-mf-prod-network-wus3, subscription 00000000-0000-0000-0000-000000000000, region westus3, from its virtual network vnet-mf-prod-wus3. Provisioning state: Succeeded. It is contained by virtual network vnet-mf-prod-wus3. Source: properties.subnets[0].id on vnet-mf-prod-wus3 (examples/azure-enterprise/inventory.json line 803). It is filtered by network security group nsg-mf-appgw-wus3. Source: properties.subnets[0].properties.networkSecurityGroup.id on vnet-mf-prod-wus3 (examples/azure-enterprise/inventory.json line 809). It hosts application gateway agw-mf-portal-wus3. Source: properties.gatewayIPConfigurations[0].properties.subnet.id on agw-mf-portal-wus3 (examples/azure-enterprise/inventory.json line 2583).",
+      "drilldowns": [
+        {
+          "href": "rg-mf-prod-network-wus3.details.html#r-snet-appgw-74d7cc",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-prod-network-wus3.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-snet-web-42169a",
+      "type": "cloud",
+      "label": "snet-web",
+      "sublabel": "Subnet",
+      "explanation": "Subnet snet-web in resource group rg-mf-prod-network-wus3, subscription 00000000-0000-0000-0000-000000000000, region westus3, from its virtual network vnet-mf-prod-wus3. Provisioning state: Succeeded. It is contained by virtual network vnet-mf-prod-wus3. Source: properties.subnets[1].id on vnet-mf-prod-wus3 (examples/azure-enterprise/inventory.json line 814). It is filtered by network security group nsg-mf-web-wus3. Source: properties.subnets[1].properties.networkSecurityGroup.id on vnet-mf-prod-wus3 (examples/azure-enterprise/inventory.json line 820). It routes traffic through route table route table rt-mf-prod-wus3. Source: properties.subnets[1].properties.routeTable.id on vnet-mf-prod-wus3 (examples/azure-enterprise/inventory.json line 823). It hosts virtual machine scale set vmss-mf-portal-web. Source: properties.virtualMachineProfile.networkProfile.networkInterfaceConfigurations[0].properties.ipConfigurations[0].properties.subnet.id on vmss-mf-portal-web (examples/azure-enterprise/inventory.json line 2502).",
+      "drilldowns": [
+        {
+          "href": "rg-mf-prod-network-wus3.details.html#r-snet-web-b0bbe5",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-prod-network-wus3.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-snet-app-605142",
+      "type": "cloud",
+      "label": "snet-app",
+      "sublabel": "Subnet",
+      "explanation": "Subnet snet-app in resource group rg-mf-prod-network-wus3, subscription 00000000-0000-0000-0000-000000000000, region westus3, from its virtual network vnet-mf-prod-wus3. Provisioning state: Succeeded. It is contained by virtual network vnet-mf-prod-wus3. Source: properties.subnets[2].id on vnet-mf-prod-wus3 (examples/azure-enterprise/inventory.json line 828). It is filtered by network security group nsg-mf-app-wus3. Source: properties.subnets[2].properties.networkSecurityGroup.id on vnet-mf-prod-wus3 (examples/azure-enterprise/inventory.json line 834). It routes traffic through route table route table rt-mf-prod-wus3. Source: properties.subnets[2].properties.routeTable.id on vnet-mf-prod-wus3 (examples/azure-enterprise/inventory.json line 837). It hosts load balancer lbi-mf-portal-app. Source: properties.frontendIPConfigurations[0].properties.subnet.id on lbi-mf-portal-app (examples/azure-enterprise/inventory.json line 2713). It hosts network interface nic-mf-app01. Source: properties.ipConfigurations[0].properties.subnet.id on nic-mf-app01 (examples/azure-enterprise/inventory.json line 2778). 1 more statement(s) are in the .graph.json file.",
+      "drilldowns": [
+        {
+          "href": "rg-mf-prod-network-wus3.details.html#r-snet-app-1811d0",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-prod-network-wus3.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-vmss-mf-portal-web-24327b",
+      "type": "external",
+      "label": "vmss-mf-portal-web",
+      "sublabel": "Virtual machine scale set, other group",
+      "explanation": "Virtual machine scale set vmss-mf-portal-web in resource group rg-mf-prod-web-wus3, subscription 00000000-0000-0000-0000-000000000000, region westus3. Size: Standard_D4s_v5; Instances: 4; Orchestration: Uniform; Upgrade policy: Rolling; Operating system: Linux; Image: Canonical / ubuntu-24_04-lts / server / latest; Availability zones: 1, 2, 3; Automatic repairs: Yes; Managed identity: SystemAssigned, UserAssigned; Provisioning state: Succeeded; Tags: env=prod, costCenter=CC-2100, owner=freight-portal-team, dataClassification=internal, workload=freight-portal. It connects to subnet snet-web. Source: properties.virtualMachineProfile.networkProfile.networkInterfaceConfigurations[0].properties.ipConfigurations[0].properties.subnet.id on vmss-mf-portal-web (examples/azure-enterprise/inventory.json line 2502). It is drawn in full in the diagram for resource group rg-mf-prod-web-wus3.",
+      "tag": "rg-mf-prod-web-wus3",
+      "drilldowns": [
+        {
+          "href": "rg-mf-prod-web-wus3.details.html#r-vmss-mf-portal-web-86731b",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-prod-web-wus3.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-agw-mf-portal-wus3-28e357",
+      "type": "external",
+      "label": "agw-mf-portal-wus3",
+      "sublabel": "Application gateway, other group",
+      "explanation": "Application gateway agw-mf-portal-wus3 in resource group rg-mf-prod-web-wus3, subscription 00000000-0000-0000-0000-000000000000, region westus3. SKU: WAF_v2; Capacity: autoscale 2–10 instances; Listeners: 3: lst-portal-https (Https portal.meridian.example), lst-tracking-https (Https track.meridian.example), lst-http-redire…; Front-end IPs: pip-mf-agw-portal, 10.20.0.10; Back-end pools: bep-portal-web; WAF policy: waf-mf-portal; Availability zones: 1, 2, 3; Managed identity: UserAssigned; Provisioning state: Succeeded. It connects to subnet snet-appgw. Source: properties.gatewayIPConfigurations[0].properties.subnet.id on agw-mf-portal-wus3 (examples/azure-enterprise/inventory.json line 2583). It is drawn in full in the diagram for resource group rg-mf-prod-web-wus3.",
+      "tag": "rg-mf-prod-web-wus3",
+      "drilldowns": [
+        {
+          "href": "rg-mf-prod-web-wus3.details.html#r-agw-mf-portal-wus3-b9f83b",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-prod-web-wus3.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-lbi-mf-portal-app-fb585c",
+      "type": "external",
+      "label": "lbi-mf-portal-app",
+      "sublabel": "Load balancer, other group",
+      "explanation": "Load balancer lbi-mf-portal-app in resource group rg-mf-prod-app-wus3, subscription 00000000-0000-0000-0000-000000000000, region westus3. Front-end IPs: 10.20.2.4; Back-end pools: bep-portal-app; Load-balancing rules: lbr-app-8443 Tcp 8443→8443; Health probes: probe-app-health Https:8443; SKU: Standard / Regional; Provisioning state: Succeeded; Tags: env=prod, costCenter=CC-2100, owner=freight-portal-team, dataClassification=confidential, workload=freight-portal. It connects to subnet snet-app. Source: properties.frontendIPConfigurations[0].properties.subnet.id on lbi-mf-portal-app (examples/azure-enterprise/inventory.json line 2713). It is drawn in full in the diagram for resource group rg-mf-prod-app-wus3.",
+      "tag": "rg-mf-prod-app-wus3",
+      "drilldowns": [
+        {
+          "href": "rg-mf-prod-app-wus3.details.html#r-lbi-mf-portal-app-524220",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-prod-app-wus3.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-nic-mf-app01-5e8fe8",
+      "type": "external",
+      "label": "nic-mf-app01",
+      "sublabel": "Network interface, other group",
+      "explanation": "Network interface nic-mf-app01 in resource group rg-mf-prod-app-wus3, subscription 00000000-0000-0000-0000-000000000000, region westus3. Private IP addresses: 10.20.2.11 (Static); Subnet: vnet-mf-prod-wus3 / snet-app; Attached to: vm-mf-app01; MAC address: 00-0D-3A-14-02-0B; Accelerated networking: Yes; IP forwarding: No; Provisioning state: Succeeded; Tags: env=prod, costCenter=CC-2100, owner=freight-portal-team, dataClassification=confidential, workload=freight-portal. It connects to subnet snet-app. Source: properties.ipConfigurations[0].properties.subnet.id on nic-mf-app01 (examples/azure-enterprise/inventory.json line 2778). It is drawn in full in the diagram for resource group rg-mf-prod-app-wus3.",
+      "tag": "rg-mf-prod-app-wus3",
+      "drilldowns": [
+        {
+          "href": "rg-mf-prod-app-wus3.details.html#r-nic-mf-app01-81130c",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-prod-app-wus3.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-nic-mf-app02-938bab",
+      "type": "external",
+      "label": "nic-mf-app02",
+      "sublabel": "Network interface, other group",
+      "explanation": "Network interface nic-mf-app02 in resource group rg-mf-prod-app-wus3, subscription 00000000-0000-0000-0000-000000000000, region westus3. Private IP addresses: 10.20.2.12 (Static); Subnet: vnet-mf-prod-wus3 / snet-app; Attached to: vm-mf-app02; MAC address: 00-0D-3A-14-02-0C; Accelerated networking: Yes; IP forwarding: No; Provisioning state: Succeeded; Tags: env=prod, costCenter=CC-2100, owner=freight-portal-team, dataClassification=confidential, workload=freight-portal. It connects to subnet snet-app. Source: properties.ipConfigurations[0].properties.subnet.id on nic-mf-app02 (examples/azure-enterprise/inventory.json line 3009). It is drawn in full in the diagram for resource group rg-mf-prod-app-wus3.",
+      "tag": "rg-mf-prod-app-wus3",
+      "drilldowns": [
+        {
+          "href": "rg-mf-prod-app-wus3.details.html#r-nic-mf-app02-7e1308",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-prod-app-wus3.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "from": "r-vnet-mf-hub-wus3-747324",
+      "to": "r-vnet-mf-prod-wus3-4643a8",
+      "label": "virtualNetworkPeerings[1].properties.remoteVirtualNetwork.id"
+    },
+    {
+      "from": "r-vnet-mf-prod-wus3-4643a8",
+      "to": "r-vnet-mf-hub-wus3-747324",
+      "label": "virtualNetworkPeerings[0].properties.remoteVirtualNetwork.id"
+    },
+    {
+      "from": "r-vnet-mf-prod-wus3-4643a8",
+      "to": "r-ddos-mf-standard-34f740",
+      "label": "ddosProtectionPlan.id"
+    },
+    {
+      "from": "r-vnet-mf-prod-wus3-4643a8",
+      "to": "r-snet-appgw-8bb23c",
+      "label": "subnets[0].id"
+    },
+    {
+      "from": "r-snet-appgw-8bb23c",
+      "to": "r-nsg-mf-appgw-wus3-e69d09",
+      "label": "subnets[0].properties.networkSecurityGroup.id"
+    },
+    {
+      "from": "r-vnet-mf-prod-wus3-4643a8",
+      "to": "r-snet-web-42169a",
+      "label": "subnets[1].id"
+    },
+    {
+      "from": "r-snet-web-42169a",
+      "to": "r-nsg-mf-web-wus3-c57faf",
+      "label": "subnets[1].properties.networkSecurityGroup.id"
+    },
+    {
+      "from": "r-snet-web-42169a",
+      "to": "r-rt-mf-prod-wus3-b81d8e",
+      "label": "subnets[1].properties.routeTable.id"
+    },
+    {
+      "from": "r-vnet-mf-prod-wus3-4643a8",
+      "to": "r-snet-app-605142",
+      "label": "subnets[2].id"
+    },
+    {
+      "from": "r-snet-app-605142",
+      "to": "r-nsg-mf-app-wus3-d79ff5",
+      "label": "subnets[2].properties.networkSecurityGroup.id"
+    },
+    {
+      "from": "r-snet-app-605142",
+      "to": "r-rt-mf-prod-wus3-b81d8e",
+      "label": "subnets[2].properties.routeTable.id"
+    },
+    {
+      "from": "r-vmss-mf-portal-web-24327b",
+      "to": "r-snet-web-42169a",
+      "label": "virtualMachineProfile.networkProfile.networkInterfaceConfigurations[0].properties.ipConfigurations[0].properties.subnet.id"
+    },
+    {
+      "from": "r-agw-mf-portal-wus3-28e357",
+      "to": "r-snet-appgw-8bb23c",
+      "label": "gatewayIPConfigurations[0].properties.subnet.id"
+    },
+    {
+      "from": "r-lbi-mf-portal-app-fb585c",
+      "to": "r-snet-app-605142",
+      "label": "frontendIPConfigurations[0].properties.subnet.id"
+    },
+    {
+      "from": "r-nic-mf-app01-5e8fe8",
+      "to": "r-snet-app-605142",
+      "label": "ipConfigurations[0].properties.subnet.id"
+    },
+    {
+      "from": "r-nic-mf-app02-938bab",
+      "to": "r-snet-app-605142",
+      "label": "ipConfigurations[0].properties.subnet.id"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "How to read this map",
+      "items": [
+        "Solid arrow: a field on one resource names the other. The label is that field.",
+        "Dashed arrow: the link is inferred, or its target is not in the inventory. The label says which.",
+        "Shaded area: resources in one resource group. Sharing a group is not a connection.",
+        "Select a resource and choose Explain to see the field and line behind each link."
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "Where this came from",
+      "items": [
+        "Fictional sample: examples/azure-enterprise/inventory.json",
+        "Scope: subscription 00000000-0000-0000-0000-000000000000",
+        "Icons: Microsoft Azure architecture icons, package V25, used under the Microsoft icon terms."
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Resource group rg-mf-prod-network-wus3 (membership only)",
+      "wraps": [
+        "r-nsg-mf-appgw-wus3-e69d09",
+        "r-nsg-mf-web-wus3-c57faf",
+        "r-nsg-mf-app-wus3-d79ff5",
+        "r-rt-mf-prod-wus3-b81d8e",
+        "r-vnet-mf-prod-wus3-4643a8",
+        "r-snet-appgw-8bb23c",
+        "r-snet-web-42169a",
+        "r-snet-app-605142"
+      ]
+    }
+  ]
+}

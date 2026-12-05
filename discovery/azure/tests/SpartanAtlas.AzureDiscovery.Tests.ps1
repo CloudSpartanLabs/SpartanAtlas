@@ -143,6 +143,78 @@ Describe 'Get-SpartanAtlasDefaultInventoryPath' {
         $p = Get-SpartanAtlasDefaultInventoryPath -SubscriptionLabel 'Fictional Sub' -ResourceGroupName 'rg-Atlas_Demo' -Now ([datetime]'2026-12-04T19:05:00')
         $p | Should -Be (Join-Path 'inventories' 'fictional-sub-rg-atlas-demo-20261204-1905.json')
     }
+    It 'makes a file name that is valid on Windows, macOS and Linux' {
+        $now = [datetime]'2026-12-04T19:05:00'
+        $windowsInvalid = [char[]]'<>:"/\|?*'
+        $labels = @('Prod: Sales? *East* <EU> | "A/B" \ C', "Contoso Produ`u{00E7}`u{00E3}o (A`u{00E7}`u{00E3}o)", "tab`tand`nnewline", '...', ':?*')
+        foreach ($label in $labels) {
+            $leaf = Split-Path -Leaf (Get-SpartanAtlasDefaultInventoryPath -SubscriptionLabel $label -ResourceGroupName 'rg.(x)_y' -Now $now)
+            $leaf | Should -Match '^[a-z0-9-]+-20261204-1905\.json$'
+            $leaf.IndexOfAny($windowsInvalid) | Should -Be -1
+            $leaf.IndexOfAny([System.IO.Path]::GetInvalidFileNameChars()) | Should -Be -1
+        }
+        Split-Path -Leaf (Get-SpartanAtlasDefaultInventoryPath -SubscriptionLabel ':?*' -Now $now) | Should -Be 'azure-20261204-1905.json'
+    }
+    It 'never produces a reserved Windows device name' {
+        $leaf = Split-Path -Leaf (Get-SpartanAtlasDefaultInventoryPath -SubscriptionLabel 'CON' -Now ([datetime]'2026-12-04T19:05:00'))
+        $leaf | Should -Be 'con-20261204-1905.json'
+    }
+    It 'shortens long names so the path stays well under the Windows 260-character limit' {
+        $leaf = Split-Path -Leaf (Get-SpartanAtlasDefaultInventoryPath -SubscriptionLabel ('a' * 200) -ResourceGroupName ('b' * 90) -Now ([datetime]'2026-12-04T19:05:00'))
+        $leaf.Length | Should -BeLessOrEqual 140
+    }
+    It 'uses the platform path separator' {
+        $p = Get-SpartanAtlasDefaultInventoryPath -SubscriptionLabel 'x' -Now ([datetime]'2026-12-04T19:05:00')
+        $p | Should -Be ('inventories' + [System.IO.Path]::DirectorySeparatorChar + 'x-20261204-1905.json')
+    }
+}
+
+Describe 'Get-SpartanAtlasNodePath' {
+    BeforeEach {
+        $script:savedNode = $env:SPARTANATLAS_NODE
+        $script:savedNpmNode = $env:npm_node_execpath
+    }
+    AfterEach {
+        $env:SPARTANATLAS_NODE = $script:savedNode
+        $env:npm_node_execpath = $script:savedNpmNode
+    }
+    It 'prefers the Node that started discovery, even in a folder with spaces' {
+        $dir = Join-Path ([System.IO.Path]::GetTempPath()) "spartanatlas node $([guid]::NewGuid())"
+        New-Item -ItemType Directory -Path $dir | Out-Null
+        try {
+            $fake = Join-Path $dir 'node.exe'
+            Set-Content -LiteralPath $fake -Value '' -NoNewline
+            $env:SPARTANATLAS_NODE = $fake
+            $env:npm_node_execpath = $null
+            Get-SpartanAtlasNodePath | Should -Be $fake
+        }
+        finally { Remove-Item -LiteralPath $dir -Recurse -Force }
+    }
+    It 'falls back to node on PATH when no Node path is set or the path is missing' {
+        $env:SPARTANATLAS_NODE = Join-Path ([System.IO.Path]::GetTempPath()) 'spartanatlas-no-such-node'
+        $env:npm_node_execpath = $null
+        Get-SpartanAtlasNodePath | Should -Be 'node'
+    }
+}
+
+Describe 'Discovery scripts' {
+    It 'are UTF-8 without a byte order mark and parse without errors' {
+        $files = @(Get-ChildItem -LiteralPath (Join-Path $PSScriptRoot '..') -File | Where-Object Extension -In '.ps1', '.psm1') + @(Get-ChildItem -LiteralPath $PSScriptRoot -File -Filter '*.ps1')
+        $files.Count | Should -BeGreaterThan 3
+        foreach ($f in $files) {
+            $bytes = [System.IO.File]::ReadAllBytes($f.FullName)
+            ($bytes.Length -ge 3 -and $bytes[0] -eq 0xEF -and $bytes[1] -eq 0xBB -and $bytes[2] -eq 0xBF) | Should -BeFalse -Because $f.Name
+            $errors = $null
+            [System.Management.Automation.Language.Parser]::ParseFile($f.FullName, [ref] $null, [ref] $errors) | Out-Null
+            @($errors).Count | Should -Be 0 -Because $f.Name
+        }
+    }
+    It 'turn off the sign-in broker only outside Windows' {
+        foreach ($name in 'Connect-SpartanAtlasAzure.ps1', 'Invoke-SpartanAtlasAzureDiscovery.ps1') {
+            $text = Get-Content -Raw -LiteralPath (Join-Path $PSScriptRoot '..' $name)
+            $text | Should -Match '(?s)if \(-not \$IsWindows\) \{\s*try \{ Update-AzConfig -EnableLoginByWam \$false'
+        }
+    }
 }
 
 Describe 'Test-SpartanAtlasUserName' {

@@ -19,3 +19,7 @@ The owner asked for more than a resource's name and type: its IPs, VM size and o
 - Secret detection is by name and value pattern, so it can miss a secret stored under an ordinary name or flag a harmless value. The README says where the rules are. Tests cover the cases found so far.
 - A report includes every property, so large subscriptions produce long PDFs.
 - PDF printing needs Chrome, Edge or Chromium. Without one, the HTML report is still written and the command exits with code 4.
+
+## Addendum, 2026-12-04: readable layouts for crowded groups
+
+The headline facts and the two drill-down entries make nodes wider, and the enterprise sample's links (peerings, private endpoints, snapshots) add neighbours from other groups. A crowded resource group could then fail Archify's readability check. `render` now tries layouts in order until one passes: as designed; without the fact under each type; also with arrow labels shortened to their last two field segments (`…subnet.id`); and finally with only the group's own resources, leaving links to other groups to the passport and details pages. The command output names every group that needed a fallback. The details pages and the PDF are never shortened.

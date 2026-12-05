@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Azure: rg-mf-prod-integration",
+    "subtitle": "Fictional sample. Select a resource to see the field behind each link.",
+    "locale": "en",
+    "output": "rg-mf-prod-integration.html",
+    "quality_profile": "showcase",
+    "feedback_links": false,
+    "legend": {
+      "mode": "auto",
+      "entries": {
+        "backend": {
+          "label": "Compute and other"
+        },
+        "cloud": {
+          "label": "Networking"
+        },
+        "security": {
+          "label": "Security and identity"
+        },
+        "database": {
+          "label": "Storage and data"
+        },
+        "messagebus": {
+          "label": "Integration"
+        },
+        "external": {
+          "label": "Not in inventory or in another group"
+        }
+      }
+    }
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "r-sbns-mf-shipments-2bebde",
+      "type": "messagebus",
+      "label": "sbns-mf-shipments",
+      "sublabel": "Service Bus namespace · Premium",
+      "explanation": "Service Bus namespace sbns-mf-shipments in resource group rg-mf-prod-integration, subscription 00000000-0000-0000-0000-000000000000, region westus3. SKU: Premium; Zone redundant: Yes; Public network access: Enabled; Local authentication disabled: Yes; Provisioning state: Succeeded; Tags: env=prod, costCenter=CC-2300, owner=integration-team, dataClassification=confidential, workload=partner-integration.",
+      "drilldowns": [
+        {
+          "href": "rg-mf-prod-integration.details.html#r-sbns-mf-shipments-fb8695",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-prod-integration.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-evhns-mf-telemetry-4a1232",
+      "type": "messagebus",
+      "label": "evhns-mf-telemetry",
+      "sublabel": "Event Hubs namespace",
+      "explanation": "Event Hubs namespace evhns-mf-telemetry in resource group rg-mf-prod-integration, subscription 00000000-0000-0000-0000-000000000000, region westus3. SKU: Standard, 2 throughput units; Auto-inflate: Yes, up to 10 units; Kafka: Yes; Provisioning state: Succeeded; Tags: env=prod, costCenter=CC-2300, owner=integration-team, dataClassification=confidential, workload=partner-integration.",
+      "drilldowns": [
+        {
+          "href": "rg-mf-prod-integration.details.html#r-evhns-mf-telemetry-8c6d09",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-prod-integration.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-apim-mf-partners-1bb122",
+      "type": "messagebus",
+      "label": "apim-mf-partners",
+      "sublabel": "API Management service · Premium, 1 unit(s)",
+      "explanation": "API Management service apim-mf-partners in resource group rg-mf-prod-integration, subscription 00000000-0000-0000-0000-000000000000, region westus3. SKU: Premium, 1 unit(s); Gateway URL: https://apim-mf-partners.azure-api.net; Virtual network: None; Publisher: Meridian Freight (fictional); Managed identity: SystemAssigned; Provisioning state: Succeeded; Tags: env=prod, costCenter=CC-2300, owner=integration-team, dataClassification=confidential, workload=partner-integration.",
+      "drilldowns": [
+        {
+          "href": "rg-mf-prod-integration.details.html#r-apim-mf-partners-c24308",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-prod-integration.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    }
+  ],
+  "connections": [],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "How to read this map",
+      "items": [
+        "Solid arrow: a field on one resource names the other. The label is that field.",
+        "Dashed arrow: the link is inferred, or its target is not in the inventory. The label says which.",
+        "Shaded area: resources in one resource group. Sharing a group is not a connection.",
+        "Select a resource and choose Explain to see the field and line behind each link."
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "Where this came from",
+      "items": [
+        "Fictional sample: examples/azure-enterprise/inventory.json",
+        "Scope: subscription 00000000-0000-0000-0000-000000000000",
+        "Icons: Microsoft Azure architecture icons, package V25, used under the Microsoft icon terms."
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Resource group rg-mf-prod-integration (membership only)",
+      "wraps": [
+        "r-sbns-mf-shipments-2bebde",
+        "r-evhns-mf-telemetry-4a1232",
+        "r-apim-mf-partners-1bb122"
+      ]
+    }
+  ]
+}

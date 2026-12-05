@@ -58,9 +58,12 @@ Import-Module (Join-Path $PSScriptRoot 'SpartanAtlas.AzureDiscovery.psm1') -Forc
 # Keep this run's telemetry off without changing the user's saved Az configuration.
 try { Update-AzConfig -CollectTelemetry $false -Scope Process | Out-Null } catch { Write-Verbose "Could not set Az telemetry off: $_" }
 # The Az 5 sign-in broker (WAM) needs a native library that Az.Accounts does not ship
-# for Linux and macOS, so token refresh can fail with "Unable to load
-# shared library 'msalruntime'". Use the standard browser flow for this process.
-try { Update-AzConfig -EnableLoginByWam $false -Scope Process -WarningAction SilentlyContinue | Out-Null } catch { Write-Verbose "Could not turn off the sign-in broker: $_" }
+# for Linux and macOS, so token refresh can fail there with "Unable to load shared
+# library 'msalruntime'". Turn it off on those systems only, matching npm run signin;
+# on Windows the broker stays on (Microsoft's default).
+if (-not $IsWindows) {
+    try { Update-AzConfig -EnableLoginByWam $false -Scope Process -WarningAction SilentlyContinue | Out-Null } catch { Write-Verbose "Could not turn off the sign-in broker: $_" }
+}
 
 $subscription = Resolve-SpartanAtlasSubscription -SubscriptionId $SubscriptionId
 $label = if ($subscription.Name) { $subscription.Name } else { [string]$subscription.Id }
@@ -71,10 +74,13 @@ $inventory = Get-SpartanAtlasAzureInventory -SubscriptionId $subscription.Id -Re
 $file = Export-SpartanAtlasAzureInventory -Inventory $inventory -Path $OutFile -Force:$Force
 Write-Host "Wrote $($inventory.resources.Count) resources to $($file.FullName)"
 if ($Full) {
-    $repo = Resolve-Path (Join-Path $PSScriptRoot '..' '..')
-    $node = if ($env:npm_node_execpath) { $env:npm_node_execpath } else { 'node' }
+    $repo = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..' '..')).ProviderPath
+    # The Node that started this script (set by scripts/pwsh.mjs or npm), else node on PATH.
+    $node = Get-SpartanAtlasNodePath
     Write-Host 'Writing the full resource report (secret values are never included)...'
-    & $node (Join-Path $repo 'bin' 'spartanatlas.mjs') report $file.FullName
+    Push-Location -LiteralPath $repo
+    try { & $node (Join-Path $repo 'bin' 'spartanatlas.mjs') report $file.FullName }
+    finally { Pop-Location }
     if ($LASTEXITCODE -ne 0) { Write-Warning "The report was not completed (exit code $LASTEXITCODE). The inventory is still at $($file.FullName)." }
 }
 Write-Host "Next: node bin/spartanatlas.mjs render `"$OutFile`""

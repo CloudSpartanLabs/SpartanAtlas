@@ -1,0 +1,650 @@
+{
+  "format": "spartanatlas.graph/v1",
+  "sources": [
+    {
+      "id": "src-1",
+      "provider": "azure",
+      "kind": "fixture",
+      "path": "examples/azure-enterprise/inventory.json",
+      "scope": {
+        "subscriptionId": "00000000-0000-0000-0000-000000000000",
+        "subscriptionName": "Meridian Freight – Production (fictional)"
+      },
+      "retrievedAt": "2026-12-04T00:00:00Z"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-identity/providers/microsoft.network/networksecuritygroups/nsg-mf-identity-wus3",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-identity/providers/Microsoft.Network/networkSecurityGroups/nsg-mf-identity-wus3",
+      "type": "microsoft.network/networksecuritygroups",
+      "typeLabel": "Network security group",
+      "category": "security",
+      "name": "nsg-mf-identity-wus3",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-mf-identity",
+        "region": "westus3"
+      },
+      "details": {},
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/4/id",
+          "line": 236
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-connectivity-hub/providers/microsoft.network/virtualnetworks/vnet-mf-hub-wus3",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-connectivity-hub/providers/Microsoft.Network/virtualNetworks/vnet-mf-hub-wus3",
+      "type": "microsoft.network/virtualnetworks",
+      "typeLabel": "Virtual network",
+      "category": "network",
+      "name": "vnet-mf-hub-wus3",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-mf-connectivity-hub",
+        "region": "westus3"
+      },
+      "details": {
+        "addressSpace": "10.10.0.0/22"
+      },
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/14/id",
+          "line": 580
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-identity/providers/microsoft.network/virtualnetworks/vnet-mf-identity-wus3",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-identity/providers/Microsoft.Network/virtualNetworks/vnet-mf-identity-wus3",
+      "type": "microsoft.network/virtualnetworks",
+      "typeLabel": "Virtual network",
+      "category": "network",
+      "name": "vnet-mf-identity-wus3",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-mf-identity",
+        "region": "westus3"
+      },
+      "details": {
+        "addressSpace": "10.11.0.0/24"
+      },
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/15/id",
+          "line": 705
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-identity/providers/microsoft.network/virtualnetworks/vnet-mf-identity-wus3/subnets/snet-aadds",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-identity/providers/Microsoft.Network/virtualNetworks/vnet-mf-identity-wus3/subnets/snet-aadds",
+      "type": "microsoft.network/virtualnetworks/subnets",
+      "typeLabel": "Subnet",
+      "category": "network",
+      "name": "snet-aadds",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-mf-identity",
+        "region": "westus3"
+      },
+      "details": {
+        "addressPrefix": "10.11.0.0/26",
+        "regionFrom": "virtual network vnet-mf-identity-wus3"
+      },
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "properties.subnets[0].id",
+          "pointer": "/resources/15/properties/subnets/0/id",
+          "line": 733,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-identity/providers/microsoft.network/virtualnetworks/vnet-mf-identity-wus3"
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-identity/providers/microsoft.network/virtualnetworks/vnet-mf-identity-wus3/subnets/snet-domain-ctrl",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-identity/providers/Microsoft.Network/virtualNetworks/vnet-mf-identity-wus3/subnets/snet-domain-ctrl",
+      "type": "microsoft.network/virtualnetworks/subnets",
+      "typeLabel": "Subnet",
+      "category": "network",
+      "name": "snet-domain-ctrl",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-mf-identity",
+        "region": "westus3"
+      },
+      "details": {
+        "addressPrefix": "10.11.0.64/26",
+        "regionFrom": "virtual network vnet-mf-identity-wus3"
+      },
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "properties.subnets[1].id",
+          "pointer": "/resources/15/properties/subnets/1/id",
+          "line": 744,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-identity/providers/microsoft.network/virtualnetworks/vnet-mf-identity-wus3"
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-identity/providers/microsoft.aad/domainservices/corp.meridian.example",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-identity/providers/Microsoft.AAD/domainServices/corp.meridian.example",
+      "type": "microsoft.aad/domainservices",
+      "typeLabel": "Microsoft Entra Domain Services",
+      "category": "identity",
+      "name": "corp.meridian.example",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-mf-identity",
+        "region": "westus3"
+      },
+      "details": {},
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/52/id",
+          "line": 2021
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-identity/providers/microsoft.network/networkinterfaces/nic-mf-dc01",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-identity/providers/Microsoft.Network/networkInterfaces/nic-mf-dc01",
+      "type": "microsoft.network/networkinterfaces",
+      "typeLabel": "Network interface",
+      "category": "network",
+      "name": "nic-mf-dc01",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-mf-identity",
+        "region": "westus3"
+      },
+      "details": {
+        "privateIp": "10.11.0.68"
+      },
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/53/id",
+          "line": 2059
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-identity/providers/microsoft.compute/disks/osdisk-mf-dc01",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-identity/providers/Microsoft.Compute/disks/osdisk-mf-dc01",
+      "type": "microsoft.compute/disks",
+      "typeLabel": "Managed disk",
+      "category": "storage",
+      "name": "osdisk-mf-dc01",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-mf-identity",
+        "region": "westus3"
+      },
+      "details": {},
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/54/id",
+          "line": 2097
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-identity/providers/microsoft.compute/virtualmachines/vm-mf-dc01",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-identity/providers/Microsoft.Compute/virtualMachines/vm-mf-dc01",
+      "type": "microsoft.compute/virtualmachines",
+      "typeLabel": "Virtual machine",
+      "category": "compute",
+      "name": "vm-mf-dc01",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-mf-identity",
+        "region": "westus3"
+      },
+      "details": {
+        "size": "Standard_D2s_v5"
+      },
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/55/id",
+          "line": 2129
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-identity/providers/microsoft.network/networkinterfaces/nic-mf-dc02",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-identity/providers/Microsoft.Network/networkInterfaces/nic-mf-dc02",
+      "type": "microsoft.network/networkinterfaces",
+      "typeLabel": "Network interface",
+      "category": "network",
+      "name": "nic-mf-dc02",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-mf-identity",
+        "region": "westus3"
+      },
+      "details": {
+        "privateIp": "10.11.0.69"
+      },
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/56/id",
+          "line": 2218
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-identity/providers/microsoft.compute/disks/osdisk-mf-dc02",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-identity/providers/Microsoft.Compute/disks/osdisk-mf-dc02",
+      "type": "microsoft.compute/disks",
+      "typeLabel": "Managed disk",
+      "category": "storage",
+      "name": "osdisk-mf-dc02",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-mf-identity",
+        "region": "westus3"
+      },
+      "details": {},
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/57/id",
+          "line": 2256
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-identity/providers/microsoft.compute/virtualmachines/vm-mf-dc02",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-identity/providers/Microsoft.Compute/virtualMachines/vm-mf-dc02",
+      "type": "microsoft.compute/virtualmachines",
+      "typeLabel": "Virtual machine",
+      "category": "compute",
+      "name": "vm-mf-dc02",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-mf-identity",
+        "region": "westus3"
+      },
+      "details": {
+        "size": "Standard_D2s_v5"
+      },
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/58/id",
+          "line": 2288
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-connectivity-hub/providers/microsoft.network/virtualnetworks/vnet-mf-hub-wus3|peering|azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-identity/providers/microsoft.network/virtualnetworks/vnet-mf-identity-wus3",
+      "from": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-connectivity-hub/providers/microsoft.network/virtualnetworks/vnet-mf-hub-wus3",
+      "to": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-identity/providers/microsoft.network/virtualnetworks/vnet-mf-identity-wus3",
+      "kind": "peering",
+      "derivation": "reference",
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "properties.virtualNetworkPeerings[0].properties.remoteVirtualNetwork.id",
+          "pointer": "/resources/14/properties/virtualNetworkPeerings/0/properties/remoteVirtualNetwork/id",
+          "line": 631,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-connectivity-hub/providers/microsoft.network/virtualnetworks/vnet-mf-hub-wus3",
+          "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-identity/providers/Microsoft.Network/virtualNetworks/vnet-mf-identity-wus3"
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-identity/providers/microsoft.network/virtualnetworks/vnet-mf-identity-wus3|peering|azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-connectivity-hub/providers/microsoft.network/virtualnetworks/vnet-mf-hub-wus3",
+      "from": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-identity/providers/microsoft.network/virtualnetworks/vnet-mf-identity-wus3",
+      "to": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-connectivity-hub/providers/microsoft.network/virtualnetworks/vnet-mf-hub-wus3",
+      "kind": "peering",
+      "derivation": "reference",
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "properties.virtualNetworkPeerings[0].properties.remoteVirtualNetwork.id",
+          "pointer": "/resources/15/properties/virtualNetworkPeerings/0/properties/remoteVirtualNetwork/id",
+          "line": 760,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-identity/providers/microsoft.network/virtualnetworks/vnet-mf-identity-wus3",
+          "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-connectivity-hub/providers/Microsoft.Network/virtualNetworks/vnet-mf-hub-wus3"
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-identity/providers/microsoft.network/virtualnetworks/vnet-mf-identity-wus3|contains|azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-identity/providers/microsoft.network/virtualnetworks/vnet-mf-identity-wus3/subnets/snet-aadds",
+      "from": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-identity/providers/microsoft.network/virtualnetworks/vnet-mf-identity-wus3",
+      "to": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-identity/providers/microsoft.network/virtualnetworks/vnet-mf-identity-wus3/subnets/snet-aadds",
+      "kind": "contains",
+      "derivation": "reference",
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "properties.subnets[0].id",
+          "pointer": "/resources/15/properties/subnets/0/id",
+          "line": 733,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-identity/providers/microsoft.network/virtualnetworks/vnet-mf-identity-wus3"
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-identity/providers/microsoft.network/virtualnetworks/vnet-mf-identity-wus3/subnets/snet-aadds|network-security-group|azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-identity/providers/microsoft.network/networksecuritygroups/nsg-mf-identity-wus3",
+      "from": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-identity/providers/microsoft.network/virtualnetworks/vnet-mf-identity-wus3/subnets/snet-aadds",
+      "to": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-identity/providers/microsoft.network/networksecuritygroups/nsg-mf-identity-wus3",
+      "kind": "network-security-group",
+      "derivation": "reference",
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "properties.subnets[0].properties.networkSecurityGroup.id",
+          "pointer": "/resources/15/properties/subnets/0/properties/networkSecurityGroup/id",
+          "line": 739,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-identity/providers/microsoft.network/virtualnetworks/vnet-mf-identity-wus3",
+          "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-identity/providers/Microsoft.Network/networkSecurityGroups/nsg-mf-identity-wus3"
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-identity/providers/microsoft.network/virtualnetworks/vnet-mf-identity-wus3|contains|azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-identity/providers/microsoft.network/virtualnetworks/vnet-mf-identity-wus3/subnets/snet-domain-ctrl",
+      "from": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-identity/providers/microsoft.network/virtualnetworks/vnet-mf-identity-wus3",
+      "to": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-identity/providers/microsoft.network/virtualnetworks/vnet-mf-identity-wus3/subnets/snet-domain-ctrl",
+      "kind": "contains",
+      "derivation": "reference",
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "properties.subnets[1].id",
+          "pointer": "/resources/15/properties/subnets/1/id",
+          "line": 744,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-identity/providers/microsoft.network/virtualnetworks/vnet-mf-identity-wus3"
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-identity/providers/microsoft.network/virtualnetworks/vnet-mf-identity-wus3/subnets/snet-domain-ctrl|network-security-group|azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-identity/providers/microsoft.network/networksecuritygroups/nsg-mf-identity-wus3",
+      "from": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-identity/providers/microsoft.network/virtualnetworks/vnet-mf-identity-wus3/subnets/snet-domain-ctrl",
+      "to": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-identity/providers/microsoft.network/networksecuritygroups/nsg-mf-identity-wus3",
+      "kind": "network-security-group",
+      "derivation": "reference",
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "properties.subnets[1].properties.networkSecurityGroup.id",
+          "pointer": "/resources/15/properties/subnets/1/properties/networkSecurityGroup/id",
+          "line": 750,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-identity/providers/microsoft.network/virtualnetworks/vnet-mf-identity-wus3",
+          "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-identity/providers/Microsoft.Network/networkSecurityGroups/nsg-mf-identity-wus3"
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-identity/providers/microsoft.aad/domainservices/corp.meridian.example|subnet|azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-identity/providers/microsoft.network/virtualnetworks/vnet-mf-identity-wus3/subnets/snet-aadds",
+      "from": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-identity/providers/microsoft.aad/domainservices/corp.meridian.example",
+      "to": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-identity/providers/microsoft.network/virtualnetworks/vnet-mf-identity-wus3/subnets/snet-aadds",
+      "kind": "subnet",
+      "derivation": "reference",
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "properties.replicaSets[0].subnetId",
+          "pointer": "/resources/52/properties/replicaSets/0/subnetId",
+          "line": 2048,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-identity/providers/microsoft.aad/domainservices/corp.meridian.example",
+          "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-identity/providers/Microsoft.Network/virtualNetworks/vnet-mf-identity-wus3/subnets/snet-aadds"
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-identity/providers/microsoft.compute/virtualmachines/vm-mf-dc01|network-interface|azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-identity/providers/microsoft.network/networkinterfaces/nic-mf-dc01",
+      "from": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-identity/providers/microsoft.compute/virtualmachines/vm-mf-dc01",
+      "to": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-identity/providers/microsoft.network/networkinterfaces/nic-mf-dc01",
+      "kind": "network-interface",
+      "derivation": "reference",
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "properties.virtualMachine.id",
+          "pointer": "/resources/53/properties/virtualMachine/id",
+          "line": 2078,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-identity/providers/microsoft.network/networkinterfaces/nic-mf-dc01",
+          "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-identity/providers/Microsoft.Compute/virtualMachines/vm-mf-dc01"
+        },
+        {
+          "source": "src-1",
+          "field": "properties.networkProfile.networkInterfaces[0].id",
+          "pointer": "/resources/55/properties/networkProfile/networkInterfaces/0/id",
+          "line": 2187,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-identity/providers/microsoft.compute/virtualmachines/vm-mf-dc01",
+          "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-identity/providers/Microsoft.Network/networkInterfaces/nic-mf-dc01"
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-identity/providers/microsoft.network/networkinterfaces/nic-mf-dc01|subnet|azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-identity/providers/microsoft.network/virtualnetworks/vnet-mf-identity-wus3/subnets/snet-domain-ctrl",
+      "from": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-identity/providers/microsoft.network/networkinterfaces/nic-mf-dc01",
+      "to": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-identity/providers/microsoft.network/virtualnetworks/vnet-mf-identity-wus3/subnets/snet-domain-ctrl",
+      "kind": "subnet",
+      "derivation": "reference",
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "properties.ipConfigurations[0].properties.subnet.id",
+          "pointer": "/resources/53/properties/ipConfigurations/0/properties/subnet/id",
+          "line": 2089,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-identity/providers/microsoft.network/networkinterfaces/nic-mf-dc01",
+          "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-identity/providers/Microsoft.Network/virtualNetworks/vnet-mf-identity-wus3/subnets/snet-domain-ctrl"
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-identity/providers/microsoft.compute/virtualmachines/vm-mf-dc01|disk|azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-identity/providers/microsoft.compute/disks/osdisk-mf-dc01",
+      "from": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-identity/providers/microsoft.compute/virtualmachines/vm-mf-dc01",
+      "to": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-identity/providers/microsoft.compute/disks/osdisk-mf-dc01",
+      "kind": "disk",
+      "derivation": "reference",
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "properties.storageProfile.osDisk.managedDisk.id",
+          "pointer": "/resources/55/properties/storageProfile/osDisk/managedDisk/id",
+          "line": 2167,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-identity/providers/microsoft.compute/virtualmachines/vm-mf-dc01",
+          "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-identity/providers/Microsoft.Compute/disks/osdisk-mf-dc01"
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-identity/providers/microsoft.compute/virtualmachines/vm-mf-dc02|network-interface|azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-identity/providers/microsoft.network/networkinterfaces/nic-mf-dc02",
+      "from": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-identity/providers/microsoft.compute/virtualmachines/vm-mf-dc02",
+      "to": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-identity/providers/microsoft.network/networkinterfaces/nic-mf-dc02",
+      "kind": "network-interface",
+      "derivation": "reference",
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "properties.virtualMachine.id",
+          "pointer": "/resources/56/properties/virtualMachine/id",
+          "line": 2237,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-identity/providers/microsoft.network/networkinterfaces/nic-mf-dc02",
+          "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-identity/providers/Microsoft.Compute/virtualMachines/vm-mf-dc02"
+        },
+        {
+          "source": "src-1",
+          "field": "properties.networkProfile.networkInterfaces[0].id",
+          "pointer": "/resources/58/properties/networkProfile/networkInterfaces/0/id",
+          "line": 2346,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-identity/providers/microsoft.compute/virtualmachines/vm-mf-dc02",
+          "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-identity/providers/Microsoft.Network/networkInterfaces/nic-mf-dc02"
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-identity/providers/microsoft.network/networkinterfaces/nic-mf-dc02|subnet|azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-identity/providers/microsoft.network/virtualnetworks/vnet-mf-identity-wus3/subnets/snet-domain-ctrl",
+      "from": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-identity/providers/microsoft.network/networkinterfaces/nic-mf-dc02",
+      "to": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-identity/providers/microsoft.network/virtualnetworks/vnet-mf-identity-wus3/subnets/snet-domain-ctrl",
+      "kind": "subnet",
+      "derivation": "reference",
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "properties.ipConfigurations[0].properties.subnet.id",
+          "pointer": "/resources/56/properties/ipConfigurations/0/properties/subnet/id",
+          "line": 2248,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-identity/providers/microsoft.network/networkinterfaces/nic-mf-dc02",
+          "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-identity/providers/Microsoft.Network/virtualNetworks/vnet-mf-identity-wus3/subnets/snet-domain-ctrl"
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-identity/providers/microsoft.compute/virtualmachines/vm-mf-dc02|disk|azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-identity/providers/microsoft.compute/disks/osdisk-mf-dc02",
+      "from": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-identity/providers/microsoft.compute/virtualmachines/vm-mf-dc02",
+      "to": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-identity/providers/microsoft.compute/disks/osdisk-mf-dc02",
+      "kind": "disk",
+      "derivation": "reference",
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "properties.storageProfile.osDisk.managedDisk.id",
+          "pointer": "/resources/58/properties/storageProfile/osDisk/managedDisk/id",
+          "line": 2326,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-identity/providers/microsoft.compute/virtualmachines/vm-mf-dc02",
+          "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-identity/providers/Microsoft.Compute/disks/osdisk-mf-dc02"
+        }
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-identity",
+      "kind": "resource-group",
+      "provider": "azure",
+      "name": "rg-mf-identity",
+      "members": [
+        "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-identity/providers/microsoft.network/networksecuritygroups/nsg-mf-identity-wus3",
+        "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-identity/providers/microsoft.network/virtualnetworks/vnet-mf-identity-wus3",
+        "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-identity/providers/microsoft.network/virtualnetworks/vnet-mf-identity-wus3/subnets/snet-aadds",
+        "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-identity/providers/microsoft.network/virtualnetworks/vnet-mf-identity-wus3/subnets/snet-domain-ctrl",
+        "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-identity/providers/microsoft.aad/domainservices/corp.meridian.example",
+        "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-identity/providers/microsoft.network/networkinterfaces/nic-mf-dc01",
+        "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-identity/providers/microsoft.compute/disks/osdisk-mf-dc01",
+        "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-identity/providers/microsoft.compute/virtualmachines/vm-mf-dc01",
+        "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-identity/providers/microsoft.network/networkinterfaces/nic-mf-dc02",
+        "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-identity/providers/microsoft.compute/disks/osdisk-mf-dc02",
+        "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-identity/providers/microsoft.compute/virtualmachines/vm-mf-dc02"
+      ],
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "resourceGroup",
+          "pointer": "/resources/4/resourceGroup",
+          "line": 240,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-identity/providers/microsoft.network/networksecuritygroups/nsg-mf-identity-wus3"
+        },
+        {
+          "source": "src-1",
+          "field": "resourceGroup",
+          "pointer": "/resources/15/resourceGroup",
+          "line": 709,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-identity/providers/microsoft.network/virtualnetworks/vnet-mf-identity-wus3"
+        },
+        {
+          "source": "src-1",
+          "field": "resourceGroup",
+          "pointer": "/resources/52/resourceGroup",
+          "line": 2025,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-identity/providers/microsoft.aad/domainservices/corp.meridian.example"
+        },
+        {
+          "source": "src-1",
+          "field": "resourceGroup",
+          "pointer": "/resources/53/resourceGroup",
+          "line": 2063,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-identity/providers/microsoft.network/networkinterfaces/nic-mf-dc01"
+        },
+        {
+          "source": "src-1",
+          "field": "resourceGroup",
+          "pointer": "/resources/54/resourceGroup",
+          "line": 2101,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-identity/providers/microsoft.compute/disks/osdisk-mf-dc01"
+        },
+        {
+          "source": "src-1",
+          "field": "resourceGroup",
+          "pointer": "/resources/55/resourceGroup",
+          "line": 2133,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-identity/providers/microsoft.compute/virtualmachines/vm-mf-dc01"
+        },
+        {
+          "source": "src-1",
+          "field": "resourceGroup",
+          "pointer": "/resources/56/resourceGroup",
+          "line": 2222,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-identity/providers/microsoft.network/networkinterfaces/nic-mf-dc02"
+        },
+        {
+          "source": "src-1",
+          "field": "resourceGroup",
+          "pointer": "/resources/57/resourceGroup",
+          "line": 2260,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-identity/providers/microsoft.compute/disks/osdisk-mf-dc02"
+        },
+        {
+          "source": "src-1",
+          "field": "resourceGroup",
+          "pointer": "/resources/58/resourceGroup",
+          "line": 2292,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-identity/providers/microsoft.compute/virtualmachines/vm-mf-dc02"
+        }
+      ],
+      "note": "Membership only. Sharing a resource group does not connect resources."
+    }
+  ]
+}

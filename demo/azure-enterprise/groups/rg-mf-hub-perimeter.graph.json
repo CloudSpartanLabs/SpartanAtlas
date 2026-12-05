@@ -1,0 +1,336 @@
+{
+  "format": "spartanatlas.graph/v1",
+  "sources": [
+    {
+      "id": "src-1",
+      "provider": "azure",
+      "kind": "fixture",
+      "path": "examples/azure-enterprise/inventory.json",
+      "scope": {
+        "subscriptionId": "00000000-0000-0000-0000-000000000000",
+        "subscriptionName": "Meridian Freight – Production (fictional)"
+      },
+      "retrievedAt": "2026-12-04T00:00:00Z"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-connectivity-hub/providers/microsoft.network/virtualnetworks/vnet-mf-hub-wus3/subnets/azurefirewallsubnet",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-connectivity-hub/providers/Microsoft.Network/virtualNetworks/vnet-mf-hub-wus3/subnets/AzureFirewallSubnet",
+      "type": "microsoft.network/virtualnetworks/subnets",
+      "typeLabel": "Subnet",
+      "category": "network",
+      "name": "AzureFirewallSubnet",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-mf-connectivity-hub",
+        "region": "westus3"
+      },
+      "details": {
+        "addressPrefix": "10.10.0.64/26",
+        "regionFrom": "virtual network vnet-mf-hub-wus3"
+      },
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "properties.subnets[1].id",
+          "pointer": "/resources/14/properties/subnets/1/id",
+          "line": 610,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-connectivity-hub/providers/microsoft.network/virtualnetworks/vnet-mf-hub-wus3"
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-connectivity-hub/providers/microsoft.network/virtualnetworks/vnet-mf-hub-wus3/subnets/azurebastionsubnet",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-connectivity-hub/providers/Microsoft.Network/virtualNetworks/vnet-mf-hub-wus3/subnets/AzureBastionSubnet",
+      "type": "microsoft.network/virtualnetworks/subnets",
+      "typeLabel": "Subnet",
+      "category": "network",
+      "name": "AzureBastionSubnet",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-mf-connectivity-hub",
+        "region": "westus3"
+      },
+      "details": {
+        "addressPrefix": "10.10.0.128/26",
+        "regionFrom": "virtual network vnet-mf-hub-wus3"
+      },
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "properties.subnets[2].id",
+          "pointer": "/resources/14/properties/subnets/2/id",
+          "line": 618,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-connectivity-hub/providers/microsoft.network/virtualnetworks/vnet-mf-hub-wus3"
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-hub-perimeter/providers/microsoft.network/publicipaddresses/pip-mf-afw-wus3",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-hub-perimeter/providers/Microsoft.Network/publicIPAddresses/pip-mf-afw-wus3",
+      "type": "microsoft.network/publicipaddresses",
+      "typeLabel": "Public IP address",
+      "category": "network",
+      "name": "pip-mf-afw-wus3",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-mf-hub-perimeter",
+        "region": "westus3"
+      },
+      "details": {},
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/20/id",
+          "line": 1057
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-hub-perimeter/providers/microsoft.network/publicipaddresses/pip-mf-bas-wus3",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-hub-perimeter/providers/Microsoft.Network/publicIPAddresses/pip-mf-bas-wus3",
+      "type": "microsoft.network/publicipaddresses",
+      "typeLabel": "Public IP address",
+      "category": "network",
+      "name": "pip-mf-bas-wus3",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-mf-hub-perimeter",
+        "region": "westus3"
+      },
+      "details": {},
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/22/id",
+          "line": 1119
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-hub-perimeter/providers/microsoft.network/firewallpolicies/afwp-mf-baseline",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-hub-perimeter/providers/Microsoft.Network/firewallPolicies/afwp-mf-baseline",
+      "type": "microsoft.network/firewallpolicies",
+      "typeLabel": "Firewall policy",
+      "category": "security",
+      "name": "afwp-mf-baseline",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-mf-hub-perimeter",
+        "region": "westus3"
+      },
+      "details": {},
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/23/id",
+          "line": 1150
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-hub-perimeter/providers/microsoft.network/azurefirewalls/afw-mf-hub-wus3",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-hub-perimeter/providers/Microsoft.Network/azureFirewalls/afw-mf-hub-wus3",
+      "type": "microsoft.network/azurefirewalls",
+      "typeLabel": "Azure Firewall",
+      "category": "security",
+      "name": "afw-mf-hub-wus3",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-mf-hub-perimeter",
+        "region": "westus3"
+      },
+      "details": {
+        "privateIp": "10.10.0.68"
+      },
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/24/id",
+          "line": 1190
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-hub-perimeter/providers/microsoft.network/bastionhosts/bas-mf-hub-wus3",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-hub-perimeter/providers/Microsoft.Network/bastionHosts/bas-mf-hub-wus3",
+      "type": "microsoft.network/bastionhosts",
+      "typeLabel": "Azure Bastion",
+      "category": "security",
+      "name": "bas-mf-hub-wus3",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-mf-hub-perimeter",
+        "region": "westus3"
+      },
+      "details": {},
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/32/id",
+          "line": 1458
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-hub-perimeter/providers/microsoft.network/azurefirewalls/afw-mf-hub-wus3|subnet|azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-connectivity-hub/providers/microsoft.network/virtualnetworks/vnet-mf-hub-wus3/subnets/azurefirewallsubnet",
+      "from": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-hub-perimeter/providers/microsoft.network/azurefirewalls/afw-mf-hub-wus3",
+      "to": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-connectivity-hub/providers/microsoft.network/virtualnetworks/vnet-mf-hub-wus3/subnets/azurefirewallsubnet",
+      "kind": "subnet",
+      "derivation": "reference",
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "properties.ipConfigurations[0].properties.subnet.id",
+          "pointer": "/resources/24/properties/ipConfigurations/0/properties/subnet/id",
+          "line": 1225,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-hub-perimeter/providers/microsoft.network/azurefirewalls/afw-mf-hub-wus3",
+          "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-connectivity-hub/providers/Microsoft.Network/virtualNetworks/vnet-mf-hub-wus3/subnets/AzureFirewallSubnet"
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-hub-perimeter/providers/microsoft.network/azurefirewalls/afw-mf-hub-wus3|public-ip|azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-hub-perimeter/providers/microsoft.network/publicipaddresses/pip-mf-afw-wus3",
+      "from": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-hub-perimeter/providers/microsoft.network/azurefirewalls/afw-mf-hub-wus3",
+      "to": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-hub-perimeter/providers/microsoft.network/publicipaddresses/pip-mf-afw-wus3",
+      "kind": "public-ip",
+      "derivation": "reference",
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "properties.ipConfigurations[0].properties.publicIPAddress.id",
+          "pointer": "/resources/24/properties/ipConfigurations/0/properties/publicIPAddress/id",
+          "line": 1228,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-hub-perimeter/providers/microsoft.network/azurefirewalls/afw-mf-hub-wus3",
+          "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-hub-perimeter/providers/Microsoft.Network/publicIPAddresses/pip-mf-afw-wus3"
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-hub-perimeter/providers/microsoft.network/azurefirewalls/afw-mf-hub-wus3|firewall-policy|azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-hub-perimeter/providers/microsoft.network/firewallpolicies/afwp-mf-baseline",
+      "from": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-hub-perimeter/providers/microsoft.network/azurefirewalls/afw-mf-hub-wus3",
+      "to": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-hub-perimeter/providers/microsoft.network/firewallpolicies/afwp-mf-baseline",
+      "kind": "firewall-policy",
+      "derivation": "reference",
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "properties.firewallPolicy.id",
+          "pointer": "/resources/24/properties/firewallPolicy/id",
+          "line": 1216,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-hub-perimeter/providers/microsoft.network/azurefirewalls/afw-mf-hub-wus3",
+          "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-hub-perimeter/providers/Microsoft.Network/firewallPolicies/afwp-mf-baseline"
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-hub-perimeter/providers/microsoft.network/bastionhosts/bas-mf-hub-wus3|subnet|azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-connectivity-hub/providers/microsoft.network/virtualnetworks/vnet-mf-hub-wus3/subnets/azurebastionsubnet",
+      "from": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-hub-perimeter/providers/microsoft.network/bastionhosts/bas-mf-hub-wus3",
+      "to": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-connectivity-hub/providers/microsoft.network/virtualnetworks/vnet-mf-hub-wus3/subnets/azurebastionsubnet",
+      "kind": "subnet",
+      "derivation": "reference",
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "properties.ipConfigurations[0].properties.subnet.id",
+          "pointer": "/resources/32/properties/ipConfigurations/0/properties/subnet/id",
+          "line": 1486,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-hub-perimeter/providers/microsoft.network/bastionhosts/bas-mf-hub-wus3",
+          "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-connectivity-hub/providers/Microsoft.Network/virtualNetworks/vnet-mf-hub-wus3/subnets/AzureBastionSubnet"
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-hub-perimeter/providers/microsoft.network/bastionhosts/bas-mf-hub-wus3|public-ip|azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-hub-perimeter/providers/microsoft.network/publicipaddresses/pip-mf-bas-wus3",
+      "from": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-hub-perimeter/providers/microsoft.network/bastionhosts/bas-mf-hub-wus3",
+      "to": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-hub-perimeter/providers/microsoft.network/publicipaddresses/pip-mf-bas-wus3",
+      "kind": "public-ip",
+      "derivation": "reference",
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "properties.ipConfigurations[0].properties.publicIPAddress.id",
+          "pointer": "/resources/32/properties/ipConfigurations/0/properties/publicIPAddress/id",
+          "line": 1489,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-hub-perimeter/providers/microsoft.network/bastionhosts/bas-mf-hub-wus3",
+          "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-hub-perimeter/providers/Microsoft.Network/publicIPAddresses/pip-mf-bas-wus3"
+        }
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-hub-perimeter",
+      "kind": "resource-group",
+      "provider": "azure",
+      "name": "rg-mf-hub-perimeter",
+      "members": [
+        "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-hub-perimeter/providers/microsoft.network/publicipaddresses/pip-mf-afw-wus3",
+        "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-hub-perimeter/providers/microsoft.network/publicipaddresses/pip-mf-bas-wus3",
+        "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-hub-perimeter/providers/microsoft.network/firewallpolicies/afwp-mf-baseline",
+        "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-hub-perimeter/providers/microsoft.network/azurefirewalls/afw-mf-hub-wus3",
+        "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-hub-perimeter/providers/microsoft.network/bastionhosts/bas-mf-hub-wus3"
+      ],
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "resourceGroup",
+          "pointer": "/resources/20/resourceGroup",
+          "line": 1061,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-hub-perimeter/providers/microsoft.network/publicipaddresses/pip-mf-afw-wus3"
+        },
+        {
+          "source": "src-1",
+          "field": "resourceGroup",
+          "pointer": "/resources/22/resourceGroup",
+          "line": 1123,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-hub-perimeter/providers/microsoft.network/publicipaddresses/pip-mf-bas-wus3"
+        },
+        {
+          "source": "src-1",
+          "field": "resourceGroup",
+          "pointer": "/resources/23/resourceGroup",
+          "line": 1154,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-hub-perimeter/providers/microsoft.network/firewallpolicies/afwp-mf-baseline"
+        },
+        {
+          "source": "src-1",
+          "field": "resourceGroup",
+          "pointer": "/resources/24/resourceGroup",
+          "line": 1194,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-hub-perimeter/providers/microsoft.network/azurefirewalls/afw-mf-hub-wus3"
+        },
+        {
+          "source": "src-1",
+          "field": "resourceGroup",
+          "pointer": "/resources/32/resourceGroup",
+          "line": 1462,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-hub-perimeter/providers/microsoft.network/bastionhosts/bas-mf-hub-wus3"
+        }
+      ],
+      "note": "Membership only. Sharing a resource group does not connect resources."
+    }
+  ]
+}

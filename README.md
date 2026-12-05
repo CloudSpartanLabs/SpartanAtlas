@@ -25,30 +25,33 @@ By The Vibe Spartan
 
 Milestone 1, "trace a VM to its subnet", is working:
 
-- Two fictional Azure samples, one resource group and a whole subscription, render with one command (`npm run demo`) and are published as [live samples](https://cloudspartanlabs.github.io/SpartanAtlas/).
+- Three fictional Azure samples render with one command (`npm run demo`) and are published as [live samples](https://cloudspartanlabs.github.io/SpartanAtlas/): one resource group, a small subscription, and an enterprise landing zone of 136 resources in 16 resource groups. Each comes with resource details and a styled PDF report.
+- Runs on Linux, macOS and Windows; CI checks all three ([docs/platforms.md](docs/platforms.md)).
 - Read-only Azure discovery reads every resource group in a subscription, or one group, and exports an inventory that the same command renders. It has been tested against a live Azure subscription; no identifiers or details of that subscription are recorded (see [docs/azure-discovery.md](docs/azure-discovery.md#results)).
 
 Everything under [Roadmap](#roadmap) is planned, not built.
 
 ## Try the sample
 
-You need Node.js 20 or later and Git. Run these from the repository root:
+You need Node.js 20 or later and Git, on Linux, macOS or Windows ([docs/platforms.md](docs/platforms.md) lists what to install on each). Run these from the repository root:
 
 ```bash
-npm run setup   # one time: fetches the pinned Archify 3.3.4 renderer into vendor/archify
-npm run demo
+npm run setup          # one time: fetches the pinned Archify 3.3.4 renderer into vendor/archify
+npm run demo           # diagrams and resource details for every sample
+npm run demo -- -Full  # the same, plus a PDF report for each sample (or: npm run demo:full)
 ```
 
-`npm run demo` ([scripts/demo.mjs](scripts/demo.mjs)) renders both fictional samples into `demo/` and writes `demo/index.html`, a page that links to them:
+`npm run demo` ([scripts/demo.mjs](scripts/demo.mjs)) renders the fictional samples into `out/demo/` and writes `out/demo/index.html`, a landing page that links to every diagram, details page and report. Open it in a browser. It works without a network connection.
 
-| Sample | Inventory | Output |
+| Sample | Inventory | What it shows |
 |---|---|---|
-| One resource group | `examples/azure-vm-subnet/inventory.json` | `demo/azure-vm-subnet/index.html` |
-| A whole subscription, five resource groups | `examples/azure-subscription/inventory.json` | `demo/azure-subscription/index.html` (an index) and `demo/azure-subscription/groups/*.html` (one diagram per group) |
+| Enterprise landing zone (Meridian Freight, fictional) | `examples/azure-enterprise/inventory.json` | A hub-and-spoke estate in two regions: connectivity hub (firewall, VPN, Bastion), identity, shared services, production web, app and data spokes, disaster recovery, dev/test, Azure Arc branch servers and AI services. One diagram per resource group, an index, and details for every resource. |
+| Small subscription | `examples/azure-subscription/inventory.json` | Five resource groups, with links between groups. |
+| One resource group | `examples/azure-vm-subnet/inventory.json` | A VM traced to its subnet, with an inferred link and a reference outside the inventory. |
 
-Each diagram is written with its `.graph.json` (the provider-neutral graph, with the evidence for every link) and `.archify.json` (the diagram input passed to Archify). Open any `.html` file in a browser. It works without a network connection.
+Each diagram is written with its `.details.html` (key facts, links and properties of every resource), `.graph.json` (the provider-neutral graph, with the evidence for every link) and `.archify.json` (the diagram input passed to Archify). With `-Full`, each sample also gets `report.pdf` and `report.html`.
 
-`demo/` is committed and published to [GitHub Pages](https://cloudspartanlabs.github.io/SpartanAtlas/) ([.github/workflows/pages.yml](.github/workflows/pages.yml)), so it holds only the fictional samples: the script refuses any inventory that is not a fixture, and a test and the Pages workflow reject any other subscription ID. Render your own inventories to `out/`, which Git ignores.
+The [live samples](https://cloudspartanlabs.github.io/SpartanAtlas/) are `demo/`, written by `npm run demo:publish` (the same as `-Full`, into `demo/`), committed and published to GitHub Pages ([.github/workflows/pages.yml](.github/workflows/pages.yml)). The demo refuses any inventory that is not a fictional fixture, and a test and the Pages workflow reject any other subscription ID. Render your own inventories with `spartanatlas render` to `out/`, which Git ignores.
 
 <p align="center"><img src="assets/screenshots/subscription-index.png" alt="Index page for the fictional subscription: five resource groups, each with its resource, link and cross-group link counts and a link to its diagram" width="760"></p>
 
@@ -77,7 +80,7 @@ Resources show official Azure icons if you install them (see below). Without ico
 
 ## Discover your own Azure resources
 
-Discovery is read-only and needs PowerShell 7.6 (the current LTS release), Az.Accounts and Az.ResourceGraph, and the Reader role on the scope you choose. Discovery reads every resource group in one subscription, the one you choose when you sign in. You can narrow it to one resource group.
+Discovery is read-only and needs PowerShell 7.6 (the current LTS release; Windows PowerShell 5.1 is not enough), Az.Accounts and Az.ResourceGraph, and the Reader role on the scope you choose. Discovery reads every resource group in one subscription, the one you choose when you sign in. You can narrow it to one resource group.
 
 ```bash
 npm run doctor   # also reports PowerShell, the Az modules and whether you are signed in
@@ -103,11 +106,14 @@ The details page shows, for every resource: its key facts (for example size, ope
 ```bash
 npm run discover -- -Full                                    # every resource group
 npm run discover -- -ResourceGroupName <resource-group> -Full # one resource group
+npm run discover:full                                        # the same as the first line
 ```
 
-`-Full` reads the inventory as usual, then writes a report of every resource to `out/reports/<inventory>-report.pdf` (and `.html`): a summary, a table of contents by resource group, then each resource with its key facts, links and all properties. To report on an inventory you already have, run `node bin/spartanatlas.mjs report inventories/<file>.json`, optionally with `--resource-group <name>`.
+Keep the `--`: without it npm drops `-Full` silently and no report is written.
 
-The PDF is printed by Chrome, Edge or Chromium, whichever is installed, in headless mode, from a local file. Set `SPARTANATLAS_BROWSER` to choose one. Without a browser, the HTML report is still written. A large subscription makes a long report, because every property of every resource is included.
+`-Full` reads the inventory as usual, then writes a report of every resource to `out/reports/<inventory>-report.pdf` (and `.html`): a cover page, an executive summary (resources by category and by resource group, secrets hidden), a table of contents, then one section per resource group with a card for each resource: its key facts, links and all properties. Every page has a header and a "Page N of M" footer, and every table wraps to fit A4, so long IDs and paths are never cut off. To report on an inventory you already have, run `node bin/spartanatlas.mjs report inventories/<file>.json`, optionally with `--resource-group <name>`.
+
+The PDF is printed by Chrome, Edge, Chromium or Brave, whichever is installed, in headless mode, from a local file, with a temporary browser profile so an open browser window does not interfere. Set `SPARTANATLAS_BROWSER` to choose one. Without a browser, the HTML report is still written. A large subscription makes a long report, because every property of every resource is included.
 
 **Secrets are never shown.** A value whose property name or content looks like a password, key, token, credential or connection string is replaced with "[secret: value not shown]", in the diagram, the details page and the PDF. Each resource with one lists only the property names, and the summary gives the count. References that only name a secret (a Key Vault URI, a key's name or expiry) are shown. The rules are in [src/report/facts.mjs](src/report/facts.mjs).
 
@@ -145,11 +151,11 @@ npm run test:pwsh     # discovery tests with Pester; no Azure access, uses fixtu
 npm run doctor        # checks Node, Archify, the icon package and discovery readiness
 ```
 
-GitHub Actions runs `npm test` and `npm run demo` on Node 20, 24 and 26, and the Pester tests, on every push to `main` and every pull request ([.github/workflows/ci.yml](.github/workflows/ci.yml)). CI uses no cloud credentials.
+GitHub Actions runs `npm test`, `npm run demo` and `npm run demo -- -Full` on Ubuntu, macOS and Windows (Node 24, plus Node 20 and 26 on Ubuntu), and the Pester tests on all three, on every push to `main` and every pull request. Each run uploads its demo output as an artifact ([.github/workflows/ci.yml](.github/workflows/ci.yml)). CI uses no cloud credentials.
 
 The [wiki](https://github.com/CloudSpartanLabs/SpartanAtlas/wiki) is generated from `docs/` on every push to `main` ([.github/workflows/wiki.yml](.github/workflows/wiki.yml)). Edit the files in `docs/`, not the wiki.
 
-The [live samples](https://cloudspartanlabs.github.io/SpartanAtlas/) are `demo/`, published on every push to `main` that changes it ([.github/workflows/pages.yml](.github/workflows/pages.yml)). After changing the renderer or the samples, run `npm run demo` with the icon package installed and commit `demo/`.
+The [live samples](https://cloudspartanlabs.github.io/SpartanAtlas/) are `demo/`, published on every push to `main` that changes it ([.github/workflows/pages.yml](.github/workflows/pages.yml)). After changing the renderer or the samples, run `npm run demo:publish` with the icon package installed and commit `demo/`.
 
 How to contribute is in [CONTRIBUTING.md](CONTRIBUTING.md).
 

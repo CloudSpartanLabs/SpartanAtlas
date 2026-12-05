@@ -75,7 +75,7 @@
       "type": "messagebus",
       "label": "evhns-atlas-telemetry",
       "sublabel": "Event Hubs namespace",
-      "explanation": "Event Hubs namespace evhns-atlas-telemetry in resource group rg-atlas-data, subscription 00000000-0000-0000-0000-000000000000, region westus3. SKU: Standard.",
+      "explanation": "Event Hubs namespace evhns-atlas-telemetry in resource group rg-atlas-data, subscription 00000000-0000-0000-0000-000000000000, region westus3. SKU: Standard, 1 throughput units; Kafka: Yes.",
       "drilldowns": [
         {
           "href": "rg-atlas-data.details.html#r-evhns-atlas-telemetry-ed6eca",

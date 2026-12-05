@@ -1,0 +1,393 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Azure: rg-mf-shared-services",
+    "subtitle": "Fictional sample. Select a resource to see the field behind each link.",
+    "locale": "en",
+    "output": "rg-mf-shared-services.html",
+    "quality_profile": "showcase",
+    "feedback_links": false,
+    "legend": {
+      "mode": "auto",
+      "entries": {
+        "backend": {
+          "label": "Compute and other"
+        },
+        "cloud": {
+          "label": "Networking"
+        },
+        "security": {
+          "label": "Security and identity"
+        },
+        "database": {
+          "label": "Storage and data"
+        },
+        "messagebus": {
+          "label": "Integration"
+        },
+        "external": {
+          "label": "Not in inventory or in another group"
+        }
+      }
+    }
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "r-snet-private-endpoints-8f6d49",
+      "type": "external",
+      "label": "snet-private-endpoints",
+      "sublabel": "Subnet, other group",
+      "explanation": "Subnet snet-private-endpoints in resource group rg-mf-prod-data-wus3, subscription 00000000-0000-0000-0000-000000000000, region westus3, from its virtual network vnet-mf-data-wus3. Provisioning state: Succeeded. It hosts network interface pe-mf-kv-shared.nic. Source: properties.ipConfigurations[0].properties.subnet.id on pe-mf-kv-shared.nic (examples/azure-enterprise/inventory.json line 3745). It hosts private endpoint pe-mf-kv-shared. Source: properties.subnet.id on pe-mf-kv-shared (examples/azure-enterprise/inventory.json line 3769). It is drawn in full in the diagram for resource group rg-mf-prod-data-wus3.",
+      "tag": "rg-mf-prod-data-wus3",
+      "drilldowns": [
+        {
+          "href": "rg-mf-prod-data-wus3.details.html#r-snet-private-endpoints-dfb0fb",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-prod-data-wus3.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-log-mf-central-wus3-931c7d",
+      "type": "backend",
+      "label": "log-mf-central-wus3",
+      "sublabel": "Log Analytics workspace",
+      "explanation": "Log Analytics workspace log-mf-central-wus3 in resource group rg-mf-shared-services, subscription 00000000-0000-0000-0000-000000000000, region westus3. Pricing tier: PerGB2018; Retention (days): 90; Daily cap (GB): 50; Provisioning state: Succeeded; Tags: env=prod, costCenter=CC-1100, owner=cloud-operations, dataClassification=internal, workload=shared-services. It is the target of (sends data to workspace) log analytics solution SecurityInsights(log-mf-central-wus3). Source: properties.workspaceResourceId on SecurityInsights(log-mf-central-wus3) (examples/azure-enterprise/inventory.json line 1664). It is the target of (sends data to workspace) data collection rule dcr-mf-windows-baseline. Source: properties.destinations.logAnalytics[0].workspaceResourceId on dcr-mf-windows-baseline (examples/azure-enterprise/inventory.json line 1793). It is the target of (sends data to workspace) data collection rule dcr-mf-linux-baseline. Source: properties.destinations.logAnalytics[0].workspaceResourceId on dcr-mf-linux-baseline (examples/azure-enterprise/inventory.json line 1842).",
+      "drilldowns": [
+        {
+          "href": "rg-mf-shared-services.details.html#r-log-mf-central-wus3-c0d33e",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-shared-services.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-securityinsights-log-mf-central-wus3-689fb5",
+      "type": "external",
+      "label": "SecurityInsights(log-mf-central-wus3)",
+      "sublabel": "Log Analytics solution, other group",
+      "explanation": "Log Analytics solution SecurityInsights(log-mf-central-wus3) in resource group rg-mf-security, subscription 00000000-0000-0000-0000-000000000000, region westus3. Solution: OMSGallery/SecurityInsights; Workspace: log-mf-central-wus3; Provisioning state: Succeeded; Tags: env=prod, costCenter=CC-1200, owner=security-operations, dataClassification=internal, workload=security. It sends data to workspace log analytics workspace log-mf-central-wus3. Source: properties.workspaceResourceId on SecurityInsights(log-mf-central-wus3) (examples/azure-enterprise/inventory.json line 1664). It is drawn in full in the diagram for resource group rg-mf-security.",
+      "size": [
+        245,
+        60
+      ],
+      "tag": "rg-mf-security",
+      "drilldowns": [
+        {
+          "href": "rg-mf-security.details.html#r-securityinsights-log-mf-central-wus3-df77b7",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-security.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-kv-mf-shared-wus3-0427f4",
+      "type": "security",
+      "label": "kv-mf-shared-wus3",
+      "sublabel": "Key vault",
+      "explanation": "Key vault kv-mf-shared-wus3 in resource group rg-mf-shared-services, subscription 00000000-0000-0000-0000-000000000000, region westus3. Vault URI: https://kv-mf-shared-wus3.vault.azure.net/; SKU: premium; Access model: Azure RBAC; Soft delete: Yes; Purge protection: Yes; Public network access: Disabled; Provisioning state: Succeeded; Tags: env=prod, costCenter=CC-1100, owner=cloud-operations, dataClassification=internal, workload=shared-services. It is the target of (gives private access to) private endpoint pe-mf-kv-shared. Source: properties.privateLinkServiceConnections[0].properties.privateLinkServiceId on pe-mf-kv-shared (examples/azure-enterprise/inventory.json line 3780).",
+      "drilldowns": [
+        {
+          "href": "rg-mf-shared-services.details.html#r-kv-mf-shared-wus3-afbd28",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-shared-services.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-aa-mf-operations-baa9b2",
+      "type": "backend",
+      "label": "aa-mf-operations",
+      "sublabel": "Automation account",
+      "explanation": "Automation account aa-mf-operations in resource group rg-mf-shared-services, subscription 00000000-0000-0000-0000-000000000000, region westus3. SKU: Basic; State: Ok; Local authentication disabled: Yes; Public network access: No; Managed identity: SystemAssigned; Provisioning state: Succeeded; Tags: env=prod, costCenter=CC-1100, owner=cloud-operations, dataClassification=internal, workload=shared-services.",
+      "drilldowns": [
+        {
+          "href": "rg-mf-shared-services.details.html#r-aa-mf-operations-026ca6",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-shared-services.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-rsv-mf-backup-wus3-acd467",
+      "type": "backend",
+      "label": "rsv-mf-backup-wus3",
+      "sublabel": "Recovery Services vault · GeoRedundant",
+      "explanation": "Recovery Services vault rsv-mf-backup-wus3 in resource group rg-mf-shared-services, subscription 00000000-0000-0000-0000-000000000000, region westus3. SKU: Standard; Storage redundancy: GeoRedundant; Cross-region restore: Enabled; Soft delete: AlwaysON; Public network access: Disabled; Provisioning state: Succeeded; Tags: env=prod, costCenter=CC-1100, owner=cloud-operations, dataClassification=internal, workload=shared-services.",
+      "drilldowns": [
+        {
+          "href": "rg-mf-shared-services.details.html#r-rsv-mf-backup-wus3-3c7b84",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-shared-services.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-dcr-mf-windows-baseline-b52586",
+      "type": "backend",
+      "label": "dcr-mf-windows-baseline",
+      "sublabel": "Data collection rule",
+      "explanation": "Data collection rule dcr-mf-windows-baseline in resource group rg-mf-shared-services, subscription 00000000-0000-0000-0000-000000000000, region westus3. Kind: Windows; Provisioning state: Succeeded; Tags: env=prod, costCenter=CC-1100, owner=cloud-operations, dataClassification=internal, workload=shared-services. It sends data to workspace log analytics workspace log-mf-central-wus3. Source: properties.destinations.logAnalytics[0].workspaceResourceId on dcr-mf-windows-baseline (examples/azure-enterprise/inventory.json line 1793).",
+      "drilldowns": [
+        {
+          "href": "rg-mf-shared-services.details.html#r-dcr-mf-windows-baseline-cad4e8",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-shared-services.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-dcr-mf-linux-baseline-c1636e",
+      "type": "backend",
+      "label": "dcr-mf-linux-baseline",
+      "sublabel": "Data collection rule",
+      "explanation": "Data collection rule dcr-mf-linux-baseline in resource group rg-mf-shared-services, subscription 00000000-0000-0000-0000-000000000000, region westus3. Kind: Linux; Provisioning state: Succeeded; Tags: env=prod, costCenter=CC-1100, owner=cloud-operations, dataClassification=internal, workload=shared-services. It sends data to workspace log analytics workspace log-mf-central-wus3. Source: properties.destinations.logAnalytics[0].workspaceResourceId on dcr-mf-linux-baseline (examples/azure-enterprise/inventory.json line 1842).",
+      "drilldowns": [
+        {
+          "href": "rg-mf-shared-services.details.html#r-dcr-mf-linux-baseline-6f2ba3",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-shared-services.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-mc-mf-patch-wednesday-917165",
+      "type": "backend",
+      "label": "mc-mf-patch-wednesday",
+      "sublabel": "Maintenance configuration",
+      "explanation": "Maintenance configuration mc-mf-patch-wednesday in resource group rg-mf-shared-services, subscription 00000000-0000-0000-0000-000000000000, region westus3. Scope: InGuestPatch; Window: Week Wednesday from 02:00 for 03:00 (Pacific Standard Time); Reboot: IfRequired; Provisioning state: Succeeded; Tags: env=prod, costCenter=CC-1100, owner=cloud-operations, dataClassification=internal, workload=shared-services.",
+      "drilldowns": [
+        {
+          "href": "rg-mf-shared-services.details.html#r-mc-mf-patch-wednesday-85f4c1",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-shared-services.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-mc-mf-patch-saturday-76c512",
+      "type": "backend",
+      "label": "mc-mf-patch-saturday",
+      "sublabel": "Maintenance configuration",
+      "explanation": "Maintenance configuration mc-mf-patch-saturday in resource group rg-mf-shared-services, subscription 00000000-0000-0000-0000-000000000000, region westus3. Scope: InGuestPatch; Window: Week Saturday from 02:00 for 03:00 (Pacific Standard Time); Reboot: IfRequired; Provisioning state: Succeeded; Tags: env=prod, costCenter=CC-1100, owner=cloud-operations, dataClassification=internal, workload=shared-services.",
+      "drilldowns": [
+        {
+          "href": "rg-mf-shared-services.details.html#r-mc-mf-patch-saturday-af5b84",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-shared-services.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-sshkey-mf-linux-ops-361550",
+      "type": "security",
+      "label": "sshkey-mf-linux-ops",
+      "sublabel": "SSH public key",
+      "explanation": "SSH public key sshkey-mf-linux-ops in resource group rg-mf-shared-services, subscription 00000000-0000-0000-0000-000000000000, region westus3. Provisioning state: Succeeded; Tags: env=prod, costCenter=CC-1100, owner=cloud-operations, dataClassification=internal, workload=shared-services.",
+      "drilldowns": [
+        {
+          "href": "rg-mf-shared-services.details.html#r-sshkey-mf-linux-ops-c8b3d3",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-shared-services.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-id-mf-portal-web-afc2ef",
+      "type": "security",
+      "label": "id-mf-portal-web",
+      "sublabel": "Managed identity",
+      "explanation": "Managed identity id-mf-portal-web in resource group rg-mf-shared-services, subscription 00000000-0000-0000-0000-000000000000, region westus3. Provisioning state: Succeeded; Tags: env=prod, costCenter=CC-1100, owner=cloud-operations, dataClassification=internal, workload=shared-services.",
+      "drilldowns": [
+        {
+          "href": "rg-mf-shared-services.details.html#r-id-mf-portal-web-f264f1",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-shared-services.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-id-mf-portal-app-74fc5b",
+      "type": "security",
+      "label": "id-mf-portal-app",
+      "sublabel": "Managed identity",
+      "explanation": "Managed identity id-mf-portal-app in resource group rg-mf-shared-services, subscription 00000000-0000-0000-0000-000000000000, region westus3. Provisioning state: Succeeded; Tags: env=prod, costCenter=CC-1100, owner=cloud-operations, dataClassification=internal, workload=shared-services.",
+      "drilldowns": [
+        {
+          "href": "rg-mf-shared-services.details.html#r-id-mf-portal-app-6d653a",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-shared-services.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-id-mf-deploy-daef4c",
+      "type": "security",
+      "label": "id-mf-deploy",
+      "sublabel": "Managed identity",
+      "explanation": "Managed identity id-mf-deploy in resource group rg-mf-shared-services, subscription 00000000-0000-0000-0000-000000000000, region westus3. Provisioning state: Succeeded; Tags: env=prod, costCenter=CC-1100, owner=cloud-operations, dataClassification=internal, workload=shared-services.",
+      "drilldowns": [
+        {
+          "href": "rg-mf-shared-services.details.html#r-id-mf-deploy-12735d",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-shared-services.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-pe-mf-kv-shared-nic-bd8fed",
+      "type": "cloud",
+      "label": "pe-mf-kv-shared.nic",
+      "sublabel": "Network interface · 10.20.8.7",
+      "explanation": "Network interface pe-mf-kv-shared.nic in resource group rg-mf-shared-services, subscription 00000000-0000-0000-0000-000000000000, region westus3. Private IP addresses: 10.20.8.7 (Dynamic); Subnet: vnet-mf-data-wus3 / snet-private-endpoints; Provisioning state: Succeeded; Tags: env=prod, costCenter=CC-1100, owner=cloud-operations, dataClassification=internal, workload=shared-services. It connects to subnet snet-private-endpoints. Source: properties.ipConfigurations[0].properties.subnet.id on pe-mf-kv-shared.nic (examples/azure-enterprise/inventory.json line 3745).",
+      "drilldowns": [
+        {
+          "href": "rg-mf-shared-services.details.html#r-pe-mf-kv-shared-nic-fdd16e",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-shared-services.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    },
+    {
+      "id": "r-pe-mf-kv-shared-160d4b",
+      "type": "cloud",
+      "label": "pe-mf-kv-shared",
+      "sublabel": "Private endpoint · vault",
+      "explanation": "Private endpoint pe-mf-kv-shared in resource group rg-mf-shared-services, subscription 00000000-0000-0000-0000-000000000000, region westus3. Target: kv-mf-shared-wus3; Target sub-resources: vault; Connection state: Approved; Subnet: vnet-mf-data-wus3 / snet-private-endpoints; Private IPs: 10.20.8.7 (kv-mf-shared-wus3.vault.azure.net); Provisioning state: Succeeded; Tags: env=prod, costCenter=CC-1100, owner=cloud-operations, dataClassification=internal, workload=shared-services. It connects to subnet snet-private-endpoints. Source: properties.subnet.id on pe-mf-kv-shared (examples/azure-enterprise/inventory.json line 3769). It gives private access to key vault kv-mf-shared-wus3. Source: properties.privateLinkServiceConnections[0].properties.privateLinkServiceId on pe-mf-kv-shared (examples/azure-enterprise/inventory.json line 3780).",
+      "drilldowns": [
+        {
+          "href": "rg-mf-shared-services.details.html#r-pe-mf-kv-shared-2a3282",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-mf-shared-services.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "from": "r-securityinsights-log-mf-central-wus3-689fb5",
+      "to": "r-log-mf-central-wus3-931c7d",
+      "label": "workspaceResourceId"
+    },
+    {
+      "from": "r-dcr-mf-windows-baseline-b52586",
+      "to": "r-log-mf-central-wus3-931c7d",
+      "label": "destinations.logAnalytics[0].workspaceResourceId"
+    },
+    {
+      "from": "r-dcr-mf-linux-baseline-c1636e",
+      "to": "r-log-mf-central-wus3-931c7d",
+      "label": "destinations.logAnalytics[0].workspaceResourceId"
+    },
+    {
+      "from": "r-pe-mf-kv-shared-nic-bd8fed",
+      "to": "r-snet-private-endpoints-8f6d49",
+      "label": "ipConfigurations[0].properties.subnet.id"
+    },
+    {
+      "from": "r-pe-mf-kv-shared-160d4b",
+      "to": "r-snet-private-endpoints-8f6d49",
+      "label": "subnet.id"
+    },
+    {
+      "from": "r-pe-mf-kv-shared-160d4b",
+      "to": "r-kv-mf-shared-wus3-0427f4",
+      "label": "privateLinkServiceConnections[0].properties.privateLinkServiceId"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "How to read this map",
+      "items": [
+        "Solid arrow: a field on one resource names the other. The label is that field.",
+        "Dashed arrow: the link is inferred, or its target is not in the inventory. The label says which.",
+        "Shaded area: resources in one resource group. Sharing a group is not a connection.",
+        "Select a resource and choose Explain to see the field and line behind each link."
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "Where this came from",
+      "items": [
+        "Fictional sample: examples/azure-enterprise/inventory.json",
+        "Scope: subscription 00000000-0000-0000-0000-000000000000",
+        "Icons: Microsoft Azure architecture icons, package V25, used under the Microsoft icon terms."
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Resource group rg-mf-shared-services (membership only)",
+      "wraps": [
+        "r-log-mf-central-wus3-931c7d",
+        "r-kv-mf-shared-wus3-0427f4",
+        "r-aa-mf-operations-baa9b2",
+        "r-rsv-mf-backup-wus3-acd467",
+        "r-dcr-mf-windows-baseline-b52586",
+        "r-dcr-mf-linux-baseline-c1636e",
+        "r-mc-mf-patch-wednesday-917165",
+        "r-mc-mf-patch-saturday-76c512",
+        "r-sshkey-mf-linux-ops-361550",
+        "r-id-mf-portal-web-afc2ef",
+        "r-id-mf-portal-app-74fc5b",
+        "r-id-mf-deploy-daef4c",
+        "r-pe-mf-kv-shared-nic-bd8fed",
+        "r-pe-mf-kv-shared-160d4b"
+      ]
+    }
+  ]
+}

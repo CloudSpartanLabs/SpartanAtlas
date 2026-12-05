@@ -1,6 +1,6 @@
 # Third-party notices
 
-SpartanAtlas is released under the MIT License (see `LICENSE`). It uses or credits the following work. Nothing listed here is stored in this repository unless the entry says so.
+SpartanAtlas is original work by The Vibe Spartan, licensed under the PolyForm Shield License 1.0.0 (see `LICENSE`). That license covers SpartanAtlas only. The third-party work below keeps its own license or terms, listed with each entry. Nothing listed here is stored in this repository unless the entry says so.
 
 ## Archify
 
@@ -20,4 +20,8 @@ SpartanAtlas is released under the MIT License (see `LICENSE`). It uses or credi
 
 ## Development tools (not shipped)
 
-Pester, Playwright and Hallmark may be used during development. They are not part of the application or of generated diagrams.
+Pester and Playwright may be used during development. They are not part of the application, its diagrams or its reports.
+
+## Web browser (PDF reports only)
+
+`spartanatlas report` and `npm run demo -- -Full` print PDFs with a Chrome, Edge or Chromium browser already installed on your computer. SpartanAtlas does not include or download a browser.

@@ -1,0 +1,637 @@
+{
+  "format": "spartanatlas.graph/v1",
+  "sources": [
+    {
+      "id": "src-1",
+      "provider": "azure",
+      "kind": "fixture",
+      "path": "examples/azure-enterprise/inventory.json",
+      "scope": {
+        "subscriptionId": "00000000-0000-0000-0000-000000000000",
+        "subscriptionName": "Meridian Freight – Production (fictional)"
+      },
+      "retrievedAt": "2026-12-04T00:00:00Z"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-data-wus3/providers/microsoft.network/virtualnetworks/vnet-mf-data-wus3/subnets/snet-private-endpoints",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-prod-data-wus3/providers/Microsoft.Network/virtualNetworks/vnet-mf-data-wus3/subnets/snet-private-endpoints",
+      "type": "microsoft.network/virtualnetworks/subnets",
+      "typeLabel": "Subnet",
+      "category": "network",
+      "name": "snet-private-endpoints",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-mf-prod-data-wus3",
+        "region": "westus3"
+      },
+      "details": {
+        "addressPrefix": "10.20.8.0/26",
+        "regionFrom": "virtual network vnet-mf-data-wus3"
+      },
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "properties.subnets[0].id",
+          "pointer": "/resources/17/properties/subnets/0/id",
+          "line": 893,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-data-wus3/providers/microsoft.network/virtualnetworks/vnet-mf-data-wus3"
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-shared-services/providers/microsoft.operationalinsights/workspaces/log-mf-central-wus3",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-shared-services/providers/Microsoft.OperationalInsights/workspaces/log-mf-central-wus3",
+      "type": "microsoft.operationalinsights/workspaces",
+      "typeLabel": "Log Analytics workspace",
+      "category": "management",
+      "name": "log-mf-central-wus3",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-mf-shared-services",
+        "region": "westus3"
+      },
+      "details": {},
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/39/id",
+          "line": 1617
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-security/providers/microsoft.operationsmanagement/solutions/securityinsights(log-mf-central-wus3)",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-security/providers/Microsoft.OperationsManagement/solutions/SecurityInsights(log-mf-central-wus3)",
+      "type": "microsoft.operationsmanagement/solutions",
+      "typeLabel": "Log Analytics solution",
+      "category": "management",
+      "name": "SecurityInsights(log-mf-central-wus3)",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-mf-security",
+        "region": "westus3"
+      },
+      "details": {},
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/40/id",
+          "line": 1644
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-shared-services/providers/microsoft.keyvault/vaults/kv-mf-shared-wus3",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-shared-services/providers/Microsoft.KeyVault/vaults/kv-mf-shared-wus3",
+      "type": "microsoft.keyvault/vaults",
+      "typeLabel": "Key vault",
+      "category": "security",
+      "name": "kv-mf-shared-wus3",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-mf-shared-services",
+        "region": "westus3"
+      },
+      "details": {},
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/41/id",
+          "line": 1669
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-shared-services/providers/microsoft.automation/automationaccounts/aa-mf-operations",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-shared-services/providers/Microsoft.Automation/automationAccounts/aa-mf-operations",
+      "type": "microsoft.automation/automationaccounts",
+      "typeLabel": "Automation account",
+      "category": "management",
+      "name": "aa-mf-operations",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-mf-shared-services",
+        "region": "westus3"
+      },
+      "details": {},
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/42/id",
+          "line": 1698
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-shared-services/providers/microsoft.recoveryservices/vaults/rsv-mf-backup-wus3",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-shared-services/providers/Microsoft.RecoveryServices/vaults/rsv-mf-backup-wus3",
+      "type": "microsoft.recoveryservices/vaults",
+      "typeLabel": "Recovery Services vault",
+      "category": "management",
+      "name": "rsv-mf-backup-wus3",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-mf-shared-services",
+        "region": "westus3"
+      },
+      "details": {},
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/43/id",
+          "line": 1726
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-shared-services/providers/microsoft.insights/datacollectionrules/dcr-mf-windows-baseline",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-shared-services/providers/Microsoft.Insights/dataCollectionRules/dcr-mf-windows-baseline",
+      "type": "microsoft.insights/datacollectionrules",
+      "typeLabel": "Data collection rule",
+      "category": "management",
+      "name": "dcr-mf-windows-baseline",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-mf-shared-services",
+        "region": "westus3"
+      },
+      "details": {},
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/44/id",
+          "line": 1762
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-shared-services/providers/microsoft.insights/datacollectionrules/dcr-mf-linux-baseline",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-shared-services/providers/Microsoft.Insights/dataCollectionRules/dcr-mf-linux-baseline",
+      "type": "microsoft.insights/datacollectionrules",
+      "typeLabel": "Data collection rule",
+      "category": "management",
+      "name": "dcr-mf-linux-baseline",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-mf-shared-services",
+        "region": "westus3"
+      },
+      "details": {},
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/45/id",
+          "line": 1811
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-shared-services/providers/microsoft.maintenance/maintenanceconfigurations/mc-mf-patch-wednesday",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-shared-services/providers/Microsoft.Maintenance/maintenanceConfigurations/mc-mf-patch-wednesday",
+      "type": "microsoft.maintenance/maintenanceconfigurations",
+      "typeLabel": "Maintenance configuration",
+      "category": "management",
+      "name": "mc-mf-patch-wednesday",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-mf-shared-services",
+        "region": "westus3"
+      },
+      "details": {},
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/46/id",
+          "line": 1860
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-shared-services/providers/microsoft.maintenance/maintenanceconfigurations/mc-mf-patch-saturday",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-shared-services/providers/Microsoft.Maintenance/maintenanceConfigurations/mc-mf-patch-saturday",
+      "type": "microsoft.maintenance/maintenanceconfigurations",
+      "typeLabel": "Maintenance configuration",
+      "category": "management",
+      "name": "mc-mf-patch-saturday",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-mf-shared-services",
+        "region": "westus3"
+      },
+      "details": {},
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/47/id",
+          "line": 1901
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-shared-services/providers/microsoft.compute/sshpublickeys/sshkey-mf-linux-ops",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-shared-services/providers/Microsoft.Compute/sshPublicKeys/sshkey-mf-linux-ops",
+      "type": "microsoft.compute/sshpublickeys",
+      "typeLabel": "SSH public key",
+      "category": "security",
+      "name": "sshkey-mf-linux-ops",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-mf-shared-services",
+        "region": "westus3"
+      },
+      "details": {},
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/48/id",
+          "line": 1942
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-shared-services/providers/microsoft.managedidentity/userassignedidentities/id-mf-portal-web",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-shared-services/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-mf-portal-web",
+      "type": "microsoft.managedidentity/userassignedidentities",
+      "typeLabel": "Managed identity",
+      "category": "identity",
+      "name": "id-mf-portal-web",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-mf-shared-services",
+        "region": "westus3"
+      },
+      "details": {},
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/49/id",
+          "line": 1961
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-shared-services/providers/microsoft.managedidentity/userassignedidentities/id-mf-portal-app",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-shared-services/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-mf-portal-app",
+      "type": "microsoft.managedidentity/userassignedidentities",
+      "typeLabel": "Managed identity",
+      "category": "identity",
+      "name": "id-mf-portal-app",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-mf-shared-services",
+        "region": "westus3"
+      },
+      "details": {},
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/50/id",
+          "line": 1981
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-shared-services/providers/microsoft.managedidentity/userassignedidentities/id-mf-deploy",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-shared-services/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-mf-deploy",
+      "type": "microsoft.managedidentity/userassignedidentities",
+      "typeLabel": "Managed identity",
+      "category": "identity",
+      "name": "id-mf-deploy",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-mf-shared-services",
+        "region": "westus3"
+      },
+      "details": {},
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/51/id",
+          "line": 2001
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-shared-services/providers/microsoft.network/networkinterfaces/pe-mf-kv-shared.nic",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-shared-services/providers/Microsoft.Network/networkInterfaces/pe-mf-kv-shared.nic",
+      "type": "microsoft.network/networkinterfaces",
+      "typeLabel": "Network interface",
+      "category": "network",
+      "name": "pe-mf-kv-shared.nic",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-mf-shared-services",
+        "region": "westus3"
+      },
+      "details": {
+        "privateIp": "10.20.8.7"
+      },
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/86/id",
+          "line": 3719
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-shared-services/providers/microsoft.network/privateendpoints/pe-mf-kv-shared",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-shared-services/providers/Microsoft.Network/privateEndpoints/pe-mf-kv-shared",
+      "type": "microsoft.network/privateendpoints",
+      "typeLabel": "Private endpoint",
+      "category": "network",
+      "name": "pe-mf-kv-shared",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-mf-shared-services",
+        "region": "westus3"
+      },
+      "details": {},
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/87/id",
+          "line": 3753
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-security/providers/microsoft.operationsmanagement/solutions/securityinsights(log-mf-central-wus3)|workspace|azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-shared-services/providers/microsoft.operationalinsights/workspaces/log-mf-central-wus3",
+      "from": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-security/providers/microsoft.operationsmanagement/solutions/securityinsights(log-mf-central-wus3)",
+      "to": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-shared-services/providers/microsoft.operationalinsights/workspaces/log-mf-central-wus3",
+      "kind": "workspace",
+      "derivation": "reference",
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "properties.workspaceResourceId",
+          "pointer": "/resources/40/properties/workspaceResourceId",
+          "line": 1664,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-security/providers/microsoft.operationsmanagement/solutions/securityinsights(log-mf-central-wus3)",
+          "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-shared-services/providers/Microsoft.OperationalInsights/workspaces/log-mf-central-wus3"
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-shared-services/providers/microsoft.insights/datacollectionrules/dcr-mf-windows-baseline|workspace|azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-shared-services/providers/microsoft.operationalinsights/workspaces/log-mf-central-wus3",
+      "from": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-shared-services/providers/microsoft.insights/datacollectionrules/dcr-mf-windows-baseline",
+      "to": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-shared-services/providers/microsoft.operationalinsights/workspaces/log-mf-central-wus3",
+      "kind": "workspace",
+      "derivation": "reference",
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "properties.destinations.logAnalytics[0].workspaceResourceId",
+          "pointer": "/resources/44/properties/destinations/logAnalytics/0/workspaceResourceId",
+          "line": 1793,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-shared-services/providers/microsoft.insights/datacollectionrules/dcr-mf-windows-baseline",
+          "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-shared-services/providers/Microsoft.OperationalInsights/workspaces/log-mf-central-wus3"
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-shared-services/providers/microsoft.insights/datacollectionrules/dcr-mf-linux-baseline|workspace|azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-shared-services/providers/microsoft.operationalinsights/workspaces/log-mf-central-wus3",
+      "from": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-shared-services/providers/microsoft.insights/datacollectionrules/dcr-mf-linux-baseline",
+      "to": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-shared-services/providers/microsoft.operationalinsights/workspaces/log-mf-central-wus3",
+      "kind": "workspace",
+      "derivation": "reference",
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "properties.destinations.logAnalytics[0].workspaceResourceId",
+          "pointer": "/resources/45/properties/destinations/logAnalytics/0/workspaceResourceId",
+          "line": 1842,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-shared-services/providers/microsoft.insights/datacollectionrules/dcr-mf-linux-baseline",
+          "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-shared-services/providers/Microsoft.OperationalInsights/workspaces/log-mf-central-wus3"
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-shared-services/providers/microsoft.network/networkinterfaces/pe-mf-kv-shared.nic|subnet|azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-data-wus3/providers/microsoft.network/virtualnetworks/vnet-mf-data-wus3/subnets/snet-private-endpoints",
+      "from": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-shared-services/providers/microsoft.network/networkinterfaces/pe-mf-kv-shared.nic",
+      "to": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-data-wus3/providers/microsoft.network/virtualnetworks/vnet-mf-data-wus3/subnets/snet-private-endpoints",
+      "kind": "subnet",
+      "derivation": "reference",
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "properties.ipConfigurations[0].properties.subnet.id",
+          "pointer": "/resources/86/properties/ipConfigurations/0/properties/subnet/id",
+          "line": 3745,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-shared-services/providers/microsoft.network/networkinterfaces/pe-mf-kv-shared.nic",
+          "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-prod-data-wus3/providers/Microsoft.Network/virtualNetworks/vnet-mf-data-wus3/subnets/snet-private-endpoints"
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-shared-services/providers/microsoft.network/privateendpoints/pe-mf-kv-shared|subnet|azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-data-wus3/providers/microsoft.network/virtualnetworks/vnet-mf-data-wus3/subnets/snet-private-endpoints",
+      "from": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-shared-services/providers/microsoft.network/privateendpoints/pe-mf-kv-shared",
+      "to": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-prod-data-wus3/providers/microsoft.network/virtualnetworks/vnet-mf-data-wus3/subnets/snet-private-endpoints",
+      "kind": "subnet",
+      "derivation": "reference",
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "properties.subnet.id",
+          "pointer": "/resources/87/properties/subnet/id",
+          "line": 3769,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-shared-services/providers/microsoft.network/privateendpoints/pe-mf-kv-shared",
+          "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-prod-data-wus3/providers/Microsoft.Network/virtualNetworks/vnet-mf-data-wus3/subnets/snet-private-endpoints"
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-shared-services/providers/microsoft.network/privateendpoints/pe-mf-kv-shared|private-link|azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-shared-services/providers/microsoft.keyvault/vaults/kv-mf-shared-wus3",
+      "from": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-shared-services/providers/microsoft.network/privateendpoints/pe-mf-kv-shared",
+      "to": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-shared-services/providers/microsoft.keyvault/vaults/kv-mf-shared-wus3",
+      "kind": "private-link",
+      "derivation": "reference",
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "properties.privateLinkServiceConnections[0].properties.privateLinkServiceId",
+          "pointer": "/resources/87/properties/privateLinkServiceConnections/0/properties/privateLinkServiceId",
+          "line": 3780,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-shared-services/providers/microsoft.network/privateendpoints/pe-mf-kv-shared",
+          "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-mf-shared-services/providers/Microsoft.KeyVault/vaults/kv-mf-shared-wus3"
+        }
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-shared-services",
+      "kind": "resource-group",
+      "provider": "azure",
+      "name": "rg-mf-shared-services",
+      "members": [
+        "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-shared-services/providers/microsoft.operationalinsights/workspaces/log-mf-central-wus3",
+        "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-shared-services/providers/microsoft.keyvault/vaults/kv-mf-shared-wus3",
+        "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-shared-services/providers/microsoft.automation/automationaccounts/aa-mf-operations",
+        "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-shared-services/providers/microsoft.recoveryservices/vaults/rsv-mf-backup-wus3",
+        "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-shared-services/providers/microsoft.insights/datacollectionrules/dcr-mf-windows-baseline",
+        "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-shared-services/providers/microsoft.insights/datacollectionrules/dcr-mf-linux-baseline",
+        "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-shared-services/providers/microsoft.maintenance/maintenanceconfigurations/mc-mf-patch-wednesday",
+        "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-shared-services/providers/microsoft.maintenance/maintenanceconfigurations/mc-mf-patch-saturday",
+        "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-shared-services/providers/microsoft.compute/sshpublickeys/sshkey-mf-linux-ops",
+        "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-shared-services/providers/microsoft.managedidentity/userassignedidentities/id-mf-portal-web",
+        "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-shared-services/providers/microsoft.managedidentity/userassignedidentities/id-mf-portal-app",
+        "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-shared-services/providers/microsoft.managedidentity/userassignedidentities/id-mf-deploy",
+        "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-shared-services/providers/microsoft.network/networkinterfaces/pe-mf-kv-shared.nic",
+        "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-shared-services/providers/microsoft.network/privateendpoints/pe-mf-kv-shared"
+      ],
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "resourceGroup",
+          "pointer": "/resources/39/resourceGroup",
+          "line": 1621,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-shared-services/providers/microsoft.operationalinsights/workspaces/log-mf-central-wus3"
+        },
+        {
+          "source": "src-1",
+          "field": "resourceGroup",
+          "pointer": "/resources/41/resourceGroup",
+          "line": 1673,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-shared-services/providers/microsoft.keyvault/vaults/kv-mf-shared-wus3"
+        },
+        {
+          "source": "src-1",
+          "field": "resourceGroup",
+          "pointer": "/resources/42/resourceGroup",
+          "line": 1702,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-shared-services/providers/microsoft.automation/automationaccounts/aa-mf-operations"
+        },
+        {
+          "source": "src-1",
+          "field": "resourceGroup",
+          "pointer": "/resources/43/resourceGroup",
+          "line": 1730,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-shared-services/providers/microsoft.recoveryservices/vaults/rsv-mf-backup-wus3"
+        },
+        {
+          "source": "src-1",
+          "field": "resourceGroup",
+          "pointer": "/resources/44/resourceGroup",
+          "line": 1766,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-shared-services/providers/microsoft.insights/datacollectionrules/dcr-mf-windows-baseline"
+        },
+        {
+          "source": "src-1",
+          "field": "resourceGroup",
+          "pointer": "/resources/45/resourceGroup",
+          "line": 1815,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-shared-services/providers/microsoft.insights/datacollectionrules/dcr-mf-linux-baseline"
+        },
+        {
+          "source": "src-1",
+          "field": "resourceGroup",
+          "pointer": "/resources/46/resourceGroup",
+          "line": 1864,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-shared-services/providers/microsoft.maintenance/maintenanceconfigurations/mc-mf-patch-wednesday"
+        },
+        {
+          "source": "src-1",
+          "field": "resourceGroup",
+          "pointer": "/resources/47/resourceGroup",
+          "line": 1905,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-shared-services/providers/microsoft.maintenance/maintenanceconfigurations/mc-mf-patch-saturday"
+        },
+        {
+          "source": "src-1",
+          "field": "resourceGroup",
+          "pointer": "/resources/48/resourceGroup",
+          "line": 1946,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-shared-services/providers/microsoft.compute/sshpublickeys/sshkey-mf-linux-ops"
+        },
+        {
+          "source": "src-1",
+          "field": "resourceGroup",
+          "pointer": "/resources/49/resourceGroup",
+          "line": 1965,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-shared-services/providers/microsoft.managedidentity/userassignedidentities/id-mf-portal-web"
+        },
+        {
+          "source": "src-1",
+          "field": "resourceGroup",
+          "pointer": "/resources/50/resourceGroup",
+          "line": 1985,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-shared-services/providers/microsoft.managedidentity/userassignedidentities/id-mf-portal-app"
+        },
+        {
+          "source": "src-1",
+          "field": "resourceGroup",
+          "pointer": "/resources/51/resourceGroup",
+          "line": 2005,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-shared-services/providers/microsoft.managedidentity/userassignedidentities/id-mf-deploy"
+        },
+        {
+          "source": "src-1",
+          "field": "resourceGroup",
+          "pointer": "/resources/86/resourceGroup",
+          "line": 3723,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-shared-services/providers/microsoft.network/networkinterfaces/pe-mf-kv-shared.nic"
+        },
+        {
+          "source": "src-1",
+          "field": "resourceGroup",
+          "pointer": "/resources/87/resourceGroup",
+          "line": 3757,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mf-shared-services/providers/microsoft.network/privateendpoints/pe-mf-kv-shared"
+        }
+      ],
+      "note": "Membership only. Sharing a resource group does not connect resources."
+    }
+  ]
+}
