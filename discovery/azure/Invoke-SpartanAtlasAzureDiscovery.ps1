@@ -51,9 +51,9 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
 # Tested with Az.Accounts 5.5.5 and Az.ResourceGraph 1.3.0 on PowerShell 7.6.10 (see docs/azure-discovery.md).
-Import-Module Az.Accounts -MinimumVersion 5.0.0
-Import-Module Az.ResourceGraph -MinimumVersion 1.0.0
 Import-Module (Join-Path $PSScriptRoot 'SpartanAtlas.AzureDiscovery.psm1') -Force
+# Installs Az.Accounts and Az.ResourceGraph for this user first if they are missing (asks).
+Initialize-SpartanAtlasAzModule -Module @{ Name = 'Az.Accounts'; MinimumVersion = '5.0.0' }, @{ Name = 'Az.ResourceGraph'; MinimumVersion = '1.0.0' }
 
 # Keep this run's telemetry off without changing the user's saved Az configuration.
 try { Update-AzConfig -CollectTelemetry $false -Scope Process | Out-Null } catch { Write-Verbose "Could not set Az telemetry off: $_" }

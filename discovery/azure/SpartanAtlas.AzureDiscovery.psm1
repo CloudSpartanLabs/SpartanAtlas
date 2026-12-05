@@ -9,6 +9,51 @@ Set-StrictMode -Version Latest
 $script:InventoryFormat = 'spartanatlas.azure-inventory/v1'
 $script:MaxPageSize = 1000
 
+function Initialize-SpartanAtlasAzModule {
+    <#
+    Imports the Az modules discovery needs. A module that is missing or older than
+    its minimum version is installed first, after asking, from the PowerShell
+    Gallery for the current user only (no administrator rights), on Windows, macOS
+    and Linux. Set SPARTANATLAS_YES=1, or pass -Yes, to install without asking.
+    #>
+    [CmdletBinding()]
+    param(
+        # Each entry: @{ Name = 'Az.Accounts'; MinimumVersion = '5.0.0' }
+        [Parameter(Mandatory)] [hashtable[]] $Module,
+        [switch] $Yes
+    )
+    $missing = @()
+    foreach ($m in $Module) {
+        $min = [version]$m.MinimumVersion
+        $found = @(Get-Module -ListAvailable -Name $m.Name | Where-Object { $_.Version -ge $min })
+        if ($found.Count -eq 0) { $missing += $m }
+    }
+    if ($missing.Count -gt 0) {
+        $names = ($missing | ForEach-Object { "$($_.Name) $($_.MinimumVersion) or later" }) -join ', '
+        $manual = 'Install-PSResource ' + (($missing | ForEach-Object { $_.Name }) -join ', ') + ' -Scope CurrentUser -TrustRepository'
+        Write-Host "SpartanAtlas needs these PowerShell modules, which are not installed: $names."
+        $agree = $Yes -or $env:SPARTANATLAS_YES -eq '1'
+        if (-not $agree) {
+            $answer = Read-Host 'Install them now for your account only, from the PowerShell Gallery? [Y/n]'
+            $agree = $answer -notmatch '^(n|no)$'
+        }
+        if (-not $agree) {
+            throw [System.InvalidOperationException]::new("SpartanAtlas: the Az modules are required. Install them in pwsh with: $manual")
+        }
+        foreach ($m in $missing) {
+            Write-Host "Installing $($m.Name)..."
+            if (Get-Command Install-PSResource -ErrorAction SilentlyContinue) {
+                Install-PSResource -Name $m.Name -Version "[$($m.MinimumVersion), )" -Repository PSGallery -Scope CurrentUser -TrustRepository -Quiet
+            } else {
+                Install-Module -Name $m.Name -MinimumVersion $m.MinimumVersion -Repository PSGallery -Scope CurrentUser -Force -AllowClobber
+            }
+        }
+    }
+    foreach ($m in $Module) {
+        Import-Module $m.Name -MinimumVersion $m.MinimumVersion -Global
+    }
+}
+
 function New-SpartanAtlasResourceGraphQuery {
     [CmdletBinding()]
     [OutputType([string])]
@@ -239,4 +284,4 @@ function Export-SpartanAtlasAzureInventory {
     }
 }
 
-Export-ModuleMember -Function Get-SpartanAtlasDefaultInventoryPath, Get-SpartanAtlasNodePath, New-SpartanAtlasResourceGraphQuery, Get-SpartanAtlasAzureInventory, Export-SpartanAtlasAzureInventory, Get-SpartanAtlasErrorKind, Resolve-SpartanAtlasSubscription, Test-SpartanAtlasUserName
+Export-ModuleMember -Function Initialize-SpartanAtlasAzModule, Get-SpartanAtlasDefaultInventoryPath, Get-SpartanAtlasNodePath, New-SpartanAtlasResourceGraphQuery, Get-SpartanAtlasAzureInventory, Export-SpartanAtlasAzureInventory, Get-SpartanAtlasErrorKind, Resolve-SpartanAtlasSubscription, Test-SpartanAtlasUserName

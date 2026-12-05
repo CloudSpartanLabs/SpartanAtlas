@@ -1,6 +1,6 @@
 # Map your own Azure resources
 
-Discovery is read-only and needs PowerShell 7.6 (the current LTS release; Windows PowerShell 5.1 is not enough), Az.Accounts and Az.ResourceGraph, and the Reader role on the scope you choose. Discovery reads every resource group in one subscription, the one you choose when you sign in. You can narrow it to one resource group.
+Discovery is read-only and needs PowerShell 7.6 (the current LTS release; Windows PowerShell 5.1 is not enough), the Az.Accounts and Az.ResourceGraph modules (installed for your account on first use, after asking), and the Reader role on the scope you choose. Discovery reads every resource group in one subscription, the one you choose when you sign in. You can narrow it to one resource group.
 
 ```bash
 npm run doctor   # also reports PowerShell, the Az modules and whether you are signed in

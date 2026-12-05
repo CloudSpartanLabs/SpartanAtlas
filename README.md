@@ -73,7 +73,7 @@ Then use the commands in the table above. [Platforms](docs/platforms.md) covers 
 
 ## Map your own Azure
 
-Needs [PowerShell 7.6](docs/platforms.md) and the Reader role. From the SpartanAtlas folder:
+Needs [PowerShell 7.6](docs/platforms.md) and the Reader role. The Azure PowerShell modules it uses are installed for your account the first time you sign in, after asking. From the SpartanAtlas folder:
 
 ```bash
 npm run signin          # sign in and choose a subscription

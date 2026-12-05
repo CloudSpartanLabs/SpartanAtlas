@@ -12,7 +12,7 @@ The quick-start scripts check for Git and Node.js 20+ and offer to install them,
 | Git | `npm run setup` (fetches Archify once) | `sudo apt install git` (or `dnf`, `pacman`) | `xcode-select --install` or `brew install git` | `winget install --id Git.Git --source winget` |
 | Chrome, Edge, Chromium or Brave | PDF reports only | `google-chrome` (Google's package) or `chromium` | Any of them in `/Applications` or `~/Applications` | Edge is built in |
 | PowerShell 7.6 | `npm run signin`, `npm run discover`, `npm run test:pwsh`, discovery lines in `npm run doctor` | [Microsoft's package for your distribution](https://learn.microsoft.com/powershell/scripting/install/installing-powershell-on-linux), or `sudo snap install powershell --classic` | `brew install --cask powershell`, or the `.pkg` from the [PowerShell releases](https://github.com/PowerShell/PowerShell/releases) | `winget install --id Microsoft.PowerShell --source winget` |
-| Az.Accounts and Az.ResourceGraph | Discovery | `Install-PSResource Az.Accounts, Az.ResourceGraph -Scope CurrentUser` in `pwsh` | same | same |
+| Az.Accounts and Az.ResourceGraph | Discovery | Installed for you: `npm run signin` and `npm run discover` offer to install them for your account if they are missing. By hand: `Install-PSResource Az.Accounts, Az.ResourceGraph -Scope CurrentUser` in `pwsh` | same | same |
 
 Open a new terminal after installing, so the new commands are on `PATH`. On Windows, *Windows PowerShell 5.1* (`powershell.exe`) is not enough: SpartanAtlas needs PowerShell 7 (`pwsh.exe`). The versions tested are in [Azure discovery](azure-discovery.md#prerequisites).
 
