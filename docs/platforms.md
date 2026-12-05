@@ -4,7 +4,7 @@ SpartanAtlas runs on Linux, macOS and Windows with the same commands. CI runs ev
 
 ## What you need
 
-The quick-start scripts check for Git and Node.js 20+ and offer to install them: `install.ps1` with winget on Windows, `install.sh` with Homebrew on macOS and your package manager or nvm on Linux (see the [README](../README.md#quick-start)). Set `SPARTANATLAS_YES=1` to answer yes to every question, for example in automation. To install by hand:
+The quick-start scripts check for Git and Node.js 20+ and offer to install them, then download SpartanAtlas, its renderer and the official Azure icons, and print the commands to start with: `install.ps1` with winget on Windows, `install.sh` with Homebrew on macOS and your package manager or nvm on Linux (see the [README](../README.md#quick-start)). Set `SPARTANATLAS_YES=1` to answer yes to every question, for example in automation. To install by hand:
 
 | | Needed for | Linux | macOS | Windows |
 |---|---|---|---|---|

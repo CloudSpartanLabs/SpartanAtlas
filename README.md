@@ -25,7 +25,7 @@
 
 ## Quick start
 
-One line downloads SpartanAtlas to a `SpartanAtlas` folder in your home folder, renders the samples and opens them in your browser. It checks for [Git](https://git-scm.com/) and [Node.js 20+](https://nodejs.org/) first and, if either is missing, asks before installing it.
+One line installs SpartanAtlas in a `SpartanAtlas` folder in your home folder, with its diagram renderer and Microsoft's official Azure icons. It checks for [Git](https://git-scm.com/) and [Node.js 20+](https://nodejs.org/) first and, if either is missing, asks before installing it.
 
 **Linux and macOS**
 
@@ -39,9 +39,18 @@ curl -fsSL https://raw.githubusercontent.com/CloudSpartanLabs/SpartanAtlas/main/
 irm https://raw.githubusercontent.com/CloudSpartanLabs/SpartanAtlas/main/install.ps1 | iex
 ```
 
-Missing tools are installed with winget on Windows, Homebrew on macOS, and your package manager or [nvm](https://github.com/nvm-sh/nvm) on Linux. If the `SpartanAtlas` folder already exists, the script asks whether to replace it with a fresh copy or update it in place and keep your `inventories/` and `out/` folders. It never signs in to Azure. Read [install.sh](install.sh) or [install.ps1](install.ps1) before running it if you prefer.
+Then, from the `SpartanAtlas` folder (on Windows PowerShell, type `npm.cmd` for `npm`):
 
-Add PDF reports with `npm run demo:full` (on Windows PowerShell, `npm.cmd run demo:full`).
+| To | Run |
+|---|---|
+| Render the fictional samples | `npm run demo`, then open `out/demo/index.html` |
+| Render them with PDF reports | `npm run demo:full` |
+| Sign in to Azure and choose a subscription | `npm run signin` |
+| Map every resource group, with the PDF report | `npm run discover:full` |
+
+Mapping your own Azure needs [PowerShell 7.6](docs/platforms.md) and the Reader role.
+
+Missing tools are installed with winget on Windows, Homebrew on macOS, and your package manager or [nvm](https://github.com/nvm-sh/nvm) on Linux. Downloading the icons accepts [Microsoft's icon terms](https://learn.microsoft.com/azure/architecture/icons/). If the `SpartanAtlas` folder already exists, the script asks whether to replace it with a fresh copy or update it in place and keep your `inventories/` and `out/` folders. It never signs in to Azure. Read [install.sh](install.sh) or [install.ps1](install.ps1) before running it if you prefer.
 
 <details>
 <summary>Prefer to run the steps yourself?</summary>
@@ -50,15 +59,15 @@ With Git and Node.js 20+ installed:
 
 ```bash
 # Linux and macOS
-git clone https://github.com/CloudSpartanLabs/SpartanAtlas.git && cd SpartanAtlas && npm run setup && npm run demo
+git clone https://github.com/CloudSpartanLabs/SpartanAtlas.git && cd SpartanAtlas && npm run setup && npm run icons:azure -- --accept-microsoft-icon-terms
 ```
 
 ```powershell
 # Windows PowerShell: npm.cmd works even when the execution policy blocks npm
-git clone https://github.com/CloudSpartanLabs/SpartanAtlas.git; cd SpartanAtlas; npm.cmd run setup; npm.cmd run demo; start out\demo\index.html
+git clone https://github.com/CloudSpartanLabs/SpartanAtlas.git; cd SpartanAtlas; npm.cmd run setup; npm.cmd run icons:azure -- --accept-microsoft-icon-terms
 ```
 
-Then open `out/demo/index.html`. [Platforms](docs/platforms.md) covers installing the tools and the "running scripts is disabled" error.
+Then use the commands in the table above. [Platforms](docs/platforms.md) covers installing the tools and the "running scripts is disabled" error.
 
 </details>
 
