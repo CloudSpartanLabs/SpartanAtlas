@@ -4,6 +4,8 @@
 
 By CloudSpartan
 
+[![Buy me a coffee](https://img.shields.io/badge/Buy%20me%20a%20coffee-support-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/9IZt58WAwR)
+
 **Discover. Visualize. Understand.**
 
 **Free forever. Open to everyone.** SpartanAtlas helps an administrator answer two questions: what resources do I have, and how are they connected? It reads an inventory, records the field behind every connection, and draws an interactive diagram you open locally. It starts with Azure and is designed to add other platforms.
