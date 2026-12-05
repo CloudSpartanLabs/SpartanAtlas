@@ -15,13 +15,14 @@ Use only fictional or sanitized data in issues, discussions, fixtures, screensho
 
 ## Code changes
 
-Pull requests are reviewed by the maintainer. Open an issue or discussion first for anything larger than a small fix. How to build and test it is in the README's "Develop and test" section. Before opening a pull request:
+Pull requests are reviewed by the maintainer. Open an issue or discussion first for anything larger than a small fix. How to build and test it is in [Develop and test](docs/development.md). Before opening a pull request:
 
 ```bash
 npm run setup
-npm test
-npm run test:pwsh   # if you changed discovery
+npm run check       # Node tests, discovery tests and the samples with PDF reports
 ```
+
+Open it as a draft while you work. CI runs on Linux, macOS and Windows when you mark it ready for review.
 
 Update the README in the same change when shipped behavior, commands or prerequisites change.
 

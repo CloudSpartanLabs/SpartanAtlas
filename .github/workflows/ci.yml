@@ -4,10 +4,13 @@
 # fictional fixtures. Each Node job uploads out/demo so the result can be inspected.
 name: CI
 
+# Runs when a pull request is ready for review (never on drafts), on each push to
+# a ready pull request, and on demand (Actions > CI > Run workflow). On a draft
+# the jobs are skipped. Work in a draft pull request and test locally with
+# npm run check; mark it ready when you want CI on all three systems.
 on:
-  push:
-    branches: [main]
   pull_request:
+    types: [opened, reopened, synchronize, ready_for_review]
   workflow_dispatch:
 
 permissions:
@@ -21,6 +24,7 @@ jobs:
   node:
     name: Node ${{ matrix.node }} on ${{ matrix.os }}
     runs-on: ${{ matrix.os }}
+    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
     timeout-minutes: 45
     strategy:
       fail-fast: false
@@ -84,6 +88,7 @@ jobs:
   discovery:
     name: Discovery (Pester) on ${{ matrix.os }}
     runs-on: ${{ matrix.os }}
+    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
     timeout-minutes: 20
     strategy:
       fail-fast: false

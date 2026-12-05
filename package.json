@@ -1,6 +1,6 @@
 {
   "name": "spartanatlas",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "Discover. Visualize. Understand. Local, read-only infrastructure maps.",
   "license": "PolyForm-Shield-1.0.0",
   "private": true,
@@ -22,6 +22,7 @@
     "discover:full": "node scripts/pwsh.mjs -NoProfile -File discovery/azure/Invoke-SpartanAtlasAzureDiscovery.ps1 -Full",
     "doctor": "node bin/spartanatlas.mjs doctor",
     "test": "node scripts/run-tests.mjs",
-    "test:pwsh": "node scripts/pwsh.mjs -NoProfile -File discovery/azure/tests/Invoke-Tests.ps1"
+    "test:pwsh": "node scripts/pwsh.mjs -NoProfile -File discovery/azure/tests/Invoke-Tests.ps1",
+    "check": "npm test && npm run test:pwsh && npm run demo:full"
   }
 }
