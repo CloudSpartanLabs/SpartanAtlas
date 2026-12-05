@@ -131,6 +131,10 @@ These are proposals, not shipped features:
 4. **Exports** and more sample inventories.
 5. **Optional AI explanations**, off by default, with documentation of exactly what data would leave the machine.
 
+## Support
+
+SpartanAtlas is free and stays free. If it saves you time and you want to support its development, you can [buy me a coffee](https://buymeacoffee.com/9IZt58WAwR). Every feature works without it.
+
 ## Contributing
 
 Feedback, use cases and contributions are welcome through GitHub Issues. Use only sanitized or fictional infrastructure data in public examples.
