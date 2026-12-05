@@ -37,6 +37,10 @@ Import-Module (Join-Path $PSScriptRoot 'SpartanAtlas.AzureDiscovery.psm1') -Forc
 # This process only: no Az telemetry, and no Az subscription menu (this script asks instead).
 try { Update-AzConfig -CollectTelemetry $false -Scope Process | Out-Null } catch { Write-Verbose "Could not set Az telemetry off: $_" }
 try { Update-AzConfig -LoginExperienceV2 Off -Scope Process | Out-Null } catch { Write-Verbose "Could not turn off the Az login menu: $_" }
+# The Az 5 sign-in broker (WAM) needs a native library that Az.Accounts does not ship
+# for Linux and macOS, so browser and device-code sign-in fail with "Unable to load
+# shared library 'msalruntime'". Use the standard browser flow for this process.
+try { Update-AzConfig -EnableLoginByWam $false -Scope Process -WarningAction SilentlyContinue | Out-Null } catch { Write-Verbose "Could not turn off the sign-in broker: $_" }
 
 while (-not (Test-SpartanAtlasUserName $UserName)) {
     if ($UserName) { Write-Host "'$UserName' is not a sign-in name. Use the form name@company.com." }

@@ -40,6 +40,10 @@ Import-Module (Join-Path $PSScriptRoot 'SpartanAtlas.AzureDiscovery.psm1') -Forc
 
 # Keep this run's telemetry off without changing the user's saved Az configuration.
 try { Update-AzConfig -CollectTelemetry $false -Scope Process | Out-Null } catch { Write-Verbose "Could not set Az telemetry off: $_" }
+# The Az 5 sign-in broker (WAM) needs a native library that Az.Accounts does not ship
+# for Linux and macOS, so token refresh can fail with "Unable to load
+# shared library 'msalruntime'". Use the standard browser flow for this process.
+try { Update-AzConfig -EnableLoginByWam $false -Scope Process -WarningAction SilentlyContinue | Out-Null } catch { Write-Verbose "Could not turn off the sign-in broker: $_" }
 
 $subscription = Resolve-SpartanAtlasSubscription -SubscriptionId $SubscriptionId
 if ($subscription.FromContext) { Write-Host "Reading the subscription selected at sign-in: $($subscription.Name)" }
