@@ -74,12 +74,12 @@ Resources show official Azure icons if you install them (see below). Without ico
 
 ## Discover your own Azure resources
 
-Discovery is read-only and needs PowerShell 7.6 (the current LTS release), Az.Accounts and Az.ResourceGraph, and the Reader role on the scope you choose. You must name a subscription, and you can narrow it to one resource group.
+Discovery is read-only and needs PowerShell 7.6 (the current LTS release), Az.Accounts and Az.ResourceGraph, and the Reader role on the scope you choose. Discovery reads one subscription, the one you choose when you sign in, and you can narrow it to one resource group.
 
 ```bash
 npm run doctor   # also reports PowerShell, the Az modules and whether you are signed in
-pwsh -c 'Connect-AzAccount -Subscription <subscription-id>'   # add -UseDeviceAuthentication without a browser
-npm run discover -- -SubscriptionId <subscription-id> -ResourceGroupName <resource-group> -OutFile inventories/my-rg.json
+npm run signin   # asks for your Azure username, signs you in, then asks which subscription to map
+npm run discover -- -ResourceGroupName <resource-group> -OutFile inventories/my-rg.json
 node bin/spartanatlas.mjs render inventories/my-rg.json --out out/my-rg/my-rg.html
 ```
 

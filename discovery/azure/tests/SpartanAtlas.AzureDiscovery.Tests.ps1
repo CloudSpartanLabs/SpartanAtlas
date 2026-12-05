@@ -108,6 +108,40 @@ Describe 'Get-SpartanAtlasAzureInventory' {
     }
 }
 
+Describe 'Resolve-SpartanAtlasSubscription' {
+    It 'uses the subscription given on the command line without reading the context' {
+        Mock -ModuleName SpartanAtlas.AzureDiscovery Get-AzContext { throw 'should not be called' }
+        $r = Resolve-SpartanAtlasSubscription -SubscriptionId $script:Sub
+        $r.Id | Should -Be $script:Sub
+        $r.FromContext | Should -BeFalse
+    }
+    It 'falls back to the one subscription selected at sign-in' {
+        Mock -ModuleName SpartanAtlas.AzureDiscovery Get-AzContext {
+            [pscustomobject]@{ Subscription = [pscustomobject]@{ Id = '11111111-1111-1111-1111-111111111111'; Name = 'Fictional Sub' } }
+        }
+        $r = Resolve-SpartanAtlasSubscription
+        $r.Id | Should -Be ([guid]'11111111-1111-1111-1111-111111111111')
+        $r.Name | Should -Be 'Fictional Sub'
+        $r.FromContext | Should -BeTrue
+    }
+    It 'asks to sign in when there is no session' {
+        Mock -ModuleName SpartanAtlas.AzureDiscovery Get-AzContext { $null }
+        { Resolve-SpartanAtlasSubscription } | Should -Throw '*npm run signin*'
+    }
+    It 'asks to choose a subscription when the session has none' {
+        Mock -ModuleName SpartanAtlas.AzureDiscovery Get-AzContext { [pscustomobject]@{ Subscription = $null } }
+        { Resolve-SpartanAtlasSubscription } | Should -Throw '*no subscription is selected*'
+    }
+}
+
+Describe 'Test-SpartanAtlasUserName' {
+    It 'accepts a sign-in name and rejects other text' {
+        Test-SpartanAtlasUserName 'admin@contoso.example' | Should -BeTrue
+        Test-SpartanAtlasUserName 'admin' | Should -BeFalse
+        Test-SpartanAtlasUserName 'a b@c.d' | Should -BeFalse
+    }
+}
+
 Describe 'Export-SpartanAtlasAzureInventory' {
     It 'writes JSON that the SpartanAtlas renderer accepts' {
         Mock -ModuleName SpartanAtlas.AzureDiscovery Get-AzContext { [pscustomobject]@{ Name = 'fictional' } }

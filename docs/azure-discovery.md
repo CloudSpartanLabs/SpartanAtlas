@@ -34,7 +34,7 @@ Besides the renderer, it reports the PowerShell version, the installed Az.Accoun
 
 Before a live run, confirm:
 
-1. `npm run doctor` shows PowerShell 7.6 on its latest patch, Az.Accounts and Az.ResourceGraph at their latest versions, and a saved sign-in.
+1. `npm run doctor` shows PowerShell 7.6 on its latest patch, Az.Accounts and Az.ResourceGraph at their latest versions, and a saved sign-in (after `npm run signin`).
 2. You have permission to read the subscription, and you have chosen one resource group to start with.
 3. The account has the **Reader** role on that scope.
 4. The output path is under `inventories/`, which Git ignores.
@@ -47,24 +47,28 @@ Azure Resource Graph leaves out resources the account cannot read and does not r
 
 ## Run it
 
-Sign in once, in PowerShell:
-
-```powershell
-Connect-AzAccount -Subscription <subscription-id>
-# Without a browser on this machine (for example over SSH), sign in with a code instead:
-Connect-AzAccount -Subscription <subscription-id> -UseDeviceAuthentication
-```
-
-Then, from the repository root:
+Sign in once, from the repository root, in your own terminal:
 
 ```bash
-npm run discover -- -SubscriptionId <subscription-id> -ResourceGroupName <resource-group> -OutFile inventories/<name>.json
+npm run signin
+```
+
+It asks for your Azure username (for example `name@company.com`) and signs you in through Microsoft's sign-in page, which handles your password and multifactor prompts. The script never sees your password. On a desktop, a browser opens with your username filled in. Without a desktop session (for example over SSH), or with `npm run signin -- -UseDeviceAuthentication`, you enter a code at https://microsoft.com/devicelogin instead. Add `-Tenant <tenant-id-or-domain>` if your account belongs to more than one directory.
+
+After you sign in, it lists the enabled subscriptions the account can see, by name, and asks which one to map. If there is only one, it is selected for you. The choice is saved as your current Az context.
+
+Then:
+
+```bash
+npm run discover -- -ResourceGroupName <resource-group> -OutFile inventories/<name>.json
 node bin/spartanatlas.mjs render inventories/<name>.json --out out/<name>/<name>.html
 ```
 
-`npm run discover` runs `pwsh ./discovery/azure/Invoke-SpartanAtlasAzureDiscovery.ps1` with the same parameters, which you can also run directly.
+`npm run discover` reads only the subscription you chose at sign-in, and prints its name. To read a different one without signing in again, add `-SubscriptionId <subscription-id>`. If you sign in with `Connect-AzAccount` yourself, the subscription selected in that session is used the same way.
 
-- `-SubscriptionId` is required. Discovery never reads every subscription the account can see.
+`npm run signin` and `npm run discover` run `discovery/azure/Connect-SpartanAtlasAzure.ps1` and `discovery/azure/Invoke-SpartanAtlasAzureDiscovery.ps1`, which you can also run directly with `pwsh`.
+
+- `-SubscriptionId` is optional. Without it, discovery reads the one subscription selected at sign-in. It never reads every subscription the account can see.
 - `-ResourceGroupName` is optional and narrows the query to one group.
 - `-OutFile` will not replace an existing file unless you add `-Force`.
 
@@ -103,7 +107,9 @@ Resource properties can include names, IP addresses and tags. Treat an inventory
 
 | Situation | Message starts with | Exit |
 |---|---|---|
-| No Azure session | `SpartanAtlas: no Azure session. Run Connect-AzAccount` | Terminating error |
+| No Azure session | `SpartanAtlas: no Azure session. Run npm run signin` | Terminating error |
+| Signed in, but no subscription selected | `SpartanAtlas: no subscription is selected` | Terminating error |
+| Account sees no enabled subscription (at sign-in) | `SpartanAtlas: signed in as ..., but this account cannot see any enabled subscription` | Terminating error |
 | Access denied (403, `AuthorizationFailed`) | `SpartanAtlas: Azure denied read access to ... Ask for the Reader role` | Error ID `SpartanAtlas.Discovery.permission` |
 | Expired session | `SpartanAtlas: the Azure session is missing or expired` | Error ID `SpartanAtlas.Discovery.authentication` |
 | Throttled (429) | `SpartanAtlas: Azure Resource Graph throttled the request` | Error ID `SpartanAtlas.Discovery.throttled` |

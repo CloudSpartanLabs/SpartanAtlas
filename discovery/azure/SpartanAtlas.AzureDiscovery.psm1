@@ -50,6 +50,31 @@ function Get-SpartanAtlasErrorKind {
     'other'
 }
 
+function Test-SpartanAtlasUserName {
+    # A sign-in name such as name@company.com. Used only as a sign-in hint.
+    param([string] $UserName)
+    return [bool]($UserName -match '^[^@\s]+@[^@\s]+\.[^@\s]+$')
+}
+
+function Resolve-SpartanAtlasSubscription {
+    <#
+    Returns the subscription discovery reads: the -SubscriptionId given, otherwise the
+    one subscription selected in the saved Az context (by npm run signin or
+    Connect-AzAccount). Never falls back to every subscription the account can see.
+    #>
+    param([Nullable[guid]] $SubscriptionId)
+    if ($SubscriptionId) { return [pscustomobject]@{ Id = [guid]$SubscriptionId; Name = $null; FromContext = $false } }
+    $context = Get-AzContext -ErrorAction SilentlyContinue
+    if (-not $context) {
+        throw [System.InvalidOperationException]::new('SpartanAtlas: no Azure session. Run npm run signin (or Connect-AzAccount), then try again.')
+    }
+    $sub = $context.Subscription
+    if (-not $sub -or -not $sub.Id) {
+        throw [System.InvalidOperationException]::new('SpartanAtlas: no subscription is selected. Run npm run signin and choose one, or pass -SubscriptionId.')
+    }
+    return [pscustomobject]@{ Id = [guid]$sub.Id; Name = $sub.Name; FromContext = $true }
+}
+
 function Get-SpartanAtlasAzureInventory {
     <#
     .SYNOPSIS
@@ -66,7 +91,7 @@ function Get-SpartanAtlasAzureInventory {
     )
 
     if (-not (Get-AzContext -ErrorAction SilentlyContinue)) {
-        throw [System.InvalidOperationException]::new('SpartanAtlas: no Azure session. Run Connect-AzAccount, then try again.')
+        throw [System.InvalidOperationException]::new('SpartanAtlas: no Azure session. Run npm run signin (or Connect-AzAccount), then try again.')
     }
 
     $query = New-SpartanAtlasResourceGraphQuery -SubscriptionId $SubscriptionId -ResourceGroupName $ResourceGroupName
@@ -172,4 +197,4 @@ function Export-SpartanAtlasAzureInventory {
     }
 }
 
-Export-ModuleMember -Function New-SpartanAtlasResourceGraphQuery, Get-SpartanAtlasAzureInventory, Export-SpartanAtlasAzureInventory, Get-SpartanAtlasErrorKind
+Export-ModuleMember -Function New-SpartanAtlasResourceGraphQuery, Get-SpartanAtlasAzureInventory, Export-SpartanAtlasAzureInventory, Get-SpartanAtlasErrorKind, Resolve-SpartanAtlasSubscription, Test-SpartanAtlasUserName
