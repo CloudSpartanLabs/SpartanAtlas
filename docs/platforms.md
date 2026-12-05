@@ -44,7 +44,7 @@ SpartanAtlas's own discovery scripts run in PowerShell 7 (`pwsh`), whose default
 
 ## Passing options through npm
 
-Options after `--` go to the script: `npm run discover -- -Full`, `npm run discover -- -ResourceGroupName rg-app`, `npm run demo -- -Full`. This works in bash, zsh, cmd.exe and PowerShell 7 with npm 10 or later, whose PowerShell launcher keeps the `--`. Without the `--`, npm keeps `-Full` for itself and the script never sees it. If an option seems to be ignored in PowerShell, run `npm.cmd` instead of `npm`, or run the script directly:
+Options after `--` go to the script: `npm run discover -- -Full`, `npm run discover -- -ResourceGroupId /subscriptions/{subscriptionId}/resourceGroups/rg-production-westus`, `npm run demo -- -Full`. This works in bash, zsh, cmd.exe and PowerShell 7 with npm 10 or later, whose PowerShell launcher keeps the `--`. Without the `--`, npm keeps `-Full` for itself and the script never sees it. If an option seems to be ignored in PowerShell, run `npm.cmd` instead of `npm`, or run the script directly:
 
 ```powershell
 pwsh -NoProfile -File discovery/azure/Invoke-SpartanAtlasAzureDiscovery.ps1 -Full

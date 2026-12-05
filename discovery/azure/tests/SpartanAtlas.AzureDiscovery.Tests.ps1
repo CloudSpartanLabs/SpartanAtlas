@@ -35,6 +35,30 @@ Describe 'New-SpartanAtlasResourceGraphQuery' {
     }
 }
 
+Describe 'ConvertFrom-SpartanAtlasResourceGroupId' {
+    It 'splits a fully qualified resource group ID into subscription and name' {
+        $r = ConvertFrom-SpartanAtlasResourceGroupId -ResourceGroupId '/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-production-westus'
+        $r.SubscriptionId | Should -Be ([guid]'00000000-0000-0000-0000-000000000000')
+        $r.Name | Should -Be 'rg-production-westus'
+    }
+    It 'accepts any letter case and a trailing slash' {
+        $r = ConvertFrom-SpartanAtlasResourceGroupId -ResourceGroupId ' /SUBSCRIPTIONS/00000000-0000-0000-0000-000000000000/resourcegroups/rg-app/ '
+        $r.Name | Should -Be 'rg-app'
+    }
+    It 'rejects a bare resource group name and explains the expected form' {
+        { ConvertFrom-SpartanAtlasResourceGroupId -ResourceGroupId 'rg-production-westus' } |
+            Should -Throw '*fully qualified ID, for example /subscriptions/{subscriptionId}/resourceGroups/rg-production-westus*'
+    }
+    It 'rejects an ID that points below the resource group' {
+        { ConvertFrom-SpartanAtlasResourceGroupId -ResourceGroupId '/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-app/providers/Microsoft.Compute/virtualMachines/vm1' } |
+            Should -Throw '*not a resource group ID*'
+    }
+    It 'rejects a name that could alter the query' {
+        { ConvertFrom-SpartanAtlasResourceGroupId -ResourceGroupId "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg' or 1==1" } |
+            Should -Throw '*not a valid Azure resource group name*'
+    }
+}
+
 Describe 'Get-SpartanAtlasAzureInventory' {
     BeforeEach {
         Mock -ModuleName SpartanAtlas.AzureDiscovery Get-AzContext { [pscustomobject]@{ Name = 'fictional' } }

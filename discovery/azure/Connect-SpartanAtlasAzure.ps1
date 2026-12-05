@@ -97,4 +97,4 @@ Set-AzContext -SubscriptionObject $chosen -WarningAction SilentlyContinue | Out-
 Write-Host ''
 Write-Host "Signed in as $UserName. Discovery will read subscription: $($chosen.Name)"
 Write-Host 'Next: npm run discover                                      (all resource groups)'
-Write-Host '  or: npm run discover -- -ResourceGroupName <resource-group>   (one resource group)'
+Write-Host '  or: npm run discover -- -ResourceGroupId /subscriptions/{subscriptionId}/resourceGroups/<name>   (one resource group, by its full resource ID)'
