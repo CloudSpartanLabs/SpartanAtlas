@@ -25,6 +25,21 @@ npm run doctor    # checks Node, Archify, icons, PowerShell, Az modules and sign
 
 The same commands work in bash, zsh, PowerShell and the Windows command prompt.
 
+## Windows: "running scripts is disabled on this system"
+
+Windows PowerShell's default execution policy (`Restricted`) blocks `npm.ps1`, the script that runs when you type `npm` in PowerShell. You see:
+
+```text
+npm : File C:\Program Files\nodejs\npm.ps1 cannot be loaded because running scripts is disabled on this system.
+```
+
+Use either of these:
+
+- Type `npm.cmd` instead of `npm`, for example `npm.cmd run setup` and `npm.cmd run demo`. It needs no policy change and works in Windows PowerShell, PowerShell 7 and the command prompt.
+- Or allow local scripts for your account only, once: `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`. Scripts downloaded from the internet still need a signature.
+
+SpartanAtlas's own discovery scripts run in PowerShell 7 (`pwsh`), whose default policy on Windows already allows them.
+
 ## Passing options through npm
 
 Options after `--` go to the script: `npm run discover -- -Full`, `npm run discover -- -ResourceGroupName rg-app`, `npm run demo -- -Full`. This works in bash, zsh, cmd.exe and PowerShell 7 with npm 10 or later, whose PowerShell launcher keeps the `--`. Without the `--`, npm keeps `-Full` for itself and the script never sees it. If an option seems to be ignored in PowerShell, run `npm.cmd` instead of `npm`, or run the script directly:
