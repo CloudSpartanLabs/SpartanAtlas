@@ -2,7 +2,7 @@
 
 # SpartanAtlas
 
-By CloudSpartan
+By The Vibe Spartan
 
 [![CI](https://github.com/CloudSpartanLabs/SpartanAtlas/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/CloudSpartanLabs/SpartanAtlas/actions/workflows/ci.yml)
 [![GitHub stars](https://img.shields.io/github/stars/CloudSpartanLabs/SpartanAtlas?style=flat&logo=github)](https://github.com/CloudSpartanLabs/SpartanAtlas/stargazers)

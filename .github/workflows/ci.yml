@@ -44,9 +44,9 @@ jobs:
       - name: Install Pester and Az modules
         shell: pwsh
         run: |
-          Set-PSResourceRepository PSGallery -Trusted
-          Install-PSResource Pester -Version 6.2.0 -Scope CurrentUser
-          Install-PSResource Az.Accounts -Version 5.5.5 -Scope CurrentUser
-          Install-PSResource Az.ResourceGraph -Version 1.3.0 -Scope CurrentUser
+          $ErrorActionPreference = 'Stop'
+          foreach ($m in @(@{ Name = 'Pester'; Version = '6.2.0' }, @{ Name = 'Az.Accounts'; Version = '5.5.5' }, @{ Name = 'Az.ResourceGraph'; Version = '1.3.0' })) {
+            Install-Module $m.Name -RequiredVersion $m.Version -Repository PSGallery -Scope CurrentUser -Force -SkipPublisherCheck
+          }
       - name: Test
         run: npm run test:pwsh
