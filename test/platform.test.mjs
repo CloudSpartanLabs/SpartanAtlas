@@ -203,6 +203,10 @@ test('the quick-start installers download this repository and ask before install
     assert.ok(!/[^\x00-\x7F]/.test(text), 'installers are plain ASCII');
   }
   assert.match(ps, /npm\.cmd/, 'Windows uses npm.cmd, which the execution policy does not block');
+  for (const text of [sh, ps]) {
+    assert.match(text, /run icons:azure -- --accept-microsoft-icon-terms/, 'installers fetch the official icons');
+    assert.doesNotMatch(text, /run demo\s*(\||;|$|\n)/m, 'installers print how to run the demo but do not run it');
+  }
   assert.match(ps, /winget install/);
   assert.match(sh, /<\/dev\/tty/, 'questions read from the terminal, since the script arrives on stdin');
   if (process.platform !== 'win32') {

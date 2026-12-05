@@ -4,8 +4,8 @@
 #
 # Checks for Git and Node.js 20 or later and offers to install what is missing
 # with winget. Then downloads SpartanAtlas to $HOME\SpartanAtlas, fetches the
-# diagram renderer, renders the fictional samples and opens them in your browser.
-# Nothing is installed without asking. Read-only toward Azure: this script does
+# diagram renderer and Microsoft's official Azure icons, and prints how to start.
+# It does not render anything itself. Nothing is installed without asking. Read-only toward Azure: this script does
 # not sign in or contact Azure.
 
 & {
@@ -81,13 +81,29 @@
     Set-Location $Target
   }
 
-  # 4. Set up, render the samples, open them
+  # 4. Fetch the renderer and the official Azure icons
   & $Npm run setup
   if ($LASTEXITCODE -ne 0) { Warn 'Stopped: setup failed. The messages above say why.'; return }
-  & $Npm run demo
-  if ($LASTEXITCODE -ne 0) { Warn 'Stopped: rendering the samples failed. The messages above say why.'; return }
-  $page = Join-Path $Target 'out\demo\index.html'
-  Say "Done. Opening $page"
-  if ($OnWindows) { Start-Process $page } else { Say 'Open that file in your browser.' }
-  Say "Next: cd $Target, then '$Npm run demo:full' for PDF reports, or '$Npm run signin' to map your own Azure."
+  Say "Downloading Microsoft's Azure architecture icons. Microsoft's terms apply: https://learn.microsoft.com/azure/architecture/icons/"
+  & $Npm run icons:azure -- --accept-microsoft-icon-terms
+  if ($LASTEXITCODE -ne 0) { Warn "The icons were not downloaded; diagrams will show type labels instead. Retry later with: $Npm run icons:azure -- --accept-microsoft-icon-terms" }
+
+  # 5. How to start
+  Write-Host ''
+  Say "Installed in $Target"
+  Write-Host @"
+
+  Try it:
+    cd $Target
+    $Npm run demo          # render the fictional samples into out\demo\
+    start out\demo\index.html
+    $Npm run demo:full     # the same, with PDF reports
+
+  Map your own Azure (needs PowerShell 7.6 and the Reader role):
+    $Npm run signin        # sign in and choose a subscription
+    $Npm run discover:full # read every resource group and write the PDF report
+
+  More: https://github.com/CloudSpartanLabs/SpartanAtlas#quick-start
+
+"@
 }

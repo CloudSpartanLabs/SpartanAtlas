@@ -5,9 +5,9 @@
 #
 # Checks for Git and Node.js 20 or later and offers to install what is missing
 # (Homebrew on macOS, the system package manager on Linux, or nvm for Node.js).
-# Then downloads SpartanAtlas to ~/SpartanAtlas, fetches the diagram renderer,
-# renders the fictional samples and opens them in your browser. Nothing is
-# installed without asking. This script does not sign in to or contact Azure.
+# Then downloads SpartanAtlas to ~/SpartanAtlas, fetches the diagram renderer
+# and Microsoft's official Azure icons, and prints how to start. It does not
+# render anything itself. Nothing is installed without asking. This script does not sign in to or contact Azure.
 
 main() {
   set -u
@@ -87,15 +87,31 @@ main() {
     cd "$target" || return 1
   fi
 
-  # 4. Set up, render the samples, open them
+  # 4. Fetch the renderer and the official Azure icons
   npm run setup || { warn 'Stopped: setup failed. The messages above say why.'; return 1; }
-  npm run demo || { warn 'Stopped: rendering the samples failed. The messages above say why.'; return 1; }
-  local page="$target/out/demo/index.html"
-  say "Done. Opening $page"
-  if [ "$os" = Darwin ]; then open "$page"
-  elif have xdg-open; then xdg-open "$page" >/dev/null 2>&1 &
-  else say 'Open that file in your browser.'; fi
-  say "Next: cd $target, then 'npm run demo:full' for PDF reports, or 'npm run signin' to map your own Azure."
+  say "Downloading Microsoft's Azure architecture icons. Microsoft's terms apply: https://learn.microsoft.com/azure/architecture/icons/"
+  npm run icons:azure -- --accept-microsoft-icon-terms ||
+    warn "The icons were not downloaded; diagrams will show type labels instead. Retry later with: npm run icons:azure -- --accept-microsoft-icon-terms"
+
+  # 5. How to start
+  local opener='xdg-open'; [ "$os" = Darwin ] && opener='open'
+  printf '\n'
+  say "Installed in $target"
+  cat <<EOF
+
+  Try it:
+    cd $target
+    npm run demo            # render the fictional samples into out/demo/
+    $opener out/demo/index.html
+    npm run demo:full       # the same, with PDF reports
+
+  Map your own Azure (needs PowerShell 7.6 and the Reader role):
+    npm run signin          # sign in and choose a subscription
+    npm run discover:full   # read every resource group and write the PDF report
+
+  More: https://github.com/CloudSpartanLabs/SpartanAtlas#quick-start
+
+EOF
 }
 
 main "$@"
