@@ -24,7 +24,7 @@ function New-SpartanAtlasResourceGraphQuery {
         Assert-SpartanAtlasResourceGroupName -Name $ResourceGroupName
         $lines += "| where resourceGroup =~ '$ResourceGroupName'"
     }
-    $lines += '| project id, name, type, location, resourceGroup, subscriptionId, properties'
+    $lines += '| project id, name, type, location, resourceGroup, subscriptionId, kind, sku, tags, identity, zones, managedBy, properties'
     $lines += '| order by id asc'
     $lines -join "`n"
 }
@@ -185,15 +185,15 @@ function Get-SpartanAtlasAzureInventory {
             pages            = $page
         }
         resources     = @($rows | ForEach-Object {
-            [ordered]@{
-                id             = $_.id
-                name           = $_.name
-                type           = $_.type
-                location       = $_.location
-                resourceGroup  = $_.resourceGroup
-                subscriptionId = $_.subscriptionId
-                properties     = $_.properties
+            $row = $_
+            $record = [ordered]@{}
+            # Optional columns are kept only when Resource Graph returned them.
+            foreach ($column in 'id', 'name', 'type', 'location', 'resourceGroup', 'subscriptionId', 'kind', 'sku', 'tags', 'identity', 'zones', 'managedBy', 'properties') {
+                $p = $row.PSObject.Properties[$column]
+                if ($p -and ($null -ne $p.Value -or $column -in 'id', 'name', 'type', 'location', 'resourceGroup', 'subscriptionId', 'properties')) { $record[$column] = $p.Value }
+                elseif (-not $p -and $column -in 'location', 'resourceGroup', 'subscriptionId', 'properties') { $record[$column] = $null }
             }
+            $record
         })
     }
 }

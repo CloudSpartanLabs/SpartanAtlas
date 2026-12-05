@@ -290,7 +290,7 @@
           "source": "src-1",
           "field": "id",
           "pointer": "/resources/10/id",
-          "line": 189
+          "line": 219
         }
       ]
     },
@@ -316,7 +316,7 @@
           "source": "src-1",
           "field": "id",
           "pointer": "/resources/13/id",
-          "line": 252
+          "line": 318
         }
       ]
     },
@@ -342,7 +342,7 @@
           "source": "src-1",
           "field": "id",
           "pointer": "/resources/20/id",
-          "line": 365
+          "line": 476
         }
       ]
     }
@@ -441,7 +441,7 @@
           "source": "src-1",
           "field": "properties.ipConfigurations[0].properties.subnet.id",
           "pointer": "/resources/10/properties/ipConfigurations/0/properties/subnet/id",
-          "line": 201,
+          "line": 231,
           "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-web/providers/microsoft.network/networkinterfaces/nic-web-01",
           "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-network/providers/Microsoft.Network/virtualNetworks/vnet-atlas-hub/subnets/snet-web"
         }
@@ -458,7 +458,7 @@
           "source": "src-1",
           "field": "properties.networkSecurityGroup.id",
           "pointer": "/resources/10/properties/networkSecurityGroup/id",
-          "line": 208,
+          "line": 238,
           "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-web/providers/microsoft.network/networkinterfaces/nic-web-01",
           "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-network/providers/Microsoft.Network/networkSecurityGroups/nsg-web"
         }
@@ -475,7 +475,7 @@
           "source": "src-1",
           "field": "properties.ipConfigurations[0].properties.subnet.id",
           "pointer": "/resources/13/properties/ipConfigurations/0/properties/subnet/id",
-          "line": 264,
+          "line": 330,
           "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-web/providers/microsoft.network/networkinterfaces/nic-web-02",
           "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-network/providers/Microsoft.Network/virtualNetworks/vnet-atlas-hub/subnets/snet-web"
         }
@@ -492,7 +492,7 @@
           "source": "src-1",
           "field": "properties.networkSecurityGroup.id",
           "pointer": "/resources/13/properties/networkSecurityGroup/id",
-          "line": 271,
+          "line": 337,
           "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-web/providers/microsoft.network/networkinterfaces/nic-web-02",
           "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-network/providers/Microsoft.Network/networkSecurityGroups/nsg-web"
         }
@@ -509,7 +509,7 @@
           "source": "src-1",
           "field": "properties.ipConfigurations[0].properties.subnet.id",
           "pointer": "/resources/20/properties/ipConfigurations/0/properties/subnet/id",
-          "line": 377,
+          "line": 488,
           "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-app/providers/microsoft.network/networkinterfaces/nic-app-01",
           "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-network/providers/Microsoft.Network/virtualNetworks/vnet-atlas-hub/subnets/snet-app"
         }

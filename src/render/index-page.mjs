@@ -12,13 +12,14 @@ const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&
  * @param opts.iconDataUri optional page icon (PNG data URI)
  * @param opts.generator  generator meta value
  */
-export function indexPage({ title, subtitle, groups, totals, iconDataUri, generator }) {
+export function indexPage({ title, subtitle, groups, totals, iconDataUri, generator, detailsHref }) {
   const rows = groups.map((g) => `      <tr>
         <th scope="row"><a href="${esc(g.href)}">${esc(g.name)}</a></th>
         <td>${g.counts.resources}</td>
         <td>${g.counts.links}</td>
         <td>${g.counts.crossGroupLinks}</td>
         <td>${g.counts.unresolved}</td>
+        <td>${g.detailsHref ? `<a href="${esc(g.detailsHref)}" aria-label="Resource details for ${esc(g.name)}">Details</a>` : ''}</td>
       </tr>`).join('\n');
   return `<!DOCTYPE html>
 <html lang="en">
@@ -51,12 +52,13 @@ ${iconDataUri ? `<link rel="icon" type="image/png" href="${iconDataUri}">\n` : '
 <main>
   <h1>${esc(title)}</h1>
   <p>${esc(subtitle)}</p>
-  <p>${totals.resources} resources and ${totals.links} links in ${totals.groups} resource groups. Each group has its own diagram. A link to a resource in another group is drawn in both groups' diagrams, with that resource marked "in resource group …".</p>
-  <div class="panel">
+  <p>${totals.resources} resources and ${totals.links} links in ${totals.groups} resource groups. Each group has its own diagram. A link to a resource in another group is drawn in both groups' diagrams, with that resource marked "other group" and the name of its group.</p>
+${detailsHref ? `  <p><a href="${esc(detailsHref)}">Resource details for every group</a>: key facts, IP addresses, sizes, links and all properties. Secret values are never shown.</p>
+` : ''}  <div class="panel">
     <table>
       <caption>Resource groups</caption>
       <thead>
-        <tr><th scope="col">Resource group</th><th scope="col">Resources</th><th scope="col">Links</th><th scope="col">Links to other groups</th><th scope="col">Not in inventory</th></tr>
+        <tr><th scope="col">Resource group</th><th scope="col">Resources</th><th scope="col">Links</th><th scope="col">Links to other groups</th><th scope="col">Not in inventory</th><th scope="col">Details</th></tr>
       </thead>
       <tbody>
 ${rows}

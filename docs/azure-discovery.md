@@ -70,6 +70,7 @@ By default, `npm run discover` reads every resource group in the subscription yo
 
 - `-SubscriptionId` is optional. Without it, discovery reads the one subscription selected at sign-in. It never reads every subscription the account can see.
 - `-ResourceGroupName` is optional and narrows the query to one group. Without it, every resource group in the subscription is read.
+- `-Full` also writes a report of every resource read, with its key facts, links and all properties, to `out/reports/` as PDF and HTML. Secret values are never included: see the README's "Full report as a PDF".
 - `-OutFile` is optional. The default is `inventories/<subscription>-<yyyyMMdd-HHmm>.json`, with `-<resource-group>` added after the subscription name when you give one. Names are reduced to lowercase letters, digits and hyphens. An existing file is not replaced unless you add `-Force`.
 
 Run it from the repository root, as shown. The command prints the number of resources, the output path and the render command to run next. It never prints resource details.
@@ -82,7 +83,7 @@ The script runs in a new `pwsh` process. It uses the sign-in that `Connect-AzAcc
 Resources
 | where subscriptionId =~ '<subscription-id>'
 | where resourceGroup =~ '<resource-group>'      // only with -ResourceGroupName
-| project id, name, type, location, resourceGroup, subscriptionId, properties
+| project id, name, type, location, resourceGroup, subscriptionId, kind, sku, tags, identity, zones, managedBy, properties
 | order by id asc
 ```
 
@@ -99,7 +100,7 @@ Discovery runs `Update-AzConfig -CollectTelemetry $false -Scope Process`, so Az 
 
 ## What goes in the inventory
 
-The inventory holds each resource's `id`, `name`, `type`, `location`, `resourceGroup`, `subscriptionId` and `properties`. It also records the scope (the subscription ID, the subscription's display name, and the resource group if you chose one), retrieval time, PowerShell and module versions, and page count. It never records the tenant, account name or tokens.
+The inventory holds each resource's `id`, `name`, `type`, `location`, `resourceGroup`, `subscriptionId`, `kind`, `sku`, `tags`, `identity` (type and principal IDs, never credentials), `zones`, `managedBy` and `properties`. It also records the scope (the subscription ID, the subscription's display name, and the resource group if you chose one), retrieval time, PowerShell and module versions, and page count. It never records the tenant, account name or tokens.
 
 Resource properties can include names, IP addresses and tags. Treat an inventory as private, and keep it out of public issues, logs and agent memory. `inventories/` and `*.inventory.json` are ignored by Git.
 

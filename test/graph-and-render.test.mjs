@@ -9,6 +9,8 @@ import { parseWithLines, fieldPath } from '../src/util/json-locate.mjs';
 import { normalizeAzureInventory } from '../src/providers/azure/normalize.mjs';
 import { graphToArchify, displayLabel, labelSize } from '../src/render/archify-ir.mjs';
 import { splitByGroup } from '../src/graph/split.mjs';
+import { redact, keyFacts, headlineFact, SECRET_MARK } from '../src/report/facts.mjs';
+import { detailsPage, resourceAnchor } from '../src/report/details-page.mjs';
 import { SAMPLES as DEMO_SAMPLES } from '../scripts/demo.mjs';
 import { injectIcons, archifyPath } from '../src/render/archify.mjs';
 import { rewriteLinks, buildPages } from '../scripts/build-wiki.mjs';
@@ -226,7 +228,8 @@ test('a multi-group graph splits into one graph per group, keeping cross-group n
   const { ir } = graphToArchify(parts[0].graph, { output: 'x.html', title: 't', subtitle: 's', iconNote: 'i' });
   const nsg = ir.components.find((c) => c.label === 'nsg-web');
   assert.equal(nsg.type, 'external');
-  assert.equal(nsg.sublabel, 'Network security group, in resource group rg-atlas-shared');
+  assert.equal(nsg.sublabel, 'Network security group, other group');
+  assert.equal(nsg.tag, 'rg-atlas-shared');
   assert.match(nsg.explanation, /drawn in full in the diagram for resource group rg-atlas-shared/);
   assert.ok(!ir.boundaries[0].wraps.includes(nsg.id), 'a neighbour is never drawn inside this group');
 });
@@ -252,7 +255,7 @@ test('render draws one diagram per resource group and an index', { skip: !haveAr
     assert.doesNotMatch(index, /<(script|img|link)[^>]+(src|href)="https?:/i);
     const page = readFileSync(join(dir, 'groups', 'rg-atlas-demo.html'), 'utf8');
     assert.match(page, new RegExp(`<nav id="${BACK_LINK_ID}"[^>]*><a href="\\.\\./index\\.html">`));
-    assert.match(page, /in resource group rg-atlas-shared/);
+    assert.match(page, /Network security group, other group/);
     assert.ok(existsSync(join(dir, 'groups', 'rg-atlas-shared.html')));
     assert.deepEqual(validateGraph(JSON.parse(readFileSync(join(dir, 'index.graph.json'), 'utf8'))), []);
   } finally {
@@ -269,4 +272,56 @@ test('demo/ is published, so it holds only the fictional subscription', () => {
     assert.deepEqual(ids.filter((id) => !id.endsWith('00000000-0000-0000-0000-000000000000')), [], f);
   }
   for (const s of DEMO_SAMPLES) assert.equal(JSON.parse(readFileSync(join(ROOT, s.inventory), 'utf8')).source, 'fixture');
+});
+
+test('secrets are removed from every property and only their names are kept', () => {
+  const { value, secrets } = redact({
+    properties: {
+      adminPassword: 'hunter2', adminUsername: 'atlasadmin', keyVaultUri: 'https://kv.example.invalid/', keySource: 'Microsoft.Storage',
+      publicKeys: [{ keyData: 'ssh-rsa AAAA fictional' }], primaryKey: 'abc', settings: { clientSecret: 'x', tokenExpiry: '1h' },
+      note: 'Endpoint=sb://x.example.invalid/;SharedAccessKeyName=a;SharedAccessKey=fictional', disablePassword: true, adminPassword2: null,
+      callRateLimit: { rules: [{ key: 'token', matchPatterns: [] }] }, osProfile: { secrets: [{ sourceVault: { id: '/subscriptions/x' } }] },
+      accessPolicies: [{ permissions: { secrets: ['get', 'list'] } }], endpoints: { Token: 'https://token.example.invalid/' }, syncNtlmPasswords: 'Enabled',
+    },
+  });
+  assert.deepEqual(secrets.sort(), ['properties.adminPassword', 'properties.note', 'properties.primaryKey', 'properties.settings.clientSecret'].sort());
+  assert.equal(value.properties.adminPassword, SECRET_MARK);
+  assert.equal(value.properties.adminUsername, 'atlasadmin');
+  assert.equal(value.properties.keyVaultUri, 'https://kv.example.invalid/');
+  assert.equal(value.properties.publicKeys[0].keyData, 'ssh-rsa AAAA fictional');
+  assert.equal(value.properties.settings.tokenExpiry, '1h');
+  assert.doesNotMatch(JSON.stringify(value), /hunter2|SharedAccessKey=fictional|"abc"/);
+});
+
+test('key facts describe a resource and never show a secret', () => {
+  const vm = {
+    id: '/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg/providers/Microsoft.Compute/virtualMachines/vm-1',
+    type: 'microsoft.compute/virtualmachines', zones: ['1'],
+    properties: {
+      hardwareProfile: { vmSize: 'Standard_B2s' },
+      storageProfile: { osDisk: { osType: 'Linux' }, imageReference: { publisher: 'Canonical', offer: 'ubuntu', sku: 'server', version: 'latest' } },
+      osProfile: { computerName: 'vm-1', adminPassword: 'hunter2' },
+    },
+  };
+  const facts = new Map(keyFacts(vm));
+  assert.equal(facts.get('Size'), 'Standard_B2s');
+  assert.equal(facts.get('Operating system'), 'Linux');
+  assert.equal(facts.get('Image'), 'Canonical / ubuntu / server / latest');
+  assert.equal(facts.get('Availability zone'), '1');
+  assert.equal(headlineFact(vm), 'Standard_B2s');
+  assert.doesNotMatch(JSON.stringify([...facts]), /hunter2/);
+  const nic = { type: 'microsoft.network/networkinterfaces', properties: { ipConfigurations: [{ properties: { privateIPAddress: '10.0.0.4', privateIPAllocationMethod: 'Dynamic' } }] } };
+  assert.equal(new Map(keyFacts(nic)).get('Private IP addresses'), '10.0.0.4 (Dynamic)');
+  assert.equal(headlineFact(nic), '10.0.0.4');
+});
+
+test('the details page lists every resource with facts, links and redacted properties', () => {
+  const text = readFileSync(join(ROOT, 'examples', 'azure-subscription', 'inventory.json'), 'utf8');
+  const graph = normalizeAzureInventory(text, { sourcePath: 'examples/azure-subscription/inventory.json' });
+  const html = detailsPage({ graph, inventory: JSON.parse(text), title: 'T', subtitle: 'S', generator: 'test' });
+  for (const n of graph.nodes.filter((x) => x.status === 'resolved')) assert.ok(html.includes(`id="${resourceAnchor(n)}"`), n.name);
+  assert.match(html, /Secrets present: 1\.<\/strong>.*<code>properties\.exportConnectionString<\/code>/);
+  assert.doesNotMatch(html, /fictional-sample-value/);
+  assert.match(html, /Standard_B2s/);
+  assert.doesNotMatch(html, /<script|https?:\/\/(?!evhns|kv-atlas|[a-z0-9.-]*\.vault\.azure\.net)[^"<\s]*\.(js|css|woff)/i);
 });

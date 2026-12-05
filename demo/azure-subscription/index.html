@@ -30,12 +30,13 @@
 <main>
   <h1>Azure: Atlas Sample Subscription</h1>
   <p>Fictional sample.</p>
-  <p>36 resources and 18 links in 5 resource groups. Each group has its own diagram. A link to a resource in another group is drawn in both groups' diagrams, with that resource marked "in resource group …".</p>
+  <p>36 resources and 18 links in 5 resource groups. Each group has its own diagram. A link to a resource in another group is drawn in both groups' diagrams, with that resource marked "other group" and the name of its group.</p>
+  <p><a href="details.html">Resource details for every group</a>: key facts, IP addresses, sizes, links and all properties. Secret values are never shown.</p>
   <div class="panel">
     <table>
       <caption>Resource groups</caption>
       <thead>
-        <tr><th scope="col">Resource group</th><th scope="col">Resources</th><th scope="col">Links</th><th scope="col">Links to other groups</th><th scope="col">Not in inventory</th></tr>
+        <tr><th scope="col">Resource group</th><th scope="col">Resources</th><th scope="col">Links</th><th scope="col">Links to other groups</th><th scope="col">Not in inventory</th><th scope="col">Details</th></tr>
       </thead>
       <tbody>
       <tr>
@@ -44,6 +45,7 @@
         <td>9</td>
         <td>4</td>
         <td>0</td>
+        <td><a href="groups/rg-atlas-web.details.html" aria-label="Resource details for rg-atlas-web">Details</a></td>
       </tr>
       <tr>
         <th scope="row"><a href="groups/rg-atlas-network.html">rg-atlas-network</a></th>
@@ -51,6 +53,7 @@
         <td>10</td>
         <td>5</td>
         <td>0</td>
+        <td><a href="groups/rg-atlas-network.details.html" aria-label="Resource details for rg-atlas-network">Details</a></td>
       </tr>
       <tr>
         <th scope="row"><a href="groups/rg-atlas-app.html">rg-atlas-app</a></th>
@@ -58,6 +61,7 @@
         <td>4</td>
         <td>1</td>
         <td>0</td>
+        <td><a href="groups/rg-atlas-app.details.html" aria-label="Resource details for rg-atlas-app">Details</a></td>
       </tr>
       <tr>
         <th scope="row"><a href="groups/rg-atlas-ops.html">rg-atlas-ops</a></th>
@@ -65,6 +69,7 @@
         <td>0</td>
         <td>0</td>
         <td>0</td>
+        <td><a href="groups/rg-atlas-ops.details.html" aria-label="Resource details for rg-atlas-ops">Details</a></td>
       </tr>
       <tr>
         <th scope="row"><a href="groups/rg-atlas-data.html">rg-atlas-data</a></th>
@@ -72,6 +77,7 @@
         <td>0</td>
         <td>0</td>
         <td>0</td>
+        <td><a href="groups/rg-atlas-data.details.html" aria-label="Resource details for rg-atlas-data">Details</a></td>
       </tr>
       </tbody>
     </table>

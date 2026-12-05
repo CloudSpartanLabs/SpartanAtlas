@@ -106,6 +106,37 @@ export const VIEWER_SCRIPT = `<script id="${VIEWER_SCRIPT_ID}">
     else if (event.shiftKey && after && target === after) move(event, list[list.length - 1]);
   }, true);
 })();
+// Selecting a resource's icon opens its details page (the first entry in the
+// passport's drill-down list). A click elsewhere on the resource still selects it.
+(function () {
+  var svg = document.querySelector('.diagram-container > svg');
+  if (!svg) return;
+  var SAFE = /^[A-Za-z0-9][A-Za-z0-9._-]*\.html(?:#[A-Za-z0-9._~\/=&%+!?$-]*)?$/;
+  function detailsHref(node) {
+    try {
+      var list = JSON.parse(node.getAttribute('data-node-drilldowns') || '[]');
+      return list[0] && SAFE.test(list[0].href) ? list[0].href : null;
+    } catch (e) { return null; }
+  }
+  var css = document.createElement('style');
+  css.textContent = '[data-node-drilldowns] image[data-spartanatlas-icon],[data-node-drilldowns] [data-semantic-sigil]{pointer-events:auto;cursor:pointer}';
+  document.head.appendChild(css);
+  Array.prototype.forEach.call(svg.querySelectorAll('[data-node-drilldowns] image[data-spartanatlas-icon], [data-node-drilldowns] [data-semantic-sigil]'), function (icon) {
+    var t = document.createElementNS('http://www.w3.org/2000/svg', 'title');
+    t.textContent = 'Open resource details';
+    icon.appendChild(t);
+  });
+  svg.addEventListener('click', function (e) {
+    var icon = e.target.closest && e.target.closest('image[data-spartanatlas-icon], [data-semantic-sigil]');
+    if (!icon || e.altKey) return;
+    var node = icon.closest('[data-node-id]');
+    var href = node && detailsHref(node);
+    if (!href) return;
+    e.preventDefault();
+    e.stopPropagation();
+    window.location.href = href;
+  }, true);
+})();
 </script>`;
 
 const escAttr = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');

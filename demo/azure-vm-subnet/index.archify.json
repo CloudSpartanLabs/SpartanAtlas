@@ -40,43 +40,103 @@
       "id": "r-vm-web-01-5a7682",
       "type": "backend",
       "label": "vm-web-01",
-      "sublabel": "Virtual machine",
-      "explanation": "Virtual machine vm-web-01 in resource group rg-atlas-demo, subscription 00000000-0000-0000-0000-000000000000, region westus3. Size Standard_B2s. It uses network interface nic-web-01. Source: properties.networkProfile.networkInterfaces[0].id on vm-web-01 (examples/azure-vm-subnet/inventory.json line 26); also properties.virtualMachine.id on nic-web-01 (examples/azure-vm-subnet/inventory.json line 71). It has child resource virtual machine extension HealthMonitor. Inferred: The parent comes from the resource ID path. No property on the record names it. Field id (examples/azure-vm-subnet/inventory.json line 34)."
+      "sublabel": "Virtual machine · Standard_B2s",
+      "explanation": "Virtual machine vm-web-01 in resource group rg-atlas-demo, subscription 00000000-0000-0000-0000-000000000000, region westus3. Size: Standard_B2s; Network interfaces: nic-web-01; Provisioning state: Succeeded. It uses network interface nic-web-01. Source: properties.networkProfile.networkInterfaces[0].id on vm-web-01 (examples/azure-vm-subnet/inventory.json line 26); also properties.virtualMachine.id on nic-web-01 (examples/azure-vm-subnet/inventory.json line 71). It has child resource virtual machine extension HealthMonitor. Inferred: The parent comes from the resource ID path. No property on the record names it. Field id (examples/azure-vm-subnet/inventory.json line 34).",
+      "drilldowns": [
+        {
+          "href": "index.details.html#r-vm-web-01-7bd4d2",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "index.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
     },
     {
       "id": "r-healthmonitor-5d6741",
       "type": "backend",
       "label": "HealthMonitor",
       "sublabel": "Virtual machine extension",
-      "explanation": "Virtual machine extension HealthMonitor in resource group rg-atlas-demo, subscription 00000000-0000-0000-0000-000000000000, region westus3. It is a child resource of virtual machine vm-web-01. Inferred: The parent comes from the resource ID path. No property on the record names it. Field id (examples/azure-vm-subnet/inventory.json line 34)."
+      "explanation": "Virtual machine extension HealthMonitor in resource group rg-atlas-demo, subscription 00000000-0000-0000-0000-000000000000, region westus3. Provisioning state: Succeeded. It is a child resource of virtual machine vm-web-01. Inferred: The parent comes from the resource ID path. No property on the record names it. Field id (examples/azure-vm-subnet/inventory.json line 34).",
+      "drilldowns": [
+        {
+          "href": "index.details.html#r-healthmonitor-4ffd32",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "index.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
     },
     {
       "id": "r-nic-web-01-c2ca20",
       "type": "cloud",
       "label": "nic-web-01",
-      "sublabel": "Network interface",
-      "explanation": "Network interface nic-web-01 in resource group rg-atlas-demo, subscription 00000000-0000-0000-0000-000000000000, region westus3. Private IP 10.20.1.4. It is used by virtual machine vm-web-01. Source: properties.networkProfile.networkInterfaces[0].id on vm-web-01 (examples/azure-vm-subnet/inventory.json line 26); also properties.virtualMachine.id on nic-web-01 (examples/azure-vm-subnet/inventory.json line 71). It connects to subnet snet-web. Source: properties.ipConfigurations[0].properties.subnet.id on nic-web-01 (examples/azure-vm-subnet/inventory.json line 62). It is filtered by network security group nsg-web (not in inventory). Source: properties.networkSecurityGroup.id on nic-web-01 (examples/azure-vm-subnet/inventory.json line 68)."
+      "sublabel": "Network interface · 10.20.1.4",
+      "explanation": "Network interface nic-web-01 in resource group rg-atlas-demo, subscription 00000000-0000-0000-0000-000000000000, region westus3. Private IP addresses: 10.20.1.4 (Dynamic); Subnet: vnet-atlas-demo / snet-web; Network security group: nsg-web; Attached to: vm-web-01; Provisioning state: Succeeded. It is used by virtual machine vm-web-01. Source: properties.networkProfile.networkInterfaces[0].id on vm-web-01 (examples/azure-vm-subnet/inventory.json line 26); also properties.virtualMachine.id on nic-web-01 (examples/azure-vm-subnet/inventory.json line 71). It connects to subnet snet-web. Source: properties.ipConfigurations[0].properties.subnet.id on nic-web-01 (examples/azure-vm-subnet/inventory.json line 62). It is filtered by network security group nsg-web (not in inventory). Source: properties.networkSecurityGroup.id on nic-web-01 (examples/azure-vm-subnet/inventory.json line 68).",
+      "drilldowns": [
+        {
+          "href": "index.details.html#r-nic-web-01-af2c9d",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "index.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
     },
     {
       "id": "r-vnet-atlas-demo-7611e0",
       "type": "cloud",
       "label": "vnet-atlas-demo",
-      "sublabel": "Virtual network",
-      "explanation": "Virtual network vnet-atlas-demo in resource group rg-atlas-demo, subscription 00000000-0000-0000-0000-000000000000, region westus3. Address space 10.20.0.0/16. It contains subnet snet-web. Source: properties.subnets[0].id on vnet-atlas-demo (examples/azure-vm-subnet/inventory.json line 91). It contains subnet snet-data. Source: properties.subnets[1].id on vnet-atlas-demo (examples/azure-vm-subnet/inventory.json line 98)."
+      "sublabel": "Virtual network · 10.20.0.0/16",
+      "explanation": "Virtual network vnet-atlas-demo in resource group rg-atlas-demo, subscription 00000000-0000-0000-0000-000000000000, region westus3. Address space: 10.20.0.0/16; Subnets: snet-web 10.20.1.0/24, snet-data 10.20.2.0/24; DNS servers: Azure-provided; Provisioning state: Succeeded. It contains subnet snet-web. Source: properties.subnets[0].id on vnet-atlas-demo (examples/azure-vm-subnet/inventory.json line 91). It contains subnet snet-data. Source: properties.subnets[1].id on vnet-atlas-demo (examples/azure-vm-subnet/inventory.json line 98).",
+      "drilldowns": [
+        {
+          "href": "index.details.html#r-vnet-atlas-demo-3aa50a",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "index.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
     },
     {
       "id": "r-snet-web-a64924",
       "type": "cloud",
       "label": "snet-web",
       "sublabel": "Subnet",
-      "explanation": "Subnet snet-web in resource group rg-atlas-demo, subscription 00000000-0000-0000-0000-000000000000, region westus3, from its virtual network vnet-atlas-demo. Address prefix 10.20.1.0/24. It hosts network interface nic-web-01. Source: properties.ipConfigurations[0].properties.subnet.id on nic-web-01 (examples/azure-vm-subnet/inventory.json line 62). It is contained by virtual network vnet-atlas-demo. Source: properties.subnets[0].id on vnet-atlas-demo (examples/azure-vm-subnet/inventory.json line 91)."
+      "explanation": "Subnet snet-web in resource group rg-atlas-demo, subscription 00000000-0000-0000-0000-000000000000, region westus3, from its virtual network vnet-atlas-demo. Address prefix 10.20.1.0/24. It hosts network interface nic-web-01. Source: properties.ipConfigurations[0].properties.subnet.id on nic-web-01 (examples/azure-vm-subnet/inventory.json line 62). It is contained by virtual network vnet-atlas-demo. Source: properties.subnets[0].id on vnet-atlas-demo (examples/azure-vm-subnet/inventory.json line 91).",
+      "drilldowns": [
+        {
+          "href": "index.details.html#r-snet-web-39e8f7",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "index.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
     },
     {
       "id": "r-snet-data-929863",
       "type": "cloud",
       "label": "snet-data",
       "sublabel": "Subnet",
-      "explanation": "Subnet snet-data in resource group rg-atlas-demo, subscription 00000000-0000-0000-0000-000000000000, region westus3, from its virtual network vnet-atlas-demo. Address prefix 10.20.2.0/24. It is contained by virtual network vnet-atlas-demo. Source: properties.subnets[1].id on vnet-atlas-demo (examples/azure-vm-subnet/inventory.json line 98)."
+      "explanation": "Subnet snet-data in resource group rg-atlas-demo, subscription 00000000-0000-0000-0000-000000000000, region westus3, from its virtual network vnet-atlas-demo. Address prefix 10.20.2.0/24. It is contained by virtual network vnet-atlas-demo. Source: properties.subnets[1].id on vnet-atlas-demo (examples/azure-vm-subnet/inventory.json line 98).",
+      "drilldowns": [
+        {
+          "href": "index.details.html#r-snet-data-db8aad",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "index.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
     },
     {
       "id": "r-nsg-web-68e86c",

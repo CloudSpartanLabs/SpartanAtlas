@@ -142,6 +142,10 @@
       "properties": {
         "publicIPAllocationMethod": "Static",
         "ipAddress": "203.0.113.25"
+      },
+      "tags": {
+        "env": "sample",
+        "owner": "web-team"
       }
     },
     {
@@ -155,6 +159,10 @@
         "sku": {
           "name": "Standard"
         }
+      },
+      "tags": {
+        "env": "sample",
+        "owner": "web-team"
       }
     },
     {
@@ -180,9 +188,31 @@
             "name": "vm-web-01-osdisk",
             "managedDisk": {
               "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-web/providers/Microsoft.Compute/disks/vm-web-01-osdisk"
-            }
+            },
+            "osType": "Linux"
+          },
+          "imageReference": {
+            "publisher": "Canonical",
+            "offer": "ubuntu-24_04-lts",
+            "sku": "server",
+            "version": "latest"
+          }
+        },
+        "osProfile": {
+          "computerName": "vm-web-01",
+          "adminUsername": "atlasadmin",
+          "adminPassword": null,
+          "linuxConfiguration": {
+            "disablePasswordAuthentication": true
           }
         }
+      },
+      "zones": [
+        "1"
+      ],
+      "tags": {
+        "env": "sample",
+        "owner": "web-team"
       }
     },
     {
@@ -207,6 +237,10 @@
         "networkSecurityGroup": {
           "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-network/providers/Microsoft.Network/networkSecurityGroups/nsg-web"
         }
+      },
+      "tags": {
+        "env": "sample",
+        "owner": "web-team"
       }
     },
     {
@@ -217,7 +251,17 @@
       "resourceGroup": "rg-atlas-web",
       "subscriptionId": "00000000-0000-0000-0000-000000000000",
       "properties": {
-        "diskSizeGB": 64
+        "diskSizeGB": 64,
+        "diskState": "Attached"
+      },
+      "sku": {
+        "name": "Premium_LRS",
+        "tier": "Premium"
+      },
+      "managedBy": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-web/providers/Microsoft.Compute/virtualMachines/vm-web-01",
+      "tags": {
+        "env": "sample",
+        "owner": "web-team"
       }
     },
     {
@@ -243,9 +287,31 @@
             "name": "vm-web-02-osdisk",
             "managedDisk": {
               "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-web/providers/Microsoft.Compute/disks/vm-web-02-osdisk"
-            }
+            },
+            "osType": "Linux"
+          },
+          "imageReference": {
+            "publisher": "Canonical",
+            "offer": "ubuntu-24_04-lts",
+            "sku": "server",
+            "version": "latest"
+          }
+        },
+        "osProfile": {
+          "computerName": "vm-web-02",
+          "adminUsername": "atlasadmin",
+          "adminPassword": null,
+          "linuxConfiguration": {
+            "disablePasswordAuthentication": true
           }
         }
+      },
+      "zones": [
+        "1"
+      ],
+      "tags": {
+        "env": "sample",
+        "owner": "web-team"
       }
     },
     {
@@ -270,6 +336,10 @@
         "networkSecurityGroup": {
           "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-network/providers/Microsoft.Network/networkSecurityGroups/nsg-web"
         }
+      },
+      "tags": {
+        "env": "sample",
+        "owner": "web-team"
       }
     },
     {
@@ -280,7 +350,17 @@
       "resourceGroup": "rg-atlas-web",
       "subscriptionId": "00000000-0000-0000-0000-000000000000",
       "properties": {
-        "diskSizeGB": 64
+        "diskSizeGB": 64,
+        "diskState": "Attached"
+      },
+      "sku": {
+        "name": "Premium_LRS",
+        "tier": "Premium"
+      },
+      "managedBy": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-web/providers/Microsoft.Compute/virtualMachines/vm-web-02",
+      "tags": {
+        "env": "sample",
+        "owner": "web-team"
       }
     },
     {
@@ -293,6 +373,10 @@
       "properties": {
         "publisher": "Microsoft.Azure.Monitor",
         "type": "AzureMonitorLinuxAgent"
+      },
+      "tags": {
+        "env": "sample",
+        "owner": "web-team"
       }
     },
     {
@@ -305,7 +389,15 @@
       "properties": {
         "sku": {
           "name": "standard"
-        }
+        },
+        "vaultUri": "https://kv-atlas-web.vault.azure.net/",
+        "enableRbacAuthorization": true,
+        "enableSoftDelete": true,
+        "enablePurgeProtection": true
+      },
+      "tags": {
+        "env": "sample",
+        "owner": "web-team"
       }
     },
     {
@@ -315,7 +407,11 @@
       "location": "westus3",
       "resourceGroup": "rg-atlas-web",
       "subscriptionId": "00000000-0000-0000-0000-000000000000",
-      "properties": {}
+      "properties": {},
+      "tags": {
+        "env": "sample",
+        "owner": "web-team"
+      }
     },
     {
       "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-web/providers/Microsoft.Web/staticSites/swa-atlas-status",
@@ -324,7 +420,11 @@
       "location": "westus3",
       "resourceGroup": "rg-atlas-web",
       "subscriptionId": "00000000-0000-0000-0000-000000000000",
-      "properties": {}
+      "properties": {},
+      "tags": {
+        "env": "sample",
+        "owner": "web-team"
+      }
     },
     {
       "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-app/providers/Microsoft.Compute/virtualMachines/vm-app-01",
@@ -348,7 +448,8 @@
           "osDisk": {
             "managedDisk": {
               "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-app/providers/Microsoft.Compute/disks/vm-app-01-osdisk"
-            }
+            },
+            "osType": "Windows"
           },
           "dataDisks": [
             {
@@ -357,7 +458,17 @@
                 "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-app/providers/Microsoft.Compute/disks/vm-app-01-data-00"
               }
             }
-          ]
+          ],
+          "imageReference": {
+            "publisher": "MicrosoftWindowsServer",
+            "offer": "WindowsServer",
+            "sku": "2025-datacenter-azure-edition",
+            "version": "latest"
+          }
+        },
+        "osProfile": {
+          "computerName": "vm-app-01",
+          "adminUsername": "atlasadmin"
         }
       }
     },
@@ -390,8 +501,14 @@
       "resourceGroup": "rg-atlas-app",
       "subscriptionId": "00000000-0000-0000-0000-000000000000",
       "properties": {
-        "diskSizeGB": 128
-      }
+        "diskSizeGB": 128,
+        "diskState": "Attached"
+      },
+      "sku": {
+        "name": "Premium_LRS",
+        "tier": "Premium"
+      },
+      "managedBy": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-app/providers/Microsoft.Compute/virtualMachines/vm-app-01"
     },
     {
       "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-app/providers/Microsoft.Compute/disks/vm-app-01-data-00",
@@ -401,8 +518,14 @@
       "resourceGroup": "rg-atlas-app",
       "subscriptionId": "00000000-0000-0000-0000-000000000000",
       "properties": {
-        "diskSizeGB": 512
-      }
+        "diskSizeGB": 512,
+        "diskState": "Attached"
+      },
+      "sku": {
+        "name": "Premium_LRS",
+        "tier": "Premium"
+      },
+      "managedBy": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-app/providers/Microsoft.Compute/virtualMachines/vm-app-01"
     },
     {
       "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-app/providers/Microsoft.Compute/snapshots/vm-app-01-data-00-nightly",
@@ -445,8 +568,18 @@
       "resourceGroup": "rg-atlas-data",
       "subscriptionId": "00000000-0000-0000-0000-000000000000",
       "properties": {
-        "kind": "StorageV2"
-      }
+        "kind": "StorageV2",
+        "accessTier": "Hot",
+        "supportsHttpsTrafficOnly": true,
+        "minimumTlsVersion": "TLS1_2",
+        "allowBlobPublicAccess": false,
+        "publicNetworkAccess": "Disabled"
+      },
+      "sku": {
+        "name": "Standard_ZRS",
+        "tier": "Standard"
+      },
+      "kind": "StorageV2"
     },
     {
       "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-data/providers/Microsoft.KeyVault/vaults/kv-atlas-data",
@@ -458,7 +591,11 @@
       "properties": {
         "sku": {
           "name": "standard"
-        }
+        },
+        "vaultUri": "https://kv-atlas-data.vault.azure.net/",
+        "enableRbacAuthorization": true,
+        "enableSoftDelete": true,
+        "enablePurgeProtection": true
       }
     },
     {
@@ -468,7 +605,16 @@
       "location": "westus3",
       "resourceGroup": "rg-atlas-data",
       "subscriptionId": "00000000-0000-0000-0000-000000000000",
-      "properties": {}
+      "properties": {
+        "kafkaEnabled": true,
+        "minimumTlsVersion": "1.2",
+        "exportConnectionString": "Endpoint=sb://evhns-atlas-telemetry.example.invalid/;SharedAccessKeyName=listen;SharedAccessKey=fictional-sample-value"
+      },
+      "sku": {
+        "name": "Standard",
+        "tier": "Standard",
+        "capacity": 1
+      }
     },
     {
       "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-ops/providers/Microsoft.OperationalInsights/workspaces/law-atlas",
@@ -478,7 +624,10 @@
       "resourceGroup": "rg-atlas-ops",
       "subscriptionId": "00000000-0000-0000-0000-000000000000",
       "properties": {
-        "retentionInDays": 30
+        "retentionInDays": 30,
+        "sku": {
+          "name": "PerGB2018"
+        }
       }
     },
     {

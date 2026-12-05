@@ -26,13 +26,25 @@ Reads one resource group only.
 
 .EXAMPLE
 pwsh ./discovery/azure/Invoke-SpartanAtlasAzureDiscovery.ps1 -SubscriptionId <guid> -ResourceGroupName rg-app -OutFile inventories/rg-app.json
+
+.EXAMPLE
+npm run discover -- -Full
+Reads every resource group, then writes a PDF report of every resource with all of
+its properties (secret values removed) to out/reports/.
+
+.EXAMPLE
+npm run discover -- -ResourceGroupName rg-app -Full
+The same report for one resource group.
 #>
 [CmdletBinding()]
 param(
     [Nullable[guid]] $SubscriptionId,
     [string] $ResourceGroupName,
     [string] $OutFile,
-    [switch] $Force
+    [switch] $Force,
+    # Also write a details report (PDF and HTML) of every resource read: key facts,
+    # links and all properties, with secret values removed.
+    [switch] $Full
 )
 
 Set-StrictMode -Version Latest
@@ -58,4 +70,11 @@ if (-not $OutFile) { $OutFile = Get-SpartanAtlasDefaultInventoryPath -Subscripti
 $inventory = Get-SpartanAtlasAzureInventory -SubscriptionId $subscription.Id -ResourceGroupName $ResourceGroupName -SubscriptionName $subscription.Name
 $file = Export-SpartanAtlasAzureInventory -Inventory $inventory -Path $OutFile -Force:$Force
 Write-Host "Wrote $($inventory.resources.Count) resources to $($file.FullName)"
+if ($Full) {
+    $repo = Resolve-Path (Join-Path $PSScriptRoot '..' '..')
+    $node = if ($env:npm_node_execpath) { $env:npm_node_execpath } else { 'node' }
+    Write-Host 'Writing the full resource report (secret values are never included)...'
+    & $node (Join-Path $repo 'bin' 'spartanatlas.mjs') report $file.FullName
+    if ($LASTEXITCODE -ne 0) { Write-Warning "The report was not completed (exit code $LASTEXITCODE). The inventory is still at $($file.FullName)." }
+}
 Write-Host "Next: node bin/spartanatlas.mjs render `"$OutFile`""

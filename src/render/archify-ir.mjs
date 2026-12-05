@@ -70,7 +70,7 @@ function clamp(text, max = 1200) {
   return text.length <= max ? text : text.slice(0, max - 1) + '…';
 }
 
-function explainNode(node, graph, byId, sourcePath) {
+function explainNode(node, graph, byId, sourcePath, facts = []) {
   const parts = [];
   const where = [];
   if (node.scope.group) where.push(`resource group ${node.scope.group}`);
@@ -80,11 +80,21 @@ function explainNode(node, graph, byId, sourcePath) {
     parts.push(`${node.typeLabel} ${node.name} is not in this inventory. Its name and type come from the reference below.${where.length ? ` The reference places it in ${where.join(', ')}.` : ''}`);
   } else {
     parts.push(`${node.typeLabel} ${node.name}${where.length ? ` in ${where.join(', ')}` : ''}.`);
-    const d = node.details ?? {};
-    if (d.size) parts.push(`Size ${d.size}.`);
-    if (d.privateIp) parts.push(`Private IP ${d.privateIp}.`);
-    if (d.addressSpace) parts.push(`Address space ${d.addressSpace}.`);
-    if (d.addressPrefix) parts.push(`Address prefix ${d.addressPrefix}.`);
+    if (facts.length) {
+      let line = '';
+      for (const [k, v] of facts) {
+        const next = `${line}${line ? '; ' : ''}${k}: ${v.length > 120 ? v.slice(0, 119) + '…' : v}`;
+        if (next.length > 420) break;
+        line = next;
+      }
+      parts.push(`${line}.`);
+    } else {
+      const d = node.details ?? {};
+      if (d.size) parts.push(`Size ${d.size}.`);
+      if (d.privateIp) parts.push(`Private IP ${d.privateIp}.`);
+      if (d.addressSpace) parts.push(`Address space ${d.addressSpace}.`);
+      if (d.addressPrefix) parts.push(`Address prefix ${d.addressPrefix}.`);
+    }
   }
   for (const e of graph.edges) {
     const outgoing = e.from === node.id;
@@ -115,8 +125,11 @@ function explainNode(node, graph, byId, sourcePath) {
  * @param opts.output  HTML filename (portable relative path) recorded in the IR
  * @param opts.title   diagram title
  * @param opts.iconNote one line describing where icons came from
+ * @param opts.facts    optional Map node id -> [[label, text]] key facts (src/report/facts.mjs)
+ * @param opts.headline optional Map node id -> short fact shown under the type
+ * @param opts.detailsHref optional (node) => same-directory href of the node's details, or null
  */
-export function graphToArchify(graph, { output, title, subtitle, iconNote }) {
+export function graphToArchify(graph, { output, title, subtitle, iconNote, facts, headline, detailsHref }) {
   const ids = componentIds(graph);
   const byId = new Map(graph.nodes.map((n) => [n.id, n]));
   const source = graph.sources[0];
@@ -133,14 +146,23 @@ export function graphToArchify(graph, { output, title, subtitle, iconNote }) {
       type: outside ? 'external' : ARCHIFY_TYPE_BY_CATEGORY[n.category] ?? 'backend',
       label: displayLabel(n.name),
       sublabel: n.status === 'unresolved' ? `${n.typeLabel}, not in inventory`
-        : elsewhere(n) ? `${n.typeLabel}, in resource group ${n.scope.group}` : n.typeLabel,
-      explanation: explainNode(n, graph, byId, sourcePath) +
+        : elsewhere(n) ? `${n.typeLabel}, other group`
+          : headline?.get(n.id) ? `${n.typeLabel} · ${headline.get(n.id)}` : n.typeLabel,
+      explanation: explainNode(n, graph, byId, sourcePath, facts?.get(n.id) ?? []) +
         (elsewhere(n) ? ` It is drawn in full in the diagram for resource group ${n.scope.group}.` : ''),
     };
     const size = labelSize(c.label);
     if (size) c.size = size;
     if (n.status === 'unresolved') c.tag = 'unresolved';
-    else if (elsewhere(n)) c.tag = 'other group';
+    else if (elsewhere(n)) c.tag = n.scope.group.length > 28 ? `${n.scope.group.slice(0, 27)}…` : n.scope.group;
+    const href = n.status === 'resolved' && detailsHref ? detailsHref(n) : null;
+    // Two entries, so Archify keeps a plain click for selecting the resource (one
+    // entry would turn the whole node into a link). The icon opens the first entry
+    // (src/render/viewer.mjs), as do double-click and Ctrl+click.
+    if (href) c.drilldowns = [
+      { href, label: 'Resource details: key facts, IPs, all properties' },
+      { href: href.replace(/#.*$/, ''), label: 'Details of every resource in this diagram' },
+    ];
     return c;
   });
 

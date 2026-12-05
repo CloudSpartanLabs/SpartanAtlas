@@ -40,58 +40,138 @@
       "id": "r-snet-app-866931",
       "type": "external",
       "label": "snet-app",
-      "sublabel": "Subnet, in resource group rg-atlas-network",
-      "explanation": "Subnet snet-app in resource group rg-atlas-network, subscription 00000000-0000-0000-0000-000000000000, region westus3, from its virtual network vnet-atlas-hub. Address prefix 10.40.2.0/24. It hosts network interface nic-app-01. Source: properties.ipConfigurations[0].properties.subnet.id on nic-app-01 (examples/azure-subscription/inventory.json line 377). It is drawn in full in the diagram for resource group rg-atlas-network.",
-      "tag": "other group"
+      "sublabel": "Subnet, other group",
+      "explanation": "Subnet snet-app in resource group rg-atlas-network, subscription 00000000-0000-0000-0000-000000000000, region westus3, from its virtual network vnet-atlas-hub. Address prefix 10.40.2.0/24. It hosts network interface nic-app-01. Source: properties.ipConfigurations[0].properties.subnet.id on nic-app-01 (examples/azure-subscription/inventory.json line 488). It is drawn in full in the diagram for resource group rg-atlas-network.",
+      "tag": "rg-atlas-network",
+      "drilldowns": [
+        {
+          "href": "rg-atlas-network.details.html#r-snet-app-83e729",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-atlas-network.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
     },
     {
       "id": "r-vm-app-01-e3b295",
       "type": "backend",
       "label": "vm-app-01",
-      "sublabel": "Virtual machine",
-      "explanation": "Virtual machine vm-app-01 in resource group rg-atlas-app, subscription 00000000-0000-0000-0000-000000000000, region westus3. Size Standard_D2s_v5. It uses network interface nic-app-01. Source: properties.networkProfile.networkInterfaces[0].id on vm-app-01 (examples/azure-subscription/inventory.json line 343). It uses managed disk vm-app-01-osdisk. Source: properties.storageProfile.osDisk.managedDisk.id on vm-app-01 (examples/azure-subscription/inventory.json line 350). It uses managed disk vm-app-01-data-00. Source: properties.storageProfile.dataDisks[0].managedDisk.id on vm-app-01 (examples/azure-subscription/inventory.json line 357)."
+      "sublabel": "Virtual machine · Standard_D2s_v5",
+      "explanation": "Virtual machine vm-app-01 in resource group rg-atlas-app, subscription 00000000-0000-0000-0000-000000000000, region westus3. Size: Standard_D2s_v5; Operating system: Windows; Image: MicrosoftWindowsServer / WindowsServer / 2025-datacenter-azure-edition / latest; Computer name: vm-app-01; Admin user name: atlasadmin; OS disk: vm-app-01-osdisk; Data disks: LUN 0: vm-app-01-data-00; Network interfaces: nic-app-01. It uses network interface nic-app-01. Source: properties.networkProfile.networkInterfaces[0].id on vm-app-01 (examples/azure-subscription/inventory.json line 443). It uses managed disk vm-app-01-osdisk. Source: properties.storageProfile.osDisk.managedDisk.id on vm-app-01 (examples/azure-subscription/inventory.json line 450). It uses managed disk vm-app-01-data-00. Source: properties.storageProfile.dataDisks[0].managedDisk.id on vm-app-01 (examples/azure-subscription/inventory.json line 458).",
+      "drilldowns": [
+        {
+          "href": "rg-atlas-app.details.html#r-vm-app-01-f758b8",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-atlas-app.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
     },
     {
       "id": "r-nic-app-01-2d453a",
       "type": "cloud",
       "label": "nic-app-01",
-      "sublabel": "Network interface",
-      "explanation": "Network interface nic-app-01 in resource group rg-atlas-app, subscription 00000000-0000-0000-0000-000000000000, region westus3. Private IP 10.40.2.4. It is used by virtual machine vm-app-01. Source: properties.networkProfile.networkInterfaces[0].id on vm-app-01 (examples/azure-subscription/inventory.json line 343). It connects to subnet snet-app. Source: properties.ipConfigurations[0].properties.subnet.id on nic-app-01 (examples/azure-subscription/inventory.json line 377)."
+      "sublabel": "Network interface · 10.40.2.4",
+      "explanation": "Network interface nic-app-01 in resource group rg-atlas-app, subscription 00000000-0000-0000-0000-000000000000, region westus3. Private IP addresses: 10.40.2.4 (allocation not recorded); Subnet: vnet-atlas-hub / snet-app. It is used by virtual machine vm-app-01. Source: properties.networkProfile.networkInterfaces[0].id on vm-app-01 (examples/azure-subscription/inventory.json line 443). It connects to subnet snet-app. Source: properties.ipConfigurations[0].properties.subnet.id on nic-app-01 (examples/azure-subscription/inventory.json line 488).",
+      "drilldowns": [
+        {
+          "href": "rg-atlas-app.details.html#r-nic-app-01-901841",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-atlas-app.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
     },
     {
       "id": "r-vm-app-01-osdisk-c38e78",
       "type": "database",
       "label": "vm-app-01-osdisk",
-      "sublabel": "Managed disk",
-      "explanation": "Managed disk vm-app-01-osdisk in resource group rg-atlas-app, subscription 00000000-0000-0000-0000-000000000000, region westus3. It is used by virtual machine vm-app-01. Source: properties.storageProfile.osDisk.managedDisk.id on vm-app-01 (examples/azure-subscription/inventory.json line 350)."
+      "sublabel": "Managed disk · 128 GB",
+      "explanation": "Managed disk vm-app-01-osdisk in resource group rg-atlas-app, subscription 00000000-0000-0000-0000-000000000000, region westus3. Size (GB): 128; Disk type: Premium_LRS; State: Attached; Attached to: vm-app-01. It is used by virtual machine vm-app-01. Source: properties.storageProfile.osDisk.managedDisk.id on vm-app-01 (examples/azure-subscription/inventory.json line 450).",
+      "drilldowns": [
+        {
+          "href": "rg-atlas-app.details.html#r-vm-app-01-osdisk-4e5eb0",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-atlas-app.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
     },
     {
       "id": "r-vm-app-01-data-00-07fa71",
       "type": "database",
       "label": "vm-app-01-data-00",
-      "sublabel": "Managed disk",
-      "explanation": "Managed disk vm-app-01-data-00 in resource group rg-atlas-app, subscription 00000000-0000-0000-0000-000000000000, region westus3. It is used by virtual machine vm-app-01. Source: properties.storageProfile.dataDisks[0].managedDisk.id on vm-app-01 (examples/azure-subscription/inventory.json line 357)."
+      "sublabel": "Managed disk · 512 GB",
+      "explanation": "Managed disk vm-app-01-data-00 in resource group rg-atlas-app, subscription 00000000-0000-0000-0000-000000000000, region westus3. Size (GB): 512; Disk type: Premium_LRS; State: Attached; Attached to: vm-app-01. It is used by virtual machine vm-app-01. Source: properties.storageProfile.dataDisks[0].managedDisk.id on vm-app-01 (examples/azure-subscription/inventory.json line 458).",
+      "drilldowns": [
+        {
+          "href": "rg-atlas-app.details.html#r-vm-app-01-data-00-50e58e",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-atlas-app.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
     },
     {
       "id": "r-vm-app-01-data-00-nightly-d8e41f",
       "type": "database",
       "label": "vm-app-01-data-00-nightly",
       "sublabel": "Disk snapshot",
-      "explanation": "Disk snapshot vm-app-01-data-00-nightly in resource group rg-atlas-app, subscription 00000000-0000-0000-0000-000000000000, region westus3."
+      "explanation": "Disk snapshot vm-app-01-data-00-nightly in resource group rg-atlas-app, subscription 00000000-0000-0000-0000-000000000000, region westus3. Size (GB): 512.",
+      "drilldowns": [
+        {
+          "href": "rg-atlas-app.details.html#r-vm-app-01-data-00-nightly-c26685",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-atlas-app.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
     },
     {
       "id": "r-branch-sql-01-65e5e0",
       "type": "backend",
       "label": "branch-sql-01",
-      "sublabel": "Azure Arc machine",
-      "explanation": "Azure Arc machine branch-sql-01 in resource group rg-atlas-app, subscription 00000000-0000-0000-0000-000000000000, region westus2."
+      "sublabel": "Azure Arc machine · windows",
+      "explanation": "Azure Arc machine branch-sql-01 in resource group rg-atlas-app, subscription 00000000-0000-0000-0000-000000000000, region westus2. Operating system: windows.",
+      "drilldowns": [
+        {
+          "href": "rg-atlas-app.details.html#r-branch-sql-01-ed5dc0",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-atlas-app.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
     },
     {
       "id": "r-branch-sql-01-d56027",
       "type": "database",
       "label": "branch-sql-01",
       "sublabel": "Arc-enabled SQL Server",
-      "explanation": "Arc-enabled SQL Server branch-sql-01 in resource group rg-atlas-app, subscription 00000000-0000-0000-0000-000000000000, region westus2."
+      "explanation": "Arc-enabled SQL Server branch-sql-01 in resource group rg-atlas-app, subscription 00000000-0000-0000-0000-000000000000, region westus2. Edition: Standard.",
+      "drilldowns": [
+        {
+          "href": "rg-atlas-app.details.html#r-branch-sql-01-b83e49",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-atlas-app.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
     }
   ],
   "connections": [

@@ -34,7 +34,7 @@
           "source": "src-1",
           "field": "id",
           "pointer": "/resources/26/id",
-          "line": 441
+          "line": 564
         }
       ]
     },
@@ -58,7 +58,7 @@
           "source": "src-1",
           "field": "id",
           "pointer": "/resources/27/id",
-          "line": 452
+          "line": 585
         }
       ]
     },
@@ -82,7 +82,7 @@
           "source": "src-1",
           "field": "id",
           "pointer": "/resources/28/id",
-          "line": 465
+          "line": 602
         }
       ]
     }
@@ -104,21 +104,21 @@
           "source": "src-1",
           "field": "resourceGroup",
           "pointer": "/resources/26/resourceGroup",
-          "line": 445,
+          "line": 568,
           "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-data/providers/microsoft.storage/storageaccounts/statlasdata01"
         },
         {
           "source": "src-1",
           "field": "resourceGroup",
           "pointer": "/resources/27/resourceGroup",
-          "line": 456,
+          "line": 589,
           "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-data/providers/microsoft.keyvault/vaults/kv-atlas-data"
         },
         {
           "source": "src-1",
           "field": "resourceGroup",
           "pointer": "/resources/28/resourceGroup",
-          "line": 469,
+          "line": 606,
           "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-data/providers/microsoft.eventhub/namespaces/evhns-atlas-telemetry"
         }
       ],

@@ -12,6 +12,9 @@ import { graphToArchify } from '../src/render/archify-ir.mjs';
 import { openIconPackage } from '../src/render/icons.mjs';
 import { splitByGroup } from '../src/graph/split.mjs';
 import { indexPage } from '../src/render/index-page.mjs';
+import { detailsPage, resourceAnchor, recordsByNode } from '../src/report/details-page.mjs';
+import { keyFacts, headlineFact } from '../src/report/facts.mjs';
+import { printToPdf, findBrowser } from '../src/report/pdf.mjs';
 import { renderWithArchify, runArchify, archifyPath, REPO_ROOT, ARCHIFY_PIN } from '../src/render/archify.mjs';
 
 const pkg = JSON.parse(readFileSync(join(REPO_ROOT, 'package.json'), 'utf8'));
@@ -21,6 +24,7 @@ const USAGE = `SpartanAtlas ${pkg.version}
 
 Usage:
   spartanatlas render <inventory.json> [--out <diagram.html>] [--azure-icons <zip-or-folder>] [--title <text>]
+  spartanatlas report <inventory.json> [--out <report.pdf>] [--resource-group <name>] [--html-only]
   spartanatlas graph <inventory.json> [--out <graph.json>]
   spartanatlas validate <graph.json>
   spartanatlas doctor
@@ -28,6 +32,11 @@ Usage:
 render   Normalize an Azure inventory, validate the graph, and render an interactive
          Archify HTML diagram. Writes <name>.html, <name>.graph.json and
          <name>.archify.json side by side.
+         Each resource links to its details: key facts, links and every property.
+report   Write a details report of every resource (or one resource group) as HTML
+         and PDF: key facts, IPs, sizes, links and all properties, grouped by
+         resource group. Secret values are never shown, only their property names.
+         PDF printing uses Chrome, Edge or Chromium if installed.
 graph    Write only the provider-neutral graph.
 validate Check a graph file against the SpartanAtlas graph rules.
 doctor   Report Node, Archify and icon package status, and whether Azure discovery
@@ -48,6 +57,25 @@ function loadGraph(inventoryPath) {
     fail(`${inventoryPath} is not valid JSON: ${err.message}`);
   }
   return normalizeAzureInventory(text, { sourcePath: shown });
+}
+
+function loadInventory(inventoryPath) {
+  return JSON.parse(readFileSync(resolve(inventoryPath), 'utf8'));
+}
+
+const BRAND_PNG = join(REPO_ROOT, 'assets', 'brand', 'spartanatlas-helm.png');
+const brandUri = () => (existsSync(BRAND_PNG) ? `data:image/png;base64,${readFileSync(BRAND_PNG).toString('base64')}` : null);
+
+/** Key facts and the one-line headline for every node that has an inventory record. */
+function factsFor(graph, inventory) {
+  const facts = new Map();
+  const headline = new Map();
+  for (const [id, rec] of recordsByNode(graph, inventory)) {
+    facts.set(id, keyFacts(rec));
+    const h = headlineFact(rec);
+    if (h) headline.set(id, h);
+  }
+  return { facts, headline };
 }
 
 function fail(message, code = 1) {
@@ -80,8 +108,11 @@ function render(positionals, values) {
     iconNote = `Icons: Microsoft Azure architecture icons, ${matches ? `package ${AZURE_ICON_PACKAGE.version}` : 'local copy'}, used under the Microsoft icon terms.`;
   }
 
+  const inventory = loadInventory(inventoryPath);
+  const { facts, headline } = factsFor(graph, inventory);
   const scope = graph.sources[0].scope ?? {};
   const fixture = graph.sources[0].kind === 'fixture';
+  const generator = `SpartanAtlas ${pkg.version}`;
   const subtitle = fixture
     ? 'Fictional sample. Select a resource to see the field behind each link.'
     : 'Read-only Azure Resource Graph export. Select a resource to see the field behind each link.';
@@ -90,9 +121,15 @@ function render(positionals, values) {
   // One resource group: one diagram, as before.
   if (graph.groups.length <= 1) {
     const title = values.title ?? `Azure: ${scope.resourceGroup ?? graph.groups[0]?.name ?? scope.subscriptionId ?? 'inventory'}`;
-    const r = renderDiagram(graph, { htmlPath, title, subtitle, icons, iconNote });
+    const details = `${basename(stem)}.details.html`;
+    writeFileSync(join(dirname(htmlPath), details), detailsPage({
+      graph, inventory, title: `${title}: resource details`, subtitle: 'Every resource, its key facts, its links and all of its properties.',
+      hrefFor: () => basename(htmlPath), backLink: { href: basename(htmlPath), label: 'Diagram' }, generator, iconDataUri: brandUri(),
+    }));
+    const r = renderDiagram(graph, { htmlPath, title, subtitle, icons, iconNote, facts, headline, detailsHref: (n) => `${details}#${resourceAnchor(n)}` });
     process.stdout.write([
       `Wrote ${posix(relative(process.cwd(), htmlPath))}`,
+      `  details: ${posix(relative(process.cwd(), join(dirname(htmlPath), details)))}`,
       `  ${summaryLine(graph)}`,
       `  icons: ${r.replaced} official, ${r.missing.length} shown as type labels${r.missing.length ? ` (${r.missing.join(', ')})` : ''}`,
       `  graph: ${posix(relative(process.cwd(), stem))}.graph.json`,
@@ -110,9 +147,19 @@ function render(positionals, values) {
   const parts = splitByGroup(graph);
   let replaced = 0;
   const missingTypes = new Set();
+  const slugOf = new Map(parts.map((p) => [p.group.name, p.slug]));
   for (const part of parts) {
     const page = join(groupDir, `${part.slug}.html`);
+    writeFileSync(join(groupDir, `${part.slug}.details.html`), detailsPage({
+      graph: part.graph, inventory, title: `Resource group ${part.group.name}: resource details`,
+      subtitle: 'Every resource in this group, its key facts, its links and all of its properties.',
+      hrefFor: () => `${part.slug}.html`, backLink: { href: `${part.slug}.html`, label: 'Diagram' }, generator, iconDataUri: brandUri(),
+    }));
     const r = renderDiagram(part.graph, {
+      facts,
+      headline,
+      // A neighbour from another group links to that group's details page.
+      detailsHref: (n) => (slugOf.has(n.scope.group) ? `${slugOf.get(n.scope.group)}.details.html#${resourceAnchor(n)}` : null),
       htmlPath: page,
       title: values.title ? `${values.title}: ${part.group.name}` : `Azure: ${part.group.name}`,
       subtitle,
@@ -123,17 +170,24 @@ function render(positionals, values) {
     replaced += r.replaced;
     for (const m of r.missingTypes) missingTypes.add(m);
   }
-  const brand = join(REPO_ROOT, 'assets', 'brand', 'spartanatlas-helm.png');
+  writeFileSync(join(dirname(htmlPath), 'details.html'), detailsPage({
+    graph, inventory, title: `${values.title ?? `Azure: ${subscriptionLabel}`}: resource details`,
+    subtitle: 'Every resource in every resource group, its key facts, its links and all of its properties.',
+    hrefFor: (n) => (slugOf.has(n.scope.group) ? `groups/${slugOf.get(n.scope.group)}.html` : null),
+    backLink: { href: indexName, label: 'All resource groups' }, generator, iconDataUri: brandUri(),
+  }));
   writeFileSync(htmlPath, indexPage({
     title: values.title ?? `Azure: ${subscriptionLabel}`,
     subtitle: fixture ? 'Fictional sample.' : 'Read-only Azure Resource Graph export.',
-    groups: parts.map((p) => ({ name: p.group.name, href: `groups/${p.slug}.html`, counts: p.counts })),
+    groups: parts.map((p) => ({ name: p.group.name, href: `groups/${p.slug}.html`, detailsHref: `groups/${p.slug}.details.html`, counts: p.counts })),
     totals: { resources: graph.nodes.filter((n) => n.status === 'resolved').length, links: graph.edges.length, groups: graph.groups.length },
-    iconDataUri: existsSync(brand) ? `data:image/png;base64,${readFileSync(brand).toString('base64')}` : null,
-    generator: `SpartanAtlas ${pkg.version}`,
+    iconDataUri: brandUri(),
+    generator,
+    detailsHref: 'details.html',
   }));
   process.stdout.write([
     `Wrote ${posix(relative(process.cwd(), htmlPath))} and ${parts.length} resource group diagrams in ${posix(relative(process.cwd(), groupDir))}/`,
+    `  details: ${posix(relative(process.cwd(), join(dirname(htmlPath), 'details.html')))} (all resources) and one per group`,
     `  ${summaryLine(graph)}`,
     `  icons: ${replaced} official across all diagrams; types without an icon: ${missingTypes.size ? [...missingTypes].sort().join(', ') : 'none'}`,
     `  graph: ${posix(relative(process.cwd(), stem))}.graph.json`,
@@ -149,9 +203,9 @@ function summaryLine(graph) {
 }
 
 /** Render one graph to one Archify diagram. Returns icon counts. */
-function renderDiagram(graph, { htmlPath, title, subtitle, icons, iconNote, backLink }) {
+function renderDiagram(graph, { htmlPath, title, subtitle, icons, iconNote, backLink, facts, headline, detailsHref }) {
   const stem = htmlPath.replace(/\.html$/i, '');
-  const { ir, ids } = graphToArchify(graph, { output: basename(htmlPath), title, subtitle, iconNote });
+  const { ir, ids } = graphToArchify(graph, { output: basename(htmlPath), title, subtitle, iconNote, facts, headline, detailsHref });
   const iconsByComponent = new Map();
   const missing = [];
   const missingTypes = new Set();
@@ -173,6 +227,47 @@ function renderDiagram(graph, { htmlPath, title, subtitle, icons, iconNote, back
     backLink,
   });
   return { replaced: replaced.size, missing, missingTypes };
+}
+
+function report(positionals, values) {
+  const [inventoryPath] = positionals;
+  if (!inventoryPath) fail('report needs an inventory file.\n\n' + USAGE);
+  let graph = loadGraph(inventoryPath);
+  const inventory = loadInventory(inventoryPath);
+  const rg = values['resource-group'];
+  if (rg) {
+    const part = splitByGroup(graph).find((p) => p.group.name.toLowerCase() === rg.toLowerCase());
+    if (!part) fail(`Resource group "${rg}" is not in ${inventoryPath}. Groups: ${graph.groups.map((g) => g.name).sort().join(', ') || 'none'}.`);
+    graph = part.graph;
+  }
+  if (graph.nodes.length === 0) fail(`${inventoryPath} lists no resources, so there is nothing to report.`, 3);
+  const base = basename(inventoryPath).replace(/\.json$/i, '') + (rg ? `-${rg.toLowerCase().replace(/[^a-z0-9]+/g, '-')}` : '') + '-report';
+  const pdfPath = resolve(values.out ?? join('out', 'reports', `${base}.pdf`));
+  if (!/\.pdf$/i.test(pdfPath)) fail('--out must end in .pdf');
+  mkdirSync(dirname(pdfPath), { recursive: true });
+  const htmlPath = pdfPath.replace(/\.pdf$/i, '.html');
+  const scope = inventory.scope ?? {};
+  const where = rg ? `resource group ${graph.groups[0]?.name ?? rg}` : scope.resourceGroup ? `resource group ${scope.resourceGroup}` : (scope.subscriptionName ?? scope.subscriptionId ?? 'inventory');
+  writeFileSync(htmlPath, detailsPage({
+    graph, inventory,
+    title: values.title ?? `Azure resource report: ${where}`,
+    subtitle: `${inventory.source === 'fixture' ? 'Fictional sample. ' : ''}Read-only Azure Resource Graph export: key facts, links and all properties of every resource${rg ? ' in this resource group' : ''}.`,
+    generator: `SpartanAtlas ${pkg.version}`, iconDataUri: brandUri(),
+  }));
+  const lines = [`Wrote ${posix(relative(process.cwd(), htmlPath))}`];
+  if (!values['html-only']) {
+    try {
+      printToPdf(htmlPath, pdfPath);
+      lines.unshift(`Wrote ${posix(relative(process.cwd(), pdfPath))}`);
+    } catch (err) {
+      lines.push(`PDF not written: ${err.message}`);
+      process.stdout.write(lines.join('\n') + '\n');
+      process.exit(4);
+    }
+  }
+  const resources = graph.nodes.filter((n) => n.status === 'resolved').length;
+  lines.push(`  ${resources} resources in ${graph.groups.length} resource group(s); secret values are not included`);
+  process.stdout.write(lines.join('\n') + '\n');
 }
 
 function graphCmd(positionals, values) {
@@ -263,6 +358,8 @@ const { positionals, values } = parseArgs({
     out: { type: 'string', short: 'o' },
     'azure-icons': { type: 'string' },
     title: { type: 'string' },
+    'resource-group': { type: 'string' },
+    'html-only': { type: 'boolean' },
     help: { type: 'boolean', short: 'h' },
     version: { type: 'boolean' },
   },
@@ -273,6 +370,7 @@ try {
   if (values.version) process.stdout.write(`${pkg.version}\n`);
   else if (values.help || !command) process.stdout.write(USAGE + '\n');
   else if (command === 'render') render(rest, values);
+  else if (command === 'report') report(rest, values);
   else if (command === 'graph') graphCmd(rest, values);
   else if (command === 'validate') validateCmd(rest);
   else if (command === 'doctor') doctor();

@@ -41,28 +41,68 @@
       "type": "backend",
       "label": "law-atlas",
       "sublabel": "Log Analytics workspace",
-      "explanation": "Log Analytics workspace law-atlas in resource group rg-atlas-ops, subscription 00000000-0000-0000-0000-000000000000, region westus3."
+      "explanation": "Log Analytics workspace law-atlas in resource group rg-atlas-ops, subscription 00000000-0000-0000-0000-000000000000, region westus3. Pricing tier: PerGB2018; Retention (days): 30.",
+      "drilldowns": [
+        {
+          "href": "rg-atlas-ops.details.html#r-law-atlas-65fdb6",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-atlas-ops.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
     },
     {
       "id": "r-dcr-atlas-linux-4de43e",
       "type": "backend",
       "label": "dcr-atlas-linux",
       "sublabel": "Data collection rule",
-      "explanation": "Data collection rule dcr-atlas-linux in resource group rg-atlas-ops, subscription 00000000-0000-0000-0000-000000000000, region westus3."
+      "explanation": "Data collection rule dcr-atlas-linux in resource group rg-atlas-ops, subscription 00000000-0000-0000-0000-000000000000, region westus3.",
+      "drilldowns": [
+        {
+          "href": "rg-atlas-ops.details.html#r-dcr-atlas-linux-cc0e3c",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-atlas-ops.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
     },
     {
       "id": "r-mc-atlas-weekly-e069fc",
       "type": "backend",
       "label": "mc-atlas-weekly",
       "sublabel": "Maintenance configuration",
-      "explanation": "Maintenance configuration mc-atlas-weekly in resource group rg-atlas-ops, subscription 00000000-0000-0000-0000-000000000000, region westus3."
+      "explanation": "Maintenance configuration mc-atlas-weekly in resource group rg-atlas-ops, subscription 00000000-0000-0000-0000-000000000000, region westus3.",
+      "drilldowns": [
+        {
+          "href": "rg-atlas-ops.details.html#r-mc-atlas-weekly-103513",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-atlas-ops.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
     },
     {
       "id": "r-ssh-atlas-admin-8c49ce",
       "type": "security",
       "label": "ssh-atlas-admin",
       "sublabel": "SSH public key",
-      "explanation": "SSH public key ssh-atlas-admin in resource group rg-atlas-ops, subscription 00000000-0000-0000-0000-000000000000, region westus3."
+      "explanation": "SSH public key ssh-atlas-admin in resource group rg-atlas-ops, subscription 00000000-0000-0000-0000-000000000000, region westus3.",
+      "drilldowns": [
+        {
+          "href": "rg-atlas-ops.details.html#r-ssh-atlas-admin-dd7bf3",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-atlas-ops.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
     }
   ],
   "connections": [],

@@ -33,12 +33,22 @@
     <a class="card" href="azure-vm-subnet/index.html">
       <h2>One resource group</h2>
       <p>A virtual machine traced to its subnet. Every arrow is labelled with the field that names its target, including one inferred link and one reference outside the inventory.</p>
-      <p class="meta">7 resources, 6 links, 1 resource group</p>
+      <p class="meta">details: demo/azure-vm-subnet/index.details.html</p>
     </a>
     <a class="card" href="azure-subscription/index.html">
       <h2>A whole subscription</h2>
       <p>Five resource groups: a network hub, web and app tiers, data and operations. An index lists every group, and each group has its own diagram. Links between groups appear in both.</p>
-      <p class="meta">36 resources, 18 links, 5 resource groups</p>
+      <p class="meta">details: demo/azure-subscription/details.html (all resources) and one per group</p>
+    </a>
+  </div>
+  <div class="cards" style="margin-top:1rem">
+    <a class="card" href="azure-subscription/details.html">
+      <h2>Resource details</h2>
+      <p>Every resource with its key facts (size, OS, IP addresses, SKU), its links and all of its properties. Select a resource's icon on any diagram to open its entry.</p>
+    </a>
+    <a class="card" href="azure-subscription/report.pdf">
+      <h2>Full report (PDF)</h2>
+      <p>The same details as a printable PDF, made by <code>npm run discover -- -Full</code>. Secret values are replaced, and only their property names are listed.</p>
     </a>
   </div>
   <footer>

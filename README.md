@@ -88,7 +88,28 @@ node bin/spartanatlas.mjs render inventories/<file>.json --out out/<name>/index.
 
 To read one resource group only, run `npm run discover -- -ResourceGroupName <resource-group>`.
 
-When an inventory spans more than one resource group, `render` draws one diagram per group, in `out/<name>/groups/`, and writes an index page listing every group with its resource and link counts. A whole subscription in one diagram would be too small to read. A link to a resource in another group is drawn in both groups' diagrams, and that resource is marked "in resource group …". Each group's page links back to the index. An inventory with one group renders to a single diagram, as in the sample.
+When an inventory spans more than one resource group, `render` draws one diagram per group, in `out/<name>/groups/`, and writes an index page listing every group with its resource and link counts. A whole subscription in one diagram would be too small to read. A link to a resource in another group is drawn in both groups' diagrams, and that resource is marked "other group" with the name of its group. Each group's page links back to the index. An inventory with one group renders to a single diagram, as in the sample.
+
+### Resource details
+
+Each resource on a diagram shows its key fact under its type: a VM's size, a network interface's private IP, a public IP address, a disk's size. Select a resource and its passport lists more key facts, its links, and a **Resource details** entry. Select a resource's icon (or double-click the resource) to open its details page directly.
+
+The details page shows, for every resource: its key facts (for example size, operating system, image, IP addresses, subnet, SKU, access tier, TLS version, tags), each link with the field it comes from, and every property Azure Resource Graph returned, grouped and labelled. `render` writes one details page per diagram, and for a whole subscription also `details.html` for every group, linked from the index.
+
+<p align="center"><img src="assets/screenshots/resource-details.png" alt="Details page for the fictional vm-web-01: key facts such as size Standard_B2s, Linux, the Ubuntu image, availability zone 1 and the admin user, then its links with the field behind each" width="760"></p>
+
+### Full report as a PDF
+
+```bash
+npm run discover -- -Full                                    # every resource group
+npm run discover -- -ResourceGroupName <resource-group> -Full # one resource group
+```
+
+`-Full` reads the inventory as usual, then writes a report of every resource to `out/reports/<inventory>-report.pdf` (and `.html`): a summary, a table of contents by resource group, then each resource with its key facts, links and all properties. To report on an inventory you already have, run `node bin/spartanatlas.mjs report inventories/<file>.json`, optionally with `--resource-group <name>`.
+
+The PDF is printed by Chrome, Edge or Chromium, whichever is installed, in headless mode, from a local file. Set `SPARTANATLAS_BROWSER` to choose one. Without a browser, the HTML report is still written. A large subscription makes a long report, because every property of every resource is included.
+
+**Secrets are never shown.** A value whose property name or content looks like a password, key, token, credential or connection string is replaced with "[secret: value not shown]", in the diagram, the details page and the PDF. Each resource with one lists only the property names, and the summary gives the count. References that only name a secret (a Key Vault URI, a key's name or expiry) are shown. The rules are in [src/report/facts.mjs](src/report/facts.mjs).
 
 Real inventories contain your resource names and addresses. The `inventories/` folder and any `*.inventory.json` file are ignored by Git. Keep real inventories out of issues and pull requests.
 

@@ -41,94 +41,224 @@
       "type": "security",
       "label": "nsg-web",
       "sublabel": "Network security group",
-      "explanation": "Network security group nsg-web in resource group rg-atlas-network, subscription 00000000-0000-0000-0000-000000000000, region westus3. It filters subnet snet-web. Source: properties.subnets[0].properties.networkSecurityGroup.id on vnet-atlas-hub (examples/azure-subscription/inventory.json line 65). It filters network interface nic-web-01. Source: properties.networkSecurityGroup.id on nic-web-01 (examples/azure-subscription/inventory.json line 208). It filters network interface nic-web-02. Source: properties.networkSecurityGroup.id on nic-web-02 (examples/azure-subscription/inventory.json line 271)."
+      "explanation": "Network security group nsg-web in resource group rg-atlas-network, subscription 00000000-0000-0000-0000-000000000000, region westus3. Rules: 100 allow-https: Allow Inbound Tcp * → *:443. It filters subnet snet-web. Source: properties.subnets[0].properties.networkSecurityGroup.id on vnet-atlas-hub (examples/azure-subscription/inventory.json line 65). It filters network interface nic-web-01. Source: properties.networkSecurityGroup.id on nic-web-01 (examples/azure-subscription/inventory.json line 238). It filters network interface nic-web-02. Source: properties.networkSecurityGroup.id on nic-web-02 (examples/azure-subscription/inventory.json line 337).",
+      "drilldowns": [
+        {
+          "href": "rg-atlas-network.details.html#r-nsg-web-938b85",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-atlas-network.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
     },
     {
       "id": "r-nsg-app-8e8e6b",
       "type": "security",
       "label": "nsg-app",
       "sublabel": "Network security group",
-      "explanation": "Network security group nsg-app in resource group rg-atlas-network, subscription 00000000-0000-0000-0000-000000000000, region westus3. It filters subnet snet-app. Source: properties.subnets[1].properties.networkSecurityGroup.id on vnet-atlas-hub (examples/azure-subscription/inventory.json line 75)."
+      "explanation": "Network security group nsg-app in resource group rg-atlas-network, subscription 00000000-0000-0000-0000-000000000000, region westus3. Rules: No custom rules (Azure defaults only). It filters subnet snet-app. Source: properties.subnets[1].properties.networkSecurityGroup.id on vnet-atlas-hub (examples/azure-subscription/inventory.json line 75).",
+      "drilldowns": [
+        {
+          "href": "rg-atlas-network.details.html#r-nsg-app-b99761",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-atlas-network.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
     },
     {
       "id": "r-vnet-atlas-hub-7bc86e",
       "type": "cloud",
       "label": "vnet-atlas-hub",
-      "sublabel": "Virtual network",
-      "explanation": "Virtual network vnet-atlas-hub in resource group rg-atlas-network, subscription 00000000-0000-0000-0000-000000000000, region westus3. Address space 10.40.0.0/16. It contains subnet snet-web. Source: properties.subnets[0].id on vnet-atlas-hub (examples/azure-subscription/inventory.json line 60). It contains subnet snet-app. Source: properties.subnets[1].id on vnet-atlas-hub (examples/azure-subscription/inventory.json line 70). It contains subnet GatewaySubnet. Source: properties.subnets[2].id on vnet-atlas-hub (examples/azure-subscription/inventory.json line 80)."
+      "sublabel": "Virtual network · 10.40.0.0/16",
+      "explanation": "Virtual network vnet-atlas-hub in resource group rg-atlas-network, subscription 00000000-0000-0000-0000-000000000000, region westus3. Address space: 10.40.0.0/16; Subnets: snet-web 10.40.1.0/24, snet-app 10.40.2.0/24, GatewaySubnet 10.40.255.0/27; DNS servers: Azure-provided. It contains subnet snet-web. Source: properties.subnets[0].id on vnet-atlas-hub (examples/azure-subscription/inventory.json line 60). It contains subnet snet-app. Source: properties.subnets[1].id on vnet-atlas-hub (examples/azure-subscription/inventory.json line 70). It contains subnet GatewaySubnet. Source: properties.subnets[2].id on vnet-atlas-hub (examples/azure-subscription/inventory.json line 80).",
+      "drilldowns": [
+        {
+          "href": "rg-atlas-network.details.html#r-vnet-atlas-hub-ecb832",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-atlas-network.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
     },
     {
       "id": "r-snet-web-a4730d",
       "type": "cloud",
       "label": "snet-web",
       "sublabel": "Subnet",
-      "explanation": "Subnet snet-web in resource group rg-atlas-network, subscription 00000000-0000-0000-0000-000000000000, region westus3, from its virtual network vnet-atlas-hub. Address prefix 10.40.1.0/24. It is contained by virtual network vnet-atlas-hub. Source: properties.subnets[0].id on vnet-atlas-hub (examples/azure-subscription/inventory.json line 60). It is filtered by network security group nsg-web. Source: properties.subnets[0].properties.networkSecurityGroup.id on vnet-atlas-hub (examples/azure-subscription/inventory.json line 65). It hosts network interface nic-web-01. Source: properties.ipConfigurations[0].properties.subnet.id on nic-web-01 (examples/azure-subscription/inventory.json line 201). It hosts network interface nic-web-02. Source: properties.ipConfigurations[0].properties.subnet.id on nic-web-02 (examples/azure-subscription/inventory.json line 264)."
+      "explanation": "Subnet snet-web in resource group rg-atlas-network, subscription 00000000-0000-0000-0000-000000000000, region westus3, from its virtual network vnet-atlas-hub. Address prefix 10.40.1.0/24. It is contained by virtual network vnet-atlas-hub. Source: properties.subnets[0].id on vnet-atlas-hub (examples/azure-subscription/inventory.json line 60). It is filtered by network security group nsg-web. Source: properties.subnets[0].properties.networkSecurityGroup.id on vnet-atlas-hub (examples/azure-subscription/inventory.json line 65). It hosts network interface nic-web-01. Source: properties.ipConfigurations[0].properties.subnet.id on nic-web-01 (examples/azure-subscription/inventory.json line 231). It hosts network interface nic-web-02. Source: properties.ipConfigurations[0].properties.subnet.id on nic-web-02 (examples/azure-subscription/inventory.json line 330).",
+      "drilldowns": [
+        {
+          "href": "rg-atlas-network.details.html#r-snet-web-d7dc21",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-atlas-network.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
     },
     {
       "id": "r-snet-app-866931",
       "type": "cloud",
       "label": "snet-app",
       "sublabel": "Subnet",
-      "explanation": "Subnet snet-app in resource group rg-atlas-network, subscription 00000000-0000-0000-0000-000000000000, region westus3, from its virtual network vnet-atlas-hub. Address prefix 10.40.2.0/24. It is contained by virtual network vnet-atlas-hub. Source: properties.subnets[1].id on vnet-atlas-hub (examples/azure-subscription/inventory.json line 70). It is filtered by network security group nsg-app. Source: properties.subnets[1].properties.networkSecurityGroup.id on vnet-atlas-hub (examples/azure-subscription/inventory.json line 75). It hosts network interface nic-app-01. Source: properties.ipConfigurations[0].properties.subnet.id on nic-app-01 (examples/azure-subscription/inventory.json line 377)."
+      "explanation": "Subnet snet-app in resource group rg-atlas-network, subscription 00000000-0000-0000-0000-000000000000, region westus3, from its virtual network vnet-atlas-hub. Address prefix 10.40.2.0/24. It is contained by virtual network vnet-atlas-hub. Source: properties.subnets[1].id on vnet-atlas-hub (examples/azure-subscription/inventory.json line 70). It is filtered by network security group nsg-app. Source: properties.subnets[1].properties.networkSecurityGroup.id on vnet-atlas-hub (examples/azure-subscription/inventory.json line 75). It hosts network interface nic-app-01. Source: properties.ipConfigurations[0].properties.subnet.id on nic-app-01 (examples/azure-subscription/inventory.json line 488).",
+      "drilldowns": [
+        {
+          "href": "rg-atlas-network.details.html#r-snet-app-83e729",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-atlas-network.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
     },
     {
       "id": "r-gatewaysubnet-4bf67a",
       "type": "cloud",
       "label": "GatewaySubnet",
       "sublabel": "Subnet",
-      "explanation": "Subnet GatewaySubnet in resource group rg-atlas-network, subscription 00000000-0000-0000-0000-000000000000, region westus3, from its virtual network vnet-atlas-hub. Address prefix 10.40.255.0/27. It is contained by virtual network vnet-atlas-hub. Source: properties.subnets[2].id on vnet-atlas-hub (examples/azure-subscription/inventory.json line 80)."
+      "explanation": "Subnet GatewaySubnet in resource group rg-atlas-network, subscription 00000000-0000-0000-0000-000000000000, region westus3, from its virtual network vnet-atlas-hub. Address prefix 10.40.255.0/27. It is contained by virtual network vnet-atlas-hub. Source: properties.subnets[2].id on vnet-atlas-hub (examples/azure-subscription/inventory.json line 80).",
+      "drilldowns": [
+        {
+          "href": "rg-atlas-network.details.html#r-gatewaysubnet-027075",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-atlas-network.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
     },
     {
       "id": "r-pip-atlas-vpn-adbbb3",
       "type": "cloud",
       "label": "pip-atlas-vpn",
-      "sublabel": "Public IP address",
-      "explanation": "Public IP address pip-atlas-vpn in resource group rg-atlas-network, subscription 00000000-0000-0000-0000-000000000000, region westus3."
+      "sublabel": "Public IP address · 203.0.113.10",
+      "explanation": "Public IP address pip-atlas-vpn in resource group rg-atlas-network, subscription 00000000-0000-0000-0000-000000000000, region westus3. IP address: 203.0.113.10; Allocation: Static.",
+      "drilldowns": [
+        {
+          "href": "rg-atlas-network.details.html#r-pip-atlas-vpn-78b765",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-atlas-network.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
     },
     {
       "id": "r-vgw-atlas-hub-f53592",
       "type": "cloud",
       "label": "vgw-atlas-hub",
-      "sublabel": "Virtual network gateway",
-      "explanation": "Virtual network gateway vgw-atlas-hub in resource group rg-atlas-network, subscription 00000000-0000-0000-0000-000000000000, region westus3."
+      "sublabel": "Virtual network gateway · VpnGw1",
+      "explanation": "Virtual network gateway vgw-atlas-hub in resource group rg-atlas-network, subscription 00000000-0000-0000-0000-000000000000, region westus3. Gateway type: Vpn; Gateway SKU: VpnGw1.",
+      "drilldowns": [
+        {
+          "href": "rg-atlas-network.details.html#r-vgw-atlas-hub-79f8e4",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-atlas-network.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
     },
     {
       "id": "r-lgw-branch-office-71ca74",
       "type": "cloud",
       "label": "lgw-branch-office",
-      "sublabel": "Local network gateway",
-      "explanation": "Local network gateway lgw-branch-office in resource group rg-atlas-network, subscription 00000000-0000-0000-0000-000000000000, region westus3."
+      "sublabel": "Local network gateway · 198.51.100.20",
+      "explanation": "Local network gateway lgw-branch-office in resource group rg-atlas-network, subscription 00000000-0000-0000-0000-000000000000, region westus3. Gateway IP: 198.51.100.20.",
+      "drilldowns": [
+        {
+          "href": "rg-atlas-network.details.html#r-lgw-branch-office-082087",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-atlas-network.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
     },
     {
       "id": "r-nw-atlas-westus3-06963e",
       "type": "cloud",
       "label": "nw-atlas-westus3",
       "sublabel": "Network watcher",
-      "explanation": "Network watcher nw-atlas-westus3 in resource group rg-atlas-network, subscription 00000000-0000-0000-0000-000000000000, region westus3."
+      "explanation": "Network watcher nw-atlas-westus3 in resource group rg-atlas-network, subscription 00000000-0000-0000-0000-000000000000, region westus3.",
+      "drilldowns": [
+        {
+          "href": "rg-atlas-network.details.html#r-nw-atlas-westus3-6cd18f",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-atlas-network.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
     },
     {
       "id": "r-nic-web-01-a22668",
       "type": "external",
       "label": "nic-web-01",
-      "sublabel": "Network interface, in resource group rg-atlas-web",
-      "explanation": "Network interface nic-web-01 in resource group rg-atlas-web, subscription 00000000-0000-0000-0000-000000000000, region westus3. Private IP 10.40.1.4. It connects to subnet snet-web. Source: properties.ipConfigurations[0].properties.subnet.id on nic-web-01 (examples/azure-subscription/inventory.json line 201). It is filtered by network security group nsg-web. Source: properties.networkSecurityGroup.id on nic-web-01 (examples/azure-subscription/inventory.json line 208). It is drawn in full in the diagram for resource group rg-atlas-web.",
-      "tag": "other group"
+      "sublabel": "Network interface, other group",
+      "explanation": "Network interface nic-web-01 in resource group rg-atlas-web, subscription 00000000-0000-0000-0000-000000000000, region westus3. Private IP addresses: 10.40.1.4 (allocation not recorded); Subnet: vnet-atlas-hub / snet-web; Network security group: nsg-web; Tags: env=sample, owner=web-team. It connects to subnet snet-web. Source: properties.ipConfigurations[0].properties.subnet.id on nic-web-01 (examples/azure-subscription/inventory.json line 231). It is filtered by network security group nsg-web. Source: properties.networkSecurityGroup.id on nic-web-01 (examples/azure-subscription/inventory.json line 238). It is drawn in full in the diagram for resource group rg-atlas-web.",
+      "tag": "rg-atlas-web",
+      "drilldowns": [
+        {
+          "href": "rg-atlas-web.details.html#r-nic-web-01-703c61",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-atlas-web.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
     },
     {
       "id": "r-nic-web-02-633e39",
       "type": "external",
       "label": "nic-web-02",
-      "sublabel": "Network interface, in resource group rg-atlas-web",
-      "explanation": "Network interface nic-web-02 in resource group rg-atlas-web, subscription 00000000-0000-0000-0000-000000000000, region westus3. Private IP 10.40.1.5. It connects to subnet snet-web. Source: properties.ipConfigurations[0].properties.subnet.id on nic-web-02 (examples/azure-subscription/inventory.json line 264). It is filtered by network security group nsg-web. Source: properties.networkSecurityGroup.id on nic-web-02 (examples/azure-subscription/inventory.json line 271). It is drawn in full in the diagram for resource group rg-atlas-web.",
-      "tag": "other group"
+      "sublabel": "Network interface, other group",
+      "explanation": "Network interface nic-web-02 in resource group rg-atlas-web, subscription 00000000-0000-0000-0000-000000000000, region westus3. Private IP addresses: 10.40.1.5 (allocation not recorded); Subnet: vnet-atlas-hub / snet-web; Network security group: nsg-web; Tags: env=sample, owner=web-team. It connects to subnet snet-web. Source: properties.ipConfigurations[0].properties.subnet.id on nic-web-02 (examples/azure-subscription/inventory.json line 330). It is filtered by network security group nsg-web. Source: properties.networkSecurityGroup.id on nic-web-02 (examples/azure-subscription/inventory.json line 337). It is drawn in full in the diagram for resource group rg-atlas-web.",
+      "tag": "rg-atlas-web",
+      "drilldowns": [
+        {
+          "href": "rg-atlas-web.details.html#r-nic-web-02-713c63",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-atlas-web.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
     },
     {
       "id": "r-nic-app-01-2d453a",
       "type": "external",
       "label": "nic-app-01",
-      "sublabel": "Network interface, in resource group rg-atlas-app",
-      "explanation": "Network interface nic-app-01 in resource group rg-atlas-app, subscription 00000000-0000-0000-0000-000000000000, region westus3. Private IP 10.40.2.4. It connects to subnet snet-app. Source: properties.ipConfigurations[0].properties.subnet.id on nic-app-01 (examples/azure-subscription/inventory.json line 377). It is drawn in full in the diagram for resource group rg-atlas-app.",
-      "tag": "other group"
+      "sublabel": "Network interface, other group",
+      "explanation": "Network interface nic-app-01 in resource group rg-atlas-app, subscription 00000000-0000-0000-0000-000000000000, region westus3. Private IP addresses: 10.40.2.4 (allocation not recorded); Subnet: vnet-atlas-hub / snet-app. It connects to subnet snet-app. Source: properties.ipConfigurations[0].properties.subnet.id on nic-app-01 (examples/azure-subscription/inventory.json line 488). It is drawn in full in the diagram for resource group rg-atlas-app.",
+      "tag": "rg-atlas-app",
+      "drilldowns": [
+        {
+          "href": "rg-atlas-app.details.html#r-nic-app-01-901841",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-atlas-app.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
     }
   ],
   "connections": [

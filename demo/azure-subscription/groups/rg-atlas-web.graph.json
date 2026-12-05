@@ -110,7 +110,7 @@
           "source": "src-1",
           "field": "id",
           "pointer": "/resources/8/id",
-          "line": 148
+          "line": 152
         }
       ]
     },
@@ -136,7 +136,7 @@
           "source": "src-1",
           "field": "id",
           "pointer": "/resources/9/id",
-          "line": 161
+          "line": 169
         }
       ]
     },
@@ -162,7 +162,7 @@
           "source": "src-1",
           "field": "id",
           "pointer": "/resources/10/id",
-          "line": 189
+          "line": 219
         }
       ]
     },
@@ -186,7 +186,7 @@
           "source": "src-1",
           "field": "id",
           "pointer": "/resources/11/id",
-          "line": 213
+          "line": 247
         }
       ]
     },
@@ -212,7 +212,7 @@
           "source": "src-1",
           "field": "id",
           "pointer": "/resources/12/id",
-          "line": 224
+          "line": 268
         }
       ]
     },
@@ -238,7 +238,7 @@
           "source": "src-1",
           "field": "id",
           "pointer": "/resources/13/id",
-          "line": 252
+          "line": 318
         }
       ]
     },
@@ -262,7 +262,7 @@
           "source": "src-1",
           "field": "id",
           "pointer": "/resources/14/id",
-          "line": 276
+          "line": 346
         }
       ]
     },
@@ -286,7 +286,7 @@
           "source": "src-1",
           "field": "id",
           "pointer": "/resources/15/id",
-          "line": 287
+          "line": 367
         }
       ]
     },
@@ -310,7 +310,7 @@
           "source": "src-1",
           "field": "id",
           "pointer": "/resources/16/id",
-          "line": 299
+          "line": 383
         }
       ]
     },
@@ -334,7 +334,7 @@
           "source": "src-1",
           "field": "id",
           "pointer": "/resources/17/id",
-          "line": 312
+          "line": 404
         }
       ]
     },
@@ -358,7 +358,7 @@
           "source": "src-1",
           "field": "id",
           "pointer": "/resources/18/id",
-          "line": 321
+          "line": 417
         }
       ]
     }
@@ -375,7 +375,7 @@
           "source": "src-1",
           "field": "properties.networkProfile.networkInterfaces[0].id",
           "pointer": "/resources/9/properties/networkProfile/networkInterfaces/0/id",
-          "line": 174,
+          "line": 182,
           "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-web/providers/microsoft.compute/virtualmachines/vm-web-01",
           "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-web/providers/Microsoft.Network/networkInterfaces/nic-web-01"
         }
@@ -392,7 +392,7 @@
           "source": "src-1",
           "field": "properties.storageProfile.osDisk.managedDisk.id",
           "pointer": "/resources/9/properties/storageProfile/osDisk/managedDisk/id",
-          "line": 182,
+          "line": 190,
           "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-web/providers/microsoft.compute/virtualmachines/vm-web-01",
           "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-web/providers/Microsoft.Compute/disks/vm-web-01-osdisk"
         }
@@ -409,7 +409,7 @@
           "source": "src-1",
           "field": "properties.ipConfigurations[0].properties.subnet.id",
           "pointer": "/resources/10/properties/ipConfigurations/0/properties/subnet/id",
-          "line": 201,
+          "line": 231,
           "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-web/providers/microsoft.network/networkinterfaces/nic-web-01",
           "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-network/providers/Microsoft.Network/virtualNetworks/vnet-atlas-hub/subnets/snet-web"
         }
@@ -426,7 +426,7 @@
           "source": "src-1",
           "field": "properties.networkSecurityGroup.id",
           "pointer": "/resources/10/properties/networkSecurityGroup/id",
-          "line": 208,
+          "line": 238,
           "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-web/providers/microsoft.network/networkinterfaces/nic-web-01",
           "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-network/providers/Microsoft.Network/networkSecurityGroups/nsg-web"
         }
@@ -443,7 +443,7 @@
           "source": "src-1",
           "field": "properties.networkProfile.networkInterfaces[0].id",
           "pointer": "/resources/12/properties/networkProfile/networkInterfaces/0/id",
-          "line": 237,
+          "line": 281,
           "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-web/providers/microsoft.compute/virtualmachines/vm-web-02",
           "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-web/providers/Microsoft.Network/networkInterfaces/nic-web-02"
         }
@@ -460,7 +460,7 @@
           "source": "src-1",
           "field": "properties.storageProfile.osDisk.managedDisk.id",
           "pointer": "/resources/12/properties/storageProfile/osDisk/managedDisk/id",
-          "line": 245,
+          "line": 289,
           "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-web/providers/microsoft.compute/virtualmachines/vm-web-02",
           "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-web/providers/Microsoft.Compute/disks/vm-web-02-osdisk"
         }
@@ -477,7 +477,7 @@
           "source": "src-1",
           "field": "properties.ipConfigurations[0].properties.subnet.id",
           "pointer": "/resources/13/properties/ipConfigurations/0/properties/subnet/id",
-          "line": 264,
+          "line": 330,
           "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-web/providers/microsoft.network/networkinterfaces/nic-web-02",
           "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-network/providers/Microsoft.Network/virtualNetworks/vnet-atlas-hub/subnets/snet-web"
         }
@@ -494,7 +494,7 @@
           "source": "src-1",
           "field": "properties.networkSecurityGroup.id",
           "pointer": "/resources/13/properties/networkSecurityGroup/id",
-          "line": 271,
+          "line": 337,
           "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-web/providers/microsoft.network/networkinterfaces/nic-web-02",
           "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-network/providers/Microsoft.Network/networkSecurityGroups/nsg-web"
         }
@@ -511,7 +511,7 @@
           "source": "src-1",
           "field": "id",
           "pointer": "/resources/15/id",
-          "line": 287,
+          "line": 367,
           "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-web/providers/microsoft.compute/virtualmachines/vm-web-01/extensions/azuremonitorlinuxagent",
           "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-web/providers/Microsoft.Compute/virtualMachines/vm-web-01/extensions/AzureMonitorLinuxAgent"
         }
@@ -551,77 +551,77 @@
           "source": "src-1",
           "field": "resourceGroup",
           "pointer": "/resources/8/resourceGroup",
-          "line": 152,
+          "line": 156,
           "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-web/providers/microsoft.network/loadbalancers/lb-web"
         },
         {
           "source": "src-1",
           "field": "resourceGroup",
           "pointer": "/resources/9/resourceGroup",
-          "line": 165,
+          "line": 173,
           "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-web/providers/microsoft.compute/virtualmachines/vm-web-01"
         },
         {
           "source": "src-1",
           "field": "resourceGroup",
           "pointer": "/resources/10/resourceGroup",
-          "line": 193,
+          "line": 223,
           "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-web/providers/microsoft.network/networkinterfaces/nic-web-01"
         },
         {
           "source": "src-1",
           "field": "resourceGroup",
           "pointer": "/resources/11/resourceGroup",
-          "line": 217,
+          "line": 251,
           "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-web/providers/microsoft.compute/disks/vm-web-01-osdisk"
         },
         {
           "source": "src-1",
           "field": "resourceGroup",
           "pointer": "/resources/12/resourceGroup",
-          "line": 228,
+          "line": 272,
           "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-web/providers/microsoft.compute/virtualmachines/vm-web-02"
         },
         {
           "source": "src-1",
           "field": "resourceGroup",
           "pointer": "/resources/13/resourceGroup",
-          "line": 256,
+          "line": 322,
           "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-web/providers/microsoft.network/networkinterfaces/nic-web-02"
         },
         {
           "source": "src-1",
           "field": "resourceGroup",
           "pointer": "/resources/14/resourceGroup",
-          "line": 280,
+          "line": 350,
           "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-web/providers/microsoft.compute/disks/vm-web-02-osdisk"
         },
         {
           "source": "src-1",
           "field": "resourceGroup",
           "pointer": "/resources/15/resourceGroup",
-          "line": 291,
+          "line": 371,
           "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-web/providers/microsoft.compute/virtualmachines/vm-web-01/extensions/azuremonitorlinuxagent"
         },
         {
           "source": "src-1",
           "field": "resourceGroup",
           "pointer": "/resources/16/resourceGroup",
-          "line": 303,
+          "line": 387,
           "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-web/providers/microsoft.keyvault/vaults/kv-atlas-web"
         },
         {
           "source": "src-1",
           "field": "resourceGroup",
           "pointer": "/resources/17/resourceGroup",
-          "line": 316,
+          "line": 408,
           "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-web/providers/microsoft.managedidentity/userassignedidentities/id-atlas-web"
         },
         {
           "source": "src-1",
           "field": "resourceGroup",
           "pointer": "/resources/18/resourceGroup",
-          "line": 325,
+          "line": 421,
           "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-web/providers/microsoft.web/staticsites/swa-atlas-status"
         }
       ],

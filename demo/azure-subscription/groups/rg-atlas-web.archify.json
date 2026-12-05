@@ -40,101 +40,241 @@
       "id": "r-nsg-web-3df227",
       "type": "external",
       "label": "nsg-web",
-      "sublabel": "Network security group, in resource group rg-atlas-network",
-      "explanation": "Network security group nsg-web in resource group rg-atlas-network, subscription 00000000-0000-0000-0000-000000000000, region westus3. It filters network interface nic-web-01. Source: properties.networkSecurityGroup.id on nic-web-01 (examples/azure-subscription/inventory.json line 208). It filters network interface nic-web-02. Source: properties.networkSecurityGroup.id on nic-web-02 (examples/azure-subscription/inventory.json line 271). It is drawn in full in the diagram for resource group rg-atlas-network.",
-      "tag": "other group"
+      "sublabel": "Network security group, other group",
+      "explanation": "Network security group nsg-web in resource group rg-atlas-network, subscription 00000000-0000-0000-0000-000000000000, region westus3. Rules: 100 allow-https: Allow Inbound Tcp * → *:443. It filters network interface nic-web-01. Source: properties.networkSecurityGroup.id on nic-web-01 (examples/azure-subscription/inventory.json line 238). It filters network interface nic-web-02. Source: properties.networkSecurityGroup.id on nic-web-02 (examples/azure-subscription/inventory.json line 337). It is drawn in full in the diagram for resource group rg-atlas-network.",
+      "tag": "rg-atlas-network",
+      "drilldowns": [
+        {
+          "href": "rg-atlas-network.details.html#r-nsg-web-938b85",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-atlas-network.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
     },
     {
       "id": "r-snet-web-a4730d",
       "type": "external",
       "label": "snet-web",
-      "sublabel": "Subnet, in resource group rg-atlas-network",
-      "explanation": "Subnet snet-web in resource group rg-atlas-network, subscription 00000000-0000-0000-0000-000000000000, region westus3, from its virtual network vnet-atlas-hub. Address prefix 10.40.1.0/24. It hosts network interface nic-web-01. Source: properties.ipConfigurations[0].properties.subnet.id on nic-web-01 (examples/azure-subscription/inventory.json line 201). It hosts network interface nic-web-02. Source: properties.ipConfigurations[0].properties.subnet.id on nic-web-02 (examples/azure-subscription/inventory.json line 264). It is drawn in full in the diagram for resource group rg-atlas-network.",
-      "tag": "other group"
+      "sublabel": "Subnet, other group",
+      "explanation": "Subnet snet-web in resource group rg-atlas-network, subscription 00000000-0000-0000-0000-000000000000, region westus3, from its virtual network vnet-atlas-hub. Address prefix 10.40.1.0/24. It hosts network interface nic-web-01. Source: properties.ipConfigurations[0].properties.subnet.id on nic-web-01 (examples/azure-subscription/inventory.json line 231). It hosts network interface nic-web-02. Source: properties.ipConfigurations[0].properties.subnet.id on nic-web-02 (examples/azure-subscription/inventory.json line 330). It is drawn in full in the diagram for resource group rg-atlas-network.",
+      "tag": "rg-atlas-network",
+      "drilldowns": [
+        {
+          "href": "rg-atlas-network.details.html#r-snet-web-d7dc21",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-atlas-network.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
     },
     {
       "id": "r-pip-web-9b9950",
       "type": "cloud",
       "label": "pip-web",
-      "sublabel": "Public IP address",
-      "explanation": "Public IP address pip-web in resource group rg-atlas-web, subscription 00000000-0000-0000-0000-000000000000, region westus3."
+      "sublabel": "Public IP address · 203.0.113.25",
+      "explanation": "Public IP address pip-web in resource group rg-atlas-web, subscription 00000000-0000-0000-0000-000000000000, region westus3. IP address: 203.0.113.25; Allocation: Static; Tags: env=sample, owner=web-team.",
+      "drilldowns": [
+        {
+          "href": "rg-atlas-web.details.html#r-pip-web-0a9d39",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-atlas-web.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
     },
     {
       "id": "r-lb-web-35fca3",
       "type": "cloud",
       "label": "lb-web",
       "sublabel": "Load balancer",
-      "explanation": "Load balancer lb-web in resource group rg-atlas-web, subscription 00000000-0000-0000-0000-000000000000, region westus3."
+      "explanation": "Load balancer lb-web in resource group rg-atlas-web, subscription 00000000-0000-0000-0000-000000000000, region westus3. Tags: env=sample, owner=web-team.",
+      "drilldowns": [
+        {
+          "href": "rg-atlas-web.details.html#r-lb-web-bac63c",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-atlas-web.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
     },
     {
       "id": "r-vm-web-01-dfed11",
       "type": "backend",
       "label": "vm-web-01",
-      "sublabel": "Virtual machine",
-      "explanation": "Virtual machine vm-web-01 in resource group rg-atlas-web, subscription 00000000-0000-0000-0000-000000000000, region westus3. Size Standard_B2s. It uses network interface nic-web-01. Source: properties.networkProfile.networkInterfaces[0].id on vm-web-01 (examples/azure-subscription/inventory.json line 174). It uses managed disk vm-web-01-osdisk. Source: properties.storageProfile.osDisk.managedDisk.id on vm-web-01 (examples/azure-subscription/inventory.json line 182). It has child resource virtual machine extension AzureMonitorLinuxAgent. Inferred: The parent comes from the resource ID path. No property on the record names it. Field id (examples/azure-subscription/inventory.json line 287)."
+      "sublabel": "Virtual machine · Standard_B2s",
+      "explanation": "Virtual machine vm-web-01 in resource group rg-atlas-web, subscription 00000000-0000-0000-0000-000000000000, region westus3. Size: Standard_B2s; Operating system: Linux; Image: Canonical / ubuntu-24_04-lts / server / latest; Computer name: vm-web-01; Admin user name: atlasadmin; Password sign-in disabled: Yes; Availability zone: 1; OS disk: vm-web-01-osdisk; Network interfaces: nic-web-01; Tags: env=sample, owner=web-team. It uses network interface nic-web-01. Source: properties.networkProfile.networkInterfaces[0].id on vm-web-01 (examples/azure-subscription/inventory.json line 182). It uses managed disk vm-web-01-osdisk. Source: properties.storageProfile.osDisk.managedDisk.id on vm-web-01 (examples/azure-subscription/inventory.json line 190). It has child resource virtual machine extension AzureMonitorLinuxAgent. Inferred: The parent comes from the resource ID path. No property on the record names it. Field id (examples/azure-subscription/inventory.json line 367).",
+      "drilldowns": [
+        {
+          "href": "rg-atlas-web.details.html#r-vm-web-01-8f7b52",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-atlas-web.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
     },
     {
       "id": "r-nic-web-01-a22668",
       "type": "cloud",
       "label": "nic-web-01",
-      "sublabel": "Network interface",
-      "explanation": "Network interface nic-web-01 in resource group rg-atlas-web, subscription 00000000-0000-0000-0000-000000000000, region westus3. Private IP 10.40.1.4. It is used by virtual machine vm-web-01. Source: properties.networkProfile.networkInterfaces[0].id on vm-web-01 (examples/azure-subscription/inventory.json line 174). It connects to subnet snet-web. Source: properties.ipConfigurations[0].properties.subnet.id on nic-web-01 (examples/azure-subscription/inventory.json line 201). It is filtered by network security group nsg-web. Source: properties.networkSecurityGroup.id on nic-web-01 (examples/azure-subscription/inventory.json line 208)."
+      "sublabel": "Network interface · 10.40.1.4",
+      "explanation": "Network interface nic-web-01 in resource group rg-atlas-web, subscription 00000000-0000-0000-0000-000000000000, region westus3. Private IP addresses: 10.40.1.4 (allocation not recorded); Subnet: vnet-atlas-hub / snet-web; Network security group: nsg-web; Tags: env=sample, owner=web-team. It is used by virtual machine vm-web-01. Source: properties.networkProfile.networkInterfaces[0].id on vm-web-01 (examples/azure-subscription/inventory.json line 182). It connects to subnet snet-web. Source: properties.ipConfigurations[0].properties.subnet.id on nic-web-01 (examples/azure-subscription/inventory.json line 231). It is filtered by network security group nsg-web. Source: properties.networkSecurityGroup.id on nic-web-01 (examples/azure-subscription/inventory.json line 238).",
+      "drilldowns": [
+        {
+          "href": "rg-atlas-web.details.html#r-nic-web-01-703c61",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-atlas-web.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
     },
     {
       "id": "r-vm-web-01-osdisk-49fe4f",
       "type": "database",
       "label": "vm-web-01-osdisk",
-      "sublabel": "Managed disk",
-      "explanation": "Managed disk vm-web-01-osdisk in resource group rg-atlas-web, subscription 00000000-0000-0000-0000-000000000000, region westus3. It is used by virtual machine vm-web-01. Source: properties.storageProfile.osDisk.managedDisk.id on vm-web-01 (examples/azure-subscription/inventory.json line 182)."
+      "sublabel": "Managed disk · 64 GB",
+      "explanation": "Managed disk vm-web-01-osdisk in resource group rg-atlas-web, subscription 00000000-0000-0000-0000-000000000000, region westus3. Size (GB): 64; Disk type: Premium_LRS; State: Attached; Attached to: vm-web-01; Tags: env=sample, owner=web-team. It is used by virtual machine vm-web-01. Source: properties.storageProfile.osDisk.managedDisk.id on vm-web-01 (examples/azure-subscription/inventory.json line 190).",
+      "drilldowns": [
+        {
+          "href": "rg-atlas-web.details.html#r-vm-web-01-osdisk-76dc60",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-atlas-web.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
     },
     {
       "id": "r-vm-web-02-14e3b4",
       "type": "backend",
       "label": "vm-web-02",
-      "sublabel": "Virtual machine",
-      "explanation": "Virtual machine vm-web-02 in resource group rg-atlas-web, subscription 00000000-0000-0000-0000-000000000000, region westus3. Size Standard_B2s. It uses network interface nic-web-02. Source: properties.networkProfile.networkInterfaces[0].id on vm-web-02 (examples/azure-subscription/inventory.json line 237). It uses managed disk vm-web-02-osdisk. Source: properties.storageProfile.osDisk.managedDisk.id on vm-web-02 (examples/azure-subscription/inventory.json line 245)."
+      "sublabel": "Virtual machine · Standard_B2s",
+      "explanation": "Virtual machine vm-web-02 in resource group rg-atlas-web, subscription 00000000-0000-0000-0000-000000000000, region westus3. Size: Standard_B2s; Operating system: Linux; Image: Canonical / ubuntu-24_04-lts / server / latest; Computer name: vm-web-02; Admin user name: atlasadmin; Password sign-in disabled: Yes; Availability zone: 1; OS disk: vm-web-02-osdisk; Network interfaces: nic-web-02; Tags: env=sample, owner=web-team. It uses network interface nic-web-02. Source: properties.networkProfile.networkInterfaces[0].id on vm-web-02 (examples/azure-subscription/inventory.json line 281). It uses managed disk vm-web-02-osdisk. Source: properties.storageProfile.osDisk.managedDisk.id on vm-web-02 (examples/azure-subscription/inventory.json line 289).",
+      "drilldowns": [
+        {
+          "href": "rg-atlas-web.details.html#r-vm-web-02-8e7b50",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-atlas-web.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
     },
     {
       "id": "r-nic-web-02-633e39",
       "type": "cloud",
       "label": "nic-web-02",
-      "sublabel": "Network interface",
-      "explanation": "Network interface nic-web-02 in resource group rg-atlas-web, subscription 00000000-0000-0000-0000-000000000000, region westus3. Private IP 10.40.1.5. It is used by virtual machine vm-web-02. Source: properties.networkProfile.networkInterfaces[0].id on vm-web-02 (examples/azure-subscription/inventory.json line 237). It connects to subnet snet-web. Source: properties.ipConfigurations[0].properties.subnet.id on nic-web-02 (examples/azure-subscription/inventory.json line 264). It is filtered by network security group nsg-web. Source: properties.networkSecurityGroup.id on nic-web-02 (examples/azure-subscription/inventory.json line 271)."
+      "sublabel": "Network interface · 10.40.1.5",
+      "explanation": "Network interface nic-web-02 in resource group rg-atlas-web, subscription 00000000-0000-0000-0000-000000000000, region westus3. Private IP addresses: 10.40.1.5 (allocation not recorded); Subnet: vnet-atlas-hub / snet-web; Network security group: nsg-web; Tags: env=sample, owner=web-team. It is used by virtual machine vm-web-02. Source: properties.networkProfile.networkInterfaces[0].id on vm-web-02 (examples/azure-subscription/inventory.json line 281). It connects to subnet snet-web. Source: properties.ipConfigurations[0].properties.subnet.id on nic-web-02 (examples/azure-subscription/inventory.json line 330). It is filtered by network security group nsg-web. Source: properties.networkSecurityGroup.id on nic-web-02 (examples/azure-subscription/inventory.json line 337).",
+      "drilldowns": [
+        {
+          "href": "rg-atlas-web.details.html#r-nic-web-02-713c63",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-atlas-web.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
     },
     {
       "id": "r-vm-web-02-osdisk-43c9b2",
       "type": "database",
       "label": "vm-web-02-osdisk",
-      "sublabel": "Managed disk",
-      "explanation": "Managed disk vm-web-02-osdisk in resource group rg-atlas-web, subscription 00000000-0000-0000-0000-000000000000, region westus3. It is used by virtual machine vm-web-02. Source: properties.storageProfile.osDisk.managedDisk.id on vm-web-02 (examples/azure-subscription/inventory.json line 245)."
+      "sublabel": "Managed disk · 64 GB",
+      "explanation": "Managed disk vm-web-02-osdisk in resource group rg-atlas-web, subscription 00000000-0000-0000-0000-000000000000, region westus3. Size (GB): 64; Disk type: Premium_LRS; State: Attached; Attached to: vm-web-02; Tags: env=sample, owner=web-team. It is used by virtual machine vm-web-02. Source: properties.storageProfile.osDisk.managedDisk.id on vm-web-02 (examples/azure-subscription/inventory.json line 289).",
+      "drilldowns": [
+        {
+          "href": "rg-atlas-web.details.html#r-vm-web-02-osdisk-9d0cf2",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-atlas-web.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
     },
     {
       "id": "r-azuremonitorlinuxagent-ce94ad",
       "type": "backend",
       "label": "AzureMonitorLinuxAgent",
       "sublabel": "Virtual machine extension",
-      "explanation": "Virtual machine extension AzureMonitorLinuxAgent in resource group rg-atlas-web, subscription 00000000-0000-0000-0000-000000000000, region westus3. It is a child resource of virtual machine vm-web-01. Inferred: The parent comes from the resource ID path. No property on the record names it. Field id (examples/azure-subscription/inventory.json line 287)."
+      "explanation": "Virtual machine extension AzureMonitorLinuxAgent in resource group rg-atlas-web, subscription 00000000-0000-0000-0000-000000000000, region westus3. Tags: env=sample, owner=web-team. It is a child resource of virtual machine vm-web-01. Inferred: The parent comes from the resource ID path. No property on the record names it. Field id (examples/azure-subscription/inventory.json line 367).",
+      "drilldowns": [
+        {
+          "href": "rg-atlas-web.details.html#r-azuremonitorlinuxagent-a29051",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-atlas-web.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
     },
     {
       "id": "r-kv-atlas-web-cf0ff7",
       "type": "security",
       "label": "kv-atlas-web",
       "sublabel": "Key vault",
-      "explanation": "Key vault kv-atlas-web in resource group rg-atlas-web, subscription 00000000-0000-0000-0000-000000000000, region westus3."
+      "explanation": "Key vault kv-atlas-web in resource group rg-atlas-web, subscription 00000000-0000-0000-0000-000000000000, region westus3. Vault URI: https://kv-atlas-web.vault.azure.net/; SKU: standard; Access model: Azure RBAC; Soft delete: Yes; Purge protection: Yes; Tags: env=sample, owner=web-team.",
+      "drilldowns": [
+        {
+          "href": "rg-atlas-web.details.html#r-kv-atlas-web-ba9e3c",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-atlas-web.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
     },
     {
       "id": "r-id-atlas-web-4f472f",
       "type": "security",
       "label": "id-atlas-web",
       "sublabel": "Managed identity",
-      "explanation": "Managed identity id-atlas-web in resource group rg-atlas-web, subscription 00000000-0000-0000-0000-000000000000, region westus3."
+      "explanation": "Managed identity id-atlas-web in resource group rg-atlas-web, subscription 00000000-0000-0000-0000-000000000000, region westus3. Tags: env=sample, owner=web-team.",
+      "drilldowns": [
+        {
+          "href": "rg-atlas-web.details.html#r-id-atlas-web-a1ed91",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-atlas-web.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
     },
     {
       "id": "r-swa-atlas-status-1baa10",
       "type": "backend",
       "label": "swa-atlas-status",
       "sublabel": "Static web app",
-      "explanation": "Static web app swa-atlas-status in resource group rg-atlas-web, subscription 00000000-0000-0000-0000-000000000000, region westus3."
+      "explanation": "Static web app swa-atlas-status in resource group rg-atlas-web, subscription 00000000-0000-0000-0000-000000000000, region westus3. Tags: env=sample, owner=web-team.",
+      "drilldowns": [
+        {
+          "href": "rg-atlas-web.details.html#r-swa-atlas-status-e0ea0f",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-atlas-web.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
     }
   ],
   "connections": [

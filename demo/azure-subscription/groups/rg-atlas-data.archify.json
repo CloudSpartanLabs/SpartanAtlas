@@ -40,22 +40,52 @@
       "id": "r-statlasdata01-4bb5ce",
       "type": "database",
       "label": "statlasdata01",
-      "sublabel": "Storage account",
-      "explanation": "Storage account statlasdata01 in resource group rg-atlas-data, subscription 00000000-0000-0000-0000-000000000000, region westus3."
+      "sublabel": "Storage account · Standard_ZRS",
+      "explanation": "Storage account statlasdata01 in resource group rg-atlas-data, subscription 00000000-0000-0000-0000-000000000000, region westus3. Kind: StorageV2; Replication: Standard_ZRS; Access tier: Hot; HTTPS only: Yes; Minimum TLS: TLS1_2; Public network access: Disabled; Anonymous blob access allowed: No.",
+      "drilldowns": [
+        {
+          "href": "rg-atlas-data.details.html#r-statlasdata01-df6282",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-atlas-data.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
     },
     {
       "id": "r-kv-atlas-data-6d3fd6",
       "type": "security",
       "label": "kv-atlas-data",
       "sublabel": "Key vault",
-      "explanation": "Key vault kv-atlas-data in resource group rg-atlas-data, subscription 00000000-0000-0000-0000-000000000000, region westus3."
+      "explanation": "Key vault kv-atlas-data in resource group rg-atlas-data, subscription 00000000-0000-0000-0000-000000000000, region westus3. Vault URI: https://kv-atlas-data.vault.azure.net/; SKU: standard; Access model: Azure RBAC; Soft delete: Yes; Purge protection: Yes.",
+      "drilldowns": [
+        {
+          "href": "rg-atlas-data.details.html#r-kv-atlas-data-121dda",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-atlas-data.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
     },
     {
       "id": "r-evhns-atlas-telemetry-5ca507",
       "type": "messagebus",
       "label": "evhns-atlas-telemetry",
       "sublabel": "Event Hubs namespace",
-      "explanation": "Event Hubs namespace evhns-atlas-telemetry in resource group rg-atlas-data, subscription 00000000-0000-0000-0000-000000000000, region westus3."
+      "explanation": "Event Hubs namespace evhns-atlas-telemetry in resource group rg-atlas-data, subscription 00000000-0000-0000-0000-000000000000, region westus3. SKU: Standard.",
+      "drilldowns": [
+        {
+          "href": "rg-atlas-data.details.html#r-evhns-atlas-telemetry-ed6eca",
+          "label": "Resource details: key facts, IPs, all properties"
+        },
+        {
+          "href": "rg-atlas-data.details.html",
+          "label": "Details of every resource in this diagram"
+        }
+      ]
     }
   ],
   "connections": [],
