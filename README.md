@@ -125,8 +125,9 @@ How to contribute is in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 SpartanAtlas runs on your machine. Discovery contacts only Microsoft Entra ID (to sign in) and Azure Resource Manager (to query Azure Resource Graph). Inventories and diagrams stay where you write them. Discovery turns off Az PowerShell data collection for its own process. AI features are not part of SpartanAtlas. If they are added, they will be off unless you turn them on, and the documentation will say what data would leave your machine.
 
-## Origins and attribution
+## Attribution
 
+SpartanAtlas is an original project, designed and maintained by The Vibe Spartan.
 
 Diagrams are rendered by [Archify](https://github.com/tt-a1i/archify) (Apache License 2.0). Azure icons are Microsoft's and are used under [Microsoft's icon terms](https://learn.microsoft.com/en-us/azure/architecture/icons/). See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 

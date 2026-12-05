@@ -18,9 +18,6 @@ SpartanAtlas is released under the MIT License (see `LICENSE`). It uses or credi
 - How they are used: you supply the package (see `docs/icons.md`). It is not stored in this repository. Diagrams you generate embed the icons they show.
 - Microsoft, Azure and the icons are trademarks or property of Microsoft. Their use does not imply endorsement.
 
-
-- License: MIT
-
 ## Development tools (not shipped)
 
 Pester, Playwright and Hallmark may be used during development. They are not part of the application or of generated diagrams.
