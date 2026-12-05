@@ -1,5 +1,5 @@
 // Small, documented adjustments to Archify 3.3.4's viewer for infrastructure maps.
-// Each one works around a viewer behavior recorded in docs/HANDOFF.md and
+// Each one works around a viewer behavior recorded in
 // docs/decisions/0004-viewer-adjustments.md. They add one <style> and one
 // <script> block; Archify's own markup and scripts are not edited.
 

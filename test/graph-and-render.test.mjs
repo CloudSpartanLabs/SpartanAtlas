@@ -132,7 +132,7 @@ test('end to end: the documented demo command renders a checked, offline diagram
     // The viewer adjustments are present, and the Archify hooks they rely on still exist.
     assert.match(html, new RegExp(`<style id="${VIEWER_STYLE_ID}">`));
     assert.match(html, new RegExp(`<script id="${VIEWER_SCRIPT_ID}">`));
-    // These are string checks only; the keyboard and layout behavior is verified in a browser (docs/HANDOFF.md).
+    // These are string checks only; the keyboard and layout behavior is verified in a browser (docs/decisions/0004-viewer-adjustments.md).
     for (const hook of ['id="focus-chip"', 'id="focus-kind"', 'id="focus-id"', 'class="diagram-nav', '<div class="diagram-container"', '--archify-diagram-max-width', 'data-reader-narrow', 'data-present', 'data-embed']) {
       assert.ok(html.includes(hook), `Archify viewer hook missing: ${hook}`);
     }

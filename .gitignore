@@ -8,3 +8,5 @@ out/
 # Real inventories never belong in the repository
 inventories/
 *.inventory.json
+# Working notes stay outside the repository
+docs/HANDOFF.md

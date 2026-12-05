@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Builds the GitHub wiki pages from docs/. docs/ is the source of truth: the wiki
 // is regenerated on every push to main (.github/workflows/wiki.yml) and is not
-// edited by hand. Contributor documents (HANDOFF.md, decisions/) are not published.
+// edited by hand. Contributor documents (decisions/) are not published.
 //
 // Usage: node scripts/build-wiki.mjs <wiki-checkout-dir>
 
