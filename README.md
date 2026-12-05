@@ -4,6 +4,13 @@
 
 By CloudSpartan
 
+[![CI](https://github.com/CloudSpartanLabs/SpartanAtlas/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/CloudSpartanLabs/SpartanAtlas/actions/workflows/ci.yml)
+[![GitHub stars](https://img.shields.io/github/stars/CloudSpartanLabs/SpartanAtlas?style=flat&logo=github)](https://github.com/CloudSpartanLabs/SpartanAtlas/stargazers)
+[![Last commit](https://img.shields.io/github/last-commit/CloudSpartanLabs/SpartanAtlas/main)](https://github.com/CloudSpartanLabs/SpartanAtlas/commits/main)
+[![Open issues](https://img.shields.io/github/issues/CloudSpartanLabs/SpartanAtlas)](https://github.com/CloudSpartanLabs/SpartanAtlas/issues)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+[![Node.js 20 or later](https://img.shields.io/badge/Node.js-20%2B-5FA04E?logo=nodedotjs&logoColor=white)](https://nodejs.org/)
+[![PowerShell 7.6](https://img.shields.io/badge/PowerShell-7.6%20LTS-5391FE?logo=powershell&logoColor=white)](docs/azure-discovery.md)
 [![Buy me a coffee](https://img.shields.io/badge/Buy%20me%20a%20coffee-support-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/9IZt58WAwR)
 
 **Discover. Visualize. Understand.**
@@ -109,6 +116,8 @@ npm test              # graph, normalizer, renderer and end-to-end render tests 
 npm run test:pwsh     # discovery tests with Pester; no Azure access, uses fixtures
 npm run doctor        # checks Node, Archify, the icon package and discovery readiness
 ```
+
+GitHub Actions runs `npm test` and `npm run demo` on Node 20, 24 and 26, and the Pester tests, on every push to `main` and every pull request ([.github/workflows/ci.yml](.github/workflows/ci.yml)). CI uses no cloud credentials.
 
 How to contribute is in [CONTRIBUTING.md](CONTRIBUTING.md).
 

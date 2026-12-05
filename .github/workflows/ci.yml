@@ -1,0 +1,52 @@
+# Runs the same checks as a contributor: Node tests with an end-to-end render,
+# the sample demo, and the Pester discovery tests. No cloud credentials are used;
+# discovery tests run against fictional fixtures.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  node:
+    name: Node ${{ matrix.node }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [20, 24, 26]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Fetch the pinned Archify renderer
+        run: npm run setup
+      - name: Test
+        run: npm test
+      - name: Render the sample
+        run: npm run demo
+
+  discovery:
+    name: Discovery (Pester)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install Pester and Az modules
+        shell: pwsh
+        run: |
+          Set-PSResourceRepository PSGallery -Trusted
+          Install-PSResource Pester -Version 6.2.0 -Scope CurrentUser
+          Install-PSResource Az.Accounts -Version 5.5.5 -Scope CurrentUser
+          Install-PSResource Az.ResourceGraph -Version 1.3.0 -Scope CurrentUser
+      - name: Test
+        run: npm run test:pwsh
