@@ -3,7 +3,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Suggest an enhancement or a new platform. The [roadmap](https://github.com/CloudSpartanLabs/SpartanAtlas#roadmap) lists what is already planned. Use only fictional or sanitized data.
+        Suggest an enhancement or a new platform. The [roadmap](https://github.com/CloudSpartanLabs/SpartanAtlas/blob/main/docs/roadmap.md) lists what is already planned. Use only fictional or sanitized data.
   - type: textarea
     id: problem
     attributes:

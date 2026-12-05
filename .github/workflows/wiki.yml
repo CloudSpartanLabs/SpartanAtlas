@@ -7,9 +7,7 @@ on:
   push:
     branches: [main]
     paths:
-      - 'docs/azure-discovery.md'
-      - 'docs/graph-format.md'
-      - 'docs/icons.md'
+      - 'docs/*.md'
       - 'scripts/build-wiki.mjs'
       - '.github/workflows/wiki.yml'
   workflow_dispatch:

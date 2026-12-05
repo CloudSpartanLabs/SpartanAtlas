@@ -14,9 +14,15 @@ const REPO = 'https://github.com/CloudSpartanLabs/SpartanAtlas';
 
 /** Repository path to wiki page name. Order is the sidebar order. */
 export const PAGES = [
+  { source: 'docs/samples.md', page: 'Samples', title: 'Samples' },
+  { source: 'docs/user-guide.md', page: 'User-guide', title: 'User guide' },
+  { source: 'docs/platforms.md', page: 'Platforms', title: 'Linux, macOS and Windows' },
   { source: 'docs/azure-discovery.md', page: 'Azure-discovery', title: 'Azure discovery' },
+  { source: 'docs/how-it-works.md', page: 'How-it-works', title: 'How it works' },
   { source: 'docs/graph-format.md', page: 'Graph-format', title: 'Graph format' },
   { source: 'docs/icons.md', page: 'Icons', title: 'Provider icons' },
+  { source: 'docs/development.md', page: 'Development', title: 'Develop and test' },
+  { source: 'docs/roadmap.md', page: 'Roadmap', title: 'Roadmap' },
 ];
 
 const GENERATED = '<!-- Generated from the SpartanAtlas repository by scripts/build-wiki.mjs. Edit the source file, not this page. -->';
@@ -55,7 +61,7 @@ export function buildPages() {
 
 **Discover. Visualize. Understand.** SpartanAtlas reads an inventory of your cloud resources, records the field behind every connection, and draws an interactive diagram you open locally.
 
-Start with the [README](${REPO}#readme): it covers installing, the sample diagram and the roadmap.
+Start with the [README](${REPO}#readme): it covers installing and a quick start on Linux, macOS and Windows.
 
 ## Documentation
 

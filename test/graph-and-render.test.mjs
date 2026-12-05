@@ -213,7 +213,7 @@ test('wiki pages link to wiki pages, repository files and anchors correctly', ()
   assert.equal(rewriteLinks(md, 'docs/icons.md'),
     '[Graph](Graph-format#links) [ADR](https://github.com/CloudSpartanLabs/SpartanAtlas/blob/main/docs/decisions/0002-user-supplied-icons.md) [Readme](https://github.com/CloudSpartanLabs/SpartanAtlas/blob/main/README.md) [Top](#top) [Web](https://example.com/a.md) ![Mark](https://github.com/CloudSpartanLabs/SpartanAtlas/raw/main/assets/brand/spartanatlas-helm.png)');
   const pages = buildPages();
-  assert.deepEqual([...pages.keys()].sort(), ['Azure-discovery.md', 'Graph-format.md', 'Home.md', 'Icons.md', '_Footer.md', '_Sidebar.md']);
+  assert.deepEqual([...pages.keys()].sort(), ['Azure-discovery.md', 'Development.md', 'Graph-format.md', 'Home.md', 'How-it-works.md', 'Icons.md', 'Platforms.md', 'Roadmap.md', 'Samples.md', 'User-guide.md', '_Footer.md', '_Sidebar.md']);
   assert.ok(![...pages.keys()].some((name) => /handoff|decision/i.test(name)), 'contributor documents are not published');
 });
 
