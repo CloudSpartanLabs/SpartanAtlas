@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "description": "Discover. Visualize. Understand. Local, read-only infrastructure maps.",
   "license": "PolyForm-Shield-1.0.0",
+  "author": "CloudSpartan Technology Services, LLC <contact@cloudspartan.io> (https://cloudspartan.io)",
   "private": true,
   "type": "module",
   "bin": {

@@ -28,4 +28,4 @@ Update the README in the same change when shipped behavior, commands or prerequi
 
 ## License
 
-SpartanAtlas is licensed under PolyForm Shield 1.0.0 (see [LICENSE](LICENSE)). By contributing, you agree that your contribution is licensed under the same terms, and that The Vibe Spartan may also offer it under other licenses, such as a commercial license.
+SpartanAtlas is licensed under PolyForm Shield 1.0.0 (see [LICENSE](LICENSE)). By contributing, you agree that your contribution is licensed under the same terms, and that CloudSpartan Technology Services, LLC may also offer it under other licenses, such as a commercial license.

@@ -1,6 +1,6 @@
 # Third-party notices
 
-SpartanAtlas is original work by The Vibe Spartan, licensed under the PolyForm Shield License 1.0.0 (see `LICENSE`). That license covers SpartanAtlas only. The third-party work below keeps its own license or terms, listed with each entry. Nothing listed here is stored in this repository unless the entry says so.
+SpartanAtlas is original work by The Vibe Spartan, copyright CloudSpartan Technology Services, LLC, licensed under the PolyForm Shield License 1.0.0 (see `LICENSE`). That license covers SpartanAtlas only. The third-party work below keeps its own license or terms, listed with each entry. Nothing listed here is stored in this repository unless the entry says so.
 
 ## Archify
 

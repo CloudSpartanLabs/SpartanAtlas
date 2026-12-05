@@ -110,7 +110,7 @@ Your inventories and output stay in `inventories/` and `out/`, which Git ignores
 
 ## License
 
-Free to use, including at work, under the [PolyForm Shield License 1.0.0](LICENSE). You can change it and share it with the license and its notice. You cannot sell it or build a competing product with it. Diagrams and inventories you create are yours. SpartanAtlas is source-available rather than open source, because of that noncompete term; for a commercial license, contact The Vibe Spartan through GitHub.
+Free to use, including at work, under the [PolyForm Shield License 1.0.0](LICENSE). You can change it and share it with the license and its notice. You cannot sell it or build a competing product with it. Diagrams and inventories you create are yours. SpartanAtlas is source-available rather than open source, because of that noncompete term; for a commercial license, contact CloudSpartan Technology Services, LLC at [contact@cloudspartan.io](mailto:contact@cloudspartan.io). Copyright © 2026 CloudSpartan Technology Services, LLC ([cloudspartan.io](https://cloudspartan.io)).
 
 ## Credits
 
