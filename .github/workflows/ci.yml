@@ -5,12 +5,15 @@
 name: CI
 
 # Runs when a pull request is ready for review (never on drafts), on each push to
-# a ready pull request, and on demand (Actions > CI > Run workflow). On a draft
+# a ready pull request, when a release is published (the README badge shows that
+# run, so it reflects the latest release), and on demand (Actions > CI > Run workflow). On a draft
 # the jobs are skipped. Work in a draft pull request and test locally with
 # npm run check; mark it ready when you want CI on all three systems.
 on:
   pull_request:
     types: [opened, reopened, synchronize, ready_for_review]
+  release:
+    types: [published]
   workflow_dispatch:
 
 permissions:

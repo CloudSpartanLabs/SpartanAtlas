@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.1
+
+- Copyright holder is CloudSpartan Technology Services, LLC (cloudspartan.io, contact@cloudspartan.io).
+- CI runs on every published release, and the README badge shows the result for the latest release.
+
 ## 1.0.0 (2026-12-05)
 
 First stable release.

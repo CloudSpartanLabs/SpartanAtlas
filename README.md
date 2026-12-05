@@ -5,7 +5,7 @@
 <p align="center"><strong>Discover. Visualize. Understand.</strong><br>Map your cloud resources and how they connect, on your own machine.</p>
 
 <p align="center">
-<a href="https://github.com/CloudSpartanLabs/SpartanAtlas/actions/workflows/ci.yml"><img src="https://github.com/CloudSpartanLabs/SpartanAtlas/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+<a href="https://github.com/CloudSpartanLabs/SpartanAtlas/actions/workflows/ci.yml"><img src="https://github.com/CloudSpartanLabs/SpartanAtlas/actions/workflows/ci.yml/badge.svg?event=release" alt="CI on the latest release"></a>
 <a href="LICENSE"><img src="https://img.shields.io/badge/license-PolyForm%20Shield%201.0.0-blue" alt="License: PolyForm Shield 1.0.0"></a>
 <a href="docs/platforms.md"><img src="https://img.shields.io/badge/runs%20on-Linux%20%7C%20macOS%20%7C%20Windows-555" alt="Runs on Linux, macOS and Windows"></a>
 <a href="https://buymeacoffee.com/9IZt58WAwR"><img src="https://img.shields.io/badge/Buy%20me%20a%20coffee-support-FFDD00?logo=buymeacoffee&amp;logoColor=black" alt="Buy me a coffee"></a>
