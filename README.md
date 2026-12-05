@@ -159,4 +159,4 @@ SpartanAtlas is free and stays free. If it saves you time and you want to suppor
 
 ## Contributing
 
-Feedback, use cases and contributions are welcome through GitHub Issues. Use only sanitized or fictional infrastructure data in public examples. By contributing, you agree that your contribution is licensed under the same terms, and that The Vibe Spartan may also offer it under other licenses, such as a commercial license.
+Report problems in [Issues](https://github.com/CloudSpartanLabs/SpartanAtlas/issues/new/choose), and request enhancements or ask questions in [Discussions](https://github.com/CloudSpartanLabs/SpartanAtlas/discussions). Report security problems privately ([SECURITY.md](SECURITY.md)). Use only sanitized or fictional infrastructure data. See [CONTRIBUTING.md](CONTRIBUTING.md), including the license terms for contributions.

@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Request an enhancement
+    url: https://github.com/CloudSpartanLabs/SpartanAtlas/discussions/new?category=ideas
+    about: Suggest a feature or a new platform in Discussions (Ideas).
+  - name: Ask a question
+    url: https://github.com/CloudSpartanLabs/SpartanAtlas/discussions/new?category=q-a
+    about: Ask how to install, run discovery or read a diagram.
+  - name: Report a security problem
+    url: https://github.com/CloudSpartanLabs/SpartanAtlas/security/policy
+    about: Do not open a public issue. Follow the security policy.

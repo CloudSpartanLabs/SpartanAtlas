@@ -1,0 +1,67 @@
+name: Report a problem
+description: Something in SpartanAtlas does not work as documented.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a problem. **Use only fictional or sanitized data.** Do not paste real inventories, resource names, IP addresses, subscription or tenant IDs, or account names. To request a feature, use [Discussions](https://github.com/CloudSpartanLabs/SpartanAtlas/discussions/new?category=ideas) instead.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Rendering or the diagram viewer
+        - Azure discovery (PowerShell)
+        - Setup, icons or doctor
+        - Documentation
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: Include the exact error message.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: The commands you ran. If you can, reproduce it with the sample (npm run demo) or a small fictional inventory.
+      placeholder: |
+        1. npm run setup
+        2. npm run demo
+    validations:
+      required: true
+  - type: textarea
+    id: doctor
+    attributes:
+      label: Output of npm run doctor
+      description: It reports versions and whether you are signed in, never your account or subscription.
+      render: text
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: SpartanAtlas version or commit
+      placeholder: "0.1.0 or the output of git rev-parse --short HEAD"
+  - type: input
+    id: platform
+    attributes:
+      label: Operating system and browser
+      placeholder: "Ubuntu 26.04, Chrome 140"
+  - type: checkboxes
+    id: data
+    attributes:
+      label: Data check
+      options:
+        - label: This report contains no real inventory data, names, IP addresses or IDs.
+          required: true

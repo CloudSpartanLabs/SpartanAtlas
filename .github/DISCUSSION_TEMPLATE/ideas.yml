@@ -1,0 +1,38 @@
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Suggest an enhancement or a new platform. The [roadmap](https://github.com/CloudSpartanLabs/SpartanAtlas#roadmap) lists what is already planned. Use only fictional or sanitized data.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What do you want to understand or do?
+      description: Describe the question you want SpartanAtlas to answer, for example "which private endpoints reach this storage account?".
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What would help
+      description: The resource types, platform, view or export you have in mind.
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      options:
+        - Azure
+        - AWS
+        - Google Cloud
+        - Microsoft 365
+        - Microsoft Entra ID
+        - Not platform-specific
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Anything else
+      description: Workarounds you use today, or links to the provider's documentation for the resources involved.
