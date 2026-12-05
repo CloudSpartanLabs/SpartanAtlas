@@ -193,3 +193,20 @@ test('the PowerShell launcher passes arguments and the exit code through, and na
   assert.equal(args.status, 0, args.stderr);
   assert.deepEqual(JSON.parse(args.stdout), [['-Full', '-ResourceGroupName', 'rg app (1)'], process.execPath]);
 });
+
+test('the quick-start installers download this repository and ask before installing anything', async () => {
+  const sh = readFileSync(new URL('../install.sh', import.meta.url), 'utf8');
+  const ps = readFileSync(new URL('../install.ps1', import.meta.url), 'utf8');
+  for (const text of [sh, ps]) {
+    assert.match(text, /https:\/\/github\.com\/CloudSpartanLabs\/SpartanAtlas\.git/);
+    assert.match(text, /SPARTANATLAS_YES/);
+    assert.ok(!/[^\x00-\x7F]/.test(text), 'installers are plain ASCII');
+  }
+  assert.match(ps, /npm\.cmd/, 'Windows uses npm.cmd, which the execution policy does not block');
+  assert.match(ps, /winget install/);
+  assert.match(sh, /<\/dev\/tty/, 'questions read from the terminal, since the script arrives on stdin');
+  if (process.platform !== 'win32') {
+    const r = spawnSync('bash', ['-n', fileURLToPath(new URL('../install.sh', import.meta.url))]);
+    assert.equal(r.status, 0, String(r.stderr));
+  }
+});
