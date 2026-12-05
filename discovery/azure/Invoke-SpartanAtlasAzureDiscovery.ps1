@@ -27,7 +27,7 @@ param(
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
-# Tested with Az.Accounts 5.5.5 and Az.ResourceGraph 1.3.0 on PowerShell 7.6.6 (see docs/azure-discovery.md).
+# Tested with Az.Accounts 5.5.5 and Az.ResourceGraph 1.3.0 on PowerShell 7.6.10 (see docs/azure-discovery.md).
 Import-Module Az.Accounts -MinimumVersion 5.0.0
 Import-Module Az.ResourceGraph -MinimumVersion 1.0.0
 Import-Module (Join-Path $PSScriptRoot 'SpartanAtlas.AzureDiscovery.psm1') -Force

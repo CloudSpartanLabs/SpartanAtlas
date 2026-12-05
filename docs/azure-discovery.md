@@ -6,7 +6,7 @@
 
 | Requirement | Version tested | Why this version |
 |---|---|---|
-| PowerShell | 7.6.6 | 7.6 is the current LTS release. Its latest patch on 4 December 2026 is 7.6.10 (released 10 November 2026); update to it before a live run. PowerShell 7.4 LTS reached end of support on 10 November 2026. |
+| PowerShell | 7.6.10 | Latest patch of 7.6, the current LTS release, on 4 December 2026 (released 10 November 2026). PowerShell 7.4 LTS reached end of support on 10 November 2026. |
 | Az.Accounts | 5.5.5 | Latest release on the PowerShell Gallery on 3 December 2026 |
 | Az.ResourceGraph | 1.3.0 | Latest release on the PowerShell Gallery on 3 December 2026 |
 | Pester (tests only) | 6.2.0 | |
@@ -123,6 +123,7 @@ Permission errors do not repeat the account or object ID that Azure includes in 
 | Run | Date | Result |
 |---|---|---|
 | Fixtures (Pester, PowerShell 7.6.6, Az.Accounts 5.5.5, Az.ResourceGraph 1.3.0) | 2026-12-03 | 11 of 11 passed |
+| Fixtures (Pester, PowerShell 7.6.10, Az.Accounts 5.5.5, Az.ResourceGraph 1.3.0) | 2026-12-04 | 11 of 11 passed |
 | Readiness (`npm run doctor`, no-session error path with `npm run discover`) | 2026-12-04 | PowerShell 7.6.6, Az.Accounts 5.5.5, Az.ResourceGraph 1.3.0 found; no saved sign-in; discovery stopped with "no Azure session" before contacting Azure |
 | Live Azure | Not run | Completed. Details of the subscription are not recorded. |
 
