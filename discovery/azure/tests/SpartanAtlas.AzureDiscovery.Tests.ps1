@@ -19,6 +19,43 @@ BeforeAll {
     $script:Sub = [guid]'00000000-0000-0000-0000-000000000000'
 }
 
+Describe 'Initialize-SpartanAtlasAzModule' {
+    BeforeEach {
+        $script:Need = @(@{ Name = 'Az.Accounts'; MinimumVersion = '5.0.0' }, @{ Name = 'Az.ResourceGraph'; MinimumVersion = '1.0.0' })
+        Mock -ModuleName SpartanAtlas.AzureDiscovery Import-Module { }
+        Mock -ModuleName SpartanAtlas.AzureDiscovery Install-PSResource { }
+        Mock -ModuleName SpartanAtlas.AzureDiscovery Write-Host { }
+        $env:SPARTANATLAS_YES = $null
+    }
+    AfterEach { $env:SPARTANATLAS_YES = $null }
+    It 'only imports when every module is installed' {
+        Mock -ModuleName SpartanAtlas.AzureDiscovery Get-Module { [pscustomobject]@{ Name = $Name; Version = [version]'9.9.9' } }
+        Initialize-SpartanAtlasAzModule -Module $script:Need
+        Should -Invoke -ModuleName SpartanAtlas.AzureDiscovery Install-PSResource -Times 0
+        Should -Invoke -ModuleName SpartanAtlas.AzureDiscovery Import-Module -Times 2
+    }
+    It 'installs a missing or too-old module for the current user when the user agrees' {
+        Mock -ModuleName SpartanAtlas.AzureDiscovery Get-Module { if ($Name -eq 'Az.Accounts') { [pscustomobject]@{ Name = $Name; Version = [version]'4.0.0' } } }
+        Mock -ModuleName SpartanAtlas.AzureDiscovery Read-Host { '' }
+        Initialize-SpartanAtlasAzModule -Module $script:Need
+        Should -Invoke -ModuleName SpartanAtlas.AzureDiscovery Install-PSResource -Times 2 -ParameterFilter { $Scope -eq 'CurrentUser' -and $Repository -eq 'PSGallery' }
+        Should -Invoke -ModuleName SpartanAtlas.AzureDiscovery Install-PSResource -Times 1 -ParameterFilter { $Name -eq 'Az.Accounts' -and $Version -eq '[5.0.0, )' }
+    }
+    It 'installs without asking when SPARTANATLAS_YES is 1' {
+        Mock -ModuleName SpartanAtlas.AzureDiscovery Get-Module { }
+        Mock -ModuleName SpartanAtlas.AzureDiscovery Read-Host { throw 'should not ask' }
+        $env:SPARTANATLAS_YES = '1'
+        Initialize-SpartanAtlasAzModule -Module $script:Need
+        Should -Invoke -ModuleName SpartanAtlas.AzureDiscovery Install-PSResource -Times 2
+    }
+    It 'stops with the install command when the user declines' {
+        Mock -ModuleName SpartanAtlas.AzureDiscovery Get-Module { }
+        Mock -ModuleName SpartanAtlas.AzureDiscovery Read-Host { 'n' }
+        { Initialize-SpartanAtlasAzModule -Module $script:Need } | Should -Throw '*Install-PSResource Az.Accounts, Az.ResourceGraph -Scope CurrentUser*'
+        Should -Invoke -ModuleName SpartanAtlas.AzureDiscovery Install-PSResource -Times 0
+    }
+}
+
 Describe 'New-SpartanAtlasResourceGraphQuery' {
     It 'scopes the query to the selected subscription' {
         $q = New-SpartanAtlasResourceGraphQuery -SubscriptionId $script:Sub

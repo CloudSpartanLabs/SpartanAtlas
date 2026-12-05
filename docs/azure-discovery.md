@@ -22,6 +22,8 @@ The script needs at least Az.Accounts 5.0.0 and Az.ResourceGraph 1.0.0, and Powe
 Install-PSResource Az.Accounts, Az.ResourceGraph -Scope CurrentUser
 ```
 
+You rarely need to run this yourself: if either module is missing or older than the minimum (Az.Accounts 5.0.0, Az.ResourceGraph 1.0.0), `npm run signin` and `npm run discover` ask, then install it from the PowerShell Gallery for your account only, with no administrator rights, on Windows, macOS and Linux. `SPARTANATLAS_YES=1` installs without asking.
+
 `npm run signin`, `npm run discover` and `npm run test:pwsh` start `pwsh` from your PATH. If PowerShell is installed somewhere else, set `SPARTANATLAS_PWSH` to the full path of `pwsh`. If it cannot be started, they stop with exit code 127 and print the install command for your OS.
 
 ### Linux, macOS and Windows
