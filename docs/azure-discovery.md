@@ -78,12 +78,12 @@ npm run discover
 node bin/spartanatlas.mjs render inventories/<file>.json --out out/<name>/index.html
 ```
 
-By default, `npm run discover` reads every resource group in the subscription you chose at sign-in and prints the subscription's name. To read one resource group only, add `-ResourceGroupName <resource-group>`. Rendering an inventory with several resource groups writes one diagram per group and an index page (see the README). To read a different one without signing in again, add `-SubscriptionId <subscription-id>`. If you sign in with `Connect-AzAccount` yourself, the subscription selected in that session is used the same way.
+By default, `npm run discover` reads every resource group in the subscription you chose at sign-in and prints the subscription's name. To read one resource group only, add `-ResourceGroupId /subscriptions/{subscriptionId}/resourceGroups/rg-production-westus`: the resource group's fully qualified ID, shown in the Azure portal under the group's **Properties** as **Resource ID**. Rendering an inventory with several resource groups writes one diagram per group and an index page (see the README). To read a different one without signing in again, add `-SubscriptionId <subscription-id>`. If you sign in with `Connect-AzAccount` yourself, the subscription selected in that session is used the same way.
 
 `npm run signin` and `npm run discover` run `discovery/azure/Connect-SpartanAtlasAzure.ps1` and `discovery/azure/Invoke-SpartanAtlasAzureDiscovery.ps1`, which you can also run directly with `pwsh`.
 
 - `-SubscriptionId` is optional. Without it, discovery reads the one subscription selected at sign-in. It never reads every subscription the account can see.
-- `-ResourceGroupName` is optional and narrows the query to one group. Without it, every resource group in the subscription is read.
+- `-ResourceGroupId` is optional and narrows the query to one group. It takes the fully qualified ID, for example `/subscriptions/{subscriptionId}/resourceGroups/rg-production-westus`; the subscription is read from the ID, and a bare name is refused. Without it, every resource group in the subscription is read. If you also give `-SubscriptionId`, it must match the ID's subscription.
 - `-Full` also writes a report of every resource read, with its key facts, links and all properties, to `out/reports/` as PDF and HTML. Secret values are never included: see the README's "Full report as a PDF".
 - `-OutFile` is optional. The default is `inventories/<subscription>-<yyyyMMdd-HHmm>.json`, with `-<resource-group>` added after the subscription name when you give one. Names are reduced to lowercase letters, digits and hyphens. An existing file is not replaced unless you add `-Force`.
 
@@ -96,7 +96,7 @@ The script runs in a new `pwsh` process. It uses the sign-in that `Connect-AzAcc
 ```kusto
 Resources
 | where subscriptionId =~ '<subscription-id>'
-| where resourceGroup =~ '<resource-group>'      // only with -ResourceGroupName
+| where resourceGroup =~ '<resource-group>'      // only with -ResourceGroupId
 | project id, name, type, location, resourceGroup, subscriptionId, kind, sku, tags, identity, zones, managedBy, properties
 | order by id asc
 ```

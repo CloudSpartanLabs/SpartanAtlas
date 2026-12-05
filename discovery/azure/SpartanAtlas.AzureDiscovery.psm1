@@ -83,6 +83,26 @@ function Assert-SpartanAtlasResourceGroupName {
     }
 }
 
+function ConvertFrom-SpartanAtlasResourceGroupId {
+    <#
+    Splits a fully qualified resource group ID,
+    /subscriptions/{subscriptionId}/resourceGroups/<name>, into the subscription ID
+    and the resource group name. Discovery takes the full ID so the subscription is
+    never ambiguous. In the Azure portal it is under the resource group's
+    Properties, as Resource ID.
+    #>
+    [CmdletBinding()]
+    param([Parameter(Mandatory)] [string] $ResourceGroupId)
+    $guid = '[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}'
+    $m = [regex]::Match($ResourceGroupId.Trim(), "^/subscriptions/($guid)/resourceGroups/([^/]+)/?$", 'IgnoreCase')
+    if (-not $m.Success) {
+        throw [System.ArgumentException]::new("SpartanAtlas: '$ResourceGroupId' is not a resource group ID. Give the fully qualified ID, for example /subscriptions/{subscriptionId}/resourceGroups/rg-production-westus. In the Azure portal it is under the resource group's Properties, as Resource ID.")
+    }
+    $name = $m.Groups[2].Value
+    Assert-SpartanAtlasResourceGroupName -Name $name
+    [pscustomobject]@{ SubscriptionId = [guid]$m.Groups[1].Value; Name = $name }
+}
+
 function Get-SpartanAtlasErrorKind {
     [CmdletBinding()]
     [OutputType([string])]
@@ -285,3 +305,4 @@ function Export-SpartanAtlasAzureInventory {
 }
 
 Export-ModuleMember -Function Initialize-SpartanAtlasAzModule, Get-SpartanAtlasDefaultInventoryPath, Get-SpartanAtlasNodePath, New-SpartanAtlasResourceGraphQuery, Get-SpartanAtlasAzureInventory, Export-SpartanAtlasAzureInventory, Get-SpartanAtlasErrorKind, Resolve-SpartanAtlasSubscription, Test-SpartanAtlasUserName
+Export-ModuleMember -Function ConvertFrom-SpartanAtlasResourceGroupId, Get-SpartanAtlasDefaultInventoryPath, Get-SpartanAtlasNodePath, New-SpartanAtlasResourceGraphQuery, Get-SpartanAtlasAzureInventory, Export-SpartanAtlasAzureInventory, Get-SpartanAtlasErrorKind, Resolve-SpartanAtlasSubscription, Test-SpartanAtlasUserName

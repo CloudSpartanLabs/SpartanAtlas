@@ -9,7 +9,17 @@ npm run discover   # all resource groups; writes inventories/<subscription>-<dat
 node bin/spartanatlas.mjs render inventories/<file>.json --out out/<name>/index.html
 ```
 
-To read one resource group only, run `npm run discover -- -ResourceGroupName <resource-group>`.
+To read one resource group only, give its fully qualified resource ID:
+
+```bash
+npm run discover -- -ResourceGroupId /subscriptions/{subscriptionId}/resourceGroups/rg-production-westus
+```
+
+| Part | Example | Where to find it |
+|---|---|---|
+| Resource ID | `/subscriptions/{subscriptionId}/resourceGroups/rg-production-westus` | Azure portal: the resource group, then **Properties**, **Resource ID**. Or `az group show -n <name> --query id -o tsv`. |
+
+The subscription comes from the ID, so you can read a group in any subscription you have Reader access to without choosing it at sign-in. A bare name such as `rg-production-westus` is refused, with a message showing the expected form.
 
 When an inventory spans more than one resource group, `render` draws one diagram per group, in `out/<name>/groups/`, and writes an index page listing every group with its resource and link counts. A whole subscription in one diagram would be too small to read. A link to a resource in another group is drawn in both groups' diagrams, and that resource is marked "other group" with the name of its group. Each group's page links back to the index. An inventory with one group renders to a single diagram, as in the sample.
 
@@ -25,7 +35,7 @@ The details page shows, for every resource: its key facts (for example size, ope
 
 ```bash
 npm run discover -- -Full                                    # every resource group
-npm run discover -- -ResourceGroupName <resource-group> -Full # one resource group
+npm run discover -- -ResourceGroupId /subscriptions/{subscriptionId}/resourceGroups/rg-production-westus -Full # one resource group
 npm run discover:full                                        # the same as the first line
 ```
 

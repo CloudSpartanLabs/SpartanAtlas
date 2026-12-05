@@ -21,11 +21,13 @@ Reads every resource group in the subscription selected at sign-in and writes
 inventories/<subscription>-<date>.json.
 
 .EXAMPLE
-pwsh ./discovery/azure/Invoke-SpartanAtlasAzureDiscovery.ps1 -ResourceGroupName rg-app -OutFile inventories/rg-app.json
-Reads one resource group only.
+pwsh ./discovery/azure/Invoke-SpartanAtlasAzureDiscovery.ps1 -ResourceGroupId /subscriptions/{subscriptionId}/resourceGroups/rg-production-westus
+Reads one resource group only. Give its fully qualified resource ID (Azure portal:
+the resource group's Properties, Resource ID); the subscription comes from the ID.
 
 .EXAMPLE
-pwsh ./discovery/azure/Invoke-SpartanAtlasAzureDiscovery.ps1 -SubscriptionId <guid> -ResourceGroupName rg-app -OutFile inventories/rg-app.json
+pwsh ./discovery/azure/Invoke-SpartanAtlasAzureDiscovery.ps1 -SubscriptionId <guid> -OutFile inventories/sub.json
+Reads every resource group in another subscription without signing in again.
 
 .EXAMPLE
 npm run discover -- -Full
@@ -33,12 +35,16 @@ Reads every resource group, then writes a PDF report of every resource with all 
 its properties (secret values removed) to out/reports/.
 
 .EXAMPLE
-npm run discover -- -ResourceGroupName rg-app -Full
+npm run discover -- -ResourceGroupId /subscriptions/{subscriptionId}/resourceGroups/rg-production-westus -Full
 The same report for one resource group.
 #>
 [CmdletBinding()]
 param(
     [Nullable[guid]] $SubscriptionId,
+    # One resource group, as its fully qualified ID:
+    # /subscriptions/{subscriptionId}/resourceGroups/<name>
+    [string] $ResourceGroupId,
+    # Replaced by -ResourceGroupId; kept only to explain the change.
     [string] $ResourceGroupName,
     [string] $OutFile,
     [switch] $Force,
@@ -65,6 +71,18 @@ if (-not $IsWindows) {
     try { Update-AzConfig -EnableLoginByWam $false -Scope Process -WarningAction SilentlyContinue | Out-Null } catch { Write-Verbose "Could not turn off the sign-in broker: $_" }
 }
 
+if ($ResourceGroupName) {
+    throw "SpartanAtlas: give the resource group as its fully qualified ID with -ResourceGroupId, for example: npm run discover -- -ResourceGroupId /subscriptions/{subscriptionId}/resourceGroups/$ResourceGroupName. In the Azure portal it is under the resource group's Properties, as Resource ID."
+}
+$ResourceGroupName = $null
+if ($ResourceGroupId) {
+    $rg = ConvertFrom-SpartanAtlasResourceGroupId -ResourceGroupId $ResourceGroupId
+    if ($SubscriptionId -and [guid]$SubscriptionId -ne $rg.SubscriptionId) {
+        throw 'SpartanAtlas: -SubscriptionId and the subscription in -ResourceGroupId differ. Leave out -SubscriptionId; the resource group ID already names its subscription.'
+    }
+    $SubscriptionId = $rg.SubscriptionId
+    $ResourceGroupName = $rg.Name
+}
 $subscription = Resolve-SpartanAtlasSubscription -SubscriptionId $SubscriptionId
 $label = if ($subscription.Name) { $subscription.Name } else { [string]$subscription.Id }
 $scope = if ($ResourceGroupName) { "resource group $ResourceGroupName" } else { 'all resource groups' }
