@@ -81,7 +81,17 @@ npm run discover:full   # read every resource group, then write the PDF report
 node bin/spartanatlas.mjs render inventories/<file>.json --out out/<name>/index.html
 ```
 
-On Windows PowerShell, type `npm.cmd` for `npm`. Read one resource group with `npm run discover -- -ResourceGroupName <name> -Full`. Your inventories and output stay in `inventories/` and `out/`, which Git ignores. Details: [user guide](docs/user-guide.md).
+On Windows PowerShell, type `npm.cmd` for `npm`. To read one resource group, you must give its resource ID:
+
+| Field | Example | Description |
+|---|---|---|
+| Resource ID | `/subscriptions/{subscriptionId}/resourceGroups/rg-production-westus` | Fully qualified identifier. In the Azure portal: the resource group, then **Properties**, **Resource ID**. |
+
+```bash
+npm run discover -- -ResourceGroupId /subscriptions/{subscriptionId}/resourceGroups/rg-production-westus -Full
+```
+
+Your inventories and output stay in `inventories/` and `out/`, which Git ignores. Details: [user guide](docs/user-guide.md).
 
 ## Documentation
 
