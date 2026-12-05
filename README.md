@@ -42,8 +42,10 @@ git clone https://github.com/CloudSpartanLabs/SpartanAtlas.git && cd SpartanAtla
 **Windows** (PowerShell)
 
 ```powershell
-git clone https://github.com/CloudSpartanLabs/SpartanAtlas.git; cd SpartanAtlas; npm run setup; npm run demo; start out\demo\index.html
+git clone https://github.com/CloudSpartanLabs/SpartanAtlas.git; cd SpartanAtlas; npm.cmd run setup; npm.cmd run demo; start out\demo\index.html
 ```
+
+On Windows, use `npm.cmd` in PowerShell: Windows blocks the `npm` script under its default execution policy ("running scripts is disabled on this system"). If a `SpartanAtlas` folder is already there from an earlier download, delete it first.
 
 Add PDF reports with `npm run demo:full`.
 
@@ -57,7 +59,7 @@ npm run discover:full   # read every resource group, then write the PDF report
 node bin/spartanatlas.mjs render inventories/<file>.json --out out/<name>/index.html
 ```
 
-Read one resource group with `npm run discover -- -ResourceGroupName <name> -Full`. Your inventories and output stay in `inventories/` and `out/`, which Git ignores. Details: [user guide](docs/user-guide.md).
+On Windows PowerShell, type `npm.cmd` for `npm`. Read one resource group with `npm run discover -- -ResourceGroupName <name> -Full`. Your inventories and output stay in `inventories/` and `out/`, which Git ignores. Details: [user guide](docs/user-guide.md).
 
 ## Documentation
 
