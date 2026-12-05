@@ -16,8 +16,13 @@ Manager (management.azure.com) only. Disables Az PowerShell data collection for 
 process.
 
 .EXAMPLE
+pwsh ./discovery/azure/Invoke-SpartanAtlasAzureDiscovery.ps1
+Reads every resource group in the subscription selected at sign-in and writes
+inventories/<subscription>-<date>.json.
+
+.EXAMPLE
 pwsh ./discovery/azure/Invoke-SpartanAtlasAzureDiscovery.ps1 -ResourceGroupName rg-app -OutFile inventories/rg-app.json
-Reads the subscription selected at sign-in.
+Reads one resource group only.
 
 .EXAMPLE
 pwsh ./discovery/azure/Invoke-SpartanAtlasAzureDiscovery.ps1 -SubscriptionId <guid> -ResourceGroupName rg-app -OutFile inventories/rg-app.json
@@ -26,7 +31,7 @@ pwsh ./discovery/azure/Invoke-SpartanAtlasAzureDiscovery.ps1 -SubscriptionId <gu
 param(
     [Nullable[guid]] $SubscriptionId,
     [string] $ResourceGroupName,
-    [Parameter(Mandatory)] [string] $OutFile,
+    [string] $OutFile,
     [switch] $Force
 )
 
@@ -46,8 +51,11 @@ try { Update-AzConfig -CollectTelemetry $false -Scope Process | Out-Null } catch
 try { Update-AzConfig -EnableLoginByWam $false -Scope Process -WarningAction SilentlyContinue | Out-Null } catch { Write-Verbose "Could not turn off the sign-in broker: $_" }
 
 $subscription = Resolve-SpartanAtlasSubscription -SubscriptionId $SubscriptionId
-if ($subscription.FromContext) { Write-Host "Reading the subscription selected at sign-in: $($subscription.Name)" }
-$inventory = Get-SpartanAtlasAzureInventory -SubscriptionId $subscription.Id -ResourceGroupName $ResourceGroupName
+$label = if ($subscription.Name) { $subscription.Name } else { [string]$subscription.Id }
+$scope = if ($ResourceGroupName) { "resource group $ResourceGroupName" } else { 'all resource groups' }
+Write-Host "Reading $scope in subscription: $label"
+if (-not $OutFile) { $OutFile = Get-SpartanAtlasDefaultInventoryPath -SubscriptionLabel $label -ResourceGroupName $ResourceGroupName }
+$inventory = Get-SpartanAtlasAzureInventory -SubscriptionId $subscription.Id -ResourceGroupName $ResourceGroupName -SubscriptionName $subscription.Name
 $file = Export-SpartanAtlasAzureInventory -Inventory $inventory -Path $OutFile -Force:$Force
 Write-Host "Wrote $($inventory.resources.Count) resources to $($file.FullName)"
 Write-Host "Next: node bin/spartanatlas.mjs render `"$OutFile`""

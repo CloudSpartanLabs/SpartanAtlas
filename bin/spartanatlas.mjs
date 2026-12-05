@@ -10,6 +10,8 @@ import { AZURE_ICON_PACKAGE, AZURE_TYPES } from '../src/providers/azure/types.mj
 import { validateGraph } from '../src/graph/graph.mjs';
 import { graphToArchify } from '../src/render/archify-ir.mjs';
 import { openIconPackage } from '../src/render/icons.mjs';
+import { splitByGroup } from '../src/graph/split.mjs';
+import { indexPage } from '../src/render/index-page.mjs';
 import { renderWithArchify, runArchify, archifyPath, REPO_ROOT, ARCHIFY_PIN } from '../src/render/archify.mjs';
 
 const pkg = JSON.parse(readFileSync(join(REPO_ROOT, 'package.json'), 'utf8'));
@@ -79,22 +81,87 @@ function render(positionals, values) {
   }
 
   const scope = graph.sources[0].scope ?? {};
-  const title = values.title ?? `Azure: ${scope.resourceGroup ?? scope.subscriptionId ?? 'inventory'}`;
-  const subtitle = graph.sources[0].kind === 'fixture'
+  const fixture = graph.sources[0].kind === 'fixture';
+  const subtitle = fixture
     ? 'Fictional sample. Select a resource to see the field behind each link.'
     : 'Read-only Azure Resource Graph export. Select a resource to see the field behind each link.';
-  const { ir, ids } = graphToArchify(graph, { output: basename(htmlPath), title, subtitle, iconNote });
+  writeFileSync(`${stem}.graph.json`, JSON.stringify(graph, null, 2) + '\n');
 
+  // One resource group: one diagram, as before.
+  if (graph.groups.length <= 1) {
+    const title = values.title ?? `Azure: ${scope.resourceGroup ?? graph.groups[0]?.name ?? scope.subscriptionId ?? 'inventory'}`;
+    const r = renderDiagram(graph, { htmlPath, title, subtitle, icons, iconNote });
+    process.stdout.write([
+      `Wrote ${posix(relative(process.cwd(), htmlPath))}`,
+      `  ${summaryLine(graph)}`,
+      `  icons: ${r.replaced} official, ${r.missing.length} shown as type labels${r.missing.length ? ` (${r.missing.join(', ')})` : ''}`,
+      `  graph: ${posix(relative(process.cwd(), stem))}.graph.json`,
+      '',
+    ].join('\n'));
+    return;
+  }
+
+  // Several resource groups (a whole subscription): one diagram per group and an
+  // index page. One diagram of everything would be too small to read.
+  const groupDir = join(dirname(htmlPath), 'groups');
+  mkdirSync(groupDir, { recursive: true });
+  const indexName = basename(htmlPath);
+  const subscriptionLabel = scope.subscriptionName ?? scope.subscriptionId ?? 'inventory';
+  const parts = splitByGroup(graph);
+  let replaced = 0;
+  const missingTypes = new Set();
+  for (const part of parts) {
+    const page = join(groupDir, `${part.slug}.html`);
+    const r = renderDiagram(part.graph, {
+      htmlPath: page,
+      title: values.title ? `${values.title}: ${part.group.name}` : `Azure: ${part.group.name}`,
+      subtitle,
+      icons,
+      iconNote,
+      backLink: { href: `../${indexName}`, label: 'All resource groups' },
+    });
+    replaced += r.replaced;
+    for (const m of r.missingTypes) missingTypes.add(m);
+  }
+  const brand = join(REPO_ROOT, 'assets', 'brand', 'spartanatlas-helm.png');
+  writeFileSync(htmlPath, indexPage({
+    title: values.title ?? `Azure: ${subscriptionLabel}`,
+    subtitle: fixture ? 'Fictional sample.' : 'Read-only Azure Resource Graph export.',
+    groups: parts.map((p) => ({ name: p.group.name, href: `groups/${p.slug}.html`, counts: p.counts })),
+    totals: { resources: graph.nodes.filter((n) => n.status === 'resolved').length, links: graph.edges.length, groups: graph.groups.length },
+    iconDataUri: existsSync(brand) ? `data:image/png;base64,${readFileSync(brand).toString('base64')}` : null,
+    generator: `SpartanAtlas ${pkg.version}`,
+  }));
+  process.stdout.write([
+    `Wrote ${posix(relative(process.cwd(), htmlPath))} and ${parts.length} resource group diagrams in ${posix(relative(process.cwd(), groupDir))}/`,
+    `  ${summaryLine(graph)}`,
+    `  icons: ${replaced} official across all diagrams; types without an icon: ${missingTypes.size ? [...missingTypes].sort().join(', ') : 'none'}`,
+    `  graph: ${posix(relative(process.cwd(), stem))}.graph.json`,
+    '',
+  ].join('\n'));
+}
+
+function summaryLine(graph) {
+  const unresolved = graph.nodes.filter((n) => n.status === 'unresolved').length;
+  const inferred = graph.edges.filter((e) => e.derivation === 'inferred').length;
+  const resources = graph.nodes.length;
+  return `${resources} resources, ${graph.edges.length} links, ${graph.groups.length} resource group(s); ${unresolved} unresolved, ${inferred} inferred`;
+}
+
+/** Render one graph to one Archify diagram. Returns icon counts. */
+function renderDiagram(graph, { htmlPath, title, subtitle, icons, iconNote, backLink }) {
+  const stem = htmlPath.replace(/\.html$/i, '');
+  const { ir, ids } = graphToArchify(graph, { output: basename(htmlPath), title, subtitle, iconNote });
   const iconsByComponent = new Map();
   const missing = [];
+  const missingTypes = new Set();
   for (const n of graph.nodes) {
     const rel = AZURE_TYPES[n.type]?.icon;
     const svg = rel && icons ? icons.lookup(rel) : null;
     if (svg) iconsByComponent.set(ids.get(n.id), { svg, title: n.typeLabel });
-    else missing.push(`${n.name} (${n.typeLabel})`);
+    else { missing.push(`${n.name} (${n.typeLabel})`); missingTypes.add(n.typeLabel); }
   }
-
-  writeFileSync(`${stem}.graph.json`, JSON.stringify(graph, null, 2) + '\n');
+  if (backLink) writeFileSync(`${stem}.graph.json`, JSON.stringify(graph, null, 2) + '\n');
   writeFileSync(`${stem}.archify.json`, JSON.stringify(ir, null, 2) + '\n');
   const { replaced } = renderWithArchify({
     irPath: `${stem}.archify.json`,
@@ -103,18 +170,9 @@ function render(positionals, values) {
     brandPng: join(REPO_ROOT, 'assets', 'brand', 'spartanatlas-helm.png'),
     generator: `SpartanAtlas ${pkg.version} with Archify ${ARCHIFY_PIN.version}`,
     description: `${graph.nodes.length} Azure resources and the source field behind each of their ${graph.edges.length} links.`,
+    backLink,
   });
-
-  const counts = `${graph.nodes.length} resources, ${graph.edges.length} links, ${graph.groups.length} resource group(s)`;
-  const unresolved = graph.nodes.filter((n) => n.status === 'unresolved').length;
-  const inferred = graph.edges.filter((e) => e.derivation === 'inferred').length;
-  process.stdout.write([
-    `Wrote ${posix(relative(process.cwd(), htmlPath))}`,
-    `  ${counts}; ${unresolved} unresolved, ${inferred} inferred`,
-    `  icons: ${replaced.size} official, ${missing.length} shown as type labels${missing.length ? ` (${missing.join(', ')})` : ''}`,
-    `  graph: ${posix(relative(process.cwd(), stem))}.graph.json`,
-    '',
-  ].join('\n'));
+  return { replaced: replaced.size, missing, missingTypes };
 }
 
 function graphCmd(positionals, values) {

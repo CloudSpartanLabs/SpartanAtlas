@@ -75,6 +75,30 @@ function Resolve-SpartanAtlasSubscription {
     return [pscustomobject]@{ Id = [guid]$sub.Id; Name = $sub.Name; FromContext = $true }
 }
 
+function Get-SpartanAtlasDefaultInventoryPath {
+    <#
+    The inventory path used when -OutFile is not given:
+    inventories/<subscription>[-<resource-group>]-<yyyyMMdd-HHmm>.json, under the
+    Git-ignored inventories/ folder. Names are reduced to lowercase letters, digits
+    and hyphens.
+    #>
+    param(
+        [Parameter(Mandatory)] [string] $SubscriptionLabel,
+        [string] $ResourceGroupName,
+        [datetime] $Now = (Get-Date),
+        [string] $Folder = 'inventories'
+    )
+    $slug = {
+        param([string] $text)
+        $s = ($text.ToLowerInvariant() -replace '[^a-z0-9]+', '-').Trim('-')
+        if ($s.Length -gt 60) { $s = $s.Substring(0, 60).Trim('-') }
+        if ($s) { $s } else { 'azure' }
+    }
+    $name = & $slug $SubscriptionLabel
+    if ($ResourceGroupName) { $name += '-' + (& $slug $ResourceGroupName) }
+    return Join-Path $Folder ('{0}-{1}.json' -f $name, $Now.ToString('yyyyMMdd-HHmm'))
+}
+
 function Get-SpartanAtlasAzureInventory {
     <#
     .SYNOPSIS
@@ -87,6 +111,8 @@ function Get-SpartanAtlasAzureInventory {
     param(
         [Parameter(Mandatory)] [guid] $SubscriptionId,
         [string] $ResourceGroupName,
+        # Display name only, recorded in the inventory scope for page titles.
+        [string] $SubscriptionName,
         [ValidateRange(1, 1000)] [int] $PageSize = $script:MaxPageSize
     )
 
@@ -117,7 +143,7 @@ function Get-SpartanAtlasAzureInventory {
             $kind = Get-SpartanAtlasErrorKind -ErrorRecord $caught
             $message = switch ($kind) {
                 'permission'     { "SpartanAtlas: Azure denied read access to $scopeText. Ask for the Reader role on that scope." }
-                'authentication' { 'SpartanAtlas: the Azure session is missing or expired. Run Connect-AzAccount, then try again.' }
+                'authentication' { 'SpartanAtlas: the Azure session is missing or expired. Run npm run signin, then try again.' }
                 'subscription'   { "SpartanAtlas: subscription $SubscriptionId was not found for the signed-in account." }
                 'throttled'      { 'SpartanAtlas: Azure Resource Graph throttled the request. Wait a minute and try again.' }
                 default          { "SpartanAtlas: Azure Resource Graph query failed on page ${page}: $($caught.Exception.Message)" }
@@ -143,6 +169,7 @@ function Get-SpartanAtlasAzureInventory {
     }
 
     $scope = [ordered]@{ subscriptionId = "$SubscriptionId" }
+    if ($SubscriptionName) { $scope.subscriptionName = $SubscriptionName }
     if ($ResourceGroupName) { $scope.resourceGroup = $ResourceGroupName }
 
     [ordered]@{
@@ -197,4 +224,4 @@ function Export-SpartanAtlasAzureInventory {
     }
 }
 
-Export-ModuleMember -Function New-SpartanAtlasResourceGraphQuery, Get-SpartanAtlasAzureInventory, Export-SpartanAtlasAzureInventory, Get-SpartanAtlasErrorKind, Resolve-SpartanAtlasSubscription, Test-SpartanAtlasUserName
+Export-ModuleMember -Function Get-SpartanAtlasDefaultInventoryPath, New-SpartanAtlasResourceGraphQuery, Get-SpartanAtlasAzureInventory, Export-SpartanAtlasAzureInventory, Get-SpartanAtlasErrorKind, Resolve-SpartanAtlasSubscription, Test-SpartanAtlasUserName

@@ -57,6 +57,98 @@ export const AZURE_TYPES = {
     label: 'Storage account', category: 'storage',
     icon: 'Icons/storage/10086-icon-service-Storage-Accounts.svg',
   },
+  'microsoft.compute/snapshots': {
+    label: 'Disk snapshot', category: 'storage',
+    icon: 'Icons/compute/10026-icon-service-Disks-Snapshots.svg',
+  },
+  'microsoft.compute/restorepointcollections': {
+    label: 'Restore point collection', category: 'storage',
+    icon: 'Icons/compute/02818-icon-service-Restore-Points-Collections.svg',
+  },
+  'microsoft.compute/sshpublickeys': {
+    label: 'SSH public key', category: 'security',
+    icon: 'Icons/other/00412-icon-service-SSH-Keys.svg',
+  },
+  'microsoft.hybridcompute/machines': {
+    label: 'Azure Arc machine', category: 'compute',
+    icon: 'Icons/management + governance/01710-icon-service-Arc-Machines.svg',
+  },
+  'microsoft.hybridcompute/machines/extensions': {
+    label: 'Azure Arc machine extension', category: 'compute',
+    icon: 'Icons/general/10799-icon-service-Extensions.svg',
+  },
+  'microsoft.hybridcompute/machines/licenseprofiles': {
+    // Microsoft's package has no icon for this type; the readable label is shown instead.
+    label: 'Azure Arc license profile', category: 'management',
+  },
+  'microsoft.azurearcdata/sqlserverinstances': {
+    label: 'Arc-enabled SQL Server', category: 'data',
+    icon: 'Icons/other/01850-icon-service-Arc-SQL-Server.svg',
+  },
+  'microsoft.azurearcdata/sqlserverinstances/databases': {
+    label: 'Arc-enabled SQL database', category: 'data',
+    icon: 'Icons/databases/10130-icon-service-SQL-Database.svg',
+  },
+  'microsoft.network/networkwatchers': {
+    label: 'Network watcher', category: 'network',
+    icon: 'Icons/networking/10066-icon-service-Network-Watcher.svg',
+  },
+  'microsoft.network/virtualnetworkgateways': {
+    label: 'Virtual network gateway', category: 'network',
+    icon: 'Icons/networking/10063-icon-service-Virtual-Network-Gateways.svg',
+  },
+  'microsoft.network/localnetworkgateways': {
+    label: 'Local network gateway', category: 'network',
+    icon: 'Icons/networking/10077-icon-service-Local-Network-Gateways.svg',
+  },
+  'microsoft.keyvault/vaults': {
+    label: 'Key vault', category: 'security',
+    icon: 'Icons/security/10245-icon-service-Key-Vaults.svg',
+  },
+  'microsoft.managedidentity/userassignedidentities': {
+    label: 'Managed identity', category: 'identity',
+    icon: 'Icons/identity/10227-icon-service-Managed-Identities.svg',
+  },
+  'microsoft.aad/domainservices': {
+    label: 'Microsoft Entra Domain Services', category: 'identity',
+    icon: 'Icons/identity/10222-icon-service-Entra-Domain-Services.svg',
+  },
+  'microsoft.operationalinsights/workspaces': {
+    label: 'Log Analytics workspace', category: 'management',
+    icon: 'Icons/monitor/00009-icon-service-Log-Analytics-Workspaces.svg',
+  },
+  'microsoft.insights/datacollectionrules': {
+    label: 'Data collection rule', category: 'management',
+    icon: 'Icons/other/01857-icon-service-Data-Collection-Rules.svg',
+  },
+  'microsoft.maintenance/maintenanceconfigurations': {
+    label: 'Maintenance configuration', category: 'management',
+    icon: 'Icons/compute/00195-icon-service-Maintenance-Configuration.svg',
+  },
+  'microsoft.eventhub/namespaces': {
+    label: 'Event Hubs namespace', category: 'integration',
+    icon: 'Icons/analytics/00039-icon-service-Event-Hubs.svg',
+  },
+  'microsoft.cognitiveservices/accounts': {
+    label: 'Azure AI services account', category: 'other',
+    icon: 'Icons/ai + machine learning/10162-icon-service-Cognitive-Services.svg',
+  },
+  'microsoft.cognitiveservices/accounts/projects': {
+    label: 'Azure AI Foundry project', category: 'other',
+    icon: 'Icons/ai + machine learning/036509415-icon-service-Foundry-Project.svg',
+  },
+  'microsoft.maps/accounts': {
+    label: 'Azure Maps account', category: 'other',
+    icon: 'Icons/iot/10185-icon-service-Azure-Maps-Accounts.svg',
+  },
+  'microsoft.web/staticsites': {
+    label: 'Static web app', category: 'compute',
+    icon: 'Icons/web/01007-icon-service-Static-Apps.svg',
+  },
+  'microsoft.powerplatform/accounts': {
+    label: 'Power Platform account', category: 'integration',
+    icon: 'Icons/integration/03335-icon-service-Power-Platform.svg',
+  },
   'microsoft.resources/resourcegroups': {
     label: 'Resource group', category: 'management',
     icon: 'Icons/general/10007-icon-service-Resource-Groups.svg',

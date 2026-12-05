@@ -7,10 +7,11 @@ import { execFileSync, spawnSync } from 'node:child_process';
 import { validateGraph } from '../src/graph/graph.mjs';
 import { parseWithLines, fieldPath } from '../src/util/json-locate.mjs';
 import { normalizeAzureInventory } from '../src/providers/azure/normalize.mjs';
-import { graphToArchify } from '../src/render/archify-ir.mjs';
+import { graphToArchify, displayLabel, labelSize } from '../src/render/archify-ir.mjs';
+import { splitByGroup } from '../src/graph/split.mjs';
 import { injectIcons, archifyPath } from '../src/render/archify.mjs';
 import { rewriteLinks, buildPages } from '../scripts/build-wiki.mjs';
-import { adjustViewer, diagramViewBox, VIEWER_STYLE_ID, VIEWER_SCRIPT_ID } from '../src/render/viewer.mjs';
+import { adjustViewer, diagramViewBox, VIEWER_STYLE_ID, VIEWER_SCRIPT_ID, BACK_LINK_ID } from '../src/render/viewer.mjs';
 import { readZipEntries } from '../src/util/zip.mjs';
 import { deflateRawSync } from 'node:zlib';
 import { fileURLToPath } from 'node:url';
@@ -211,4 +212,49 @@ test('wiki pages link to wiki pages, repository files and anchors correctly', ()
   const pages = buildPages();
   assert.deepEqual([...pages.keys()].sort(), ['Azure-discovery.md', 'Graph-format.md', 'Home.md', 'Icons.md', '_Footer.md', '_Sidebar.md']);
   assert.ok(![...pages.keys()].some((name) => /handoff|decision/i.test(name)), 'contributor documents are not published');
+});
+
+const TWO_GROUPS = join(ROOT, 'test', 'fixtures', 'two-groups-inventory.json');
+
+test('a multi-group graph splits into one graph per group, keeping cross-group neighbours', () => {
+  const graph = normalizeAzureInventory(readFileSync(TWO_GROUPS, 'utf8'), { sourcePath: 'test/fixtures/two-groups-inventory.json' });
+  const parts = splitByGroup(graph);
+  assert.deepEqual(parts.map((p) => [p.group.name, p.slug, p.counts.resources, p.counts.crossGroupLinks]),
+    [['rg-atlas-demo', 'rg-atlas-demo', 6, 1], ['rg-atlas-shared', 'rg-atlas-shared', 1, 1]]);
+  for (const p of parts) assert.deepEqual(validateGraph(p.graph), [], p.group.name);
+  const { ir } = graphToArchify(parts[0].graph, { output: 'x.html', title: 't', subtitle: 's', iconNote: 'i' });
+  const nsg = ir.components.find((c) => c.label === 'nsg-web');
+  assert.equal(nsg.type, 'external');
+  assert.equal(nsg.sublabel, 'Network security group, in resource group rg-atlas-shared');
+  assert.match(nsg.explanation, /drawn in full in the diagram for resource group rg-atlas-shared/);
+  assert.ok(!ir.boundaries[0].wraps.includes(nsg.id), 'a neighbour is never drawn inside this group');
+});
+
+test('long generated names are shortened on the diagram only', () => {
+  assert.equal(displayLabel('vm-web-01'), 'vm-web-01');
+  assert.equal(displayLabel('vm-demo-01_OsDisk_1_0123456789abcdef0123456789abcdef'), 'vm-demo-01_OsDisk_1_01234567…');
+  assert.equal(displayLabel('DefaultWorkspace-00000000-0000-0000-0000-000000000000-EUS'), 'DefaultWorkspace-00000000…-EUS');
+  assert.equal(labelSize('short'), null);
+  assert.deepEqual(labelSize('x'.repeat(40)), [264, 60]);
+});
+
+test('render draws one diagram per resource group and an index', { skip: !haveArchify && 'Archify not installed (npm run setup)' }, () => {
+  const dir = mkdtempSync(join(tmpdir(), 'spartanatlas-'));
+  try {
+    const out = join(dir, 'index.html');
+    const stdout = execFileSync(process.execPath, ['bin/spartanatlas.mjs', 'render', TWO_GROUPS, '--out', out], { cwd: ROOT, encoding: 'utf8' });
+    assert.match(stdout, /and 2 resource group diagrams/);
+    const index = readFileSync(out, 'utf8');
+    assert.match(index, /<title>Azure: Fictional Subscription<\/title>/);
+    assert.match(index, /href="groups\/rg-atlas-demo\.html">rg-atlas-demo</);
+    assert.match(index, /href="groups\/rg-atlas-shared\.html">rg-atlas-shared</);
+    assert.doesNotMatch(index, /<(script|img|link)[^>]+(src|href)="https?:/i);
+    const page = readFileSync(join(dir, 'groups', 'rg-atlas-demo.html'), 'utf8');
+    assert.match(page, new RegExp(`<nav id="${BACK_LINK_ID}"[^>]*><a href="\\.\\./index\\.html">`));
+    assert.match(page, /in resource group rg-atlas-shared/);
+    assert.ok(existsSync(join(dir, 'groups', 'rg-atlas-shared.html')));
+    assert.deepEqual(validateGraph(JSON.parse(readFileSync(join(dir, 'index.graph.json'), 'utf8'))), []);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
 });

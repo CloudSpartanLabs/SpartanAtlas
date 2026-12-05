@@ -88,7 +88,7 @@ export function brandPage(html, { pngPath, generator, description }) {
   return out.replace(/<head>/i, `<head>\n${tags.join('\n')}`);
 }
 
-export function renderWithArchify({ irPath, htmlPath, iconsByComponent, brandPng, generator, description }) {
+export function renderWithArchify({ irPath, htmlPath, iconsByComponent, brandPng, generator, description, backLink }) {
   const validate = runArchify(['validate', 'architecture', irPath, '--quality', 'showcase', '--json'], { allowFailure: true });
   if (!validate.ok) {
     const e = new Error(`Archify rejected the diagram input:\n${validate.stdout}${validate.stderr ?? ''}`);
@@ -98,7 +98,7 @@ export function renderWithArchify({ irPath, htmlPath, iconsByComponent, brandPng
   runArchify(['render', 'architecture', irPath, htmlPath, '--quality', 'showcase']);
   const rendered = readFileSync(htmlPath, 'utf8');
   const { html: withIcons, replaced } = injectIcons(rendered, iconsByComponent);
-  writeFileSync(htmlPath, adjustViewer(brandPage(withIcons, { pngPath: brandPng, generator, description })));
+  writeFileSync(htmlPath, adjustViewer(brandPage(withIcons, { pngPath: brandPng, generator, description }), { backLink }));
   const check = runArchify(['check', htmlPath, '--json'], { allowFailure: true });
   let report = null;
   try { report = JSON.parse(check.stdout); } catch { /* reported below */ }

@@ -37,6 +37,26 @@ export function componentIds(graph) {
   return ids;
 }
 
+// Archify requires a node label to fit its box at an 8px minimum. Azure generates
+// long names with GUID or hex suffixes (OS disks, default workspaces). The diagram
+// shortens those runs; the passport's Explain text keeps the full name.
+const LONG_HEX = /[0-9a-f]{8}(?:-?[0-9a-f]{4}){3}-?[0-9a-f]{12}|[0-9a-f]{16,}/gi;
+export const LABEL_FIT_CHARS = 36;
+const LABEL_CHAR_PX = 6.6; // Archify's estimate per character for an explicitly sized node
+const NODE_HEIGHT = 60;
+
+/** The node label: the resource name, with long GUID or hex runs cut to 8 characters. */
+export function displayLabel(name) {
+  if (name.length <= LABEL_FIT_CHARS) return name;
+  return name.replace(LONG_HEX, (run) => `${run.slice(0, 8)}…`);
+}
+
+/** An explicit node size when the label is still too long for Archify's default box. */
+export function labelSize(label) {
+  if (label.length <= LABEL_FIT_CHARS) return null;
+  return [Math.ceil(label.length * LABEL_CHAR_PX), NODE_HEIGHT];
+}
+
 /** Field label shown on an arrow: the source field, without the ARM "properties." prefix. */
 export function arrowField(field) {
   return field.replace(/^properties\./, '');
@@ -102,15 +122,25 @@ export function graphToArchify(graph, { output, title, subtitle, iconNote }) {
   const source = graph.sources[0];
   const sourcePath = source?.path ?? 'inventory';
 
+  // A resolved node outside every group of this graph belongs to another resource
+  // group's diagram (see src/graph/split.mjs). It is drawn like an outside node.
+  const members = new Set(graph.groups.flatMap((g) => g.members));
+  const elsewhere = (n) => n.status === 'resolved' && graph.groups.length > 0 && !members.has(n.id);
   const components = graph.nodes.map((n) => {
+    const outside = n.status === 'unresolved' || elsewhere(n);
     const c = {
       id: ids.get(n.id),
-      type: n.status === 'unresolved' ? 'external' : ARCHIFY_TYPE_BY_CATEGORY[n.category] ?? 'backend',
-      label: n.name,
-      sublabel: n.status === 'unresolved' ? `${n.typeLabel}, not in inventory` : n.typeLabel,
-      explanation: explainNode(n, graph, byId, sourcePath),
+      type: outside ? 'external' : ARCHIFY_TYPE_BY_CATEGORY[n.category] ?? 'backend',
+      label: displayLabel(n.name),
+      sublabel: n.status === 'unresolved' ? `${n.typeLabel}, not in inventory`
+        : elsewhere(n) ? `${n.typeLabel}, in resource group ${n.scope.group}` : n.typeLabel,
+      explanation: explainNode(n, graph, byId, sourcePath) +
+        (elsewhere(n) ? ` It is drawn in full in the diagram for resource group ${n.scope.group}.` : ''),
     };
+    const size = labelSize(c.label);
+    if (size) c.size = size;
     if (n.status === 'unresolved') c.tag = 'unresolved';
+    else if (elsewhere(n)) c.tag = 'other group';
     return c;
   });
 
@@ -176,7 +206,7 @@ export function graphToArchify(graph, { output, title, subtitle, iconNote }) {
           security: { label: 'Security and identity' },
           database: { label: 'Storage and data' },
           messagebus: { label: 'Integration' },
-          external: { label: 'Not in inventory' },
+          external: { label: 'Not in inventory or in another group' },
         },
       },
     },

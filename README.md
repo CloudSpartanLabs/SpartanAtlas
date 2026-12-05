@@ -74,14 +74,18 @@ Resources show official Azure icons if you install them (see below). Without ico
 
 ## Discover your own Azure resources
 
-Discovery is read-only and needs PowerShell 7.6 (the current LTS release), Az.Accounts and Az.ResourceGraph, and the Reader role on the scope you choose. Discovery reads one subscription, the one you choose when you sign in, and you can narrow it to one resource group.
+Discovery is read-only and needs PowerShell 7.6 (the current LTS release), Az.Accounts and Az.ResourceGraph, and the Reader role on the scope you choose. Discovery reads every resource group in one subscription, the one you choose when you sign in. You can narrow it to one resource group.
 
 ```bash
 npm run doctor   # also reports PowerShell, the Az modules and whether you are signed in
 npm run signin   # asks for your Azure username, signs you in, then asks which subscription to map
-npm run discover -- -ResourceGroupName <resource-group> -OutFile inventories/my-rg.json
-node bin/spartanatlas.mjs render inventories/my-rg.json --out out/my-rg/my-rg.html
+npm run discover   # all resource groups; writes inventories/<subscription>-<date>.json
+node bin/spartanatlas.mjs render inventories/<file>.json --out out/<name>/index.html
 ```
+
+To read one resource group only, run `npm run discover -- -ResourceGroupName <resource-group>`.
+
+When an inventory spans more than one resource group, `render` draws one diagram per group, in `out/<name>/groups/`, and writes an index page listing every group with its resource and link counts. A whole subscription in one diagram would be too small to read. A link to a resource in another group is drawn in both groups' diagrams, and that resource is marked "in resource group …". Each group's page links back to the index. An inventory with one group renders to a single diagram, as in the sample.
 
 Real inventories contain your resource names and addresses. The `inventories/` folder and any `*.inventory.json` file are ignored by Git. Keep real inventories out of issues and pull requests.
 

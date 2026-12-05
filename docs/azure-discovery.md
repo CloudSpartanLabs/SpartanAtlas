@@ -60,17 +60,17 @@ After you sign in, it lists the enabled subscriptions the account can see, by na
 Then:
 
 ```bash
-npm run discover -- -ResourceGroupName <resource-group> -OutFile inventories/<name>.json
-node bin/spartanatlas.mjs render inventories/<name>.json --out out/<name>/<name>.html
+npm run discover
+node bin/spartanatlas.mjs render inventories/<file>.json --out out/<name>/index.html
 ```
 
-`npm run discover` reads only the subscription you chose at sign-in, and prints its name. To read a different one without signing in again, add `-SubscriptionId <subscription-id>`. If you sign in with `Connect-AzAccount` yourself, the subscription selected in that session is used the same way.
+By default, `npm run discover` reads every resource group in the subscription you chose at sign-in and prints the subscription's name. To read one resource group only, add `-ResourceGroupName <resource-group>`. Rendering an inventory with several resource groups writes one diagram per group and an index page (see the README). To read a different one without signing in again, add `-SubscriptionId <subscription-id>`. If you sign in with `Connect-AzAccount` yourself, the subscription selected in that session is used the same way.
 
 `npm run signin` and `npm run discover` run `discovery/azure/Connect-SpartanAtlasAzure.ps1` and `discovery/azure/Invoke-SpartanAtlasAzureDiscovery.ps1`, which you can also run directly with `pwsh`.
 
 - `-SubscriptionId` is optional. Without it, discovery reads the one subscription selected at sign-in. It never reads every subscription the account can see.
-- `-ResourceGroupName` is optional and narrows the query to one group.
-- `-OutFile` will not replace an existing file unless you add `-Force`.
+- `-ResourceGroupName` is optional and narrows the query to one group. Without it, every resource group in the subscription is read.
+- `-OutFile` is optional. The default is `inventories/<subscription>-<yyyyMMdd-HHmm>.json`, with `-<resource-group>` added after the subscription name when you give one. Names are reduced to lowercase letters, digits and hyphens. An existing file is not replaced unless you add `-Force`.
 
 Run it from the repository root, as shown. The command prints the number of resources, the output path and the render command to run next. It never prints resource details.
 
@@ -99,7 +99,7 @@ Discovery runs `Update-AzConfig -CollectTelemetry $false -Scope Process`, so Az 
 
 ## What goes in the inventory
 
-The inventory holds each resource's `id`, `name`, `type`, `location`, `resourceGroup`, `subscriptionId` and `properties`. It also records the scope, retrieval time, PowerShell and module versions, and page count. It never records the tenant, account name or tokens.
+The inventory holds each resource's `id`, `name`, `type`, `location`, `resourceGroup`, `subscriptionId` and `properties`. It also records the scope (the subscription ID, the subscription's display name, and the resource group if you chose one), retrieval time, PowerShell and module versions, and page count. It never records the tenant, account name or tokens.
 
 Resource properties can include names, IP addresses and tags. Treat an inventory as private, and keep it out of public issues, logs and agent memory. `inventories/` and `*.inventory.json` are ignored by Git.
 
@@ -131,6 +131,6 @@ Permission errors do not repeat the account or object ID that Azure includes in 
 | Fixtures (Pester, PowerShell 7.6.6, Az.Accounts 5.5.5, Az.ResourceGraph 1.3.0) | 2026-12-03 | 11 of 11 passed |
 | Fixtures (Pester, PowerShell 7.6.10, Az.Accounts 5.5.5, Az.ResourceGraph 1.3.0) | 2026-12-04 | 11 of 11 passed |
 | Readiness (`npm run doctor`, no-session error path with `npm run discover`) | 2026-12-04 | PowerShell 7.6.6, Az.Accounts 5.5.5, Az.ResourceGraph 1.3.0 found; no saved sign-in; discovery stopped with "no Azure session" before contacting Azure |
-| Live Azure | Not run | Completed. Details of the subscription are not recorded. |
+| Live Azure, whole subscription (PowerShell 7.6.10, Az.Accounts 5.5.5, Az.ResourceGraph 1.3.0) | 2026-12-04 | Completed. Details of the subscription are not recorded. |
 
 Record a live run here without identifiers or details of the subscription: the date, the scope type (subscription or one resource group), PowerShell and module versions, and whether discovery, rendering and the report completed.

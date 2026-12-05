@@ -87,4 +87,5 @@ if ($subscriptions.Count -eq 1) {
 Set-AzContext -SubscriptionObject $chosen -WarningAction SilentlyContinue | Out-Null
 Write-Host ''
 Write-Host "Signed in as $UserName. Discovery will read subscription: $($chosen.Name)"
-Write-Host 'Next: npm run discover -- -ResourceGroupName <resource-group> -OutFile inventories/<name>.json'
+Write-Host 'Next: npm run discover                                      (all resource groups)'
+Write-Host '  or: npm run discover -- -ResourceGroupName <resource-group>   (one resource group)'

@@ -134,6 +134,17 @@ Describe 'Resolve-SpartanAtlasSubscription' {
     }
 }
 
+Describe 'Get-SpartanAtlasDefaultInventoryPath' {
+    It 'names a whole-subscription inventory after the subscription and time' {
+        $p = Get-SpartanAtlasDefaultInventoryPath -SubscriptionLabel 'Fictional Sub - Main' -Now ([datetime]'2026-12-04T19:05:00')
+        $p | Should -Be (Join-Path 'inventories' 'fictional-sub-main-20261204-1905.json')
+    }
+    It 'adds the resource group when one is selected' {
+        $p = Get-SpartanAtlasDefaultInventoryPath -SubscriptionLabel 'Fictional Sub' -ResourceGroupName 'rg-Atlas_Demo' -Now ([datetime]'2026-12-04T19:05:00')
+        $p | Should -Be (Join-Path 'inventories' 'fictional-sub-rg-atlas-demo-20261204-1905.json')
+    }
+}
+
 Describe 'Test-SpartanAtlasUserName' {
     It 'accepts a sign-in name and rejects other text' {
         Test-SpartanAtlasUserName 'admin@contoso.example' | Should -BeTrue

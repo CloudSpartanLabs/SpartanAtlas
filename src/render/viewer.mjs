@@ -108,11 +108,26 @@ export const VIEWER_SCRIPT = `<script id="${VIEWER_SCRIPT_ID}">
 })();
 </script>`;
 
-/** Add the SpartanAtlas viewer adjustments to a rendered Archify page. */
-export function adjustViewer(html) {
+const escAttr = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+const escText = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+
+export const BACK_LINK_ID = 'spartanatlas-back';
+
+/** A link back to the index page, placed first in the page so it is the first Tab stop. */
+export function backLinkHtml({ href, label }) {
+  return `<nav id="${BACK_LINK_ID}" aria-label="SpartanAtlas"><a href="${escAttr(href)}">← ${escText(label)}</a></nav>
+<style>#${BACK_LINK_ID}{max-width:var(--archify-reader-width,1440px);margin:0 auto 0.5rem;font:14px/1.4 system-ui,sans-serif}#${BACK_LINK_ID} a{color:inherit;text-underline-offset:0.2em}</style>`;
+}
+
+/**
+ * Add the SpartanAtlas viewer adjustments to a rendered Archify page.
+ * @param opts.backLink optional { href, label } link to the index page
+ */
+export function adjustViewer(html, { backLink } = {}) {
   if (html.includes(`id="${VIEWER_SCRIPT_ID}"`)) return html;
   const box = diagramViewBox(html);
   let out = html;
   if (box) out = out.replace(/<\/head>/i, `${viewerStyle(box)}\n</head>`);
+  if (backLink) out = out.replace(/<body([^>]*)>/i, (m) => `${m}\n${backLinkHtml(backLink)}`);
   return out.replace(/<\/body>(?![\s\S]*<\/body>)/i, `${VIEWER_SCRIPT}\n</body>`);
 }
