@@ -8,7 +8,7 @@ By The Vibe Spartan
 [![GitHub stars](https://img.shields.io/github/stars/CloudSpartanLabs/SpartanAtlas?style=flat&logo=github)](https://github.com/CloudSpartanLabs/SpartanAtlas/stargazers)
 [![Last commit](https://img.shields.io/github/last-commit/CloudSpartanLabs/SpartanAtlas/main)](https://github.com/CloudSpartanLabs/SpartanAtlas/commits/main)
 [![Open issues](https://img.shields.io/github/issues/CloudSpartanLabs/SpartanAtlas)](https://github.com/CloudSpartanLabs/SpartanAtlas/issues)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+[![License: PolyForm Shield 1.0.0](https://img.shields.io/badge/license-PolyForm%20Shield%201.0.0-blue)](LICENSE)
 [![Node.js 20 or later](https://img.shields.io/badge/Node.js-20%2B-5FA04E?logo=nodedotjs&logoColor=white)](https://nodejs.org/)
 [![PowerShell 7.6](https://img.shields.io/badge/PowerShell-7.6%20LTS-5391FE?logo=powershell&logoColor=white)](docs/azure-discovery.md)
 [![Buy me a coffee](https://img.shields.io/badge/Buy%20me%20a%20coffee-support-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/9IZt58WAwR)
@@ -131,7 +131,17 @@ SpartanAtlas is an original project, designed and maintained by The Vibe Spartan
 
 Diagrams are rendered by [Archify](https://github.com/tt-a1i/archify) (Apache License 2.0). Azure icons are Microsoft's and are used under [Microsoft's icon terms](https://learn.microsoft.com/en-us/azure/architecture/icons/). See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
-SpartanAtlas is released under the [MIT License](LICENSE).
+## License
+
+SpartanAtlas is free to use and its source is public, under the [PolyForm Shield License 1.0.0](LICENSE). In plain terms (the license text is what counts):
+
+- **You can** use SpartanAtlas for free, including at work and inside a company, and change it for your own use.
+- **You can** share copies or forks, as long as you include the license and the `Required Notice` lines that credit The Vibe Spartan.
+- **You cannot** sell SpartanAtlas, a modified version of it, or any product or service that competes with it, whether or not you charge for it.
+
+Diagrams and inventories you create with SpartanAtlas are yours.
+
+SpartanAtlas is source-available, not open source as the Open Source Initiative defines it, because of the noncompete term. For a commercial license, contact The Vibe Spartan through GitHub.
 
 ## Roadmap
 
@@ -149,4 +159,4 @@ SpartanAtlas is free and stays free. If it saves you time and you want to suppor
 
 ## Contributing
 
-Feedback, use cases and contributions are welcome through GitHub Issues. Use only sanitized or fictional infrastructure data in public examples.
+Feedback, use cases and contributions are welcome through GitHub Issues. Use only sanitized or fictional infrastructure data in public examples. By contributing, you agree that your contribution is licensed under the same terms, and that The Vibe Spartan may also offer it under other licenses, such as a commercial license.

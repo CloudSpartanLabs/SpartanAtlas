@@ -2,7 +2,7 @@
   "name": "spartanatlas",
   "version": "0.1.0",
   "description": "Discover. Visualize. Understand. Local, read-only infrastructure maps.",
-  "license": "MIT",
+  "license": "PolyForm-Shield-1.0.0",
   "private": true,
   "type": "module",
   "bin": {
