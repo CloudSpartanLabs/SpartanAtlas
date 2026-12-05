@@ -4,6 +4,8 @@ SpartanAtlas runs on Linux, macOS and Windows with the same commands. CI runs ev
 
 ## What you need
 
+The quick-start scripts check for Git and Node.js 20+ and offer to install them: `install.ps1` with winget on Windows, `install.sh` with Homebrew on macOS and your package manager or nvm on Linux (see the [README](../README.md#quick-start)). Set `SPARTANATLAS_YES=1` to answer yes to every question, for example in automation. To install by hand:
+
 | | Needed for | Linux | macOS | Windows |
 |---|---|---|---|---|
 | Node.js 20 or later (24 LTS recommended) | Everything | Your distribution's `nodejs` package, or [nodejs.org](https://nodejs.org/) | `brew install node` | `winget install --id OpenJS.NodeJS.LTS --source winget` |

@@ -25,29 +25,42 @@
 
 ## Quick start
 
-You need [Node.js 20+](https://nodejs.org/) and [Git](https://git-scm.com/) ([how to install them](docs/platforms.md)). Then run one line to download SpartanAtlas, render the samples and open them:
+One line downloads SpartanAtlas to a `SpartanAtlas` folder in your home folder, renders the samples and opens them in your browser. It checks for [Git](https://git-scm.com/) and [Node.js 20+](https://nodejs.org/) first and, if either is missing, asks before installing it.
 
-**Linux**
-
-```bash
-git clone https://github.com/CloudSpartanLabs/SpartanAtlas.git && cd SpartanAtlas && npm run setup && npm run demo && xdg-open out/demo/index.html
-```
-
-**macOS**
+**Linux and macOS**
 
 ```bash
-git clone https://github.com/CloudSpartanLabs/SpartanAtlas.git && cd SpartanAtlas && npm run setup && npm run demo && open out/demo/index.html
+curl -fsSL https://raw.githubusercontent.com/CloudSpartanLabs/SpartanAtlas/main/install.sh | bash
 ```
 
 **Windows** (PowerShell)
 
 ```powershell
+irm https://raw.githubusercontent.com/CloudSpartanLabs/SpartanAtlas/main/install.ps1 | iex
+```
+
+Missing tools are installed with winget on Windows, Homebrew on macOS, and your package manager or [nvm](https://github.com/nvm-sh/nvm) on Linux. If the `SpartanAtlas` folder already exists, the script asks whether to replace it with a fresh copy or update it in place and keep your `inventories/` and `out/` folders. It never signs in to Azure. Read [install.sh](install.sh) or [install.ps1](install.ps1) before running it if you prefer.
+
+Add PDF reports with `npm run demo:full` (on Windows PowerShell, `npm.cmd run demo:full`).
+
+<details>
+<summary>Prefer to run the steps yourself?</summary>
+
+With Git and Node.js 20+ installed:
+
+```bash
+# Linux and macOS
+git clone https://github.com/CloudSpartanLabs/SpartanAtlas.git && cd SpartanAtlas && npm run setup && npm run demo
+```
+
+```powershell
+# Windows PowerShell: npm.cmd works even when the execution policy blocks npm
 git clone https://github.com/CloudSpartanLabs/SpartanAtlas.git; cd SpartanAtlas; npm.cmd run setup; npm.cmd run demo; start out\demo\index.html
 ```
 
-On Windows, use `npm.cmd` in PowerShell: Windows blocks the `npm` script under its default execution policy ("running scripts is disabled on this system"). If a `SpartanAtlas` folder is already there from an earlier download, delete it first.
+Then open `out/demo/index.html`. [Platforms](docs/platforms.md) covers installing the tools and the "running scripts is disabled" error.
 
-Add PDF reports with `npm run demo:full`.
+</details>
 
 ## Map your own Azure
 
