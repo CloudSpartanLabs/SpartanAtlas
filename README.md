@@ -10,7 +10,7 @@ By CloudSpartan
 
 ## Project status
 
-Milestone 1, "trace a VM to its subnet", is working on `main`:
+Milestone 1, "trace a VM to its subnet", is working:
 
 - A fictional Azure sample renders to an interactive diagram with one command.
 - Read-only Azure discovery for one subscription or resource group exports an inventory that the same command renders. It has been tested only against recorded fixtures. It has not yet been run against a live Azure subscription.
@@ -53,7 +53,7 @@ To follow the virtual machine to its subnet:
 3. In the network interface's passport, select **snet-web**. Its label is `ipConfigurations[0].properties.subnet.id`.
 4. Choose **Explain** on any resource to read each link's full field path and its line number in the inventory file.
 
-On narrow screens, the passport folds its links behind a **relations** button. With a keyboard, the passport's controls come after every resource and toolbar control, so expect about 15 Tab presses per link. This is how Archify's viewer orders focus today.
+On narrow screens, the passport folds its links behind a **relations** button, and the zoom controls sit below the diagram. With a keyboard, Tab from the selected resource moves into its passport, and Tab from the passport's last control moves on to the next resource. Shift+Tab reverses both. Following the VM to its subnet by keyboard takes 26 key presses on a desktop and 28 on a phone-sized screen.
 
 The diagram marks three other cases:
 
@@ -97,7 +97,7 @@ inventory.json ──▶ normalize ──▶ graph (spartanatlas.graph/v1) ─�
 
 - **Discovery** (`discovery/azure/`) only talks to Azure. It knows nothing about graphs or diagrams.
 - **The graph** ([docs/graph-format.md](docs/graph-format.md)) has stable scoped IDs, types, display names, directed links, and evidence for each link: the field, its JSON pointer and its line in the inventory.
-- **Rendering** uses the official [Archify](https://github.com/tt-a1i/archify) renderer. SpartanAtlas validates the diagram input with Archify before rendering, then runs Archify's output check after adding icons.
+- **Rendering** uses the official [Archify](https://github.com/tt-a1i/archify) renderer. SpartanAtlas validates the diagram input with Archify before rendering, adds icons and a few viewer adjustments (`src/render/viewer.mjs`, [ADR 0004](docs/decisions/0004-viewer-adjustments.md)), then runs Archify's output check.
 
 ## Develop and test
 

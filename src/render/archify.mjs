@@ -1,10 +1,12 @@
 // Runs the official Archify CLI (pinned in scripts/setup.mjs) and applies the two
-// SpartanAtlas additions to its output: official provider icons and the project mark.
+// SpartanAtlas additions to its output: official provider icons, the project mark
+// and the viewer adjustments in viewer.mjs.
 
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { adjustViewer } from './viewer.mjs';
 
 export const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 export const ARCHIFY_PIN = { version: '3.3.4', tag: 'v3.3.4', commit: '0bca221f87be336615c56f1e93dcb16a038e5ec7', repo: 'https://github.com/tt-a1i/archify' };
@@ -96,7 +98,7 @@ export function renderWithArchify({ irPath, htmlPath, iconsByComponent, brandPng
   runArchify(['render', 'architecture', irPath, htmlPath, '--quality', 'showcase']);
   const rendered = readFileSync(htmlPath, 'utf8');
   const { html: withIcons, replaced } = injectIcons(rendered, iconsByComponent);
-  writeFileSync(htmlPath, brandPage(withIcons, { pngPath: brandPng, generator, description }));
+  writeFileSync(htmlPath, adjustViewer(brandPage(withIcons, { pngPath: brandPng, generator, description })));
   const check = runArchify(['check', htmlPath, '--json'], { allowFailure: true });
   let report = null;
   try { report = JSON.parse(check.stdout); } catch { /* reported below */ }

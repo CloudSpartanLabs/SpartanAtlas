@@ -30,4 +30,4 @@ Archify connections accept a label but no explanation or source reference. Compo
 - `archify finalize` and `deliver` are not used. Their delivery receipts would not match the HTML after icons are added. `archify check` runs on the final file instead, without `--require-provenance`.
 - Icon replacement depends on Archify's markup (`data-semantic-sigil` inside `<g id="node-…">`). Upgrading Archify requires rerunning `npm test`, which covers the replacement and the end-to-end render.
 - Archify 3.3.4's architecture renderer ignores `meta.views`, so SpartanAtlas does not emit guided views. The VM to subnet path is followed through the passport's Outgoing links.
-- Archify's viewer shows its own semantic type chip (for example "BACKEND") in the passport. The legend labels are renamed for infrastructure, but the chip is not configurable.
+- Archify's viewer shows its own semantic type chip (for example "BACKEND") in the passport. The legend labels are renamed for infrastructure. The chip is not configurable, so SpartanAtlas hides it after rendering (see 0004).
