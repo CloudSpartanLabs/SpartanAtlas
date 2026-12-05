@@ -1,0 +1,512 @@
+{
+  "format": "spartanatlas.azure-inventory/v1",
+  "provider": "azure",
+  "source": "fixture",
+  "note": "Fictional inventory of a whole subscription. Every name, ID and address is invented for the SpartanAtlas sample; IP addresses are from documentation ranges.",
+  "scope": {
+    "subscriptionId": "00000000-0000-0000-0000-000000000000",
+    "subscriptionName": "Atlas Sample Subscription"
+  },
+  "retrievedAt": "2026-12-04T00:00:00Z",
+  "resources": [
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-network/providers/Microsoft.Network/networkSecurityGroups/nsg-web",
+      "name": "nsg-web",
+      "type": "microsoft.network/networksecuritygroups",
+      "location": "westus3",
+      "resourceGroup": "rg-atlas-network",
+      "subscriptionId": "00000000-0000-0000-0000-000000000000",
+      "properties": {
+        "securityRules": [
+          {
+            "name": "allow-https",
+            "properties": {
+              "access": "Allow",
+              "direction": "Inbound",
+              "destinationPortRange": "443",
+              "priority": 100,
+              "protocol": "Tcp"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-network/providers/Microsoft.Network/networkSecurityGroups/nsg-app",
+      "name": "nsg-app",
+      "type": "microsoft.network/networksecuritygroups",
+      "location": "westus3",
+      "resourceGroup": "rg-atlas-network",
+      "subscriptionId": "00000000-0000-0000-0000-000000000000",
+      "properties": {
+        "securityRules": []
+      }
+    },
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-network/providers/Microsoft.Network/virtualNetworks/vnet-atlas-hub",
+      "name": "vnet-atlas-hub",
+      "type": "microsoft.network/virtualnetworks",
+      "location": "westus3",
+      "resourceGroup": "rg-atlas-network",
+      "subscriptionId": "00000000-0000-0000-0000-000000000000",
+      "properties": {
+        "addressSpace": {
+          "addressPrefixes": [
+            "10.40.0.0/16"
+          ]
+        },
+        "subnets": [
+          {
+            "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-network/providers/Microsoft.Network/virtualNetworks/vnet-atlas-hub/subnets/snet-web",
+            "name": "snet-web",
+            "properties": {
+              "addressPrefix": "10.40.1.0/24",
+              "networkSecurityGroup": {
+                "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-network/providers/Microsoft.Network/networkSecurityGroups/nsg-web"
+              }
+            }
+          },
+          {
+            "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-network/providers/Microsoft.Network/virtualNetworks/vnet-atlas-hub/subnets/snet-app",
+            "name": "snet-app",
+            "properties": {
+              "addressPrefix": "10.40.2.0/24",
+              "networkSecurityGroup": {
+                "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-network/providers/Microsoft.Network/networkSecurityGroups/nsg-app"
+              }
+            }
+          },
+          {
+            "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-network/providers/Microsoft.Network/virtualNetworks/vnet-atlas-hub/subnets/GatewaySubnet",
+            "name": "GatewaySubnet",
+            "properties": {
+              "addressPrefix": "10.40.255.0/27"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-network/providers/Microsoft.Network/publicIPAddresses/pip-atlas-vpn",
+      "name": "pip-atlas-vpn",
+      "type": "microsoft.network/publicipaddresses",
+      "location": "westus3",
+      "resourceGroup": "rg-atlas-network",
+      "subscriptionId": "00000000-0000-0000-0000-000000000000",
+      "properties": {
+        "publicIPAllocationMethod": "Static",
+        "ipAddress": "203.0.113.10"
+      }
+    },
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-network/providers/Microsoft.Network/virtualNetworkGateways/vgw-atlas-hub",
+      "name": "vgw-atlas-hub",
+      "type": "microsoft.network/virtualnetworkgateways",
+      "location": "westus3",
+      "resourceGroup": "rg-atlas-network",
+      "subscriptionId": "00000000-0000-0000-0000-000000000000",
+      "properties": {
+        "gatewayType": "Vpn",
+        "sku": {
+          "name": "VpnGw1"
+        }
+      }
+    },
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-network/providers/Microsoft.Network/localNetworkGateways/lgw-branch-office",
+      "name": "lgw-branch-office",
+      "type": "microsoft.network/localnetworkgateways",
+      "location": "westus3",
+      "resourceGroup": "rg-atlas-network",
+      "subscriptionId": "00000000-0000-0000-0000-000000000000",
+      "properties": {
+        "gatewayIpAddress": "198.51.100.20"
+      }
+    },
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-network/providers/Microsoft.Network/networkWatchers/nw-atlas-westus3",
+      "name": "nw-atlas-westus3",
+      "type": "microsoft.network/networkwatchers",
+      "location": "westus3",
+      "resourceGroup": "rg-atlas-network",
+      "subscriptionId": "00000000-0000-0000-0000-000000000000",
+      "properties": {}
+    },
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-web/providers/Microsoft.Network/publicIPAddresses/pip-web",
+      "name": "pip-web",
+      "type": "microsoft.network/publicipaddresses",
+      "location": "westus3",
+      "resourceGroup": "rg-atlas-web",
+      "subscriptionId": "00000000-0000-0000-0000-000000000000",
+      "properties": {
+        "publicIPAllocationMethod": "Static",
+        "ipAddress": "203.0.113.25"
+      }
+    },
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-web/providers/Microsoft.Network/loadBalancers/lb-web",
+      "name": "lb-web",
+      "type": "microsoft.network/loadbalancers",
+      "location": "westus3",
+      "resourceGroup": "rg-atlas-web",
+      "subscriptionId": "00000000-0000-0000-0000-000000000000",
+      "properties": {
+        "sku": {
+          "name": "Standard"
+        }
+      }
+    },
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-web/providers/Microsoft.Compute/virtualMachines/vm-web-01",
+      "name": "vm-web-01",
+      "type": "microsoft.compute/virtualmachines",
+      "location": "westus3",
+      "resourceGroup": "rg-atlas-web",
+      "subscriptionId": "00000000-0000-0000-0000-000000000000",
+      "properties": {
+        "hardwareProfile": {
+          "vmSize": "Standard_B2s"
+        },
+        "networkProfile": {
+          "networkInterfaces": [
+            {
+              "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-web/providers/Microsoft.Network/networkInterfaces/nic-web-01"
+            }
+          ]
+        },
+        "storageProfile": {
+          "osDisk": {
+            "name": "vm-web-01-osdisk",
+            "managedDisk": {
+              "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-web/providers/Microsoft.Compute/disks/vm-web-01-osdisk"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-web/providers/Microsoft.Network/networkInterfaces/nic-web-01",
+      "name": "nic-web-01",
+      "type": "microsoft.network/networkinterfaces",
+      "location": "westus3",
+      "resourceGroup": "rg-atlas-web",
+      "subscriptionId": "00000000-0000-0000-0000-000000000000",
+      "properties": {
+        "ipConfigurations": [
+          {
+            "name": "ipconfig1",
+            "properties": {
+              "subnet": {
+                "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-network/providers/Microsoft.Network/virtualNetworks/vnet-atlas-hub/subnets/snet-web"
+              },
+              "privateIPAddress": "10.40.1.4"
+            }
+          }
+        ],
+        "networkSecurityGroup": {
+          "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-network/providers/Microsoft.Network/networkSecurityGroups/nsg-web"
+        }
+      }
+    },
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-web/providers/Microsoft.Compute/disks/vm-web-01-osdisk",
+      "name": "vm-web-01-osdisk",
+      "type": "microsoft.compute/disks",
+      "location": "westus3",
+      "resourceGroup": "rg-atlas-web",
+      "subscriptionId": "00000000-0000-0000-0000-000000000000",
+      "properties": {
+        "diskSizeGB": 64
+      }
+    },
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-web/providers/Microsoft.Compute/virtualMachines/vm-web-02",
+      "name": "vm-web-02",
+      "type": "microsoft.compute/virtualmachines",
+      "location": "westus3",
+      "resourceGroup": "rg-atlas-web",
+      "subscriptionId": "00000000-0000-0000-0000-000000000000",
+      "properties": {
+        "hardwareProfile": {
+          "vmSize": "Standard_B2s"
+        },
+        "networkProfile": {
+          "networkInterfaces": [
+            {
+              "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-web/providers/Microsoft.Network/networkInterfaces/nic-web-02"
+            }
+          ]
+        },
+        "storageProfile": {
+          "osDisk": {
+            "name": "vm-web-02-osdisk",
+            "managedDisk": {
+              "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-web/providers/Microsoft.Compute/disks/vm-web-02-osdisk"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-web/providers/Microsoft.Network/networkInterfaces/nic-web-02",
+      "name": "nic-web-02",
+      "type": "microsoft.network/networkinterfaces",
+      "location": "westus3",
+      "resourceGroup": "rg-atlas-web",
+      "subscriptionId": "00000000-0000-0000-0000-000000000000",
+      "properties": {
+        "ipConfigurations": [
+          {
+            "name": "ipconfig1",
+            "properties": {
+              "subnet": {
+                "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-network/providers/Microsoft.Network/virtualNetworks/vnet-atlas-hub/subnets/snet-web"
+              },
+              "privateIPAddress": "10.40.1.5"
+            }
+          }
+        ],
+        "networkSecurityGroup": {
+          "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-network/providers/Microsoft.Network/networkSecurityGroups/nsg-web"
+        }
+      }
+    },
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-web/providers/Microsoft.Compute/disks/vm-web-02-osdisk",
+      "name": "vm-web-02-osdisk",
+      "type": "microsoft.compute/disks",
+      "location": "westus3",
+      "resourceGroup": "rg-atlas-web",
+      "subscriptionId": "00000000-0000-0000-0000-000000000000",
+      "properties": {
+        "diskSizeGB": 64
+      }
+    },
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-web/providers/Microsoft.Compute/virtualMachines/vm-web-01/extensions/AzureMonitorLinuxAgent",
+      "name": "virtualMachines/AzureMonitorLinuxAgent",
+      "type": "microsoft.compute/virtualmachines/extensions",
+      "location": "westus3",
+      "resourceGroup": "rg-atlas-web",
+      "subscriptionId": "00000000-0000-0000-0000-000000000000",
+      "properties": {
+        "publisher": "Microsoft.Azure.Monitor",
+        "type": "AzureMonitorLinuxAgent"
+      }
+    },
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-web/providers/Microsoft.KeyVault/vaults/kv-atlas-web",
+      "name": "kv-atlas-web",
+      "type": "microsoft.keyvault/vaults",
+      "location": "westus3",
+      "resourceGroup": "rg-atlas-web",
+      "subscriptionId": "00000000-0000-0000-0000-000000000000",
+      "properties": {
+        "sku": {
+          "name": "standard"
+        }
+      }
+    },
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-web/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-atlas-web",
+      "name": "id-atlas-web",
+      "type": "microsoft.managedidentity/userassignedidentities",
+      "location": "westus3",
+      "resourceGroup": "rg-atlas-web",
+      "subscriptionId": "00000000-0000-0000-0000-000000000000",
+      "properties": {}
+    },
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-web/providers/Microsoft.Web/staticSites/swa-atlas-status",
+      "name": "swa-atlas-status",
+      "type": "microsoft.web/staticsites",
+      "location": "westus3",
+      "resourceGroup": "rg-atlas-web",
+      "subscriptionId": "00000000-0000-0000-0000-000000000000",
+      "properties": {}
+    },
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-app/providers/Microsoft.Compute/virtualMachines/vm-app-01",
+      "name": "vm-app-01",
+      "type": "microsoft.compute/virtualmachines",
+      "location": "westus3",
+      "resourceGroup": "rg-atlas-app",
+      "subscriptionId": "00000000-0000-0000-0000-000000000000",
+      "properties": {
+        "hardwareProfile": {
+          "vmSize": "Standard_D2s_v5"
+        },
+        "networkProfile": {
+          "networkInterfaces": [
+            {
+              "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-app/providers/Microsoft.Network/networkInterfaces/nic-app-01"
+            }
+          ]
+        },
+        "storageProfile": {
+          "osDisk": {
+            "managedDisk": {
+              "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-app/providers/Microsoft.Compute/disks/vm-app-01-osdisk"
+            }
+          },
+          "dataDisks": [
+            {
+              "lun": 0,
+              "managedDisk": {
+                "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-app/providers/Microsoft.Compute/disks/vm-app-01-data-00"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-app/providers/Microsoft.Network/networkInterfaces/nic-app-01",
+      "name": "nic-app-01",
+      "type": "microsoft.network/networkinterfaces",
+      "location": "westus3",
+      "resourceGroup": "rg-atlas-app",
+      "subscriptionId": "00000000-0000-0000-0000-000000000000",
+      "properties": {
+        "ipConfigurations": [
+          {
+            "name": "ipconfig1",
+            "properties": {
+              "subnet": {
+                "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-network/providers/Microsoft.Network/virtualNetworks/vnet-atlas-hub/subnets/snet-app"
+              },
+              "privateIPAddress": "10.40.2.4"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-app/providers/Microsoft.Compute/disks/vm-app-01-osdisk",
+      "name": "vm-app-01-osdisk",
+      "type": "microsoft.compute/disks",
+      "location": "westus3",
+      "resourceGroup": "rg-atlas-app",
+      "subscriptionId": "00000000-0000-0000-0000-000000000000",
+      "properties": {
+        "diskSizeGB": 128
+      }
+    },
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-app/providers/Microsoft.Compute/disks/vm-app-01-data-00",
+      "name": "vm-app-01-data-00",
+      "type": "microsoft.compute/disks",
+      "location": "westus3",
+      "resourceGroup": "rg-atlas-app",
+      "subscriptionId": "00000000-0000-0000-0000-000000000000",
+      "properties": {
+        "diskSizeGB": 512
+      }
+    },
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-app/providers/Microsoft.Compute/snapshots/vm-app-01-data-00-nightly",
+      "name": "vm-app-01-data-00-nightly",
+      "type": "microsoft.compute/snapshots",
+      "location": "westus3",
+      "resourceGroup": "rg-atlas-app",
+      "subscriptionId": "00000000-0000-0000-0000-000000000000",
+      "properties": {
+        "diskSizeGB": 512
+      }
+    },
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-app/providers/Microsoft.HybridCompute/machines/branch-sql-01",
+      "name": "branch-sql-01",
+      "type": "microsoft.hybridcompute/machines",
+      "location": "westus2",
+      "resourceGroup": "rg-atlas-app",
+      "subscriptionId": "00000000-0000-0000-0000-000000000000",
+      "properties": {
+        "osName": "windows"
+      }
+    },
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-app/providers/Microsoft.AzureArcData/sqlServerInstances/branch-sql-01",
+      "name": "branch-sql-01",
+      "type": "microsoft.azurearcdata/sqlserverinstances",
+      "location": "westus2",
+      "resourceGroup": "rg-atlas-app",
+      "subscriptionId": "00000000-0000-0000-0000-000000000000",
+      "properties": {
+        "edition": "Standard"
+      }
+    },
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-data/providers/Microsoft.Storage/storageAccounts/statlasdata01",
+      "name": "statlasdata01",
+      "type": "microsoft.storage/storageaccounts",
+      "location": "westus3",
+      "resourceGroup": "rg-atlas-data",
+      "subscriptionId": "00000000-0000-0000-0000-000000000000",
+      "properties": {
+        "kind": "StorageV2"
+      }
+    },
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-data/providers/Microsoft.KeyVault/vaults/kv-atlas-data",
+      "name": "kv-atlas-data",
+      "type": "microsoft.keyvault/vaults",
+      "location": "westus3",
+      "resourceGroup": "rg-atlas-data",
+      "subscriptionId": "00000000-0000-0000-0000-000000000000",
+      "properties": {
+        "sku": {
+          "name": "standard"
+        }
+      }
+    },
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-data/providers/Microsoft.EventHub/namespaces/evhns-atlas-telemetry",
+      "name": "evhns-atlas-telemetry",
+      "type": "microsoft.eventhub/namespaces",
+      "location": "westus3",
+      "resourceGroup": "rg-atlas-data",
+      "subscriptionId": "00000000-0000-0000-0000-000000000000",
+      "properties": {}
+    },
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-ops/providers/Microsoft.OperationalInsights/workspaces/law-atlas",
+      "name": "law-atlas",
+      "type": "microsoft.operationalinsights/workspaces",
+      "location": "westus3",
+      "resourceGroup": "rg-atlas-ops",
+      "subscriptionId": "00000000-0000-0000-0000-000000000000",
+      "properties": {
+        "retentionInDays": 30
+      }
+    },
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-ops/providers/Microsoft.Insights/dataCollectionRules/dcr-atlas-linux",
+      "name": "dcr-atlas-linux",
+      "type": "microsoft.insights/datacollectionrules",
+      "location": "westus3",
+      "resourceGroup": "rg-atlas-ops",
+      "subscriptionId": "00000000-0000-0000-0000-000000000000",
+      "properties": {}
+    },
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-ops/providers/Microsoft.Maintenance/maintenanceConfigurations/mc-atlas-weekly",
+      "name": "mc-atlas-weekly",
+      "type": "microsoft.maintenance/maintenanceconfigurations",
+      "location": "westus3",
+      "resourceGroup": "rg-atlas-ops",
+      "subscriptionId": "00000000-0000-0000-0000-000000000000",
+      "properties": {}
+    },
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-ops/providers/Microsoft.Compute/sshPublicKeys/ssh-atlas-admin",
+      "name": "ssh-atlas-admin",
+      "type": "microsoft.compute/sshpublickeys",
+      "location": "westus3",
+      "resourceGroup": "rg-atlas-ops",
+      "subscriptionId": "00000000-0000-0000-0000-000000000000",
+      "properties": {}
+    }
+  ]
+}

@@ -1,0 +1,357 @@
+{
+  "format": "spartanatlas.graph/v1",
+  "sources": [
+    {
+      "id": "src-1",
+      "provider": "azure",
+      "kind": "fixture",
+      "path": "examples/azure-subscription/inventory.json",
+      "scope": {
+        "subscriptionId": "00000000-0000-0000-0000-000000000000",
+        "subscriptionName": "Atlas Sample Subscription"
+      },
+      "retrievedAt": "2026-12-04T00:00:00Z"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-network/providers/microsoft.network/virtualnetworks/vnet-atlas-hub/subnets/snet-app",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-network/providers/Microsoft.Network/virtualNetworks/vnet-atlas-hub/subnets/snet-app",
+      "type": "microsoft.network/virtualnetworks/subnets",
+      "typeLabel": "Subnet",
+      "category": "network",
+      "name": "snet-app",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-atlas-network",
+        "region": "westus3"
+      },
+      "details": {
+        "addressPrefix": "10.40.2.0/24",
+        "regionFrom": "virtual network vnet-atlas-hub"
+      },
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "properties.subnets[1].id",
+          "pointer": "/resources/2/properties/subnets/1/id",
+          "line": 70,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-network/providers/microsoft.network/virtualnetworks/vnet-atlas-hub"
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-app/providers/microsoft.compute/virtualmachines/vm-app-01",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-app/providers/Microsoft.Compute/virtualMachines/vm-app-01",
+      "type": "microsoft.compute/virtualmachines",
+      "typeLabel": "Virtual machine",
+      "category": "compute",
+      "name": "vm-app-01",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-atlas-app",
+        "region": "westus3"
+      },
+      "details": {
+        "size": "Standard_D2s_v5"
+      },
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/19/id",
+          "line": 330
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-app/providers/microsoft.network/networkinterfaces/nic-app-01",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-app/providers/Microsoft.Network/networkInterfaces/nic-app-01",
+      "type": "microsoft.network/networkinterfaces",
+      "typeLabel": "Network interface",
+      "category": "network",
+      "name": "nic-app-01",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-atlas-app",
+        "region": "westus3"
+      },
+      "details": {
+        "privateIp": "10.40.2.4"
+      },
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/20/id",
+          "line": 365
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-app/providers/microsoft.compute/disks/vm-app-01-osdisk",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-app/providers/Microsoft.Compute/disks/vm-app-01-osdisk",
+      "type": "microsoft.compute/disks",
+      "typeLabel": "Managed disk",
+      "category": "storage",
+      "name": "vm-app-01-osdisk",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-atlas-app",
+        "region": "westus3"
+      },
+      "details": {},
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/21/id",
+          "line": 386
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-app/providers/microsoft.compute/disks/vm-app-01-data-00",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-app/providers/Microsoft.Compute/disks/vm-app-01-data-00",
+      "type": "microsoft.compute/disks",
+      "typeLabel": "Managed disk",
+      "category": "storage",
+      "name": "vm-app-01-data-00",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-atlas-app",
+        "region": "westus3"
+      },
+      "details": {},
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/22/id",
+          "line": 397
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-app/providers/microsoft.compute/snapshots/vm-app-01-data-00-nightly",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-app/providers/Microsoft.Compute/snapshots/vm-app-01-data-00-nightly",
+      "type": "microsoft.compute/snapshots",
+      "typeLabel": "Disk snapshot",
+      "category": "storage",
+      "name": "vm-app-01-data-00-nightly",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-atlas-app",
+        "region": "westus3"
+      },
+      "details": {},
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/23/id",
+          "line": 408
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-app/providers/microsoft.hybridcompute/machines/branch-sql-01",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-app/providers/Microsoft.HybridCompute/machines/branch-sql-01",
+      "type": "microsoft.hybridcompute/machines",
+      "typeLabel": "Azure Arc machine",
+      "category": "compute",
+      "name": "branch-sql-01",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-atlas-app",
+        "region": "westus2"
+      },
+      "details": {},
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/24/id",
+          "line": 419
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-app/providers/microsoft.azurearcdata/sqlserverinstances/branch-sql-01",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-app/providers/Microsoft.AzureArcData/sqlServerInstances/branch-sql-01",
+      "type": "microsoft.azurearcdata/sqlserverinstances",
+      "typeLabel": "Arc-enabled SQL Server",
+      "category": "data",
+      "name": "branch-sql-01",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-atlas-app",
+        "region": "westus2"
+      },
+      "details": {},
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/25/id",
+          "line": 430
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-app/providers/microsoft.compute/virtualmachines/vm-app-01|network-interface|azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-app/providers/microsoft.network/networkinterfaces/nic-app-01",
+      "from": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-app/providers/microsoft.compute/virtualmachines/vm-app-01",
+      "to": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-app/providers/microsoft.network/networkinterfaces/nic-app-01",
+      "kind": "network-interface",
+      "derivation": "reference",
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "properties.networkProfile.networkInterfaces[0].id",
+          "pointer": "/resources/19/properties/networkProfile/networkInterfaces/0/id",
+          "line": 343,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-app/providers/microsoft.compute/virtualmachines/vm-app-01",
+          "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-app/providers/Microsoft.Network/networkInterfaces/nic-app-01"
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-app/providers/microsoft.compute/virtualmachines/vm-app-01|disk|azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-app/providers/microsoft.compute/disks/vm-app-01-osdisk",
+      "from": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-app/providers/microsoft.compute/virtualmachines/vm-app-01",
+      "to": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-app/providers/microsoft.compute/disks/vm-app-01-osdisk",
+      "kind": "disk",
+      "derivation": "reference",
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "properties.storageProfile.osDisk.managedDisk.id",
+          "pointer": "/resources/19/properties/storageProfile/osDisk/managedDisk/id",
+          "line": 350,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-app/providers/microsoft.compute/virtualmachines/vm-app-01",
+          "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-app/providers/Microsoft.Compute/disks/vm-app-01-osdisk"
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-app/providers/microsoft.compute/virtualmachines/vm-app-01|disk|azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-app/providers/microsoft.compute/disks/vm-app-01-data-00",
+      "from": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-app/providers/microsoft.compute/virtualmachines/vm-app-01",
+      "to": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-app/providers/microsoft.compute/disks/vm-app-01-data-00",
+      "kind": "disk",
+      "derivation": "reference",
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "properties.storageProfile.dataDisks[0].managedDisk.id",
+          "pointer": "/resources/19/properties/storageProfile/dataDisks/0/managedDisk/id",
+          "line": 357,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-app/providers/microsoft.compute/virtualmachines/vm-app-01",
+          "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-app/providers/Microsoft.Compute/disks/vm-app-01-data-00"
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-app/providers/microsoft.network/networkinterfaces/nic-app-01|subnet|azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-network/providers/microsoft.network/virtualnetworks/vnet-atlas-hub/subnets/snet-app",
+      "from": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-app/providers/microsoft.network/networkinterfaces/nic-app-01",
+      "to": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-network/providers/microsoft.network/virtualnetworks/vnet-atlas-hub/subnets/snet-app",
+      "kind": "subnet",
+      "derivation": "reference",
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "properties.ipConfigurations[0].properties.subnet.id",
+          "pointer": "/resources/20/properties/ipConfigurations/0/properties/subnet/id",
+          "line": 377,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-app/providers/microsoft.network/networkinterfaces/nic-app-01",
+          "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-network/providers/Microsoft.Network/virtualNetworks/vnet-atlas-hub/subnets/snet-app"
+        }
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-app",
+      "kind": "resource-group",
+      "provider": "azure",
+      "name": "rg-atlas-app",
+      "members": [
+        "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-app/providers/microsoft.compute/virtualmachines/vm-app-01",
+        "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-app/providers/microsoft.network/networkinterfaces/nic-app-01",
+        "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-app/providers/microsoft.compute/disks/vm-app-01-osdisk",
+        "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-app/providers/microsoft.compute/disks/vm-app-01-data-00",
+        "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-app/providers/microsoft.compute/snapshots/vm-app-01-data-00-nightly",
+        "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-app/providers/microsoft.hybridcompute/machines/branch-sql-01",
+        "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-app/providers/microsoft.azurearcdata/sqlserverinstances/branch-sql-01"
+      ],
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "resourceGroup",
+          "pointer": "/resources/19/resourceGroup",
+          "line": 334,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-app/providers/microsoft.compute/virtualmachines/vm-app-01"
+        },
+        {
+          "source": "src-1",
+          "field": "resourceGroup",
+          "pointer": "/resources/20/resourceGroup",
+          "line": 369,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-app/providers/microsoft.network/networkinterfaces/nic-app-01"
+        },
+        {
+          "source": "src-1",
+          "field": "resourceGroup",
+          "pointer": "/resources/21/resourceGroup",
+          "line": 390,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-app/providers/microsoft.compute/disks/vm-app-01-osdisk"
+        },
+        {
+          "source": "src-1",
+          "field": "resourceGroup",
+          "pointer": "/resources/22/resourceGroup",
+          "line": 401,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-app/providers/microsoft.compute/disks/vm-app-01-data-00"
+        },
+        {
+          "source": "src-1",
+          "field": "resourceGroup",
+          "pointer": "/resources/23/resourceGroup",
+          "line": 412,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-app/providers/microsoft.compute/snapshots/vm-app-01-data-00-nightly"
+        },
+        {
+          "source": "src-1",
+          "field": "resourceGroup",
+          "pointer": "/resources/24/resourceGroup",
+          "line": 423,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-app/providers/microsoft.hybridcompute/machines/branch-sql-01"
+        },
+        {
+          "source": "src-1",
+          "field": "resourceGroup",
+          "pointer": "/resources/25/resourceGroup",
+          "line": 434,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-app/providers/microsoft.azurearcdata/sqlserverinstances/branch-sql-01"
+        }
+      ],
+      "note": "Membership only. Sharing a resource group does not connect resources."
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Azure: rg-atlas-ops",
+    "subtitle": "Fictional sample. Select a resource to see the field behind each link.",
+    "locale": "en",
+    "output": "rg-atlas-ops.html",
+    "quality_profile": "showcase",
+    "feedback_links": false,
+    "legend": {
+      "mode": "auto",
+      "entries": {
+        "backend": {
+          "label": "Compute and other"
+        },
+        "cloud": {
+          "label": "Networking"
+        },
+        "security": {
+          "label": "Security and identity"
+        },
+        "database": {
+          "label": "Storage and data"
+        },
+        "messagebus": {
+          "label": "Integration"
+        },
+        "external": {
+          "label": "Not in inventory or in another group"
+        }
+      }
+    }
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "r-law-atlas-d4ef6d",
+      "type": "backend",
+      "label": "law-atlas",
+      "sublabel": "Log Analytics workspace",
+      "explanation": "Log Analytics workspace law-atlas in resource group rg-atlas-ops, subscription 00000000-0000-0000-0000-000000000000, region westus3."
+    },
+    {
+      "id": "r-dcr-atlas-linux-4de43e",
+      "type": "backend",
+      "label": "dcr-atlas-linux",
+      "sublabel": "Data collection rule",
+      "explanation": "Data collection rule dcr-atlas-linux in resource group rg-atlas-ops, subscription 00000000-0000-0000-0000-000000000000, region westus3."
+    },
+    {
+      "id": "r-mc-atlas-weekly-e069fc",
+      "type": "backend",
+      "label": "mc-atlas-weekly",
+      "sublabel": "Maintenance configuration",
+      "explanation": "Maintenance configuration mc-atlas-weekly in resource group rg-atlas-ops, subscription 00000000-0000-0000-0000-000000000000, region westus3."
+    },
+    {
+      "id": "r-ssh-atlas-admin-8c49ce",
+      "type": "security",
+      "label": "ssh-atlas-admin",
+      "sublabel": "SSH public key",
+      "explanation": "SSH public key ssh-atlas-admin in resource group rg-atlas-ops, subscription 00000000-0000-0000-0000-000000000000, region westus3."
+    }
+  ],
+  "connections": [],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "How to read this map",
+      "items": [
+        "Solid arrow: a field on one resource names the other. The label is that field.",
+        "Dashed arrow: the link is inferred, or its target is not in the inventory. The label says which.",
+        "Shaded area: resources in one resource group. Sharing a group is not a connection.",
+        "Select a resource and choose Explain to see the field and line behind each link."
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "Where this came from",
+      "items": [
+        "Fictional sample: examples/azure-subscription/inventory.json",
+        "Scope: subscription 00000000-0000-0000-0000-000000000000",
+        "Icons: Microsoft Azure architecture icons, package V25, used under the Microsoft icon terms."
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Resource group rg-atlas-ops (membership only)",
+      "wraps": [
+        "r-law-atlas-d4ef6d",
+        "r-dcr-atlas-linux-4de43e",
+        "r-mc-atlas-weekly-e069fc",
+        "r-ssh-atlas-admin-8c49ce"
+      ]
+    }
+  ]
+}

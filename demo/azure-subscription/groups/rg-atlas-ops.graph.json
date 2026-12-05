@@ -1,0 +1,160 @@
+{
+  "format": "spartanatlas.graph/v1",
+  "sources": [
+    {
+      "id": "src-1",
+      "provider": "azure",
+      "kind": "fixture",
+      "path": "examples/azure-subscription/inventory.json",
+      "scope": {
+        "subscriptionId": "00000000-0000-0000-0000-000000000000",
+        "subscriptionName": "Atlas Sample Subscription"
+      },
+      "retrievedAt": "2026-12-04T00:00:00Z"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-ops/providers/microsoft.operationalinsights/workspaces/law-atlas",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-ops/providers/Microsoft.OperationalInsights/workspaces/law-atlas",
+      "type": "microsoft.operationalinsights/workspaces",
+      "typeLabel": "Log Analytics workspace",
+      "category": "management",
+      "name": "law-atlas",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-atlas-ops",
+        "region": "westus3"
+      },
+      "details": {},
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/29/id",
+          "line": 474
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-ops/providers/microsoft.insights/datacollectionrules/dcr-atlas-linux",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-ops/providers/Microsoft.Insights/dataCollectionRules/dcr-atlas-linux",
+      "type": "microsoft.insights/datacollectionrules",
+      "typeLabel": "Data collection rule",
+      "category": "management",
+      "name": "dcr-atlas-linux",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-atlas-ops",
+        "region": "westus3"
+      },
+      "details": {},
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/30/id",
+          "line": 485
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-ops/providers/microsoft.maintenance/maintenanceconfigurations/mc-atlas-weekly",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-ops/providers/Microsoft.Maintenance/maintenanceConfigurations/mc-atlas-weekly",
+      "type": "microsoft.maintenance/maintenanceconfigurations",
+      "typeLabel": "Maintenance configuration",
+      "category": "management",
+      "name": "mc-atlas-weekly",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-atlas-ops",
+        "region": "westus3"
+      },
+      "details": {},
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/31/id",
+          "line": 494
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-ops/providers/microsoft.compute/sshpublickeys/ssh-atlas-admin",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-ops/providers/Microsoft.Compute/sshPublicKeys/ssh-atlas-admin",
+      "type": "microsoft.compute/sshpublickeys",
+      "typeLabel": "SSH public key",
+      "category": "security",
+      "name": "ssh-atlas-admin",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-atlas-ops",
+        "region": "westus3"
+      },
+      "details": {},
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/32/id",
+          "line": 503
+        }
+      ]
+    }
+  ],
+  "edges": [],
+  "groups": [
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-ops",
+      "kind": "resource-group",
+      "provider": "azure",
+      "name": "rg-atlas-ops",
+      "members": [
+        "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-ops/providers/microsoft.operationalinsights/workspaces/law-atlas",
+        "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-ops/providers/microsoft.insights/datacollectionrules/dcr-atlas-linux",
+        "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-ops/providers/microsoft.maintenance/maintenanceconfigurations/mc-atlas-weekly",
+        "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-ops/providers/microsoft.compute/sshpublickeys/ssh-atlas-admin"
+      ],
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "resourceGroup",
+          "pointer": "/resources/29/resourceGroup",
+          "line": 478,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-ops/providers/microsoft.operationalinsights/workspaces/law-atlas"
+        },
+        {
+          "source": "src-1",
+          "field": "resourceGroup",
+          "pointer": "/resources/30/resourceGroup",
+          "line": 489,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-ops/providers/microsoft.insights/datacollectionrules/dcr-atlas-linux"
+        },
+        {
+          "source": "src-1",
+          "field": "resourceGroup",
+          "pointer": "/resources/31/resourceGroup",
+          "line": 498,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-ops/providers/microsoft.maintenance/maintenanceconfigurations/mc-atlas-weekly"
+        },
+        {
+          "source": "src-1",
+          "field": "resourceGroup",
+          "pointer": "/resources/32/resourceGroup",
+          "line": 507,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-ops/providers/microsoft.compute/sshpublickeys/ssh-atlas-admin"
+        }
+      ],
+      "note": "Membership only. Sharing a resource group does not connect resources."
+    }
+  ]
+}

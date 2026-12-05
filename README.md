@@ -17,12 +17,16 @@ By The Vibe Spartan
 
 **Free forever. Open to everyone.** SpartanAtlas helps an administrator answer two questions: what resources do I have, and how are they connected? It reads an inventory, records the field behind every connection, and draws an interactive diagram you open locally. It starts with Azure and is designed to add other platforms.
 
+**[Open the live samples](https://cloudspartanlabs.github.io/SpartanAtlas/)**: interactive diagrams of a fictional subscription, in your browser, with nothing to install.
+
+<p align="center"><a href="https://cloudspartanlabs.github.io/SpartanAtlas/azure-subscription/groups/rg-atlas-web.html"><img src="assets/screenshots/resource-group-diagram.png" alt="SpartanAtlas diagram of the fictional rg-atlas-web resource group: two virtual machines, their disks and network interfaces, a load balancer, a key vault and a managed identity, with each arrow labelled by the field that names its target" width="860"></a></p>
+
 ## Project status
 
 Milestone 1, "trace a VM to its subnet", is working:
 
-- A fictional Azure sample renders to an interactive diagram with one command.
-- Read-only Azure discovery for one subscription or resource group exports an inventory that the same command renders. It has been tested only against recorded fixtures. It has not yet been run against a live Azure subscription.
+- Two fictional Azure samples, one resource group and a whole subscription, render with one command (`npm run demo`) and are published as [live samples](https://cloudspartanlabs.github.io/SpartanAtlas/).
+- Read-only Azure discovery reads every resource group in a subscription, or one group, and exports an inventory that the same command renders. It has been tested against a live Azure subscription; no identifiers or details of that subscription are recorded (see [docs/azure-discovery.md](docs/azure-discovery.md#results)).
 
 Everything under [Roadmap](#roadmap) is planned, not built.
 
@@ -35,19 +39,18 @@ npm run setup   # one time: fetches the pinned Archify 3.3.4 renderer into vendo
 npm run demo
 ```
 
-`npm run demo` runs:
+`npm run demo` ([scripts/demo.mjs](scripts/demo.mjs)) renders both fictional samples into `demo/` and writes `demo/index.html`, a page that links to them:
 
-```bash
-node bin/spartanatlas.mjs render examples/azure-vm-subnet/inventory.json --out out/azure-vm-subnet/azure-vm-subnet.html
-```
+| Sample | Inventory | Output |
+|---|---|---|
+| One resource group | `examples/azure-vm-subnet/inventory.json` | `demo/azure-vm-subnet/index.html` |
+| A whole subscription, five resource groups | `examples/azure-subscription/inventory.json` | `demo/azure-subscription/index.html` (an index) and `demo/azure-subscription/groups/*.html` (one diagram per group) |
 
-It writes three files to `out/azure-vm-subnet/`:
+Each diagram is written with its `.graph.json` (the provider-neutral graph, with the evidence for every link) and `.archify.json` (the diagram input passed to Archify). Open any `.html` file in a browser. It works without a network connection.
 
-| File | Contents |
-|---|---|
-| `azure-vm-subnet.html` | The interactive diagram. Open it in a browser. It works without a network connection. |
-| `azure-vm-subnet.graph.json` | The provider-neutral graph, with the evidence for every link |
-| `azure-vm-subnet.archify.json` | The diagram input passed to Archify |
+`demo/` is committed and published to [GitHub Pages](https://cloudspartanlabs.github.io/SpartanAtlas/) ([.github/workflows/pages.yml](.github/workflows/pages.yml)), so it holds only the fictional samples: the script refuses any inventory that is not a fixture, and a test and the Pages workflow reject any other subscription ID. Render your own inventories to `out/`, which Git ignores.
+
+<p align="center"><img src="assets/screenshots/subscription-index.png" alt="Index page for the fictional subscription: five resource groups, each with its resource, link and cross-group link counts and a link to its diagram" width="760"></p>
 
 Only `npm run setup` and the optional icon download use the network. Rendering needs no cloud credentials, AI account or hosted service, and SpartanAtlas sends no telemetry.
 
@@ -124,6 +127,8 @@ npm run doctor        # checks Node, Archify, the icon package and discovery rea
 GitHub Actions runs `npm test` and `npm run demo` on Node 20, 24 and 26, and the Pester tests, on every push to `main` and every pull request ([.github/workflows/ci.yml](.github/workflows/ci.yml)). CI uses no cloud credentials.
 
 The [wiki](https://github.com/CloudSpartanLabs/SpartanAtlas/wiki) is generated from `docs/` on every push to `main` ([.github/workflows/wiki.yml](.github/workflows/wiki.yml)). Edit the files in `docs/`, not the wiki.
+
+The [live samples](https://cloudspartanlabs.github.io/SpartanAtlas/) are `demo/`, published on every push to `main` that changes it ([.github/workflows/pages.yml](.github/workflows/pages.yml)). After changing the renderer or the samples, run `npm run demo` with the icon package installed and commit `demo/`.
 
 How to contribute is in [CONTRIBUTING.md](CONTRIBUTING.md).
 

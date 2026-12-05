@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, existsSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { readFileSync, existsSync, mkdtempSync, rmSync, writeFileSync, readdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { execFileSync, spawnSync } from 'node:child_process';
@@ -9,6 +9,7 @@ import { parseWithLines, fieldPath } from '../src/util/json-locate.mjs';
 import { normalizeAzureInventory } from '../src/providers/azure/normalize.mjs';
 import { graphToArchify, displayLabel, labelSize } from '../src/render/archify-ir.mjs';
 import { splitByGroup } from '../src/graph/split.mjs';
+import { SAMPLES as DEMO_SAMPLES } from '../scripts/demo.mjs';
 import { injectIcons, archifyPath } from '../src/render/archify.mjs';
 import { rewriteLinks, buildPages } from '../scripts/build-wiki.mjs';
 import { adjustViewer, diagramViewBox, VIEWER_STYLE_ID, VIEWER_SCRIPT_ID, BACK_LINK_ID } from '../src/render/viewer.mjs';
@@ -257,4 +258,15 @@ test('render draws one diagram per resource group and an index', { skip: !haveAr
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
+});
+
+test('demo/ is published, so it holds only the fictional subscription', () => {
+  const walk = (d) => readdirSync(d, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? walk(join(d, e.name)) : [join(d, e.name)]);
+  const demo = join(ROOT, 'demo');
+  if (!existsSync(demo)) return;
+  for (const f of walk(demo).filter((f) => /\.(html|json)$/.test(f))) {
+    const ids = readFileSync(f, 'utf8').match(/\/subscriptions\/[0-9a-f-]{36}/gi) ?? [];
+    assert.deepEqual(ids.filter((id) => !id.endsWith('00000000-0000-0000-0000-000000000000')), [], f);
+  }
+  for (const s of DEMO_SAMPLES) assert.equal(JSON.parse(readFileSync(join(ROOT, s.inventory), 'utf8')).source, 'fixture');
 });

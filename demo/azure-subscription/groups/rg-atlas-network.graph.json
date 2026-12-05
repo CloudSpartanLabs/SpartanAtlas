@@ -1,0 +1,591 @@
+{
+  "format": "spartanatlas.graph/v1",
+  "sources": [
+    {
+      "id": "src-1",
+      "provider": "azure",
+      "kind": "fixture",
+      "path": "examples/azure-subscription/inventory.json",
+      "scope": {
+        "subscriptionId": "00000000-0000-0000-0000-000000000000",
+        "subscriptionName": "Atlas Sample Subscription"
+      },
+      "retrievedAt": "2026-12-04T00:00:00Z"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-network/providers/microsoft.network/networksecuritygroups/nsg-web",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-network/providers/Microsoft.Network/networkSecurityGroups/nsg-web",
+      "type": "microsoft.network/networksecuritygroups",
+      "typeLabel": "Network security group",
+      "category": "security",
+      "name": "nsg-web",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-atlas-network",
+        "region": "westus3"
+      },
+      "details": {},
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/0/id",
+          "line": 13
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-network/providers/microsoft.network/networksecuritygroups/nsg-app",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-network/providers/Microsoft.Network/networkSecurityGroups/nsg-app",
+      "type": "microsoft.network/networksecuritygroups",
+      "typeLabel": "Network security group",
+      "category": "security",
+      "name": "nsg-app",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-atlas-network",
+        "region": "westus3"
+      },
+      "details": {},
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/1/id",
+          "line": 35
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-network/providers/microsoft.network/virtualnetworks/vnet-atlas-hub",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-network/providers/Microsoft.Network/virtualNetworks/vnet-atlas-hub",
+      "type": "microsoft.network/virtualnetworks",
+      "typeLabel": "Virtual network",
+      "category": "network",
+      "name": "vnet-atlas-hub",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-atlas-network",
+        "region": "westus3"
+      },
+      "details": {
+        "addressSpace": "10.40.0.0/16"
+      },
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/2/id",
+          "line": 46
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-network/providers/microsoft.network/virtualnetworks/vnet-atlas-hub/subnets/snet-web",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-network/providers/Microsoft.Network/virtualNetworks/vnet-atlas-hub/subnets/snet-web",
+      "type": "microsoft.network/virtualnetworks/subnets",
+      "typeLabel": "Subnet",
+      "category": "network",
+      "name": "snet-web",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-atlas-network",
+        "region": "westus3"
+      },
+      "details": {
+        "addressPrefix": "10.40.1.0/24",
+        "regionFrom": "virtual network vnet-atlas-hub"
+      },
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "properties.subnets[0].id",
+          "pointer": "/resources/2/properties/subnets/0/id",
+          "line": 60,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-network/providers/microsoft.network/virtualnetworks/vnet-atlas-hub"
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-network/providers/microsoft.network/virtualnetworks/vnet-atlas-hub/subnets/snet-app",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-network/providers/Microsoft.Network/virtualNetworks/vnet-atlas-hub/subnets/snet-app",
+      "type": "microsoft.network/virtualnetworks/subnets",
+      "typeLabel": "Subnet",
+      "category": "network",
+      "name": "snet-app",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-atlas-network",
+        "region": "westus3"
+      },
+      "details": {
+        "addressPrefix": "10.40.2.0/24",
+        "regionFrom": "virtual network vnet-atlas-hub"
+      },
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "properties.subnets[1].id",
+          "pointer": "/resources/2/properties/subnets/1/id",
+          "line": 70,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-network/providers/microsoft.network/virtualnetworks/vnet-atlas-hub"
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-network/providers/microsoft.network/virtualnetworks/vnet-atlas-hub/subnets/gatewaysubnet",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-network/providers/Microsoft.Network/virtualNetworks/vnet-atlas-hub/subnets/GatewaySubnet",
+      "type": "microsoft.network/virtualnetworks/subnets",
+      "typeLabel": "Subnet",
+      "category": "network",
+      "name": "GatewaySubnet",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-atlas-network",
+        "region": "westus3"
+      },
+      "details": {
+        "addressPrefix": "10.40.255.0/27",
+        "regionFrom": "virtual network vnet-atlas-hub"
+      },
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "properties.subnets[2].id",
+          "pointer": "/resources/2/properties/subnets/2/id",
+          "line": 80,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-network/providers/microsoft.network/virtualnetworks/vnet-atlas-hub"
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-network/providers/microsoft.network/publicipaddresses/pip-atlas-vpn",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-network/providers/Microsoft.Network/publicIPAddresses/pip-atlas-vpn",
+      "type": "microsoft.network/publicipaddresses",
+      "typeLabel": "Public IP address",
+      "category": "network",
+      "name": "pip-atlas-vpn",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-atlas-network",
+        "region": "westus3"
+      },
+      "details": {},
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/3/id",
+          "line": 90
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-network/providers/microsoft.network/virtualnetworkgateways/vgw-atlas-hub",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-network/providers/Microsoft.Network/virtualNetworkGateways/vgw-atlas-hub",
+      "type": "microsoft.network/virtualnetworkgateways",
+      "typeLabel": "Virtual network gateway",
+      "category": "network",
+      "name": "vgw-atlas-hub",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-atlas-network",
+        "region": "westus3"
+      },
+      "details": {},
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/4/id",
+          "line": 102
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-network/providers/microsoft.network/localnetworkgateways/lgw-branch-office",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-network/providers/Microsoft.Network/localNetworkGateways/lgw-branch-office",
+      "type": "microsoft.network/localnetworkgateways",
+      "typeLabel": "Local network gateway",
+      "category": "network",
+      "name": "lgw-branch-office",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-atlas-network",
+        "region": "westus3"
+      },
+      "details": {},
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/5/id",
+          "line": 116
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-network/providers/microsoft.network/networkwatchers/nw-atlas-westus3",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-network/providers/Microsoft.Network/networkWatchers/nw-atlas-westus3",
+      "type": "microsoft.network/networkwatchers",
+      "typeLabel": "Network watcher",
+      "category": "network",
+      "name": "nw-atlas-westus3",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-atlas-network",
+        "region": "westus3"
+      },
+      "details": {},
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/6/id",
+          "line": 127
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-web/providers/microsoft.network/networkinterfaces/nic-web-01",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-web/providers/Microsoft.Network/networkInterfaces/nic-web-01",
+      "type": "microsoft.network/networkinterfaces",
+      "typeLabel": "Network interface",
+      "category": "network",
+      "name": "nic-web-01",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-atlas-web",
+        "region": "westus3"
+      },
+      "details": {
+        "privateIp": "10.40.1.4"
+      },
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/10/id",
+          "line": 189
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-web/providers/microsoft.network/networkinterfaces/nic-web-02",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-web/providers/Microsoft.Network/networkInterfaces/nic-web-02",
+      "type": "microsoft.network/networkinterfaces",
+      "typeLabel": "Network interface",
+      "category": "network",
+      "name": "nic-web-02",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-atlas-web",
+        "region": "westus3"
+      },
+      "details": {
+        "privateIp": "10.40.1.5"
+      },
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/13/id",
+          "line": 252
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-app/providers/microsoft.network/networkinterfaces/nic-app-01",
+      "provider": "azure",
+      "nativeId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-app/providers/Microsoft.Network/networkInterfaces/nic-app-01",
+      "type": "microsoft.network/networkinterfaces",
+      "typeLabel": "Network interface",
+      "category": "network",
+      "name": "nic-app-01",
+      "status": "resolved",
+      "scope": {
+        "account": "00000000-0000-0000-0000-000000000000",
+        "group": "rg-atlas-app",
+        "region": "westus3"
+      },
+      "details": {
+        "privateIp": "10.40.2.4"
+      },
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "id",
+          "pointer": "/resources/20/id",
+          "line": 365
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-network/providers/microsoft.network/virtualnetworks/vnet-atlas-hub|contains|azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-network/providers/microsoft.network/virtualnetworks/vnet-atlas-hub/subnets/snet-web",
+      "from": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-network/providers/microsoft.network/virtualnetworks/vnet-atlas-hub",
+      "to": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-network/providers/microsoft.network/virtualnetworks/vnet-atlas-hub/subnets/snet-web",
+      "kind": "contains",
+      "derivation": "reference",
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "properties.subnets[0].id",
+          "pointer": "/resources/2/properties/subnets/0/id",
+          "line": 60,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-network/providers/microsoft.network/virtualnetworks/vnet-atlas-hub"
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-network/providers/microsoft.network/virtualnetworks/vnet-atlas-hub/subnets/snet-web|network-security-group|azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-network/providers/microsoft.network/networksecuritygroups/nsg-web",
+      "from": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-network/providers/microsoft.network/virtualnetworks/vnet-atlas-hub/subnets/snet-web",
+      "to": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-network/providers/microsoft.network/networksecuritygroups/nsg-web",
+      "kind": "network-security-group",
+      "derivation": "reference",
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "properties.subnets[0].properties.networkSecurityGroup.id",
+          "pointer": "/resources/2/properties/subnets/0/properties/networkSecurityGroup/id",
+          "line": 65,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-network/providers/microsoft.network/virtualnetworks/vnet-atlas-hub",
+          "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-network/providers/Microsoft.Network/networkSecurityGroups/nsg-web"
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-network/providers/microsoft.network/virtualnetworks/vnet-atlas-hub|contains|azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-network/providers/microsoft.network/virtualnetworks/vnet-atlas-hub/subnets/snet-app",
+      "from": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-network/providers/microsoft.network/virtualnetworks/vnet-atlas-hub",
+      "to": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-network/providers/microsoft.network/virtualnetworks/vnet-atlas-hub/subnets/snet-app",
+      "kind": "contains",
+      "derivation": "reference",
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "properties.subnets[1].id",
+          "pointer": "/resources/2/properties/subnets/1/id",
+          "line": 70,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-network/providers/microsoft.network/virtualnetworks/vnet-atlas-hub"
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-network/providers/microsoft.network/virtualnetworks/vnet-atlas-hub/subnets/snet-app|network-security-group|azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-network/providers/microsoft.network/networksecuritygroups/nsg-app",
+      "from": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-network/providers/microsoft.network/virtualnetworks/vnet-atlas-hub/subnets/snet-app",
+      "to": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-network/providers/microsoft.network/networksecuritygroups/nsg-app",
+      "kind": "network-security-group",
+      "derivation": "reference",
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "properties.subnets[1].properties.networkSecurityGroup.id",
+          "pointer": "/resources/2/properties/subnets/1/properties/networkSecurityGroup/id",
+          "line": 75,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-network/providers/microsoft.network/virtualnetworks/vnet-atlas-hub",
+          "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-network/providers/Microsoft.Network/networkSecurityGroups/nsg-app"
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-network/providers/microsoft.network/virtualnetworks/vnet-atlas-hub|contains|azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-network/providers/microsoft.network/virtualnetworks/vnet-atlas-hub/subnets/gatewaysubnet",
+      "from": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-network/providers/microsoft.network/virtualnetworks/vnet-atlas-hub",
+      "to": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-network/providers/microsoft.network/virtualnetworks/vnet-atlas-hub/subnets/gatewaysubnet",
+      "kind": "contains",
+      "derivation": "reference",
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "properties.subnets[2].id",
+          "pointer": "/resources/2/properties/subnets/2/id",
+          "line": 80,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-network/providers/microsoft.network/virtualnetworks/vnet-atlas-hub"
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-web/providers/microsoft.network/networkinterfaces/nic-web-01|subnet|azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-network/providers/microsoft.network/virtualnetworks/vnet-atlas-hub/subnets/snet-web",
+      "from": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-web/providers/microsoft.network/networkinterfaces/nic-web-01",
+      "to": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-network/providers/microsoft.network/virtualnetworks/vnet-atlas-hub/subnets/snet-web",
+      "kind": "subnet",
+      "derivation": "reference",
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "properties.ipConfigurations[0].properties.subnet.id",
+          "pointer": "/resources/10/properties/ipConfigurations/0/properties/subnet/id",
+          "line": 201,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-web/providers/microsoft.network/networkinterfaces/nic-web-01",
+          "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-network/providers/Microsoft.Network/virtualNetworks/vnet-atlas-hub/subnets/snet-web"
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-web/providers/microsoft.network/networkinterfaces/nic-web-01|network-security-group|azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-network/providers/microsoft.network/networksecuritygroups/nsg-web",
+      "from": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-web/providers/microsoft.network/networkinterfaces/nic-web-01",
+      "to": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-network/providers/microsoft.network/networksecuritygroups/nsg-web",
+      "kind": "network-security-group",
+      "derivation": "reference",
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "properties.networkSecurityGroup.id",
+          "pointer": "/resources/10/properties/networkSecurityGroup/id",
+          "line": 208,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-web/providers/microsoft.network/networkinterfaces/nic-web-01",
+          "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-network/providers/Microsoft.Network/networkSecurityGroups/nsg-web"
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-web/providers/microsoft.network/networkinterfaces/nic-web-02|subnet|azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-network/providers/microsoft.network/virtualnetworks/vnet-atlas-hub/subnets/snet-web",
+      "from": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-web/providers/microsoft.network/networkinterfaces/nic-web-02",
+      "to": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-network/providers/microsoft.network/virtualnetworks/vnet-atlas-hub/subnets/snet-web",
+      "kind": "subnet",
+      "derivation": "reference",
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "properties.ipConfigurations[0].properties.subnet.id",
+          "pointer": "/resources/13/properties/ipConfigurations/0/properties/subnet/id",
+          "line": 264,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-web/providers/microsoft.network/networkinterfaces/nic-web-02",
+          "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-network/providers/Microsoft.Network/virtualNetworks/vnet-atlas-hub/subnets/snet-web"
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-web/providers/microsoft.network/networkinterfaces/nic-web-02|network-security-group|azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-network/providers/microsoft.network/networksecuritygroups/nsg-web",
+      "from": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-web/providers/microsoft.network/networkinterfaces/nic-web-02",
+      "to": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-network/providers/microsoft.network/networksecuritygroups/nsg-web",
+      "kind": "network-security-group",
+      "derivation": "reference",
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "properties.networkSecurityGroup.id",
+          "pointer": "/resources/13/properties/networkSecurityGroup/id",
+          "line": 271,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-web/providers/microsoft.network/networkinterfaces/nic-web-02",
+          "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-network/providers/Microsoft.Network/networkSecurityGroups/nsg-web"
+        }
+      ]
+    },
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-app/providers/microsoft.network/networkinterfaces/nic-app-01|subnet|azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-network/providers/microsoft.network/virtualnetworks/vnet-atlas-hub/subnets/snet-app",
+      "from": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-app/providers/microsoft.network/networkinterfaces/nic-app-01",
+      "to": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-network/providers/microsoft.network/virtualnetworks/vnet-atlas-hub/subnets/snet-app",
+      "kind": "subnet",
+      "derivation": "reference",
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "properties.ipConfigurations[0].properties.subnet.id",
+          "pointer": "/resources/20/properties/ipConfigurations/0/properties/subnet/id",
+          "line": 377,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-app/providers/microsoft.network/networkinterfaces/nic-app-01",
+          "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-network/providers/Microsoft.Network/virtualNetworks/vnet-atlas-hub/subnets/snet-app"
+        }
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "id": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-network",
+      "kind": "resource-group",
+      "provider": "azure",
+      "name": "rg-atlas-network",
+      "members": [
+        "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-network/providers/microsoft.network/networksecuritygroups/nsg-web",
+        "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-network/providers/microsoft.network/networksecuritygroups/nsg-app",
+        "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-network/providers/microsoft.network/virtualnetworks/vnet-atlas-hub",
+        "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-network/providers/microsoft.network/virtualnetworks/vnet-atlas-hub/subnets/snet-web",
+        "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-network/providers/microsoft.network/virtualnetworks/vnet-atlas-hub/subnets/snet-app",
+        "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-network/providers/microsoft.network/virtualnetworks/vnet-atlas-hub/subnets/gatewaysubnet",
+        "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-network/providers/microsoft.network/publicipaddresses/pip-atlas-vpn",
+        "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-network/providers/microsoft.network/virtualnetworkgateways/vgw-atlas-hub",
+        "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-network/providers/microsoft.network/localnetworkgateways/lgw-branch-office",
+        "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-network/providers/microsoft.network/networkwatchers/nw-atlas-westus3"
+      ],
+      "evidence": [
+        {
+          "source": "src-1",
+          "field": "resourceGroup",
+          "pointer": "/resources/0/resourceGroup",
+          "line": 17,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-network/providers/microsoft.network/networksecuritygroups/nsg-web"
+        },
+        {
+          "source": "src-1",
+          "field": "resourceGroup",
+          "pointer": "/resources/1/resourceGroup",
+          "line": 39,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-network/providers/microsoft.network/networksecuritygroups/nsg-app"
+        },
+        {
+          "source": "src-1",
+          "field": "resourceGroup",
+          "pointer": "/resources/2/resourceGroup",
+          "line": 50,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-network/providers/microsoft.network/virtualnetworks/vnet-atlas-hub"
+        },
+        {
+          "source": "src-1",
+          "field": "resourceGroup",
+          "pointer": "/resources/3/resourceGroup",
+          "line": 94,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-network/providers/microsoft.network/publicipaddresses/pip-atlas-vpn"
+        },
+        {
+          "source": "src-1",
+          "field": "resourceGroup",
+          "pointer": "/resources/4/resourceGroup",
+          "line": 106,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-network/providers/microsoft.network/virtualnetworkgateways/vgw-atlas-hub"
+        },
+        {
+          "source": "src-1",
+          "field": "resourceGroup",
+          "pointer": "/resources/5/resourceGroup",
+          "line": 120,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-network/providers/microsoft.network/localnetworkgateways/lgw-branch-office"
+        },
+        {
+          "source": "src-1",
+          "field": "resourceGroup",
+          "pointer": "/resources/6/resourceGroup",
+          "line": 131,
+          "record": "azure:/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-network/providers/microsoft.network/networkwatchers/nw-atlas-westus3"
+        }
+      ],
+      "note": "Membership only. Sharing a resource group does not connect resources."
+    }
+  ]
+}
