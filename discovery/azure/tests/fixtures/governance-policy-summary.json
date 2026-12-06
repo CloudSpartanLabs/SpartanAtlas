@@ -1,0 +1,25 @@
+{
+  "note": "Fictional policy state counts by compliance state.",
+  "data": [
+    {
+      "state": "Compliant",
+      "records": 40
+    },
+    {
+      "state": "NonCompliant",
+      "records": 3
+    },
+    {
+      "state": "Exempt",
+      "records": 2
+    },
+    {
+      "state": "Conflict",
+      "records": 1
+    },
+    {
+      "state": "Unknown",
+      "records": 4
+    }
+  ]
+}

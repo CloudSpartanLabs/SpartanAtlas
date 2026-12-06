@@ -1,0 +1,18 @@
+{
+  "note": "Fictional Log Analytics answer for a workspace that has no AppDependencies table.",
+  "status": 400,
+  "body": {
+    "error": {
+      "message": "The request had some invalid properties",
+      "code": "BadArgumentError",
+      "innererror": {
+        "code": "SemanticError",
+        "message": "A semantic error occurred.",
+        "innererror": {
+          "code": "SEM0100",
+          "message": "'where' operator: Failed to resolve table or column expression named 'AppDependencies'"
+        }
+      }
+    }
+  }
+}

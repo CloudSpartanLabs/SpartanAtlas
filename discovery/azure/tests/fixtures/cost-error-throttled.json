@@ -1,0 +1,10 @@
+{
+  "note": "Shape of a 429 answer. The retry time is in a response header, set by the test.",
+  "status": 429,
+  "body": {
+    "error": {
+      "code": "429",
+      "message": "Too many requests. Please retry."
+    }
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "schema": "spartanatlas.rules/v1",
+  "name": "Contoso Outfitters house rules (fictional example)",
+  "description": "Example rules for a fictional organisation. They are your own checks, written by you: they are not a standard, a benchmark or a compliance certification. Every result is a potential finding to confirm with the owner.",
+  "rules": [
+    {
+      "id": "owner-tag-missing",
+      "title": "Resource has no owner tag",
+      "description": "House rule: every resource names the team that owns it in an \"owner\" tag.",
+      "severity": "low",
+      "when": { "op": "notExists", "path": "tags.owner" }
+    },
+    {
+      "id": "cost-center-tag-missing",
+      "title": "Production resource has no costCenter tag",
+      "severity": "info",
+      "appliesTo": { "tag": { "env": "prod" } },
+      "when": { "op": "notExists", "path": "tags.costCenter" }
+    },
+    {
+      "id": "storage-minimum-tls",
+      "title": "Storage account does not set TLS 1.2 as its minimum",
+      "description": "House rule: storage accounts set a minimum TLS version of 1.2. A missing setting is flagged as well as an older one.",
+      "severity": "medium",
+      "appliesTo": { "type": "microsoft.storage/storageaccounts" },
+      "when": {
+        "op": "anyOf",
+        "conditions": [
+          { "op": "notExists", "path": "properties.minimumTlsVersion" },
+          { "op": "in", "path": "properties.minimumTlsVersion", "value": ["TLS1_0", "TLS1_1"] }
+        ]
+      }
+    },
+    {
+      "id": "storage-https-only",
+      "title": "Storage account accepts traffic without HTTPS",
+      "severity": "medium",
+      "appliesTo": { "type": "microsoft.storage/storageaccounts" },
+      "when": { "op": "equals", "path": "properties.supportsHttpsTrafficOnly", "value": false }
+    },
+    {
+      "id": "storage-public-blob-access",
+      "title": "Storage account allows public access to blobs",
+      "severity": "high",
+      "appliesTo": { "type": "microsoft.storage/storageaccounts" },
+      "when": { "op": "equals", "path": "properties.allowBlobPublicAccess", "value": true }
+    },
+    {
+      "id": "region-outside-approved-list",
+      "title": "Resource is outside the approved regions",
+      "description": "House rule: resources are deployed to West Europe or North Europe. Resources without a region are not flagged.",
+      "severity": "low",
+      "when": {
+        "op": "allOf",
+        "conditions": [
+          { "op": "exists", "path": "region" },
+          { "op": "not", "condition": { "op": "in", "path": "region", "value": ["westeurope", "northeurope", "global"] } }
+        ]
+      }
+    },
+    {
+      "id": "name-prefix-temporary",
+      "title": "Resource name marks it as temporary",
+      "severity": "info",
+      "when": {
+        "op": "anyOf",
+        "conditions": [
+          { "op": "startsWith", "path": "name", "value": "tmp-" },
+          { "op": "contains", "path": "name", "value": "-temp" }
+        ]
+      }
+    }
+  ],
+  "ruleSets": {
+    "tagging": { "title": "Tagging", "rules": ["owner-tag-missing", "cost-center-tag-missing"] },
+    "storage": { "title": "Storage baseline", "rules": ["storage-minimum-tls", "storage-https-only", "storage-public-blob-access"] }
+  }
+}

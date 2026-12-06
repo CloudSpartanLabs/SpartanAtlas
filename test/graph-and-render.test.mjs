@@ -124,7 +124,8 @@ test('end to end: the documented demo command renders a checked, offline diagram
   try {
     const out = join(dir, 'demo.html');
     const stdout = execFileSync(process.execPath, ['bin/spartanatlas.mjs', 'render', SAMPLE, '--out', out], { cwd: ROOT, encoding: 'utf8' });
-    assert.match(stdout, /7 resources, 6 links/);
+    // E1: the sample has 6 resources and one reference to a resource that was not read; the line used to count that one as a resource.
+    assert.match(stdout, /6 resources, 6 links, 1 resource group\(s\); 1 unresolved/);
     const html = readFileSync(out, 'utf8');
     assert.match(html, /data-node-label="vm-web-01"/);
     assert.match(html, /data-edge-label="ipConfigurations\[0\]\.properties\.subnet\.id"/);
@@ -213,7 +214,7 @@ test('wiki pages link to wiki pages, repository files and anchors correctly', ()
   assert.equal(rewriteLinks(md, 'docs/icons.md'),
     '[Graph](Graph-format#links) [ADR](https://github.com/CloudSpartanLabs/SpartanAtlas/blob/main/docs/decisions/0002-user-supplied-icons.md) [Readme](https://github.com/CloudSpartanLabs/SpartanAtlas/blob/main/README.md) [Top](#top) [Web](https://example.com/a.md) ![Mark](https://github.com/CloudSpartanLabs/SpartanAtlas/raw/main/assets/brand/spartanatlas-helm.png)');
   const pages = buildPages();
-  assert.deepEqual([...pages.keys()].sort(), ['Azure-discovery.md', 'Development.md', 'Graph-format.md', 'Home.md', 'How-it-works.md', 'Icons.md', 'Platforms.md', 'Roadmap.md', 'Samples.md', 'User-guide.md', '_Footer.md', '_Sidebar.md']);
+  assert.deepEqual([...pages.keys()].sort(), ['Acceptance-checklist.md', 'Authentication.md', 'Automation.md', 'Azure-coverage.md', 'Azure-discovery.md', 'Comparison.md', 'Development.md', 'Diagrams.md', 'Documentation.md', 'Explore-search-trace-and-compare.md', 'Graph-format.md', 'Home.md', 'How-it-works.md', 'Icons.md', 'Installation.md', 'Inventory-format.md', 'Network-topology.md', 'Performance.md', 'Platforms.md', 'Reports-and-exports.md', 'Roadmap.md', 'Samples.md', 'Security-and-governance.md', 'Snapshots.md', 'Troubleshooting.md', 'User-guide.md', '_Footer.md', '_Sidebar.md']);
   assert.ok(![...pages.keys()].some((name) => /handoff|decision/i.test(name)), 'contributor documents are not published');
 });
 

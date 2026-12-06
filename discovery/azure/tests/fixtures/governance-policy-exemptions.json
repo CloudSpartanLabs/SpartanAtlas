@@ -1,0 +1,43 @@
+{
+  "note": "Fictional policy exemptions on a subscription, a resource group, a resource and another resource group.",
+  "data": [
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/providers/Microsoft.Authorization/policyExemptions/atlas-waiver-sub",
+      "name": "atlas-waiver-sub",
+      "displayName": "Subscription waiver",
+      "exemptionCategory": "Waiver",
+      "policyAssignmentId": "/subscriptions/00000000-0000-0000-0000-000000000000/providers/Microsoft.Authorization/policyAssignments/atlas-baseline",
+      "expiresOn": "2027-06-30T00:00:00Z",
+      "policyDefinitionReferenceIds": [
+        "ref-storage-https"
+      ]
+    },
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-demo/providers/Microsoft.Authorization/policyExemptions/atlas-mitigated-rg",
+      "name": "atlas-mitigated-rg",
+      "displayName": "Mitigated in demo",
+      "exemptionCategory": "Mitigated",
+      "policyAssignmentId": "/subscriptions/00000000-0000-0000-0000-000000000000/providers/Microsoft.Authorization/policyAssignments/atlas-baseline",
+      "expiresOn": "",
+      "policyDefinitionReferenceIds": null
+    },
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-demo/providers/Microsoft.Storage/storageAccounts/statlasdemo02/providers/Microsoft.Authorization/policyExemptions/atlas-waiver-st2",
+      "name": "atlas-waiver-st2",
+      "displayName": "Storage waiver",
+      "exemptionCategory": "Waiver",
+      "policyAssignmentId": "/subscriptions/00000000-0000-0000-0000-000000000000/providers/Microsoft.Authorization/policyAssignments/atlas-baseline",
+      "expiresOn": "",
+      "policyDefinitionReferenceIds": []
+    },
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-demo-2/providers/Microsoft.Authorization/policyExemptions/atlas-waiver-rg2",
+      "name": "atlas-waiver-rg2",
+      "displayName": "Other group waiver",
+      "exemptionCategory": "Waiver",
+      "policyAssignmentId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-demo-2/providers/Microsoft.Authorization/policyAssignments/atlas-audit-tags",
+      "expiresOn": "",
+      "policyDefinitionReferenceIds": []
+    }
+  ]
+}

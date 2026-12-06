@@ -1,0 +1,45 @@
+{
+  "note": "Fictional policy definitions and one initiative, as the detail query projects them. The last row is one nobody asked for.",
+  "data": [
+    {
+      "id": "/providers/Microsoft.Authorization/policySetDefinitions/aaaaaaaa-1111-0000-0000-000000000001",
+      "name": "aaaaaaaa-1111-0000-0000-000000000001",
+      "type": "microsoft.authorization/policysetdefinitions",
+      "displayName": "Fictional security benchmark",
+      "policyType": "BuiltIn",
+      "effect": "",
+      "effectDefault": "",
+      "policyCount": 3
+    },
+    {
+      "id": "/providers/Microsoft.Authorization/policyDefinitions/aaaaaaaa-2222-0000-0000-000000000002",
+      "name": "aaaaaaaa-2222-0000-0000-000000000002",
+      "type": "microsoft.authorization/policydefinitions",
+      "displayName": "Audit resources without a tag",
+      "policyType": "BuiltIn",
+      "effect": "[parameters('effect')]",
+      "effectDefault": "Audit",
+      "policyCount": null
+    },
+    {
+      "id": "/providers/Microsoft.Management/managementGroups/mg-atlas-prod/providers/Microsoft.Authorization/policyDefinitions/atlas-deny-public-ip",
+      "name": "atlas-deny-public-ip",
+      "type": "microsoft.authorization/policydefinitions",
+      "displayName": "Deny public IP addresses",
+      "policyType": "Custom",
+      "effect": "deny",
+      "effectDefault": "",
+      "policyCount": null
+    },
+    {
+      "id": "/providers/Microsoft.Authorization/policyDefinitions/aaaaaaaa-9999-0000-0000-000000000009",
+      "name": "aaaaaaaa-9999-0000-0000-000000000009",
+      "type": "microsoft.authorization/policydefinitions",
+      "displayName": "Not asked for",
+      "policyType": "BuiltIn",
+      "effect": "[parameters('mode')]",
+      "effectDefault": "",
+      "policyCount": null
+    }
+  ]
+}

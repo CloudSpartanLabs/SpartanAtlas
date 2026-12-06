@@ -1,0 +1,54 @@
+{
+  "note": "Fictional role assignments at several scopes. Principal IDs are made up.",
+  "data": [
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/providers/Microsoft.Authorization/roleAssignments/eeeeeeee-0000-0000-0000-000000000001",
+      "scope": "/subscriptions/00000000-0000-0000-0000-000000000000",
+      "principalId": "ffffffff-0000-0000-0000-000000000001",
+      "principalType": "Group",
+      "roleDefinitionId": "/subscriptions/00000000-0000-0000-0000-000000000000/providers/Microsoft.Authorization/roleDefinitions/DDDDDDDD-0000-0000-0000-000000000001"
+    },
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-demo/providers/Microsoft.Authorization/roleAssignments/eeeeeeee-0000-0000-0000-000000000002",
+      "scope": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-demo",
+      "principalId": "ffffffff-0000-0000-0000-000000000002",
+      "principalType": "User",
+      "roleDefinitionId": "/providers/Microsoft.Authorization/roleDefinitions/dddddddd-0000-0000-0000-000000000002"
+    },
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-demo/providers/Microsoft.Storage/storageAccounts/statlasdemo01/providers/Microsoft.Authorization/roleAssignments/eeeeeeee-0000-0000-0000-000000000003",
+      "scope": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-demo/providers/Microsoft.Storage/storageAccounts/statlasdemo01",
+      "principalId": "ffffffff-0000-0000-0000-000000000003",
+      "principalType": "ServicePrincipal",
+      "roleDefinitionId": "/subscriptions/00000000-0000-0000-0000-000000000000/providers/Microsoft.Authorization/roleDefinitions/dddddddd-0000-0000-0000-000000000003"
+    },
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-demo-2/providers/Microsoft.Authorization/roleAssignments/eeeeeeee-0000-0000-0000-000000000004",
+      "scope": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-demo-2",
+      "principalId": "ffffffff-0000-0000-0000-000000000004",
+      "principalType": "User",
+      "roleDefinitionId": "/providers/Microsoft.Authorization/roleDefinitions/dddddddd-0000-0000-0000-000000000001"
+    },
+    {
+      "id": "/providers/Microsoft.Management/managementGroups/mg-atlas-prod/providers/Microsoft.Authorization/roleAssignments/eeeeeeee-0000-0000-0000-000000000005",
+      "scope": "/providers/Microsoft.Management/managementGroups/mg-atlas-prod",
+      "principalId": "ffffffff-0000-0000-0000-000000000005",
+      "principalType": "Group",
+      "roleDefinitionId": "/providers/Microsoft.Authorization/roleDefinitions/dddddddd-0000-0000-0000-000000000001"
+    },
+    {
+      "id": "/providers/Microsoft.Management/managementGroups/mg-atlas-other/providers/Microsoft.Authorization/roleAssignments/eeeeeeee-0000-0000-0000-000000000006",
+      "scope": "/providers/Microsoft.Management/managementGroups/mg-atlas-other",
+      "principalId": "ffffffff-0000-0000-0000-000000000006",
+      "principalType": "Group",
+      "roleDefinitionId": "/providers/Microsoft.Authorization/roleDefinitions/dddddddd-0000-0000-0000-000000000001"
+    },
+    {
+      "id": "/providers/Microsoft.Authorization/roleAssignments/eeeeeeee-0000-0000-0000-000000000007",
+      "scope": "/",
+      "principalId": "ffffffff-0000-0000-0000-000000000007",
+      "principalType": "User",
+      "roleDefinitionId": "/providers/Microsoft.Authorization/roleDefinitions/dddddddd-0000-0000-0000-000000000009"
+    }
+  ]
+}

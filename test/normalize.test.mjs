@@ -86,8 +86,10 @@ test('parent links implied only by the ID path are marked inferred', () => {
 
 test('unmapped types get a readable label', async () => {
   const { describeAzureType } = await import('../src/providers/azure/types.mjs');
-  assert.equal(describeAzureType('Microsoft.Web/sites').label, 'Azure web sites');
-  assert.equal(describeAzureType('Microsoft.Web/sites').mapped, false);
+  // Microsoft.Web/sites is in the catalogue since the coverage work, so an invented type stands in for "unmapped".
+  assert.equal(describeAzureType('Microsoft.MadeUp/widgets').label, 'Azure madeup widgets');
+  assert.equal(describeAzureType('Microsoft.MadeUp/widgets').mapped, false);
+  assert.equal(describeAzureType('Microsoft.Web/sites').mapped, true);
   assert.equal(byName('HealthMonitor').typeLabel, 'Virtual machine extension');
 });
 

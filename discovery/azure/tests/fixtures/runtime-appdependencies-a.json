@@ -1,0 +1,66 @@
+{
+  "note": "Fictional Log Analytics answer: AppDependencies summarized by application, target and kind. One target carries a path and a query string to prove they are cut; one row is from an application outside the scope.",
+  "body": {
+    "tables": [
+      {
+        "name": "PrimaryResult",
+        "columns": [
+          {
+            "name": "source",
+            "type": "string"
+          },
+          {
+            "name": "target",
+            "type": "string"
+          },
+          {
+            "name": "type",
+            "type": "string"
+          },
+          {
+            "name": "calls",
+            "type": "long"
+          }
+        ],
+        "rows": [
+          [
+            "/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-demo/providers/microsoft.insights/components/appi-atlas-web",
+            "sql-atlas-demo.database.windows.net | atlasdb",
+            "SQL",
+            1840
+          ],
+          [
+            "/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-demo/providers/microsoft.insights/components/appi-atlas-web",
+            "api.contoso.example",
+            "HTTP",
+            912
+          ],
+          [
+            "/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-demo/providers/microsoft.insights/components/appi-atlas-web",
+            "https://storage.contoso.example/container/blob.txt?sig=fictional-signature-not-real",
+            "Azure blob",
+            40
+          ],
+          [
+            "/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-demo/providers/microsoft.insights/components/appi-atlas-api",
+            "api.contoso.example",
+            "HTTP",
+            7
+          ],
+          [
+            "/subscriptions/99999999-9999-9999-9999-999999999999/resourcegroups/rg-other/providers/microsoft.insights/components/appi-elsewhere",
+            "elsewhere.contoso.example",
+            "HTTP",
+            500
+          ],
+          [
+            "/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-demo/providers/microsoft.insights/components/appi-atlas-web",
+            "",
+            "HTTP",
+            3
+          ]
+        ]
+      }
+    ]
+  }
+}

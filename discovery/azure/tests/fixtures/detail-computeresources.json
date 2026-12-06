@@ -1,0 +1,80 @@
+{
+  "note": "Fictional computeresources rows: two scale set instances, one network interface, and a row whose ID is already in Resources.",
+  "data": [
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-demo/providers/Microsoft.Compute/virtualMachineScaleSets/vmss-atlas-web/virtualMachines/0",
+      "name": "vmss-atlas-web_0",
+      "type": "microsoft.compute/virtualmachinescalesets/virtualmachines",
+      "tenantId": "33333333-3333-3333-3333-333333333333",
+      "location": "westus2",
+      "resourceGroup": "rg-atlas-demo",
+      "subscriptionId": "00000000-0000-0000-0000-000000000000",
+      "properties": {
+        "provisioningState": "Succeeded",
+        "osProfile": {
+          "computerName": "vmss000000",
+          "adminUsername": "atlasadmin",
+          "adminPassword": "fictional-password-not-real"
+        },
+        "networkProfile": {
+          "networkInterfaces": [
+            {
+              "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-demo/providers/Microsoft.Compute/virtualMachineScaleSets/vmss-atlas-web/virtualMachines/0/networkInterfaces/nic0"
+            }
+          ]
+        }
+      },
+      "zones": [
+        "1"
+      ],
+      "sku": {
+        "name": "Standard_B2s"
+      }
+    },
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-demo/providers/Microsoft.Compute/virtualMachineScaleSets/vmss-atlas-web/virtualMachines/1",
+      "name": "vmss-atlas-web_1",
+      "type": "microsoft.compute/virtualmachinescalesets/virtualmachines",
+      "tenantId": "33333333-3333-3333-3333-333333333333",
+      "location": "westus2",
+      "resourceGroup": "rg-atlas-demo",
+      "subscriptionId": "00000000-0000-0000-0000-000000000000",
+      "properties": {
+        "provisioningState": "Succeeded"
+      }
+    },
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-demo/providers/Microsoft.Compute/virtualMachineScaleSets/vmss-atlas-web/virtualMachines/0/networkInterfaces/nic0",
+      "name": "nic0",
+      "type": "microsoft.compute/virtualmachinescalesets/virtualmachines/networkinterfaces",
+      "tenantId": "33333333-3333-3333-3333-333333333333",
+      "location": "westus2",
+      "resourceGroup": "rg-atlas-demo",
+      "subscriptionId": "00000000-0000-0000-0000-000000000000",
+      "properties": {
+        "ipConfigurations": [
+          {
+            "properties": {
+              "privateIPAddress": "10.0.1.4",
+              "subnet": {
+                "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-demo/providers/Microsoft.Network/virtualNetworks/vnet-atlas/subnets/web"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-demo/providers/microsoft.storage/storageaccounts/STATLASDEMO01",
+      "name": "statlasdemo01",
+      "type": "microsoft.storage/storageaccounts",
+      "tenantId": "33333333-3333-3333-3333-333333333333",
+      "location": "westus2",
+      "resourceGroup": "rg-atlas-demo",
+      "subscriptionId": "00000000-0000-0000-0000-000000000000",
+      "properties": {
+        "note": "must not replace the record from Resources"
+      }
+    }
+  ]
+}

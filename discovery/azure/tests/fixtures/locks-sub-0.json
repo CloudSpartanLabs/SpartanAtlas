@@ -1,0 +1,63 @@
+{
+  "note": "Fictional answer of the management locks list for subscription 0: locks on the subscription, two resource groups and one resource. Notes and owners are present to prove they are not kept.",
+  "body": {
+    "value": [
+      {
+        "id": "/subscriptions/00000000-0000-0000-0000-000000000000/providers/Microsoft.Authorization/locks/atlas-sub-nodelete",
+        "type": "Microsoft.Authorization/locks",
+        "name": "atlas-sub-nodelete",
+        "properties": {
+          "level": "CanNotDelete",
+          "notes": "Fictional note that names a person: do not delete, ask adelev@contoso.example",
+          "owners": [
+            {
+              "applicationId": "99999999-9999-9999-9999-999999999999"
+            }
+          ]
+        }
+      },
+      {
+        "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-demo/providers/Microsoft.Authorization/locks/atlas-rg-readonly",
+        "type": "Microsoft.Authorization/locks",
+        "name": "atlas-rg-readonly",
+        "properties": {
+          "level": "ReadOnly",
+          "notes": "Fictional note that names a person: do not delete, ask adelev@contoso.example",
+          "owners": [
+            {
+              "applicationId": "99999999-9999-9999-9999-999999999999"
+            }
+          ]
+        }
+      },
+      {
+        "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-demo/providers/Microsoft.Storage/storageAccounts/statlasdemo02/providers/Microsoft.Authorization/locks/atlas-st2-nodelete",
+        "type": "Microsoft.Authorization/locks",
+        "name": "atlas-st2-nodelete",
+        "properties": {
+          "level": "CanNotDelete",
+          "notes": "Fictional note that names a person: do not delete, ask adelev@contoso.example",
+          "owners": [
+            {
+              "applicationId": "99999999-9999-9999-9999-999999999999"
+            }
+          ]
+        }
+      },
+      {
+        "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-demo-2/providers/Microsoft.Authorization/locks/atlas-rg2-nodelete",
+        "type": "Microsoft.Authorization/locks",
+        "name": "atlas-rg2-nodelete",
+        "properties": {
+          "level": "CanNotDelete",
+          "notes": "Fictional note that names a person: do not delete, ask adelev@contoso.example",
+          "owners": [
+            {
+              "applicationId": "99999999-9999-9999-9999-999999999999"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

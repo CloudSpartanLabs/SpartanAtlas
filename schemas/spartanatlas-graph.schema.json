@@ -34,6 +34,7 @@
           "type": { "description": "Provider resource type, lower case", "type": "string" },
           "typeLabel": { "description": "Readable type, shown when no icon is available", "type": "string" },
           "category": { "enum": ["compute", "network", "security", "storage", "identity", "data", "integration", "management", "other"] },
+          "role": { "description": "Optional. The part the resource plays in a network, in provider-neutral words. Without it the provider profile decides from the type.", "enum": ["network", "subnet", "public-address", "gateway", "connectivity", "connectivity-detail"] },
           "name": { "type": "string" },
           "status": { "enum": ["resolved", "unresolved"], "description": "unresolved: referenced by a field but absent from the inventory" },
           "scope": {
@@ -61,6 +62,9 @@
           "kind": { "type": "string" },
           "derivation": { "enum": ["reference", "inferred"] },
           "reason": { "description": "Required when derivation is inferred", "type": "string" },
+          "basis": { "description": "Optional finer classification. explicit and unresolved go with derivation reference; configuration-derived, runtime-observed and inferred go with derivation inferred", "enum": ["explicit", "configuration-derived", "runtime-observed", "inferred", "unresolved"] },
+          "confidence": { "description": "Optional. How sure the link is, given its basis", "enum": ["high", "medium", "low"] },
+          "observed": { "description": "Only on a runtime-observed link: what the telemetry recorded. calls is null when no number was returned", "type": "object", "properties": { "calls": { "type": ["integer", "null"] }, "types": { "type": "array", "items": { "type": "string" } }, "from": { "type": ["string", "null"] }, "to": { "type": ["string", "null"] }, "target": { "type": "string" } } },
           "evidence": { "$ref": "#/$defs/evidenceList", "minItems": 1 }
         }
       }
@@ -78,7 +82,317 @@
           "name": { "type": "string" },
           "members": { "type": "array", "items": { "type": "string" } },
           "evidence": { "$ref": "#/$defs/evidenceList" },
-          "note": { "type": "string" }
+          "note": { "type": "string" },
+          "notRead": { "description": "Present on a group with no members whose resources may not have been read (discovery was narrowed, or the resource list is partial): the reason, as a sentence. Such a group is not empty.", "type": "string" }
+        }
+      }
+    },
+    "findings": {
+      "description": "What a provider service reported, what SpartanAtlas read from configuration, and, only in a graph a command builds for itself, the results of the user's own rules. User-rule findings are never written by discovery and never stored in an inventory.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "source", "kind", "severity", "certainty", "title", "evidence"],
+        "properties": {
+          "id": { "type": "string" },
+          "node": { "description": "nodes[].id, or null when the finding is about a scope", "type": ["string", "null"] },
+          "target": { "type": ["string", "null"] },
+          "source": { "description": "A provider service of the profile, \"spartanatlas\" for its own configuration checks, or \"user-rule\" for a rule the user supplied", "type": "string" },
+          "kind": { "enum": ["recommendation", "compliance", "security", "exposure", "unused", "permission", "user-rule"] },
+          "check": { "type": "string" },
+          "rule": { "description": "With kind user-rule: the id of the rule in the user's rule file", "type": "string" },
+          "category": { "type": ["string", "null"] },
+          "categoryKey": { "type": ["string", "null"] },
+          "severity": { "enum": ["high", "medium", "low", "info"] },
+          "certainty": { "description": "user-rule findings are always potential", "enum": ["reported", "potential"] },
+          "title": { "type": "string" },
+          "detail": { "type": ["string", "null"] },
+          "evidence": { "$ref": "#/$defs/evidenceList", "minItems": 1 }
+        }
+      }
+    },
+    "permissions": {
+      "description": "Optional. Who holds which role, and where.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "principal", "role", "scope", "evidence"],
+        "properties": {
+          "id": { "type": "string" },
+          "principal": {
+            "type": "object",
+            "required": ["id"],
+            "properties": {
+              "id": { "description": "Directory object ID. Comparisons key on this, never on the name.", "type": "string" },
+              "type": { "description": "User, Group, ServicePrincipal or similar", "type": "string" },
+              "node": { "description": "nodes[].id when the principal is a managed identity in the graph", "type": ["string", "null"] },
+              "name": { "description": "Optional directory display name, present only when discovery read principal names. Personal data.", "type": "string", "minLength": 1 }
+            }
+          },
+          "role": { "type": "string" },
+          "roleId": { "type": ["string", "null"] },
+          "scope": {
+            "type": "object",
+            "required": ["id"],
+            "properties": {
+              "id": { "type": "string" },
+              "nativeId": { "type": "string" },
+              "kind": { "type": "string" },
+              "name": { "type": ["string", "null"] },
+              "node": { "type": ["string", "null"] }
+            }
+          },
+          "evidence": { "$ref": "#/$defs/evidenceList" }
+        }
+      }
+    },
+    "governance": {
+      "description": "Optional. Governance detail: policy as assigned, security posture, plans, role definitions and locks. A list that was not read is absent, never empty. A number the provider did not return is null, never 0. A scope outside this graph keeps its ID with node and container null.",
+      "type": "object",
+      "properties": {
+        "policies": {
+          "type": "object",
+          "properties": {
+            "assignments": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["id", "scope"],
+                "properties": {
+                  "id": { "type": "string" },
+                  "nativeId": { "type": ["string", "null"] },
+                  "name": { "type": ["string", "null"] },
+                  "displayName": { "type": ["string", "null"] },
+                  "scope": {
+                    "type": "object",
+                    "required": ["id", "kind"],
+                    "properties": {
+                      "id": { "description": "Fully qualified ID of the scope, lower case, as node and container IDs are written", "type": "string" },
+                      "nativeId": { "type": ["string", "null"] },
+                      "kind": { "enum": ["root", "management-group", "account", "group", "resource", "other"] },
+                      "name": { "type": ["string", "null"] },
+                      "node": { "description": "nodes[].id when the scope is a resource in this graph, else null", "type": ["string", "null"] },
+                      "container": { "description": "containers[].id when the scope is a container in this graph, else null", "type": ["string", "null"] }
+                    }
+                  },
+                  "definition": { "description": "policies.definitions[].id, or null", "type": ["string", "null"] },
+                  "definitionKind": { "enum": ["policy", "initiative"] },
+                  "enforcement": { "description": "The provider's own word for the enforcement mode", "type": ["string", "null"] },
+                  "enforced": { "description": "false: evaluated, effect not applied. null: not returned", "type": ["boolean", "null"] },
+                  "excludedScopes": { "type": "array", "items": { "type": "string" } },
+                  "evidence": { "$ref": "#/$defs/evidenceList" }
+                }
+              }
+            },
+            "definitions": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["id", "kind"],
+                "properties": {
+                  "id": { "type": "string" },
+                  "nativeId": { "type": ["string", "null"] },
+                  "name": { "type": ["string", "null"] },
+                  "displayName": { "type": ["string", "null"] },
+                  "kind": { "enum": ["policy", "initiative"] },
+                  "origin": { "type": ["string", "null"] },
+                  "custom": { "type": ["boolean", "null"] },
+                  "scope": { "description": "Where a custom definition is defined, or null" },
+                  "effect": { "type": ["string", "null"] },
+                  "effectIsDefault": { "description": "true when the effect is the default of a parameter that an assignment can override", "type": ["boolean", "null"] },
+                  "memberCount": { "description": "Policies in an initiative; null for a single policy or when not returned", "type": ["integer", "null"], "minimum": 0 },
+                  "evidence": { "$ref": "#/$defs/evidenceList" }
+                }
+              }
+            },
+            "exemptions": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["id", "scope"],
+                "properties": {
+                  "id": { "type": "string" },
+                  "nativeId": { "type": ["string", "null"] },
+                  "name": { "type": ["string", "null"] },
+                  "displayName": { "type": ["string", "null"] },
+                  "scope": {
+                    "type": "object",
+                    "required": ["id", "kind"],
+                    "properties": {
+                      "id": { "description": "Fully qualified ID of the scope, lower case, as node and container IDs are written", "type": "string" },
+                      "nativeId": { "type": ["string", "null"] },
+                      "kind": { "enum": ["root", "management-group", "account", "group", "resource", "other"] },
+                      "name": { "type": ["string", "null"] },
+                      "node": { "description": "nodes[].id when the scope is a resource in this graph, else null", "type": ["string", "null"] },
+                      "container": { "description": "containers[].id when the scope is a container in this graph, else null", "type": ["string", "null"] }
+                    }
+                  },
+                  "category": { "type": ["string", "null"] },
+                  "assignment": { "description": "Native ID of the policy assignment, lower case", "type": ["string", "null"] },
+                  "expiresOn": { "description": "ISO date and time, or null for no end date. Compared with sources[].retrievedAt, never with the current date", "type": ["string", "null"] },
+                  "expiryUnreadable": { "description": "Present and true when the inventory has an end date that cannot be read as a date; expiresOn is then null, which does not mean no end date", "type": "boolean" },
+                  "references": { "description": "Policies of an initiative the exemption covers; empty means the whole assignment", "type": "array", "items": { "type": "string" } },
+                  "evidence": { "$ref": "#/$defs/evidenceList" }
+                }
+              }
+            }
+          }
+        },
+        "posture": {
+          "description": "Security score per account, with the numbers exactly as returned. An account without an entry had no score returned: that is not a score of zero.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["account"],
+            "properties": {
+              "account": { "type": "string" },
+              "accountName": { "type": ["string", "null"] },
+              "name": { "type": ["string", "null"] },
+              "displayName": { "type": ["string", "null"] },
+              "current": { "type": ["number", "null"] },
+              "max": { "type": ["number", "null"] },
+              "percentage": { "description": "As returned by the provider (a fraction from 0 to 1 for Azure)", "type": ["number", "null"] },
+              "weight": { "type": ["number", "null"] },
+              "evidence": { "$ref": "#/$defs/evidenceList" }
+            }
+          }
+        },
+        "plans": {
+          "description": "Security plans as they exist. Never a recommendation to turn one on.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["account", "name"],
+            "properties": {
+              "account": { "type": "string" },
+              "accountName": { "type": ["string", "null"] },
+              "name": { "type": "string" },
+              "tier": { "type": ["string", "null"] },
+              "subPlan": { "type": ["string", "null"] },
+              "on": { "type": ["boolean", "null"] },
+              "evidence": { "$ref": "#/$defs/evidenceList" }
+            }
+          }
+        },
+        "roles": {
+          "description": "Role definitions named by the role assignments. permissions[].roleId ends in a role's id.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "name"],
+            "properties": {
+              "id": { "type": "string" },
+              "nativeId": { "type": ["string", "null"] },
+              "name": { "type": "string" },
+              "origin": { "type": ["string", "null"] },
+              "custom": { "type": ["boolean", "null"] },
+              "counts": { "type": "object" },
+              "wildcard": { "type": ["boolean", "null"] },
+              "allowsEverything": { "type": ["boolean", "null"] },
+              "actions": { "type": "array", "items": { "type": "string" } },
+              "notActions": { "type": "array", "items": { "type": "string" } },
+              "dataActions": { "type": "array", "items": { "type": "string" } },
+              "notDataActions": { "type": "array", "items": { "type": "string" } },
+              "evidence": { "$ref": "#/$defs/evidenceList" }
+            }
+          }
+        },
+        "locks": {
+          "description": "Locks per scope. A lock on a container applies to everything inside it. A resource without a lock is not a finding by itself.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "scope"],
+            "properties": {
+              "id": { "type": "string" },
+              "nativeId": { "type": ["string", "null"] },
+              "name": { "type": ["string", "null"] },
+              "account": { "type": ["string", "null"] },
+              "scope": {
+                    "type": "object",
+                    "required": ["id", "kind"],
+                    "properties": {
+                      "id": { "description": "Fully qualified ID of the scope, lower case, as node and container IDs are written", "type": "string" },
+                      "nativeId": { "type": ["string", "null"] },
+                      "kind": { "enum": ["root", "management-group", "account", "group", "resource", "other"] },
+                      "name": { "type": ["string", "null"] },
+                      "node": { "description": "nodes[].id when the scope is a resource in this graph, else null", "type": ["string", "null"] },
+                      "container": { "description": "containers[].id when the scope is a container in this graph, else null", "type": ["string", "null"] }
+                    }
+                  },
+              "level": { "description": "The provider's own word for the lock level", "type": ["string", "null"] },
+              "prevents": { "enum": ["delete", "change-and-delete", null] },
+              "evidence": { "$ref": "#/$defs/evidenceList" }
+            }
+          }
+        }
+      }
+    },
+    "costs": {
+      "description": "Optional. What the provider's billing data reported for one period. Amounts in different currencies are never added together.",
+      "type": "object",
+      "required": ["kind", "accounts", "items"],
+      "properties": {
+        "kind": { "description": "actual: charged for the period, as the provider reported it. amortized: the same, with up-front purchases spread over the time they cover. Never a forecast.", "enum": ["actual", "amortized"] },
+        "period": {
+          "type": ["object", "null"],
+          "properties": {
+            "name": { "type": ["string", "null"] },
+            "from": { "description": "First day, YYYY-MM-DD", "type": ["string", "null"] },
+            "to": { "description": "Last day, YYYY-MM-DD", "type": ["string", "null"] }
+          }
+        },
+        "narrowed": { "description": "true when the graph was narrowed to a selection and the totals of partly selected accounts were left out", "type": "boolean" },
+        "accounts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["account", "currency", "total"],
+            "properties": {
+              "account": { "description": "Provider-native account ID (an Azure subscription ID)", "type": "string" },
+              "currency": { "type": "string" },
+              "total": { "type": "number" },
+              "scope": { "description": "Present when the total covers less than the account: 'group' with the group's name in `group`. Absent: the whole account.", "enum": ["account", "group"] },
+              "group": { "type": ["string", "null"] },
+              "evidence": { "$ref": "#/$defs/evidenceList" }
+            }
+          }
+        },
+        "history": {
+          "description": "Optional. Totals per account and currency for earlier periods, normally one per calendar month, of the same kind of cost.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["account", "from", "to", "currency", "total"],
+            "properties": {
+              "account": { "type": "string" },
+              "from": { "description": "First day, YYYY-MM-DD", "type": "string" },
+              "to": { "description": "Last day, YYYY-MM-DD", "type": "string" },
+              "currency": { "type": "string" },
+              "total": { "type": "number" },
+              "scope": { "description": "Present when the total covers less than the account: 'group' with the group's name in `group`. Absent: the whole account.", "enum": ["account", "group"] },
+              "group": { "type": ["string", "null"] },
+              "evidence": { "$ref": "#/$defs/evidenceList" }
+            }
+          }
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["target", "amount", "currency", "evidence"],
+            "properties": {
+              "node": { "description": "nodes[].id the amount belongs to, or null when the billed resource is not in the graph", "type": ["string", "null"] },
+              "target": { "description": "Provider-native ID the billing data named", "type": "string" },
+              "via": { "description": "parent: the billed resource is a child the graph does not hold, so the amount is attributed to its nearest parent node", "enum": ["exact", "parent"] },
+              "account": { "type": ["string", "null"] },
+              "group": { "description": "Group name read from the target ID", "type": ["string", "null"] },
+              "service": { "type": ["string", "null"] },
+              "amount": { "type": "number" },
+              "currency": { "type": "string" },
+              "evidence": { "$ref": "#/$defs/evidenceList" }
+            }
+          }
         }
       }
     }

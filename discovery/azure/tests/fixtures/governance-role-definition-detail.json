@@ -1,0 +1,95 @@
+{
+  "note": "Fictional role definitions with their permissions, as the detail query projects them. The reader role comes back twice (once per scope). The property casing of the second differs, as in Microsoft's own sample.",
+  "data": [
+    {
+      "id": "/providers/Microsoft.Authorization/roleDefinitions/dddddddd-0000-0000-0000-000000000001",
+      "name": "dddddddd-0000-0000-0000-000000000001",
+      "roleName": "Reader",
+      "roleType": "BuiltInRole",
+      "permissions": [
+        {
+          "actions": [
+            "*/read"
+          ],
+          "notActions": [],
+          "dataActions": [],
+          "notDataActions": []
+        }
+      ]
+    },
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/providers/Microsoft.Authorization/roleDefinitions/dddddddd-0000-0000-0000-000000000001",
+      "name": "dddddddd-0000-0000-0000-000000000001",
+      "roleName": "Reader",
+      "roleType": "BuiltInRole",
+      "permissions": [
+        {
+          "actions": [
+            "*/read"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "/providers/Microsoft.Authorization/roleDefinitions/dddddddd-0000-0000-0000-000000000002",
+      "name": "DDDDDDDD-0000-0000-0000-000000000002",
+      "roleName": "Contributor",
+      "roleType": "BuiltInRole",
+      "permissions": [
+        {
+          "Actions": [
+            "*"
+          ],
+          "NotActions": [
+            "Microsoft.Authorization/*/Delete",
+            "Microsoft.Authorization/*/Write",
+            "Microsoft.Authorization/elevateAccess/Action"
+          ],
+          "DataActions": [],
+          "NotDataActions": []
+        }
+      ]
+    },
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/providers/Microsoft.Authorization/roleDefinitions/dddddddd-0000-0000-0000-000000000003",
+      "name": "dddddddd-0000-0000-0000-000000000003",
+      "roleName": "Atlas Custom Operator",
+      "roleType": "CustomRole",
+      "permissions": [
+        {
+          "actions": [
+            "Microsoft.Fictional/things0/read",
+            "Microsoft.Fictional/things1/read",
+            "Microsoft.Fictional/things2/read",
+            "Microsoft.Fictional/things3/read",
+            "Microsoft.Fictional/things4/read",
+            "Microsoft.Fictional/things5/read",
+            "Microsoft.Fictional/things6/read",
+            "Microsoft.Fictional/things7/read",
+            "Microsoft.Fictional/things8/read",
+            "Microsoft.Fictional/things9/read",
+            "Microsoft.Fictional/things10/read",
+            "Microsoft.Fictional/things11/read",
+            "Microsoft.Fictional/things12/read",
+            "Microsoft.Fictional/things13/read",
+            "Microsoft.Fictional/things14/read",
+            "Microsoft.Fictional/things15/read",
+            "Microsoft.Fictional/things16/read",
+            "Microsoft.Fictional/things17/read",
+            "Microsoft.Fictional/things18/read",
+            "Microsoft.Fictional/things19/read",
+            "Microsoft.Fictional/things20/read",
+            "Microsoft.Fictional/things21/read",
+            "Microsoft.Fictional/things22/read",
+            "Microsoft.Fictional/things23/read"
+          ],
+          "notActions": [],
+          "dataActions": [
+            "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/read"
+          ],
+          "notDataActions": []
+        }
+      ]
+    }
+  ]
+}

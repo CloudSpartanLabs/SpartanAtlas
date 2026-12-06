@@ -1,0 +1,52 @@
+{
+  "note": "Fictional dnsresources rows: record sets of a public and a private DNS zone. One row has no resourceGroup or subscriptionId column.",
+  "data": [
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-demo/providers/Microsoft.Network/dnszones/contoso.example/A/www",
+      "name": "www",
+      "type": "microsoft.network/dnszones/a",
+      "tenantId": "33333333-3333-3333-3333-333333333333",
+      "location": "global",
+      "resourceGroup": "rg-atlas-demo",
+      "subscriptionId": "00000000-0000-0000-0000-000000000000",
+      "properties": {
+        "ttl": 3600,
+        "fqdn": "www.contoso.example.",
+        "ARecords": [
+          {
+            "ipv4Address": "203.0.113.10"
+          }
+        ]
+      }
+    },
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-demo/providers/Microsoft.Network/dnszones/contoso.example/CNAME/app",
+      "name": "app",
+      "type": "microsoft.network/dnszones/cname",
+      "tenantId": "33333333-3333-3333-3333-333333333333",
+      "location": "global",
+      "resourceGroup": "rg-atlas-demo",
+      "subscriptionId": "00000000-0000-0000-0000-000000000000",
+      "properties": {
+        "ttl": 300,
+        "CNAMERecord": {
+          "cname": "app-atlas-web.azurewebsites.net"
+        }
+      }
+    },
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-demo-2/providers/Microsoft.Network/privateDnsZones/privatelink.blob.core.windows.net/A/statlasdemo02",
+      "name": "statlasdemo02",
+      "type": "microsoft.network/privatednszones/a",
+      "location": "",
+      "properties": {
+        "ttl": 10,
+        "aRecords": [
+          {
+            "ipv4Address": "10.0.2.5"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "note": "Fictional appserviceresources row: site configuration that carries settings Azure defines as places for secrets, to prove they are removed.",
+  "data": [
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-demo/providers/Microsoft.Web/sites/app-atlas-web/config/web",
+      "name": "app-atlas-web",
+      "type": "microsoft.web/sites/config",
+      "tenantId": "33333333-3333-3333-3333-333333333333",
+      "location": "westus2",
+      "resourceGroup": "rg-atlas-demo",
+      "subscriptionId": "00000000-0000-0000-0000-000000000000",
+      "properties": {
+        "linuxFxVersion": "NODE|22-lts",
+        "vnetName": "vnet-atlas",
+        "ftpsState": "Disabled",
+        "publishingUsername": "$app-atlas-web",
+        "appSettings": [
+          {
+            "name": "API_KEY",
+            "value": "fictional-app-setting-not-real"
+          }
+        ],
+        "connectionStrings": [
+          {
+            "name": "db",
+            "connectionString": "Server=fictional;Password=fictional-conn-not-real"
+          }
+        ],
+        "azureStorageAccounts": {
+          "share": {
+            "accountName": "statlasdemo01",
+            "accessKey": "fictional-access-key-not-real"
+          }
+        },
+        "ipSecurityRestrictions": [
+          {
+            "ipAddress": "Any",
+            "action": "Allow"
+          }
+        ]
+      }
+    }
+  ]
+}

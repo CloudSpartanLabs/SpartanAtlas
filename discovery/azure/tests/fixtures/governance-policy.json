@@ -1,0 +1,41 @@
+{
+  "note": "Fictional non-compliant policy states, as projected by the discovery query. The last row is compliant and must be dropped.",
+  "data": [
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-demo/providers/Microsoft.Storage/storageAccounts/statlasdemo01/providers/Microsoft.PolicyInsights/policyStates/bbbbbbbb-0000-0000-0000-000000000001",
+      "resourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-demo/providers/Microsoft.Storage/storageAccounts/statlasdemo01",
+      "complianceState": "NonCompliant",
+      "policyAssignmentName": "atlas-baseline",
+      "policyAssignmentId": "/subscriptions/00000000-0000-0000-0000-000000000000/providers/Microsoft.Authorization/policyAssignments/atlas-baseline",
+      "policyDefinitionName": "atlas-definition-1",
+      "policyDefinitionAction": "audit"
+    },
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-demo/providers/Microsoft.Storage/storageAccounts/statlasdemo02/providers/Microsoft.PolicyInsights/policyStates/bbbbbbbb-0000-0000-0000-000000000002",
+      "resourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-demo/providers/Microsoft.Storage/storageAccounts/statlasdemo02",
+      "complianceState": "NonCompliant",
+      "policyAssignmentName": "atlas-baseline",
+      "policyAssignmentId": "/subscriptions/00000000-0000-0000-0000-000000000000/providers/Microsoft.Authorization/policyAssignments/atlas-baseline",
+      "policyDefinitionName": "atlas-definition-2",
+      "policyDefinitionAction": "audit"
+    },
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-demo-2/providers/Microsoft.Compute/virtualMachines/vm-atlas-other/providers/Microsoft.PolicyInsights/policyStates/bbbbbbbb-0000-0000-0000-000000000003",
+      "resourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-demo-2/providers/Microsoft.Compute/virtualMachines/vm-atlas-other",
+      "complianceState": "NonCompliant",
+      "policyAssignmentName": "atlas-baseline",
+      "policyAssignmentId": "/subscriptions/00000000-0000-0000-0000-000000000000/providers/Microsoft.Authorization/policyAssignments/atlas-baseline",
+      "policyDefinitionName": "atlas-definition-3",
+      "policyDefinitionAction": "audit"
+    },
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-demo/providers/Microsoft.Storage/storageAccounts/statlasdemo01/providers/Microsoft.PolicyInsights/policyStates/bbbbbbbb-0000-0000-0000-000000000004",
+      "resourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-demo/providers/Microsoft.Storage/storageAccounts/statlasdemo01",
+      "complianceState": "Compliant",
+      "policyAssignmentName": "atlas-baseline",
+      "policyAssignmentId": "/subscriptions/00000000-0000-0000-0000-000000000000/providers/Microsoft.Authorization/policyAssignments/atlas-baseline",
+      "policyDefinitionName": "atlas-definition-4",
+      "policyDefinitionAction": "audit"
+    }
+  ]
+}

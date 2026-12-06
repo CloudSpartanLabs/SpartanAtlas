@@ -1,0 +1,43 @@
+{
+  "note": "Fictional kubernetesconfigurationresources rows: a cluster extension and a Flux configuration with protected settings.",
+  "data": [
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-demo/providers/Microsoft.ContainerService/managedClusters/aks-atlas/providers/Microsoft.KubernetesConfiguration/extensions/flux",
+      "name": "flux",
+      "type": "microsoft.kubernetesconfiguration/extensions",
+      "tenantId": "33333333-3333-3333-3333-333333333333",
+      "location": "westus2",
+      "resourceGroup": "rg-atlas-demo",
+      "subscriptionId": "00000000-0000-0000-0000-000000000000",
+      "properties": {
+        "extensionType": "microsoft.flux",
+        "configurationSettings": {
+          "toleration": "none"
+        },
+        "configurationProtectedSettings": {
+          "token": "fictional-extension-token-not-real"
+        }
+      }
+    },
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-demo/providers/Microsoft.ContainerService/managedClusters/aks-atlas/providers/Microsoft.KubernetesConfiguration/fluxConfigurations/atlas-gitops",
+      "name": "atlas-gitops",
+      "type": "microsoft.kubernetesconfiguration/fluxconfigurations",
+      "tenantId": "33333333-3333-3333-3333-333333333333",
+      "location": "westus2",
+      "resourceGroup": "rg-atlas-demo",
+      "subscriptionId": "00000000-0000-0000-0000-000000000000",
+      "properties": {
+        "sourceKind": "GitRepository",
+        "gitRepository": {
+          "url": "https://git.contoso.example/atlas/gitops",
+          "httpsUser": "fictional-user-not-real",
+          "sshKnownHosts": ""
+        },
+        "configurationProtectedSettings": {
+          "sshPrivateKey": "fictional-ssh-key-not-real"
+        }
+      }
+    }
+  ]
+}

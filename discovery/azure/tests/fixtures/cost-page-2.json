@@ -1,0 +1,49 @@
+{
+  "note": "Fictional last page for subscription 0: a second resource, a resource in another resource group, and a purchase without a resource ID.",
+  "body": {
+    "id": "subscriptions/00000000-0000-0000-0000-000000000000/providers/Microsoft.CostManagement/query/aaaaaaaa-0000-0000-0000-000000000001",
+    "name": "aaaaaaaa-0000-0000-0000-000000000001",
+    "type": "Microsoft.CostManagement/query",
+    "properties": {
+      "nextLink": null,
+      "columns": [
+        {
+          "name": "PreTaxCost",
+          "type": "Number"
+        },
+        {
+          "name": "ResourceId",
+          "type": "String"
+        },
+        {
+          "name": "ServiceName",
+          "type": "String"
+        },
+        {
+          "name": "Currency",
+          "type": "String"
+        }
+      ],
+      "rows": [
+        [
+          3.2,
+          "/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-demo/providers/microsoft.storage/storageaccounts/statlasdemo02",
+          "Storage",
+          "USD"
+        ],
+        [
+          40,
+          "/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-demo-2/providers/microsoft.compute/virtualmachines/vm-atlas-other",
+          "Virtual Machines",
+          "USD"
+        ],
+        [
+          100.00001,
+          "",
+          "Azure Reservations",
+          "USD"
+        ]
+      ]
+    }
+  }
+}

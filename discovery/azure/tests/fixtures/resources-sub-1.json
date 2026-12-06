@@ -1,0 +1,19 @@
+{
+  "note": "Fictional resources in the second subscription.",
+  "data": [
+    {
+      "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rg-atlas-data/providers/Microsoft.Storage/storageAccounts/statlasdata01",
+      "name": "statlasdata01",
+      "type": "microsoft.storage/storageaccounts",
+      "location": "westus3",
+      "resourceGroup": "rg-atlas-data",
+      "subscriptionId": "11111111-1111-1111-1111-111111111111",
+      "tags": {
+        "env": "prod"
+      },
+      "properties": {
+        "provisioningState": "Succeeded"
+      }
+    }
+  ]
+}

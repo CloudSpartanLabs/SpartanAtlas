@@ -1,0 +1,30 @@
+{
+  "note": "Fictional policy states (id, resource, state), as read when a tag filter is used.",
+  "data": [
+    {
+      "id": "s1",
+      "resourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-demo/providers/Microsoft.Storage/storageAccounts/statlasdemo01",
+      "state": "NonCompliant"
+    },
+    {
+      "id": "s2",
+      "resourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-demo/providers/Microsoft.Storage/storageAccounts/statlasdemo01",
+      "state": "Compliant"
+    },
+    {
+      "id": "s3",
+      "resourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-demo/providers/Microsoft.Storage/storageAccounts/statlasdemo02",
+      "state": "Compliant"
+    },
+    {
+      "id": "s4",
+      "resourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-demo-2/providers/Microsoft.Compute/virtualMachines/vm-atlas-other",
+      "state": "NonCompliant"
+    },
+    {
+      "id": "s5",
+      "resourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-demo-2/providers/Microsoft.Compute/virtualMachines/vm-atlas-other",
+      "state": "Exempt"
+    }
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "note": "Fictional resourcecontainers rows read at management group scope, including management group rows.",
+  "data": [
+    {
+      "id": "/providers/Microsoft.Management/managementGroups/mg-atlas-platform",
+      "name": "mg-atlas-platform",
+      "type": "microsoft.management/managementgroups",
+      "location": null,
+      "subscriptionId": "",
+      "tags": null,
+      "properties": {
+        "displayName": "Atlas Platform",
+        "details": {
+          "parent": {
+            "id": "/providers/Microsoft.Management/managementGroups/22222222-2222-2222-2222-222222222222",
+            "name": "22222222-2222-2222-2222-222222222222",
+            "displayName": "Tenant Root Group"
+          }
+        }
+      }
+    },
+    {
+      "id": "/providers/Microsoft.Management/managementGroups/mg-atlas-prod",
+      "name": "mg-atlas-prod",
+      "type": "microsoft.management/managementgroups",
+      "location": null,
+      "subscriptionId": "",
+      "tags": null,
+      "properties": {
+        "displayName": "Atlas Production",
+        "details": {
+          "parent": {
+            "id": "/providers/Microsoft.Management/managementGroups/mg-atlas-platform",
+            "name": "mg-atlas-platform",
+            "displayName": "Atlas Platform"
+          }
+        }
+      }
+    },
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000",
+      "name": "Atlas Fictional Production",
+      "type": "microsoft.resources/subscriptions",
+      "location": null,
+      "subscriptionId": "00000000-0000-0000-0000-000000000000",
+      "tags": null,
+      "properties": {
+        "state": "Enabled",
+        "managementGroupAncestorsChain": [
+          {
+            "displayName": "Atlas Production",
+            "name": "mg-atlas-prod"
+          },
+          {
+            "displayName": "Atlas Platform",
+            "name": "mg-atlas-platform"
+          },
+          {
+            "displayName": "Tenant Root Group",
+            "name": "22222222-2222-2222-2222-222222222222"
+          }
+        ]
+      }
+    },
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-demo",
+      "name": "rg-atlas-demo",
+      "type": "microsoft.resources/subscriptions/resourcegroups",
+      "location": "westus3",
+      "subscriptionId": "00000000-0000-0000-0000-000000000000",
+      "tags": {
+        "env": "demo",
+        "owner": "team-a"
+      },
+      "properties": {
+        "provisioningState": "Succeeded"
+      }
+    },
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-empty",
+      "name": "rg-atlas-empty",
+      "type": "microsoft.resources/subscriptions/resourcegroups",
+      "location": "westus3",
+      "subscriptionId": "00000000-0000-0000-0000-000000000000",
+      "tags": null,
+      "properties": {
+        "provisioningState": "Succeeded"
+      }
+    },
+    {
+      "id": "/subscriptions/11111111-1111-1111-1111-111111111111",
+      "name": "Atlas Fictional Shared",
+      "type": "microsoft.resources/subscriptions",
+      "location": null,
+      "subscriptionId": "11111111-1111-1111-1111-111111111111",
+      "tags": null,
+      "properties": {
+        "state": "Enabled",
+        "managementGroupAncestorsChain": [
+          {
+            "displayName": "Atlas Platform",
+            "name": "mg-atlas-platform"
+          },
+          {
+            "displayName": "Tenant Root Group",
+            "name": "22222222-2222-2222-2222-222222222222"
+          }
+        ]
+      }
+    },
+    {
+      "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rg-atlas-data",
+      "name": "rg-atlas-data",
+      "type": "microsoft.resources/subscriptions/resourcegroups",
+      "location": "eastus2",
+      "subscriptionId": "11111111-1111-1111-1111-111111111111",
+      "tags": {
+        "env": "prod"
+      },
+      "properties": {
+        "provisioningState": "Succeeded"
+      }
+    }
+  ]
+}

@@ -28,7 +28,7 @@ html[data-reader-narrow="true"]:not([data-present="true"]):not([data-embed="true
   height: calc(var(--archify-diagram-max-width) * ${height} / ${width});
 }
 /* The passport shows the resource type under its name. Archify's semantic chip
-   ("BACKEND", "CLOUD") and the internal component ID do not describe Azure
+   ("BACKEND", "CLOUD") and the internal component ID do not describe cloud
    resources, so they are hidden. */
 #focus-kind, #focus-id { display: none !important; }
 /* On narrow screens the zoom controls scrolled out of view inside the floating

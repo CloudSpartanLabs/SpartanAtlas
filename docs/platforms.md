@@ -10,7 +10,7 @@ The quick-start scripts check for Git and Node.js 20+ and offer to install them,
 |---|---|---|---|---|
 | Node.js 20 or later (24 LTS recommended) | Everything | Your distribution's `nodejs` package, or [nodejs.org](https://nodejs.org/) | `brew install node` | `winget install --id OpenJS.NodeJS.LTS --source winget` |
 | Git | `npm run setup` (fetches Archify once) | `sudo apt install git` (or `dnf`, `pacman`) | `xcode-select --install` or `brew install git` | `winget install --id Git.Git --source winget` |
-| Chrome, Edge, Chromium or Brave | PDF reports only | `google-chrome` (Google's package) or `chromium` | Any of them in `/Applications` or `~/Applications` | Edge is built in |
+| Chrome, Edge, Chromium or Brave | PDF reports and documents, and PNG pictures (`export --format png`) | `google-chrome` (Google's package) or `chromium` | Any of them in `/Applications` or `~/Applications` | Edge is built in |
 | PowerShell 7.6 | `npm run signin`, `npm run discover`, `npm run test:pwsh`, discovery lines in `npm run doctor` | [Microsoft's package for your distribution](https://learn.microsoft.com/powershell/scripting/install/installing-powershell-on-linux), or `sudo snap install powershell --classic` | `brew install --cask powershell`, or the `.pkg` from the [PowerShell releases](https://github.com/PowerShell/PowerShell/releases) | `winget install --id Microsoft.PowerShell --source winget` |
 | Az.Accounts and Az.ResourceGraph | Discovery | Installed for you: `npm run signin` and `npm run discover` offer to install them for your account if they are missing. By hand: `Install-PSResource Az.Accounts, Az.ResourceGraph -Scope CurrentUser` in `pwsh` | same | same |
 
@@ -98,7 +98,7 @@ Snap browsers (Ubuntu's `chromium` package) can only read and write files in you
 
 ## CI
 
-`.github/workflows/ci.yml` runs on every push and pull request:
+`.github/workflows/ci.yml` runs when a pull request is opened, reopened, marked ready for review or pushed to (the jobs are skipped while it is a draft), when a release is published, and when started by hand. It does not run on a push to a branch without a pull request, so the unreleased 1.1.0 work, which is local, has not been through these jobs:
 
 | Job | Runs on | Checks |
 |---|---|---|

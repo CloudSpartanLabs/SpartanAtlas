@@ -1,0 +1,52 @@
+{
+  "note": "Fictional policy assignments at several scopes. The last one refers to a definition ID with a quote, which must never reach a query.",
+  "data": [
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/providers/Microsoft.Authorization/policyAssignments/atlas-baseline",
+      "name": "atlas-baseline",
+      "displayName": "Atlas baseline",
+      "scope": "/subscriptions/00000000-0000-0000-0000-000000000000",
+      "policyDefinitionId": "/providers/Microsoft.Authorization/policySetDefinitions/aaaaaaaa-1111-0000-0000-000000000001",
+      "enforcementMode": "Default",
+      "notScopes": [
+        "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-sandbox"
+      ]
+    },
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-demo/providers/Microsoft.Authorization/policyAssignments/atlas-no-public-ip",
+      "name": "atlas-no-public-ip",
+      "displayName": "No public IP in demo",
+      "scope": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-demo",
+      "policyDefinitionId": "/providers/Microsoft.Management/managementGroups/mg-atlas-prod/providers/Microsoft.Authorization/policyDefinitions/atlas-deny-public-ip",
+      "enforcementMode": "DoNotEnforce",
+      "notScopes": []
+    },
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-demo-2/providers/Microsoft.Authorization/policyAssignments/atlas-audit-tags",
+      "name": "atlas-audit-tags",
+      "displayName": "Audit tags",
+      "scope": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-demo-2",
+      "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/aaaaaaaa-2222-0000-0000-000000000002",
+      "enforcementMode": "Default",
+      "notScopes": null
+    },
+    {
+      "id": "/providers/Microsoft.Management/managementGroups/mg-atlas-prod/providers/Microsoft.Authorization/policyAssignments/atlas-prod-audit",
+      "name": "atlas-prod-audit",
+      "displayName": "Production audit",
+      "scope": "/providers/Microsoft.Management/managementGroups/mg-atlas-prod",
+      "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/aaaaaaaa-2222-0000-0000-000000000002",
+      "enforcementMode": "Default",
+      "notScopes": []
+    },
+    {
+      "id": "/providers/Microsoft.Management/managementGroups/mg-atlas-other/providers/Microsoft.Authorization/policyAssignments/atlas-other",
+      "name": "atlas-other",
+      "displayName": "Other branch",
+      "scope": "/providers/Microsoft.Management/managementGroups/mg-atlas-other",
+      "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/x' | project id //",
+      "enforcementMode": "Default",
+      "notScopes": []
+    }
+  ]
+}

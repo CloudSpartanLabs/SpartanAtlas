@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "spartanatlas.export/v1",
+  "title": "SpartanAtlas structured export",
+  "description": "Written by `spartanatlas export --format json`: the normalized graph (see spartanatlas-graph.schema.json) and the export tables, with secret-looking values replaced by the redaction marker.",
+  "type": "object",
+  "required": ["schema", "title", "generator", "source", "selection", "redaction", "graph", "tables"],
+  "properties": {
+    "schema": { "const": "spartanatlas.export/v1" },
+    "title": { "type": "string" },
+    "generator": { "type": "string" },
+    "source": {
+      "type": "object",
+      "required": ["inventoryFormat", "retrievedAt", "graphFormat"],
+      "properties": {
+        "inventoryFormat": { "type": ["string", "null"] },
+        "retrievedAt": { "type": ["string", "null"] },
+        "graphFormat": { "type": ["string", "null"], "description": "The format of `graph`, for example spartanatlas.graph/v1." }
+      }
+    },
+    "selection": { "type": ["string", "null"], "description": "What the export was narrowed to, as text; null for the whole inventory." },
+    "redaction": {
+      "type": "object",
+      "required": ["marker", "replacedInGraph", "note"],
+      "properties": {
+        "marker": { "type": "string" },
+        "replacedInGraph": { "type": "integer", "minimum": 0 },
+        "note": { "type": "string" }
+      }
+    },
+    "graph": { "type": "object", "description": "The provider-neutral graph, already narrowed to the selection. See docs/graph-format.md." },
+    "tables": {
+      "type": "array",
+      "description": "The same tables as the Excel and CSV exports. A table with no rows is left out.",
+      "items": {
+        "type": "object",
+        "required": ["name", "slug", "columns", "rows"],
+        "properties": {
+          "name": { "type": "string" },
+          "slug": { "type": "string" },
+          "columns": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["key", "label"],
+              "properties": { "key": { "type": "string" }, "label": { "type": "string" }, "type": { "type": "string" } }
+            }
+          },
+          "rows": { "type": "array", "items": { "type": "object", "description": "One value per column key; null when the cell is empty." } }
+        }
+      }
+    }
+  }
+}
