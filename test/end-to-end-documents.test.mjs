@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { CONFIG_FILE, CONFIG_SCHEMA, KNOWN_DOCUMENT_FORMATS, documentName, resolveSettings, validateConfig } from '../src/automation/config.mjs';
 import { ERROR_CODES } from '../src/automation/log.mjs';
@@ -75,9 +75,10 @@ test('config: "documents" is checked strictly, with the path of every mistake', 
 test('config: documents resolve with paths relative to the configuration file, and a profile replaces the top-level list', () => {
   const config = { ...BASE, rules: { file: 'rules/own.json', set: 'tagging' }, documents: [{ profile: 'security', formats: ['md', 'html'], template: 'templates/sec.json' }], profiles: { board: { documents: [{ name: 'board-pack', profile: 'executive', formats: ['docx'] }] } } };
   assert.deepEqual(validateConfig(config).problems, []);
-  const top = resolveSettings({ config, baseDir: join('/', 'srv', 'atlas') });
-  assert.deepEqual(top.documents, [{ name: 'security', profile: 'security', sections: null, exclude: [], formats: ['md', 'html'], template: join('/', 'srv', 'atlas', 'templates', 'sec.json'), detail: null, selection: null }]);
-  assert.deepEqual(top.rules, { file: join('/', 'srv', 'atlas', 'rules', 'own.json'), set: 'tagging' });
+  const base = resolve('/', 'srv', 'atlas'); // absolute on every system: Windows adds the drive letter
+  const top = resolveSettings({ config, baseDir: base });
+  assert.deepEqual(top.documents, [{ name: 'security', profile: 'security', sections: null, exclude: [], formats: ['md', 'html'], template: join(base, 'templates', 'sec.json'), detail: null, selection: null }]);
+  assert.deepEqual(top.rules, { file: join(base, 'rules', 'own.json'), set: 'tagging' });
   assert.deepEqual(resolveSettings({ config, baseDir: '/x' }, 'board').documents.map((d) => d.name), ['board-pack']);
   assert.deepEqual(resolveSettings({ config: BASE, baseDir: '/x' }).documents, []);
   assert.equal(documentName({ template: 't.json' }, 2), 'document-3');

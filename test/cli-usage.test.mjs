@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { normalizeAzureInventory } from '../src/providers/azure/normalize.mjs';
 import { policyOverview, EXEMPTION_STATUS_TEXT } from '../src/analysis/access.mjs';
@@ -213,7 +213,8 @@ test('CR-38: "help" and "<command> --help" print the usage of that command; a pa
   assert.match(near.stdout, /^Wrote near\//m);
 
   assert.equal(shownPath('/a/b/c/file.json', '/a/b'), 'c/file.json');
-  assert.equal(shownPath('/a/x/file.json', '/a/b'), '/a/x/file.json');
+  // "In full" includes the drive letter on Windows.
+  assert.equal(shownPath('/a/x/file.json', '/a/b'), resolve('/a/x/file.json').split('\\').join('/'));
   assert.equal(shownPath('/a/b', '/a/b'), 'b');
   assert.equal(shownPath('c/file.json', '/a/b'), 'c/file.json');
 }));
