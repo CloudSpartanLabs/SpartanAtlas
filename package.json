@@ -1,7 +1,7 @@
 {
   "name": "spartanatlas",
-  "version": "1.0.1",
-  "description": "Discover. Visualize. Understand. Local, read-only infrastructure maps.",
+  "version": "1.1.0",
+  "description": "Discover. Visualize. Understand. Secure. Local, read-only infrastructure maps and intelligence.",
   "license": "PolyForm-Shield-1.0.0",
   "author": "CloudSpartan Technology Services, LLC <contact@cloudspartan.io> (https://cloudspartan.io)",
   "private": true,
@@ -18,12 +18,15 @@
     "demo": "node scripts/demo.mjs",
     "demo:full": "node scripts/demo.mjs -Full",
     "demo:publish": "node scripts/demo.mjs --publish",
+    "sample:governance": "node scripts/governance-sample.mjs",
     "signin": "node scripts/pwsh.mjs -NoProfile -File discovery/azure/Connect-SpartanAtlasAzure.ps1",
     "discover": "node scripts/pwsh.mjs -NoProfile -File discovery/azure/Invoke-SpartanAtlasAzureDiscovery.ps1",
     "discover:full": "node scripts/pwsh.mjs -NoProfile -File discovery/azure/Invoke-SpartanAtlasAzureDiscovery.ps1 -Full",
     "doctor": "node bin/spartanatlas.mjs doctor",
     "test": "node scripts/run-tests.mjs",
+    "test:slow": "node scripts/run-slow-tests.mjs",
+    "bench": "node scripts/bench.mjs",
     "test:pwsh": "node scripts/pwsh.mjs -NoProfile -File discovery/azure/tests/Invoke-Tests.ps1",
-    "check": "npm test && npm run test:pwsh && npm run demo:full"
+    "check": "npm test && npm run test:slow && npm run test:pwsh && npm run demo:full"
   }
 }

@@ -14,15 +14,31 @@ const REPO = 'https://github.com/CloudSpartanLabs/SpartanAtlas';
 
 /** Repository path to wiki page name. Order is the sidebar order. */
 export const PAGES = [
+  { source: 'docs/installation.md', page: 'Installation', title: 'Installation' },
   { source: 'docs/samples.md', page: 'Samples', title: 'Samples' },
   { source: 'docs/user-guide.md', page: 'User-guide', title: 'User guide' },
+  { source: 'docs/intelligence.md', page: 'Explore-search-trace-and-compare', title: 'Explore, search, trace and compare' },
+  { source: 'docs/diagrams.md', page: 'Diagrams', title: 'Diagrams' },
+  { source: 'docs/network-topology.md', page: 'Network-topology', title: 'Network topology' },
+  { source: 'docs/snapshots.md', page: 'Snapshots', title: 'Snapshots and history' },
+  { source: 'docs/reports-and-exports.md', page: 'Reports-and-exports', title: 'Reports and exports' },
+  { source: 'docs/documentation.md', page: 'Documentation', title: 'Documents, profiles, branding and rules' },
+  { source: 'docs/automation.md', page: 'Automation', title: 'Automation, schedules, local API and Docker' },
+  { source: 'docs/security-and-governance.md', page: 'Security-and-governance', title: 'Security and governance' },
+  { source: 'docs/performance.md', page: 'Performance', title: 'Performance and scale' },
   { source: 'docs/platforms.md', page: 'Platforms', title: 'Linux, macOS and Windows' },
+  { source: 'docs/authentication.md', page: 'Authentication', title: 'Authentication and permissions' },
   { source: 'docs/azure-discovery.md', page: 'Azure-discovery', title: 'Azure discovery' },
+  { source: 'docs/azure-coverage.md', page: 'Azure-coverage', title: 'Azure coverage' },
   { source: 'docs/how-it-works.md', page: 'How-it-works', title: 'How it works' },
   { source: 'docs/graph-format.md', page: 'Graph-format', title: 'Graph format' },
+  { source: 'docs/inventory-format.md', page: 'Inventory-format', title: 'Inventory format' },
+  { source: 'docs/troubleshooting.md', page: 'Troubleshooting', title: 'Troubleshooting' },
   { source: 'docs/icons.md', page: 'Icons', title: 'Provider icons' },
   { source: 'docs/development.md', page: 'Development', title: 'Develop and test' },
   { source: 'docs/roadmap.md', page: 'Roadmap', title: 'Roadmap' },
+  { source: 'docs/comparison.md', page: 'Comparison', title: 'How SpartanAtlas compares' },
+  { source: 'docs/acceptance-checklist.md', page: 'Acceptance-checklist', title: 'Acceptance checklist' },
 ];
 
 const GENERATED = '<!-- Generated from the SpartanAtlas repository by scripts/build-wiki.mjs. Edit the source file, not this page. -->';

@@ -1,0 +1,18 @@
+{
+  "note": "Fictional desktopvirtualizationresources row: a session host that names its virtual machine.",
+  "data": [
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-demo/providers/Microsoft.DesktopVirtualization/hostPools/hp-atlas/sessionHosts/avd-0.contoso.example",
+      "name": "hp-atlas/avd-0.contoso.example",
+      "type": "microsoft.desktopvirtualization/hostpools/sessionhosts",
+      "tenantId": "33333333-3333-3333-3333-333333333333",
+      "location": "westus2",
+      "resourceGroup": "rg-atlas-demo",
+      "subscriptionId": "00000000-0000-0000-0000-000000000000",
+      "properties": {
+        "resourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-demo/providers/Microsoft.Compute/virtualMachines/avd-0",
+        "status": "Available"
+      }
+    }
+  ]
+}

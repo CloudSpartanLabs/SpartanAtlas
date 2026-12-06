@@ -1,0 +1,37 @@
+{
+  "note": "Fictional unhealthy Defender for Cloud assessments, as projected by the discovery query. One description is longer than 300 characters; the last row is healthy and must be dropped.",
+  "data": [
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-demo/providers/Microsoft.Storage/storageAccounts/statlasdemo01/providers/Microsoft.Security/assessments/cccccccc-0000-0000-0000-000000000001",
+      "resourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-demo/providers/Microsoft.Storage/storageAccounts/statlasdemo01",
+      "name": "Storage accounts should restrict network access",
+      "severity": "High",
+      "status": "Unhealthy",
+      "description": "Restrict network access. Restrict network access. Restrict network access. Restrict network access. Restrict network access. Restrict network access. Restrict network access. Restrict network access. Restrict network access. Restrict network access. Restrict network access. Restrict network access. Restrict network access. Restrict network access. Restrict network access. Restrict network access. Restrict network access. Restrict network access. Restrict network access. Restrict network access. "
+    },
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-demo/providers/Microsoft.Storage/storageAccounts/statlasdemo02/providers/Microsoft.Security/assessments/cccccccc-0000-0000-0000-000000000002",
+      "resourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-demo/providers/Microsoft.Storage/storageAccounts/statlasdemo02",
+      "name": "Secure transfer to storage accounts should be enabled",
+      "severity": "Medium",
+      "status": "Unhealthy",
+      "description": "Require secure transfer."
+    },
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-demo-2/providers/Microsoft.Compute/virtualMachines/vm-atlas-other/providers/Microsoft.Security/assessments/cccccccc-0000-0000-0000-000000000003",
+      "resourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-demo-2/providers/Microsoft.Compute/virtualMachines/vm-atlas-other",
+      "name": "Machines should have vulnerability findings resolved",
+      "severity": "Low",
+      "status": "Unhealthy",
+      "description": "Resolve the findings."
+    },
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-demo/providers/Microsoft.Storage/storageAccounts/statlasdemo01/providers/Microsoft.Security/assessments/cccccccc-0000-0000-0000-000000000004",
+      "resourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-demo/providers/Microsoft.Storage/storageAccounts/statlasdemo01",
+      "name": "Storage accounts should use customer-managed keys",
+      "severity": "Low",
+      "status": "Healthy",
+      "description": "Use customer-managed keys."
+    }
+  ]
+}

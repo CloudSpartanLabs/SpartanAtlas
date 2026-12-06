@@ -1,0 +1,10 @@
+{
+  "note": "Fictional Log Analytics refusal.",
+  "status": 403,
+  "body": {
+    "error": {
+      "message": "The provided credentials have insufficient access to perform the requested operation. Client user@example.invalid",
+      "code": "InsufficientAccessError"
+    }
+  }
+}

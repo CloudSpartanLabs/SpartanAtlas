@@ -1,0 +1,72 @@
+{
+  "note": "Fictional resources with two Log Analytics workspaces and two Application Insights components.",
+  "data": [
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-demo/providers/Microsoft.OperationalInsights/workspaces/log-atlas-demo",
+      "name": "log-atlas-demo",
+      "type": "microsoft.operationalinsights/workspaces",
+      "location": "westus2",
+      "resourceGroup": "rg-atlas-demo",
+      "subscriptionId": "00000000-0000-0000-0000-000000000000",
+      "kind": "",
+      "sku": null,
+      "tags": null,
+      "identity": null,
+      "zones": null,
+      "managedBy": "",
+      "properties": {
+        "customerId": "AAAAAAAA-0000-0000-0000-00000000000A",
+        "provisioningState": "Succeeded"
+      }
+    },
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-demo-2/providers/Microsoft.OperationalInsights/workspaces/log-atlas-demo-2",
+      "name": "log-atlas-demo-2",
+      "type": "microsoft.operationalinsights/workspaces",
+      "location": "westus2",
+      "resourceGroup": "rg-atlas-demo-2",
+      "subscriptionId": "00000000-0000-0000-0000-000000000000",
+      "kind": "",
+      "sku": null,
+      "tags": null,
+      "identity": null,
+      "zones": null,
+      "managedBy": "",
+      "properties": {
+        "customerId": "aaaaaaaa-0000-0000-0000-00000000000b"
+      }
+    },
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-demo/providers/Microsoft.Insights/components/appi-atlas-web",
+      "name": "appi-atlas-web",
+      "type": "microsoft.insights/components",
+      "location": "westus2",
+      "resourceGroup": "rg-atlas-demo",
+      "subscriptionId": "00000000-0000-0000-0000-000000000000",
+      "kind": "",
+      "sku": null,
+      "tags": null,
+      "identity": null,
+      "zones": null,
+      "managedBy": "",
+      "properties": {
+        "WorkspaceResourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-demo/providers/Microsoft.OperationalInsights/workspaces/log-atlas-demo"
+      }
+    },
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-demo/providers/Microsoft.Insights/components/appi-atlas-api",
+      "name": "appi-atlas-api",
+      "type": "microsoft.insights/components",
+      "location": "westus2",
+      "resourceGroup": "rg-atlas-demo",
+      "subscriptionId": "00000000-0000-0000-0000-000000000000",
+      "kind": "",
+      "sku": null,
+      "tags": null,
+      "identity": null,
+      "zones": null,
+      "managedBy": "",
+      "properties": {}
+    }
+  ]
+}

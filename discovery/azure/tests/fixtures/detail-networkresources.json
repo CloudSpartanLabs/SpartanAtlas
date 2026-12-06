@@ -1,0 +1,38 @@
+{
+  "note": "Fictional networkresources rows: a firewall policy rule collection group.",
+  "data": [
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-demo/providers/Microsoft.Network/firewallPolicies/fwp-atlas/ruleCollectionGroups/DefaultNetworkRuleCollectionGroup",
+      "name": "DefaultNetworkRuleCollectionGroup",
+      "type": "microsoft.network/firewallpolicies/rulecollectiongroups",
+      "tenantId": "33333333-3333-3333-3333-333333333333",
+      "location": "westus2",
+      "resourceGroup": "rg-atlas-demo",
+      "subscriptionId": "00000000-0000-0000-0000-000000000000",
+      "properties": {
+        "priority": 200,
+        "ruleCollections": [
+          {
+            "name": "allow-web",
+            "priority": 100,
+            "action": {
+              "type": "Allow"
+            },
+            "rules": [
+              {
+                "ruleType": "NetworkRule",
+                "name": "web",
+                "destinationPorts": [
+                  "443"
+                ],
+                "destinationAddresses": [
+                  "10.0.1.0/24"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

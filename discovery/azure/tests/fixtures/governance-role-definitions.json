@@ -1,0 +1,17 @@
+{
+  "note": "Fictional role definitions. IDs differ from the assignments in letter case and in scope prefix.",
+  "data": [
+    {
+      "id": "/providers/Microsoft.Authorization/roleDefinitions/dddddddd-0000-0000-0000-000000000001",
+      "roleName": "Reader"
+    },
+    {
+      "id": "/providers/Microsoft.Authorization/roleDefinitions/DDDDDDDD-0000-0000-0000-000000000002",
+      "roleName": "Contributor"
+    },
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/providers/Microsoft.Authorization/roleDefinitions/dddddddd-0000-0000-0000-000000000003",
+      "roleName": "Atlas Custom Operator"
+    }
+  ]
+}

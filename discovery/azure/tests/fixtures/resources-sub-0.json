@@ -1,0 +1,33 @@
+{
+  "note": "Fictional resources in the first subscription.",
+  "data": [
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-demo/providers/Microsoft.Storage/storageAccounts/statlasdemo01",
+      "name": "statlasdemo01",
+      "type": "microsoft.storage/storageaccounts",
+      "location": "westus3",
+      "resourceGroup": "rg-atlas-demo",
+      "subscriptionId": "00000000-0000-0000-0000-000000000000",
+      "tags": {
+        "env": "prod"
+      },
+      "properties": {
+        "provisioningState": "Succeeded"
+      }
+    },
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-demo/providers/Microsoft.Storage/storageAccounts/statlasdemo02",
+      "name": "statlasdemo02",
+      "type": "microsoft.storage/storageaccounts",
+      "location": "westus3",
+      "resourceGroup": "rg-atlas-demo",
+      "subscriptionId": "00000000-0000-0000-0000-000000000000",
+      "tags": {
+        "env": "prod"
+      },
+      "properties": {
+        "provisioningState": "Succeeded"
+      }
+    }
+  ]
+}

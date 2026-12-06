@@ -1,0 +1,24 @@
+{
+  "schema": "spartanatlas.document-template/v1",
+  "name": "customer-handover",
+  "description": "Fictional example: the document a service provider hands to a customer at the end of an onboarding.",
+  "title": "Environment handover",
+  "subtitle": "The environment as it was read on the retrieval date. Nothing in it was changed.",
+  "profile": "msp",
+  "detail": "standard",
+  "classification": "Customer confidential",
+  "pageBreaks": "sections",
+  "sections": [
+    { "id": "overview", "intro": "This document records the environment as we found it. It is the starting point for the service, not an assessment of it." },
+    "scope",
+    "hierarchy",
+    "inventory-by-group",
+    "network",
+    { "id": "workloads", "title": "Applications" },
+    { "id": "findings", "title": "Items to discuss", "tables": ["by-severity", "reported", "potential"] },
+    "orphaned",
+    "cost",
+    "glossary",
+    "limits"
+  ]
+}

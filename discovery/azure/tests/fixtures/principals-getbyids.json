@@ -1,0 +1,67 @@
+{
+  "note": "Fictional Microsoft Graph getByIds answer. It carries more than SpartanAtlas keeps (sign-in name, e-mail, phone) to prove those are dropped. Principal 4 is missing (deleted) and principal 7 comes back without a name.",
+  "body": {
+    "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#directoryObjects",
+    "value": [
+      {
+        "@odata.type": "#microsoft.graph.group",
+        "id": "ffffffff-0000-0000-0000-000000000001",
+        "displayName": "Atlas Platform Readers",
+        "mail": "atlas-readers@contoso.example",
+        "mailNickname": "atlas-readers",
+        "description": "Fictional group",
+        "securityEnabled": true
+      },
+      {
+        "@odata.type": "#microsoft.graph.user",
+        "id": "FFFFFFFF-0000-0000-0000-000000000002",
+        "displayName": "Adele Vance (fictional)",
+        "userPrincipalName": "adelev@contoso.example",
+        "mail": "adelev@contoso.example",
+        "givenName": "Adele",
+        "surname": "Vance",
+        "mobilePhone": "+1 555 0100",
+        "jobTitle": "Engineer"
+      },
+      {
+        "@odata.type": "#microsoft.graph.servicePrincipal",
+        "id": "ffffffff-0000-0000-0000-000000000003",
+        "displayName": "id-atlas-demo",
+        "servicePrincipalType": "ManagedIdentity",
+        "appId": "99999999-9999-9999-9999-999999999993",
+        "servicePrincipalNames": [
+          "99999999-9999-9999-9999-999999999993"
+        ],
+        "alternativeNames": [
+          "isExplicit=True"
+        ]
+      },
+      {
+        "@odata.type": "#microsoft.graph.group",
+        "id": "ffffffff-0000-0000-0000-000000000005",
+        "displayName": "Atlas Production Owners",
+        "mail": null
+      },
+      {
+        "@odata.type": "#microsoft.graph.servicePrincipal",
+        "id": "ffffffff-0000-0000-0000-000000000006",
+        "displayName": "atlas-deploy-pipeline",
+        "servicePrincipalType": "Application",
+        "appId": "99999999-9999-9999-9999-999999999996",
+        "replyUrls": []
+      },
+      {
+        "@odata.type": "#microsoft.graph.user",
+        "id": "ffffffff-0000-0000-0000-000000000007",
+        "displayName": null,
+        "userPrincipalName": null,
+        "mail": null
+      },
+      {
+        "@odata.type": "#microsoft.graph.device",
+        "id": "ffffffff-0000-0000-0000-0000000000aa",
+        "displayName": "not asked for"
+      }
+    ]
+  }
+}

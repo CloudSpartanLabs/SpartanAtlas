@@ -1,0 +1,2142 @@
+{
+  "format": "spartanatlas.azure-inventory/v1",
+  "provider": "azure",
+  "source": "fixture",
+  "note": "Fictional inventory of two subscriptions. Every name, ID and address is invented for the SpartanAtlas sample; public addresses are from documentation ranges.",
+  "scope": {
+    "managementGroup": "/providers/Microsoft.Management/managementGroups/mg-atlas",
+    "subscriptions": [
+      {
+        "id": "11111111-1111-1111-1111-111111111111",
+        "name": "Atlas Outfitters Production"
+      },
+      {
+        "id": "22222222-2222-2222-2222-222222222222",
+        "name": "Atlas Outfitters Shared Services"
+      }
+    ]
+  },
+  "retrievedAt": "2026-12-05T00:00:00Z",
+  "containers": {
+    "managementGroups": [
+      {
+        "id": "/providers/Microsoft.Management/managementGroups/mg-atlas",
+        "name": "mg-atlas",
+        "displayName": "Atlas Outfitters",
+        "parent": null
+      },
+      {
+        "id": "/providers/Microsoft.Management/managementGroups/mg-atlas-platform",
+        "name": "mg-atlas-platform",
+        "displayName": "Platform",
+        "parent": "/providers/Microsoft.Management/managementGroups/mg-atlas"
+      },
+      {
+        "id": "/providers/Microsoft.Management/managementGroups/mg-atlas-workloads",
+        "name": "mg-atlas-workloads",
+        "displayName": "Workloads",
+        "parent": "/providers/Microsoft.Management/managementGroups/mg-atlas"
+      }
+    ],
+    "subscriptions": [
+      {
+        "subscriptionId": "11111111-1111-1111-1111-111111111111",
+        "name": "Atlas Outfitters Production",
+        "state": "Enabled",
+        "managementGroup": "/providers/Microsoft.Management/managementGroups/mg-atlas-workloads"
+      },
+      {
+        "subscriptionId": "22222222-2222-2222-2222-222222222222",
+        "name": "Atlas Outfitters Shared Services",
+        "state": "Enabled",
+        "managementGroup": "/providers/Microsoft.Management/managementGroups/mg-atlas-platform"
+      }
+    ],
+    "resourceGroups": [
+      {
+        "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rg-prod-app",
+        "name": "rg-prod-app",
+        "subscriptionId": "11111111-1111-1111-1111-111111111111",
+        "location": "westus3",
+        "tags": {
+          "env": "prod"
+        }
+      },
+      {
+        "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rg-prod-data",
+        "name": "rg-prod-data",
+        "subscriptionId": "11111111-1111-1111-1111-111111111111",
+        "location": "westus3",
+        "tags": {
+          "env": "prod"
+        }
+      },
+      {
+        "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rg-prod-network",
+        "name": "rg-prod-network",
+        "subscriptionId": "11111111-1111-1111-1111-111111111111",
+        "location": "westus3",
+        "tags": {
+          "env": "prod"
+        }
+      },
+      {
+        "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rg-prod-sandbox",
+        "name": "rg-prod-sandbox",
+        "subscriptionId": "11111111-1111-1111-1111-111111111111",
+        "location": "westus3",
+        "tags": {}
+      },
+      {
+        "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rg-prod-web",
+        "name": "rg-prod-web",
+        "subscriptionId": "11111111-1111-1111-1111-111111111111",
+        "location": "westus3",
+        "tags": {
+          "env": "prod"
+        }
+      },
+      {
+        "id": "/subscriptions/22222222-2222-2222-2222-222222222222/resourceGroups/rg-hub-monitor",
+        "name": "rg-hub-monitor",
+        "subscriptionId": "22222222-2222-2222-2222-222222222222",
+        "location": "westus3",
+        "tags": {
+          "env": "shared"
+        }
+      },
+      {
+        "id": "/subscriptions/22222222-2222-2222-2222-222222222222/resourceGroups/rg-hub-network",
+        "name": "rg-hub-network",
+        "subscriptionId": "22222222-2222-2222-2222-222222222222",
+        "location": "westus3",
+        "tags": {
+          "env": "shared"
+        }
+      }
+    ]
+  },
+  "resources": [
+    {
+      "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rg-prod-app/providers/Microsoft.Compute/disks/disk-vm-app-01-os",
+      "name": "disk-vm-app-01-os",
+      "type": "microsoft.compute/disks",
+      "location": "westus3",
+      "resourceGroup": "rg-prod-app",
+      "subscriptionId": "11111111-1111-1111-1111-111111111111",
+      "tags": {
+        "env": "prod",
+        "owner": "app-team",
+        "costCenter": "CC-2001"
+      },
+      "managedBy": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rg-prod-app/providers/Microsoft.Compute/virtualMachines/vm-app-01",
+      "sku": {
+        "name": "Premium_LRS"
+      },
+      "properties": {
+        "diskSizeGB": 128,
+        "diskState": "Attached",
+        "osType": "Linux",
+        "encryption": {
+          "type": "EncryptionAtRestWithPlatformKey"
+        }
+      }
+    },
+    {
+      "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rg-prod-app/providers/Microsoft.Compute/virtualMachines/vm-app-01",
+      "name": "vm-app-01",
+      "type": "microsoft.compute/virtualmachines",
+      "location": "westus3",
+      "resourceGroup": "rg-prod-app",
+      "subscriptionId": "11111111-1111-1111-1111-111111111111",
+      "tags": {
+        "env": "prod",
+        "owner": "app-team",
+        "costCenter": "CC-2001"
+      },
+      "identity": {
+        "type": "SystemAssigned",
+        "principalId": "aaaaaaaa-0000-0000-0000-000000000002"
+      },
+      "properties": {
+        "hardwareProfile": {
+          "vmSize": "Standard_D4s_v5"
+        },
+        "storageProfile": {
+          "osDisk": {
+            "osType": "Linux",
+            "managedDisk": {
+              "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rg-prod-app/providers/Microsoft.Compute/disks/disk-vm-app-01-os"
+            }
+          },
+          "imageReference": {
+            "publisher": "Canonical",
+            "offer": "ubuntu-24_04-lts",
+            "sku": "server"
+          }
+        },
+        "osProfile": {
+          "computerName": "vm-app-01",
+          "adminUsername": "atlasadmin",
+          "linuxConfiguration": {
+            "disablePasswordAuthentication": true
+          }
+        },
+        "networkProfile": {
+          "networkInterfaces": [
+            {
+              "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rg-prod-app/providers/Microsoft.Network/networkInterfaces/nic-vm-app-01"
+            }
+          ]
+        },
+        "extended": {
+          "instanceView": {
+            "powerState": {
+              "code": "PowerState/running"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rg-prod-app/providers/Microsoft.Network/networkInterfaces/nic-vm-app-01",
+      "name": "nic-vm-app-01",
+      "type": "microsoft.network/networkinterfaces",
+      "location": "westus3",
+      "resourceGroup": "rg-prod-app",
+      "subscriptionId": "11111111-1111-1111-1111-111111111111",
+      "tags": {
+        "env": "prod",
+        "owner": "app-team",
+        "costCenter": "CC-2001"
+      },
+      "properties": {
+        "virtualMachine": {
+          "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rg-prod-app/providers/Microsoft.Compute/virtualMachines/vm-app-01"
+        },
+        "ipConfigurations": [
+          {
+            "name": "ipconfig1",
+            "properties": {
+              "privateIPAddress": "10.1.2.10",
+              "privateIPAllocationMethod": "Static",
+              "subnet": {
+                "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rg-prod-network/providers/Microsoft.Network/virtualNetworks/vnet-prod/subnets/snet-app"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rg-prod-data/providers/Microsoft.Insights/dataCollectionRules/dcr-prod",
+      "name": "dcr-prod",
+      "type": "microsoft.insights/datacollectionrules",
+      "location": "westus3",
+      "resourceGroup": "rg-prod-data",
+      "subscriptionId": "11111111-1111-1111-1111-111111111111",
+      "tags": {
+        "env": "prod",
+        "owner": "platform-team",
+        "costCenter": "CC-2001"
+      },
+      "properties": {
+        "destinations": {
+          "logAnalytics": [
+            {
+              "name": "law",
+              "workspaceResourceId": "/subscriptions/22222222-2222-2222-2222-222222222222/resourceGroups/rg-hub-monitor/providers/Microsoft.OperationalInsights/workspaces/law-atlas"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rg-prod-data/providers/Microsoft.KeyVault/vaults/kv-prod-atlas",
+      "name": "kv-prod-atlas",
+      "type": "microsoft.keyvault/vaults",
+      "location": "westus3",
+      "resourceGroup": "rg-prod-data",
+      "subscriptionId": "11111111-1111-1111-1111-111111111111",
+      "tags": {
+        "env": "prod",
+        "owner": "data-team",
+        "costCenter": "CC-2001"
+      },
+      "properties": {
+        "sku": {
+          "family": "A",
+          "name": "standard"
+        },
+        "enableRbacAuthorization": true,
+        "enablePurgeProtection": true,
+        "publicNetworkAccess": "Disabled",
+        "networkAcls": {
+          "defaultAction": "Deny",
+          "bypass": "AzureServices",
+          "virtualNetworkRules": [
+            {
+              "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rg-prod-network/providers/Microsoft.Network/virtualNetworks/vnet-prod/subnets/snet-app"
+            }
+          ]
+        },
+        "vaultUri": "https://kv-prod-atlas.vault.azure.net/"
+      }
+    },
+    {
+      "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rg-prod-data/providers/Microsoft.Network/privateEndpoints/pe-kv-prod-atlas",
+      "name": "pe-kv-prod-atlas",
+      "type": "microsoft.network/privateendpoints",
+      "location": "westus3",
+      "resourceGroup": "rg-prod-data",
+      "subscriptionId": "11111111-1111-1111-1111-111111111111",
+      "tags": {
+        "env": "prod",
+        "owner": "data-team",
+        "costCenter": "CC-2001"
+      },
+      "properties": {
+        "subnet": {
+          "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rg-prod-network/providers/Microsoft.Network/virtualNetworks/vnet-prod/subnets/snet-data"
+        },
+        "privateLinkServiceConnections": [
+          {
+            "name": "pe-kv-prod-atlas",
+            "properties": {
+              "privateLinkServiceId": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rg-prod-data/providers/Microsoft.KeyVault/vaults/kv-prod-atlas",
+              "groupIds": [
+                "vault"
+              ],
+              "privateLinkServiceConnectionState": {
+                "status": "Approved"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rg-prod-data/providers/Microsoft.Network/privateEndpoints/pe-stprodatlasdata",
+      "name": "pe-stprodatlasdata",
+      "type": "microsoft.network/privateendpoints",
+      "location": "westus3",
+      "resourceGroup": "rg-prod-data",
+      "subscriptionId": "11111111-1111-1111-1111-111111111111",
+      "tags": {
+        "env": "prod",
+        "owner": "data-team",
+        "costCenter": "CC-2001"
+      },
+      "properties": {
+        "subnet": {
+          "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rg-prod-network/providers/Microsoft.Network/virtualNetworks/vnet-prod/subnets/snet-data"
+        },
+        "privateLinkServiceConnections": [
+          {
+            "name": "pe-stprodatlasdata",
+            "properties": {
+              "privateLinkServiceId": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rg-prod-data/providers/Microsoft.Storage/storageAccounts/stprodatlasdata",
+              "groupIds": [
+                "blob"
+              ],
+              "privateLinkServiceConnectionState": {
+                "status": "Approved"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rg-prod-data/providers/Microsoft.Sql/servers/sql-prod-atlas",
+      "name": "sql-prod-atlas",
+      "type": "microsoft.sql/servers",
+      "location": "westus3",
+      "resourceGroup": "rg-prod-data",
+      "subscriptionId": "11111111-1111-1111-1111-111111111111",
+      "tags": {
+        "env": "prod",
+        "owner": "data-team",
+        "costCenter": "CC-2001"
+      },
+      "properties": {
+        "version": "12.0",
+        "publicNetworkAccess": "Enabled",
+        "minimalTlsVersion": "1.2",
+        "fullyQualifiedDomainName": "sql-prod-atlas.database.windows.net",
+        "administratorLogin": "sqladmin"
+      }
+    },
+    {
+      "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rg-prod-data/providers/Microsoft.Sql/servers/sql-prod-atlas/databases/orders",
+      "name": "sql-prod-atlas/orders",
+      "type": "microsoft.sql/servers/databases",
+      "location": "westus3",
+      "resourceGroup": "rg-prod-data",
+      "subscriptionId": "11111111-1111-1111-1111-111111111111",
+      "tags": {
+        "env": "prod",
+        "owner": "data-team",
+        "costCenter": "CC-2001"
+      },
+      "sku": {
+        "name": "GP_Gen5",
+        "tier": "GeneralPurpose",
+        "capacity": 2
+      },
+      "properties": {
+        "status": "Online",
+        "maxSizeBytes": 34359738368,
+        "zoneRedundant": false
+      }
+    },
+    {
+      "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rg-prod-data/providers/Microsoft.Storage/storageAccounts/stprodatlasdata",
+      "name": "stprodatlasdata",
+      "type": "microsoft.storage/storageaccounts",
+      "location": "westus3",
+      "resourceGroup": "rg-prod-data",
+      "subscriptionId": "11111111-1111-1111-1111-111111111111",
+      "tags": {
+        "env": "prod",
+        "owner": "data-team",
+        "costCenter": "CC-2001"
+      },
+      "kind": "StorageV2",
+      "sku": {
+        "name": "Standard_GRS"
+      },
+      "properties": {
+        "allowBlobPublicAccess": true,
+        "publicNetworkAccess": "Enabled",
+        "minimumTlsVersion": "TLS1_2",
+        "supportsHttpsTrafficOnly": true,
+        "networkAcls": {
+          "defaultAction": "Allow",
+          "bypass": "AzureServices",
+          "virtualNetworkRules": []
+        },
+        "primaryEndpoints": {
+          "blob": "https://stprodatlasdata.blob.core.windows.net/"
+        }
+      }
+    },
+    {
+      "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rg-prod-network/providers/Microsoft.Network/networkSecurityGroups/nsg-app",
+      "name": "nsg-app",
+      "type": "microsoft.network/networksecuritygroups",
+      "location": "westus3",
+      "resourceGroup": "rg-prod-network",
+      "subscriptionId": "11111111-1111-1111-1111-111111111111",
+      "tags": {
+        "env": "prod",
+        "owner": "platform-team",
+        "costCenter": "CC-2001"
+      },
+      "properties": {
+        "securityRules": [
+          {
+            "name": "allow-web-to-app",
+            "properties": {
+              "access": "Allow",
+              "direction": "Inbound",
+              "protocol": "Tcp",
+              "priority": 100,
+              "sourceAddressPrefix": "10.1.1.0/24",
+              "sourcePortRange": "*",
+              "destinationAddressPrefix": "*",
+              "destinationPortRange": "8443"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rg-prod-network/providers/Microsoft.Network/networkSecurityGroups/nsg-unused",
+      "name": "nsg-unused",
+      "type": "microsoft.network/networksecuritygroups",
+      "location": "westus3",
+      "resourceGroup": "rg-prod-network",
+      "subscriptionId": "11111111-1111-1111-1111-111111111111",
+      "tags": {
+        "env": "prod",
+        "owner": "platform-team",
+        "costCenter": "CC-2001"
+      },
+      "properties": {
+        "securityRules": []
+      }
+    },
+    {
+      "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rg-prod-network/providers/Microsoft.Network/networkSecurityGroups/nsg-web",
+      "name": "nsg-web",
+      "type": "microsoft.network/networksecuritygroups",
+      "location": "westus3",
+      "resourceGroup": "rg-prod-network",
+      "subscriptionId": "11111111-1111-1111-1111-111111111111",
+      "tags": {
+        "env": "prod",
+        "owner": "web-team",
+        "costCenter": "CC-2001"
+      },
+      "properties": {
+        "securityRules": [
+          {
+            "name": "allow-https",
+            "properties": {
+              "access": "Allow",
+              "direction": "Inbound",
+              "protocol": "Tcp",
+              "priority": 100,
+              "sourceAddressPrefix": "Internet",
+              "sourcePortRange": "*",
+              "destinationAddressPrefix": "*",
+              "destinationPortRange": "443"
+            }
+          },
+          {
+            "name": "allow-rdp-temp",
+            "properties": {
+              "access": "Allow",
+              "direction": "Inbound",
+              "protocol": "Tcp",
+              "priority": 110,
+              "sourceAddressPrefix": "*",
+              "sourcePortRange": "*",
+              "destinationAddressPrefix": "*",
+              "destinationPortRange": "3389"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rg-prod-network/providers/Microsoft.Network/publicIPAddresses/pip-unused",
+      "name": "pip-unused",
+      "type": "microsoft.network/publicipaddresses",
+      "location": "westus3",
+      "resourceGroup": "rg-prod-network",
+      "subscriptionId": "11111111-1111-1111-1111-111111111111",
+      "tags": {
+        "env": "prod",
+        "owner": "platform-team",
+        "costCenter": "CC-2001"
+      },
+      "sku": {
+        "name": "Standard"
+      },
+      "properties": {
+        "ipAddress": "203.0.113.99",
+        "publicIPAllocationMethod": "Static"
+      }
+    },
+    {
+      "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rg-prod-network/providers/Microsoft.Network/routeTables/rt-prod",
+      "name": "rt-prod",
+      "type": "microsoft.network/routetables",
+      "location": "westus3",
+      "resourceGroup": "rg-prod-network",
+      "subscriptionId": "11111111-1111-1111-1111-111111111111",
+      "tags": {
+        "env": "prod",
+        "owner": "platform-team",
+        "costCenter": "CC-2001"
+      },
+      "properties": {
+        "disableBgpRoutePropagation": true,
+        "routes": [
+          {
+            "name": "default-via-firewall",
+            "properties": {
+              "addressPrefix": "0.0.0.0/0",
+              "nextHopType": "VirtualAppliance",
+              "nextHopIpAddress": "10.0.1.4"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rg-prod-network/providers/Microsoft.Network/virtualNetworks/vnet-prod",
+      "name": "vnet-prod",
+      "type": "microsoft.network/virtualnetworks",
+      "location": "westus3",
+      "resourceGroup": "rg-prod-network",
+      "subscriptionId": "11111111-1111-1111-1111-111111111111",
+      "tags": {
+        "env": "prod",
+        "owner": "platform-team",
+        "costCenter": "CC-2001"
+      },
+      "properties": {
+        "addressSpace": {
+          "addressPrefixes": [
+            "10.1.0.0/16"
+          ]
+        },
+        "subnets": [
+          {
+            "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rg-prod-network/providers/Microsoft.Network/virtualNetworks/vnet-prod/subnets/snet-web",
+            "name": "snet-web",
+            "properties": {
+              "addressPrefix": "10.1.1.0/24",
+              "networkSecurityGroup": {
+                "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rg-prod-network/providers/Microsoft.Network/networkSecurityGroups/nsg-web"
+              },
+              "routeTable": {
+                "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rg-prod-network/providers/Microsoft.Network/routeTables/rt-prod"
+              }
+            }
+          },
+          {
+            "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rg-prod-network/providers/Microsoft.Network/virtualNetworks/vnet-prod/subnets/snet-app",
+            "name": "snet-app",
+            "properties": {
+              "addressPrefix": "10.1.2.0/24",
+              "networkSecurityGroup": {
+                "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rg-prod-network/providers/Microsoft.Network/networkSecurityGroups/nsg-app"
+              },
+              "routeTable": {
+                "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rg-prod-network/providers/Microsoft.Network/routeTables/rt-prod"
+              }
+            }
+          },
+          {
+            "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rg-prod-network/providers/Microsoft.Network/virtualNetworks/vnet-prod/subnets/snet-data",
+            "name": "snet-data",
+            "properties": {
+              "addressPrefix": "10.1.3.0/24"
+            }
+          }
+        ],
+        "virtualNetworkPeerings": [
+          {
+            "name": "prod-to-hub",
+            "properties": {
+              "peeringState": "Connected",
+              "allowForwardedTraffic": true,
+              "useRemoteGateways": true,
+              "remoteVirtualNetwork": {
+                "id": "/subscriptions/22222222-2222-2222-2222-222222222222/resourceGroups/rg-hub-network/providers/Microsoft.Network/virtualNetworks/vnet-hub"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rg-prod-web/providers/Microsoft.Compute/disks/disk-old-data",
+      "name": "disk-old-data",
+      "type": "microsoft.compute/disks",
+      "location": "westus3",
+      "resourceGroup": "rg-prod-web",
+      "subscriptionId": "11111111-1111-1111-1111-111111111111",
+      "tags": {
+        "env": "prod",
+        "owner": "web-team",
+        "costCenter": "CC-2001"
+      },
+      "sku": {
+        "name": "Premium_LRS"
+      },
+      "properties": {
+        "diskSizeGB": 512,
+        "diskState": "Unattached",
+        "timeCreated": "2025-03-01T00:00:00Z"
+      }
+    },
+    {
+      "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rg-prod-web/providers/Microsoft.Compute/disks/disk-vm-web-01-os",
+      "name": "disk-vm-web-01-os",
+      "type": "microsoft.compute/disks",
+      "location": "westus3",
+      "resourceGroup": "rg-prod-web",
+      "subscriptionId": "11111111-1111-1111-1111-111111111111",
+      "tags": {
+        "env": "prod",
+        "owner": "web-team",
+        "costCenter": "CC-2001"
+      },
+      "managedBy": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rg-prod-web/providers/Microsoft.Compute/virtualMachines/vm-web-01",
+      "sku": {
+        "name": "Premium_LRS"
+      },
+      "properties": {
+        "diskSizeGB": 128,
+        "diskState": "Attached",
+        "osType": "Linux",
+        "encryption": {
+          "type": "EncryptionAtRestWithPlatformKey"
+        }
+      }
+    },
+    {
+      "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rg-prod-web/providers/Microsoft.Compute/disks/disk-vm-web-02-os",
+      "name": "disk-vm-web-02-os",
+      "type": "microsoft.compute/disks",
+      "location": "westus3",
+      "resourceGroup": "rg-prod-web",
+      "subscriptionId": "11111111-1111-1111-1111-111111111111",
+      "tags": {
+        "env": "prod",
+        "owner": "web-team",
+        "costCenter": "CC-2001"
+      },
+      "managedBy": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rg-prod-web/providers/Microsoft.Compute/virtualMachines/vm-web-02",
+      "sku": {
+        "name": "Premium_LRS"
+      },
+      "properties": {
+        "diskSizeGB": 128,
+        "diskState": "Attached",
+        "osType": "Linux",
+        "encryption": {
+          "type": "EncryptionAtRestWithPlatformKey"
+        }
+      }
+    },
+    {
+      "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rg-prod-web/providers/Microsoft.Compute/virtualMachines/vm-web-01",
+      "name": "vm-web-01",
+      "type": "microsoft.compute/virtualmachines",
+      "location": "westus3",
+      "resourceGroup": "rg-prod-web",
+      "subscriptionId": "11111111-1111-1111-1111-111111111111",
+      "tags": {
+        "env": "prod",
+        "owner": "web-team",
+        "costCenter": "CC-2001"
+      },
+      "identity": {
+        "type": "UserAssigned",
+        "userAssignedIdentities": {
+          "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rg-prod-web/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-web": {
+            "principalId": "aaaaaaaa-0000-0000-0000-000000000001",
+            "clientId": "aaaaaaaa-0000-0000-0000-0000000000c1"
+          }
+        }
+      },
+      "properties": {
+        "hardwareProfile": {
+          "vmSize": "Standard_D4s_v5"
+        },
+        "storageProfile": {
+          "osDisk": {
+            "osType": "Linux",
+            "managedDisk": {
+              "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rg-prod-web/providers/Microsoft.Compute/disks/disk-vm-web-01-os"
+            }
+          },
+          "imageReference": {
+            "publisher": "Canonical",
+            "offer": "ubuntu-24_04-lts",
+            "sku": "server"
+          }
+        },
+        "osProfile": {
+          "computerName": "vm-web-01",
+          "adminUsername": "atlasadmin",
+          "linuxConfiguration": {
+            "disablePasswordAuthentication": true
+          }
+        },
+        "networkProfile": {
+          "networkInterfaces": [
+            {
+              "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rg-prod-web/providers/Microsoft.Network/networkInterfaces/nic-vm-web-01"
+            }
+          ]
+        },
+        "extended": {
+          "instanceView": {
+            "powerState": {
+              "code": "PowerState/running"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rg-prod-web/providers/Microsoft.Compute/virtualMachines/vm-web-02",
+      "name": "vm-web-02",
+      "type": "microsoft.compute/virtualmachines",
+      "location": "westus3",
+      "resourceGroup": "rg-prod-web",
+      "subscriptionId": "11111111-1111-1111-1111-111111111111",
+      "tags": {
+        "env": "prod",
+        "owner": "web-platform-team",
+        "costCenter": "CC-2001"
+      },
+      "identity": {
+        "type": "UserAssigned",
+        "userAssignedIdentities": {
+          "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rg-prod-web/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-web": {
+            "principalId": "aaaaaaaa-0000-0000-0000-000000000001",
+            "clientId": "aaaaaaaa-0000-0000-0000-0000000000c1"
+          }
+        }
+      },
+      "properties": {
+        "hardwareProfile": {
+          "vmSize": "Standard_D2s_v5"
+        },
+        "storageProfile": {
+          "osDisk": {
+            "osType": "Linux",
+            "managedDisk": {
+              "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rg-prod-web/providers/Microsoft.Compute/disks/disk-vm-web-02-os"
+            }
+          },
+          "imageReference": {
+            "publisher": "Canonical",
+            "offer": "ubuntu-24_04-lts",
+            "sku": "server"
+          }
+        },
+        "osProfile": {
+          "computerName": "vm-web-02",
+          "adminUsername": "atlasadmin",
+          "linuxConfiguration": {
+            "disablePasswordAuthentication": true
+          }
+        },
+        "networkProfile": {
+          "networkInterfaces": [
+            {
+              "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rg-prod-web/providers/Microsoft.Network/networkInterfaces/nic-vm-web-02"
+            }
+          ]
+        },
+        "extended": {
+          "instanceView": {
+            "powerState": {
+              "code": "PowerState/running"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rg-prod-web/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-web",
+      "name": "id-web",
+      "type": "microsoft.managedidentity/userassignedidentities",
+      "location": "westus3",
+      "resourceGroup": "rg-prod-web",
+      "subscriptionId": "11111111-1111-1111-1111-111111111111",
+      "tags": {
+        "env": "prod",
+        "owner": "web-team",
+        "costCenter": "CC-2001"
+      },
+      "properties": {
+        "principalId": "aaaaaaaa-0000-0000-0000-000000000001",
+        "clientId": "aaaaaaaa-0000-0000-0000-0000000000c1"
+      }
+    },
+    {
+      "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rg-prod-web/providers/Microsoft.Network/loadBalancers/lb-web",
+      "name": "lb-web",
+      "type": "microsoft.network/loadbalancers",
+      "location": "westus3",
+      "resourceGroup": "rg-prod-web",
+      "subscriptionId": "11111111-1111-1111-1111-111111111111",
+      "tags": {
+        "env": "prod",
+        "owner": "web-team",
+        "costCenter": "CC-2001"
+      },
+      "sku": {
+        "name": "Standard"
+      },
+      "properties": {
+        "frontendIPConfigurations": [
+          {
+            "name": "fe",
+            "properties": {
+              "publicIPAddress": {
+                "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rg-prod-web/providers/Microsoft.Network/publicIPAddresses/pip-lb-web"
+              }
+            }
+          }
+        ],
+        "backendAddressPools": [
+          {
+            "name": "be-web",
+            "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rg-prod-web/providers/Microsoft.Network/loadBalancers/lb-web/backendAddressPools/be-web"
+          }
+        ]
+      }
+    },
+    {
+      "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rg-prod-web/providers/Microsoft.Network/networkInterfaces/nic-orphan",
+      "name": "nic-orphan",
+      "type": "microsoft.network/networkinterfaces",
+      "location": "westus3",
+      "resourceGroup": "rg-prod-web",
+      "subscriptionId": "11111111-1111-1111-1111-111111111111",
+      "tags": {
+        "env": "prod",
+        "owner": "web-team",
+        "costCenter": "CC-2001"
+      },
+      "properties": {
+        "ipConfigurations": [
+          {
+            "name": "ipconfig1",
+            "properties": {
+              "privateIPAddress": "10.1.1.200",
+              "subnet": {
+                "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rg-prod-network/providers/Microsoft.Network/virtualNetworks/vnet-prod/subnets/snet-web"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rg-prod-web/providers/Microsoft.Network/networkInterfaces/nic-vm-web-01",
+      "name": "nic-vm-web-01",
+      "type": "microsoft.network/networkinterfaces",
+      "location": "westus3",
+      "resourceGroup": "rg-prod-web",
+      "subscriptionId": "11111111-1111-1111-1111-111111111111",
+      "tags": {
+        "env": "prod",
+        "owner": "web-team",
+        "costCenter": "CC-2001"
+      },
+      "properties": {
+        "virtualMachine": {
+          "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rg-prod-web/providers/Microsoft.Compute/virtualMachines/vm-web-01"
+        },
+        "ipConfigurations": [
+          {
+            "name": "ipconfig1",
+            "properties": {
+              "privateIPAddress": "10.1.1.10",
+              "privateIPAllocationMethod": "Static",
+              "subnet": {
+                "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rg-prod-network/providers/Microsoft.Network/virtualNetworks/vnet-prod/subnets/snet-web"
+              },
+              "publicIPAddress": {
+                "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rg-prod-web/providers/Microsoft.Network/publicIPAddresses/pip-vm-web-01"
+              },
+              "loadBalancerBackendAddressPools": [
+                {
+                  "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rg-prod-web/providers/Microsoft.Network/loadBalancers/lb-web/backendAddressPools/be-web"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rg-prod-web/providers/Microsoft.Network/networkInterfaces/nic-vm-web-02",
+      "name": "nic-vm-web-02",
+      "type": "microsoft.network/networkinterfaces",
+      "location": "westus3",
+      "resourceGroup": "rg-prod-web",
+      "subscriptionId": "11111111-1111-1111-1111-111111111111",
+      "tags": {
+        "env": "prod",
+        "owner": "web-team",
+        "costCenter": "CC-2001"
+      },
+      "properties": {
+        "virtualMachine": {
+          "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rg-prod-web/providers/Microsoft.Compute/virtualMachines/vm-web-02"
+        },
+        "ipConfigurations": [
+          {
+            "name": "ipconfig1",
+            "properties": {
+              "privateIPAddress": "10.1.1.11",
+              "privateIPAllocationMethod": "Static",
+              "subnet": {
+                "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rg-prod-network/providers/Microsoft.Network/virtualNetworks/vnet-prod/subnets/snet-web"
+              },
+              "loadBalancerBackendAddressPools": [
+                {
+                  "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rg-prod-web/providers/Microsoft.Network/loadBalancers/lb-web/backendAddressPools/be-web"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rg-prod-web/providers/Microsoft.Network/publicIPAddresses/pip-lb-web",
+      "name": "pip-lb-web",
+      "type": "microsoft.network/publicipaddresses",
+      "location": "westus3",
+      "resourceGroup": "rg-prod-web",
+      "subscriptionId": "11111111-1111-1111-1111-111111111111",
+      "tags": {
+        "env": "prod",
+        "owner": "web-team",
+        "costCenter": "CC-2001"
+      },
+      "sku": {
+        "name": "Standard"
+      },
+      "properties": {
+        "ipAddress": "203.0.113.30",
+        "publicIPAllocationMethod": "Static"
+      }
+    },
+    {
+      "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rg-prod-web/providers/Microsoft.Network/publicIPAddresses/pip-vm-web-01",
+      "name": "pip-vm-web-01",
+      "type": "microsoft.network/publicipaddresses",
+      "location": "westus3",
+      "resourceGroup": "rg-prod-web",
+      "subscriptionId": "11111111-1111-1111-1111-111111111111",
+      "tags": {
+        "env": "prod",
+        "owner": "web-team",
+        "costCenter": "CC-2001"
+      },
+      "sku": {
+        "name": "Standard"
+      },
+      "properties": {
+        "ipAddress": "203.0.113.31",
+        "publicIPAllocationMethod": "Static"
+      }
+    },
+    {
+      "id": "/subscriptions/22222222-2222-2222-2222-222222222222/resourceGroups/rg-hub-monitor/providers/Microsoft.OperationalInsights/workspaces/law-atlas",
+      "name": "law-atlas",
+      "type": "microsoft.operationalinsights/workspaces",
+      "location": "westus3",
+      "resourceGroup": "rg-hub-monitor",
+      "subscriptionId": "22222222-2222-2222-2222-222222222222",
+      "tags": {
+        "env": "shared",
+        "owner": "platform-team",
+        "costCenter": "CC-1000"
+      },
+      "properties": {
+        "sku": {
+          "name": "PerGB2018"
+        },
+        "retentionInDays": 90,
+        "publicNetworkAccessForIngestion": "Enabled"
+      }
+    },
+    {
+      "id": "/subscriptions/22222222-2222-2222-2222-222222222222/resourceGroups/rg-hub-network/providers/Microsoft.Network/azureFirewalls/afw-hub",
+      "name": "afw-hub",
+      "type": "microsoft.network/azurefirewalls",
+      "location": "westus3",
+      "resourceGroup": "rg-hub-network",
+      "subscriptionId": "22222222-2222-2222-2222-222222222222",
+      "tags": {
+        "env": "shared",
+        "owner": "platform-team",
+        "costCenter": "CC-1000"
+      },
+      "properties": {
+        "sku": {
+          "name": "AZFW_VNet",
+          "tier": "Standard"
+        },
+        "firewallPolicy": {
+          "id": "/subscriptions/22222222-2222-2222-2222-222222222222/resourceGroups/rg-hub-network/providers/Microsoft.Network/firewallPolicies/afwp-hub"
+        },
+        "ipConfigurations": [
+          {
+            "name": "ipconfig",
+            "properties": {
+              "privateIPAddress": "10.0.1.4",
+              "subnet": {
+                "id": "/subscriptions/22222222-2222-2222-2222-222222222222/resourceGroups/rg-hub-network/providers/Microsoft.Network/virtualNetworks/vnet-hub/subnets/AzureFirewallSubnet"
+              },
+              "publicIPAddress": {
+                "id": "/subscriptions/22222222-2222-2222-2222-222222222222/resourceGroups/rg-hub-network/providers/Microsoft.Network/publicIPAddresses/pip-afw-hub"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "/subscriptions/22222222-2222-2222-2222-222222222222/resourceGroups/rg-hub-network/providers/Microsoft.Network/connections/cn-headquarters",
+      "name": "cn-headquarters",
+      "type": "microsoft.network/connections",
+      "location": "westus3",
+      "resourceGroup": "rg-hub-network",
+      "subscriptionId": "22222222-2222-2222-2222-222222222222",
+      "tags": {
+        "env": "shared",
+        "owner": "platform-team",
+        "costCenter": "CC-1000"
+      },
+      "properties": {
+        "connectionType": "IPsec",
+        "connectionStatus": "Connected",
+        "virtualNetworkGateway1": {
+          "id": "/subscriptions/22222222-2222-2222-2222-222222222222/resourceGroups/rg-hub-network/providers/Microsoft.Network/virtualNetworkGateways/vgw-hub"
+        },
+        "localNetworkGateway2": {
+          "id": "/subscriptions/22222222-2222-2222-2222-222222222222/resourceGroups/rg-hub-network/providers/Microsoft.Network/localNetworkGateways/lgw-headquarters"
+        }
+      }
+    },
+    {
+      "id": "/subscriptions/22222222-2222-2222-2222-222222222222/resourceGroups/rg-hub-network/providers/Microsoft.Network/firewallPolicies/afwp-hub",
+      "name": "afwp-hub",
+      "type": "microsoft.network/firewallpolicies",
+      "location": "westus3",
+      "resourceGroup": "rg-hub-network",
+      "subscriptionId": "22222222-2222-2222-2222-222222222222",
+      "tags": {
+        "env": "shared",
+        "owner": "platform-team",
+        "costCenter": "CC-1000"
+      },
+      "properties": {
+        "threatIntelMode": "Alert",
+        "sku": {
+          "tier": "Standard"
+        }
+      }
+    },
+    {
+      "id": "/subscriptions/22222222-2222-2222-2222-222222222222/resourceGroups/rg-hub-network/providers/Microsoft.Network/localNetworkGateways/lgw-headquarters",
+      "name": "lgw-headquarters",
+      "type": "microsoft.network/localnetworkgateways",
+      "location": "westus3",
+      "resourceGroup": "rg-hub-network",
+      "subscriptionId": "22222222-2222-2222-2222-222222222222",
+      "tags": {
+        "env": "shared",
+        "owner": "platform-team",
+        "costCenter": "CC-1000"
+      },
+      "properties": {
+        "gatewayIpAddress": "198.51.100.20",
+        "localNetworkAddressSpace": {
+          "addressPrefixes": [
+            "192.168.0.0/16"
+          ]
+        }
+      }
+    },
+    {
+      "id": "/subscriptions/22222222-2222-2222-2222-222222222222/resourceGroups/rg-hub-network/providers/Microsoft.Network/privateDnsZones/privatelink.blob.core.windows.net",
+      "name": "privatelink.blob.core.windows.net",
+      "type": "microsoft.network/privatednszones",
+      "location": "global",
+      "resourceGroup": "rg-hub-network",
+      "subscriptionId": "22222222-2222-2222-2222-222222222222",
+      "tags": {
+        "env": "shared",
+        "owner": "platform-team",
+        "costCenter": "CC-1000"
+      },
+      "properties": {
+        "numberOfRecordSets": 2,
+        "numberOfVirtualNetworkLinks": 2
+      }
+    },
+    {
+      "id": "/subscriptions/22222222-2222-2222-2222-222222222222/resourceGroups/rg-hub-network/providers/Microsoft.Network/privateDnsZones/privatelink.blob.core.windows.net/virtualNetworkLinks/link-hub",
+      "name": "privatelink.blob.core.windows.net/link-hub",
+      "type": "microsoft.network/privatednszones/virtualnetworklinks",
+      "location": "global",
+      "resourceGroup": "rg-hub-network",
+      "subscriptionId": "22222222-2222-2222-2222-222222222222",
+      "tags": {
+        "env": "shared",
+        "owner": "platform-team",
+        "costCenter": "CC-1000"
+      },
+      "properties": {
+        "registrationEnabled": false,
+        "virtualNetwork": {
+          "id": "/subscriptions/22222222-2222-2222-2222-222222222222/resourceGroups/rg-hub-network/providers/Microsoft.Network/virtualNetworks/vnet-hub"
+        }
+      }
+    },
+    {
+      "id": "/subscriptions/22222222-2222-2222-2222-222222222222/resourceGroups/rg-hub-network/providers/Microsoft.Network/privateDnsZones/privatelink.blob.core.windows.net/virtualNetworkLinks/link-prod",
+      "name": "privatelink.blob.core.windows.net/link-prod",
+      "type": "microsoft.network/privatednszones/virtualnetworklinks",
+      "location": "global",
+      "resourceGroup": "rg-hub-network",
+      "subscriptionId": "22222222-2222-2222-2222-222222222222",
+      "tags": {
+        "env": "shared",
+        "owner": "platform-team",
+        "costCenter": "CC-1000"
+      },
+      "properties": {
+        "registrationEnabled": false,
+        "virtualNetwork": {
+          "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rg-prod-network/providers/Microsoft.Network/virtualNetworks/vnet-prod"
+        }
+      }
+    },
+    {
+      "id": "/subscriptions/22222222-2222-2222-2222-222222222222/resourceGroups/rg-hub-network/providers/Microsoft.Network/publicIPAddresses/pip-afw-hub",
+      "name": "pip-afw-hub",
+      "type": "microsoft.network/publicipaddresses",
+      "location": "westus3",
+      "resourceGroup": "rg-hub-network",
+      "subscriptionId": "22222222-2222-2222-2222-222222222222",
+      "tags": {
+        "env": "shared",
+        "owner": "platform-team",
+        "costCenter": "CC-1000"
+      },
+      "sku": {
+        "name": "Standard"
+      },
+      "properties": {
+        "ipAddress": "203.0.113.10",
+        "publicIPAllocationMethod": "Static"
+      }
+    },
+    {
+      "id": "/subscriptions/22222222-2222-2222-2222-222222222222/resourceGroups/rg-hub-network/providers/Microsoft.Network/publicIPAddresses/pip-vpn-hub",
+      "name": "pip-vpn-hub",
+      "type": "microsoft.network/publicipaddresses",
+      "location": "westus3",
+      "resourceGroup": "rg-hub-network",
+      "subscriptionId": "22222222-2222-2222-2222-222222222222",
+      "tags": {
+        "env": "shared",
+        "owner": "platform-team",
+        "costCenter": "CC-1000"
+      },
+      "sku": {
+        "name": "Standard"
+      },
+      "properties": {
+        "ipAddress": "203.0.113.11",
+        "publicIPAllocationMethod": "Static"
+      }
+    },
+    {
+      "id": "/subscriptions/22222222-2222-2222-2222-222222222222/resourceGroups/rg-hub-network/providers/Microsoft.Network/virtualNetworkGateways/vgw-hub",
+      "name": "vgw-hub",
+      "type": "microsoft.network/virtualnetworkgateways",
+      "location": "westus3",
+      "resourceGroup": "rg-hub-network",
+      "subscriptionId": "22222222-2222-2222-2222-222222222222",
+      "tags": {
+        "env": "shared",
+        "owner": "platform-team",
+        "costCenter": "CC-1000"
+      },
+      "properties": {
+        "gatewayType": "Vpn",
+        "vpnType": "RouteBased",
+        "sku": {
+          "name": "VpnGw2AZ"
+        },
+        "ipConfigurations": [
+          {
+            "name": "default",
+            "properties": {
+              "subnet": {
+                "id": "/subscriptions/22222222-2222-2222-2222-222222222222/resourceGroups/rg-hub-network/providers/Microsoft.Network/virtualNetworks/vnet-hub/subnets/GatewaySubnet"
+              },
+              "publicIPAddress": {
+                "id": "/subscriptions/22222222-2222-2222-2222-222222222222/resourceGroups/rg-hub-network/providers/Microsoft.Network/publicIPAddresses/pip-vpn-hub"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "/subscriptions/22222222-2222-2222-2222-222222222222/resourceGroups/rg-hub-network/providers/Microsoft.Network/virtualNetworks/vnet-hub",
+      "name": "vnet-hub",
+      "type": "microsoft.network/virtualnetworks",
+      "location": "westus3",
+      "resourceGroup": "rg-hub-network",
+      "subscriptionId": "22222222-2222-2222-2222-222222222222",
+      "tags": {
+        "env": "shared",
+        "owner": "platform-team",
+        "costCenter": "CC-1000"
+      },
+      "properties": {
+        "addressSpace": {
+          "addressPrefixes": [
+            "10.0.0.0/16"
+          ]
+        },
+        "subnets": [
+          {
+            "id": "/subscriptions/22222222-2222-2222-2222-222222222222/resourceGroups/rg-hub-network/providers/Microsoft.Network/virtualNetworks/vnet-hub/subnets/GatewaySubnet",
+            "name": "GatewaySubnet",
+            "properties": {
+              "addressPrefix": "10.0.0.0/27"
+            }
+          },
+          {
+            "id": "/subscriptions/22222222-2222-2222-2222-222222222222/resourceGroups/rg-hub-network/providers/Microsoft.Network/virtualNetworks/vnet-hub/subnets/AzureFirewallSubnet",
+            "name": "AzureFirewallSubnet",
+            "properties": {
+              "addressPrefix": "10.0.1.0/26"
+            }
+          },
+          {
+            "id": "/subscriptions/22222222-2222-2222-2222-222222222222/resourceGroups/rg-hub-network/providers/Microsoft.Network/virtualNetworks/vnet-hub/subnets/snet-shared",
+            "name": "snet-shared",
+            "properties": {
+              "addressPrefix": "10.0.2.0/24"
+            }
+          }
+        ],
+        "virtualNetworkPeerings": [
+          {
+            "name": "hub-to-prod",
+            "properties": {
+              "peeringState": "Connected",
+              "allowForwardedTraffic": true,
+              "allowGatewayTransit": true,
+              "remoteVirtualNetwork": {
+                "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rg-prod-network/providers/Microsoft.Network/virtualNetworks/vnet-prod"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "governance": {
+    "advisor": [
+      {
+        "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rg-prod-web/providers/Microsoft.Compute/virtualMachines/vm-web-01/providers/Microsoft.Advisor/recommendations/ffffffff-0000-0000-0000-000000000001",
+        "resourceId": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rg-prod-web/providers/Microsoft.Compute/virtualMachines/vm-web-01",
+        "category": "Cost",
+        "impact": "Medium",
+        "problem": "Right-size or shut down underutilized virtual machines",
+        "solution": "Resize the virtual machine to a smaller size"
+      },
+      {
+        "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rg-prod-data/providers/Microsoft.Storage/storageAccounts/stprodatlasdata/providers/Microsoft.Advisor/recommendations/ffffffff-0000-0000-0000-000000000002",
+        "resourceId": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rg-prod-data/providers/Microsoft.Storage/storageAccounts/stprodatlasdata",
+        "category": "Security",
+        "impact": "High",
+        "problem": "Storage account public access should be disallowed",
+        "solution": "Disable anonymous blob access on the storage account"
+      },
+      {
+        "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rg-prod-data/providers/Microsoft.Sql/servers/sql-prod-atlas/providers/Microsoft.Advisor/recommendations/ffffffff-0000-0000-0000-000000000003",
+        "resourceId": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rg-prod-data/providers/Microsoft.Sql/servers/sql-prod-atlas",
+        "category": "Reliability",
+        "impact": "High",
+        "problem": "Enable zone redundancy for the database",
+        "solution": "Turn on zone redundancy for production databases"
+      },
+      {
+        "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rg-prod-web/providers/Microsoft.Compute/disks/disk-old-data/providers/Microsoft.Advisor/recommendations/ffffffff-0000-0000-0000-000000000004",
+        "resourceId": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rg-prod-web/providers/Microsoft.Compute/disks/disk-old-data",
+        "category": "Cost",
+        "impact": "Low",
+        "problem": "Unattached disks are still billed",
+        "solution": "Delete the disk or attach it to a virtual machine"
+      }
+    ],
+    "policy": [
+      {
+        "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rg-prod-data/providers/Microsoft.Storage/storageAccounts/stprodatlasdata/providers/Microsoft.PolicyInsights/policyStates/latest",
+        "resourceId": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rg-prod-data/providers/Microsoft.Storage/storageAccounts/stprodatlasdata",
+        "complianceState": "NonCompliant",
+        "policyAssignmentName": "Atlas security baseline",
+        "policyAssignmentId": "/providers/Microsoft.Management/managementGroups/mg-atlas/providers/Microsoft.Authorization/policyAssignments/atlas-baseline",
+        "policyDefinitionName": "Storage accounts should disallow public access",
+        "policyDefinitionAction": "audit"
+      },
+      {
+        "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rg-prod-data/providers/Microsoft.Sql/servers/sql-prod-atlas/providers/Microsoft.PolicyInsights/policyStates/latest",
+        "resourceId": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rg-prod-data/providers/Microsoft.Sql/servers/sql-prod-atlas",
+        "complianceState": "NonCompliant",
+        "policyAssignmentName": "Atlas security baseline",
+        "policyAssignmentId": "/providers/Microsoft.Management/managementGroups/mg-atlas/providers/Microsoft.Authorization/policyAssignments/atlas-baseline",
+        "policyDefinitionName": "Public network access on Azure SQL Database should be disabled",
+        "policyDefinitionAction": "audit"
+      },
+      {
+        "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rg-prod-network/providers/Microsoft.Network/publicIPAddresses/pip-unused/providers/Microsoft.PolicyInsights/policyStates/latest",
+        "resourceId": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rg-prod-network/providers/Microsoft.Network/publicIPAddresses/pip-unused",
+        "complianceState": "NonCompliant",
+        "policyAssignmentName": "Atlas tagging",
+        "policyAssignmentId": "/subscriptions/11111111-1111-1111-1111-111111111111/providers/Microsoft.Authorization/policyAssignments/atlas-tagging",
+        "policyDefinitionName": "Require a dataClassification tag on resources",
+        "policyDefinitionAction": "audit"
+      }
+    ],
+    "policySummary": {
+      "compliant": 61,
+      "nonCompliant": 3,
+      "exempt": 1,
+      "other": 0
+    },
+    "security": [
+      {
+        "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rg-prod-network/providers/Microsoft.Network/networkSecurityGroups/nsg-web/providers/Microsoft.Security/assessments/ffffffff-1111-0000-0000-000000000001",
+        "resourceId": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rg-prod-network/providers/Microsoft.Network/networkSecurityGroups/nsg-web",
+        "name": "Management ports should be closed on your virtual machines",
+        "severity": "Medium",
+        "status": "Unhealthy",
+        "description": "Open remote management ports expose virtual machines to a high level of risk from internet-based attacks."
+      },
+      {
+        "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rg-prod-data/providers/Microsoft.Storage/storageAccounts/stprodatlasdata/providers/Microsoft.Security/assessments/ffffffff-1111-0000-0000-000000000002",
+        "resourceId": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rg-prod-data/providers/Microsoft.Storage/storageAccounts/stprodatlasdata",
+        "name": "Storage account public access should be disallowed",
+        "severity": "High",
+        "status": "Unhealthy",
+        "description": "Anonymous public read access to containers and blobs is a convenient way to share data, but might present security risks."
+      },
+      {
+        "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rg-prod-data/providers/Microsoft.Sql/servers/sql-prod-atlas/providers/Microsoft.Security/assessments/ffffffff-1111-0000-0000-000000000003",
+        "resourceId": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rg-prod-data/providers/Microsoft.Sql/servers/sql-prod-atlas",
+        "name": "Public network access on Azure SQL Database should be disabled",
+        "severity": "Medium",
+        "status": "Unhealthy",
+        "description": "Disabling public network access improves security by ensuring the database can only be reached from a private endpoint."
+      },
+      {
+        "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rg-prod-web/providers/Microsoft.Compute/virtualMachines/vm-web-01/providers/Microsoft.Security/assessments/ffffffff-1111-0000-0000-000000000004",
+        "resourceId": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rg-prod-web/providers/Microsoft.Compute/virtualMachines/vm-web-01",
+        "name": "Machines should have vulnerability findings resolved",
+        "severity": "Low",
+        "status": "Unhealthy",
+        "description": "Resolve the findings from the vulnerability assessment on the machine."
+      }
+    ],
+    "securitySummary": {
+      "healthy": 44,
+      "unhealthy": 4,
+      "notApplicable": 9
+    },
+    "roleAssignments": [
+      {
+        "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rg-prod-data/providers/Microsoft.KeyVault/vaults/kv-prod-atlas/providers/Microsoft.Authorization/roleAssignments/eeeeeeee-0000-0000-0000-000000000001",
+        "scope": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rg-prod-data/providers/Microsoft.KeyVault/vaults/kv-prod-atlas",
+        "principalId": "aaaaaaaa-0000-0000-0000-000000000001",
+        "principalType": "ServicePrincipal",
+        "roleDefinitionId": "/subscriptions/11111111-1111-1111-1111-111111111111/providers/Microsoft.Authorization/roleDefinitions/4633458b-17de-408a-b874-0445c86b69e6",
+        "roleName": "Key Vault Secrets User"
+      },
+      {
+        "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rg-prod-data/providers/Microsoft.Storage/storageAccounts/stprodatlasdata/providers/Microsoft.Authorization/roleAssignments/eeeeeeee-0000-0000-0000-000000000002",
+        "scope": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rg-prod-data/providers/Microsoft.Storage/storageAccounts/stprodatlasdata",
+        "principalId": "aaaaaaaa-0000-0000-0000-000000000001",
+        "principalType": "ServicePrincipal",
+        "roleDefinitionId": "/subscriptions/11111111-1111-1111-1111-111111111111/providers/Microsoft.Authorization/roleDefinitions/2a2b9908-6ea1-4ae2-8e65-a410df84e7d1",
+        "roleName": "Storage Blob Data Reader"
+      },
+      {
+        "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rg-prod-web/providers/Microsoft.Authorization/roleAssignments/eeeeeeee-0000-0000-0000-000000000003",
+        "scope": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rg-prod-web",
+        "principalId": "bbbbbbbb-0000-0000-0000-000000000001",
+        "principalType": "Group",
+        "roleDefinitionId": "/subscriptions/11111111-1111-1111-1111-111111111111/providers/Microsoft.Authorization/roleDefinitions/b24988ac-6180-42a0-ab88-20f7382dd24c",
+        "roleName": "Contributor"
+      },
+      {
+        "id": "/providers/Microsoft.Management/managementGroups/mg-atlas/providers/Microsoft.Authorization/roleAssignments/eeeeeeee-0000-0000-0000-000000000004",
+        "scope": "/providers/Microsoft.Management/managementGroups/mg-atlas",
+        "principalId": "dddddddd-0000-0000-0000-000000000001",
+        "principalType": "ServicePrincipal",
+        "roleDefinitionId": "/subscriptions/11111111-1111-1111-1111-111111111111/providers/Microsoft.Authorization/roleDefinitions/acdd72a7-3385-48ef-bd42-f606fba81ae7",
+        "roleName": "Reader"
+      },
+      {
+        "id": "/subscriptions/22222222-2222-2222-2222-222222222222/providers/Microsoft.Authorization/roleAssignments/eeeeeeee-0000-0000-0000-000000000005",
+        "scope": "/subscriptions/22222222-2222-2222-2222-222222222222",
+        "principalId": "bbbbbbbb-0000-0000-0000-000000000001",
+        "principalType": "Group",
+        "roleDefinitionId": "/subscriptions/22222222-2222-2222-2222-222222222222/providers/Microsoft.Authorization/roleDefinitions/acdd72a7-3385-48ef-bd42-f606fba81ae7",
+        "roleName": "Reader"
+      },
+      {
+        "id": "/subscriptions/11111111-1111-1111-1111-111111111111/providers/Microsoft.Authorization/roleAssignments/eeeeeeee-0000-0000-0000-000000000006",
+        "scope": "/subscriptions/11111111-1111-1111-1111-111111111111",
+        "principalId": "cccccccc-0000-0000-0000-000000000001",
+        "principalType": "User",
+        "roleDefinitionId": "/subscriptions/11111111-1111-1111-1111-111111111111/providers/Microsoft.Authorization/roleDefinitions/8e3af657-a8ff-443c-a75c-2fe8c4bcb635",
+        "roleName": "Owner"
+      },
+      {
+        "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rg-prod-data/providers/Microsoft.Authorization/roleAssignments/eeeeeeee-0000-0000-0000-000000000007",
+        "scope": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rg-prod-data",
+        "principalId": "aaaaaaaa-0000-0000-0000-000000000002",
+        "principalType": "ServicePrincipal",
+        "roleDefinitionId": "/subscriptions/11111111-1111-1111-1111-111111111111/providers/Microsoft.Authorization/roleDefinitions/acdd72a7-3385-48ef-bd42-f606fba81ae7",
+        "roleName": "Reader"
+      }
+    ],
+    "principals": [
+      {
+        "id": "bbbbbbbb-0000-0000-0000-000000000001",
+        "displayName": "Platform Operations",
+        "type": "Group"
+      },
+      {
+        "id": "cccccccc-0000-0000-0000-000000000001",
+        "displayName": "Megan Bowen",
+        "type": "User"
+      }
+    ],
+    "policyAssignments": [
+      {
+        "id": "/providers/Microsoft.Management/managementGroups/mg-atlas/providers/Microsoft.Authorization/policyAssignments/atlas-baseline",
+        "name": "atlas-baseline",
+        "displayName": "Atlas security baseline",
+        "scope": "/providers/Microsoft.Management/managementGroups/mg-atlas",
+        "policyDefinitionId": "/providers/Microsoft.Management/managementGroups/mg-atlas/providers/Microsoft.Authorization/policySetDefinitions/atlas-security-baseline",
+        "enforcementMode": "Default",
+        "definitionKind": "initiative",
+        "notScopes": [
+          "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rg-prod-sandbox"
+        ]
+      },
+      {
+        "id": "/subscriptions/11111111-1111-1111-1111-111111111111/providers/Microsoft.Authorization/policyAssignments/atlas-tagging",
+        "name": "atlas-tagging",
+        "displayName": "Atlas tagging",
+        "scope": "/subscriptions/11111111-1111-1111-1111-111111111111",
+        "policyDefinitionId": "/providers/Microsoft.Management/managementGroups/mg-atlas/providers/Microsoft.Authorization/policyDefinitions/atlas-require-data-classification",
+        "enforcementMode": "DoNotEnforce",
+        "definitionKind": "policy",
+        "notScopes": []
+      },
+      {
+        "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rg-prod-data/providers/Microsoft.Authorization/policyAssignments/atlas-data-locations",
+        "name": "atlas-data-locations",
+        "displayName": "Allowed locations for data",
+        "scope": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rg-prod-data",
+        "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/e56962a6-4747-49cd-b67b-bf8b01975c4c",
+        "enforcementMode": "Default",
+        "definitionKind": "policy",
+        "notScopes": []
+      }
+    ],
+    "policyDefinitions": [
+      {
+        "id": "/providers/Microsoft.Management/managementGroups/mg-atlas/providers/Microsoft.Authorization/policySetDefinitions/atlas-security-baseline",
+        "name": "atlas-security-baseline",
+        "displayName": "Atlas security baseline",
+        "kind": "initiative",
+        "policyType": "Custom",
+        "scope": "/providers/Microsoft.Management/managementGroups/mg-atlas",
+        "effect": null,
+        "effectIsParameter": false,
+        "policyCount": 14
+      },
+      {
+        "id": "/providers/Microsoft.Management/managementGroups/mg-atlas/providers/Microsoft.Authorization/policyDefinitions/atlas-require-data-classification",
+        "name": "atlas-require-data-classification",
+        "displayName": "Require a dataClassification tag on resources",
+        "kind": "policy",
+        "policyType": "Custom",
+        "scope": "/providers/Microsoft.Management/managementGroups/mg-atlas",
+        "effect": "audit",
+        "effectIsParameter": true,
+        "policyCount": null
+      },
+      {
+        "id": "/providers/Microsoft.Authorization/policyDefinitions/e56962a6-4747-49cd-b67b-bf8b01975c4c",
+        "name": "e56962a6-4747-49cd-b67b-bf8b01975c4c",
+        "displayName": "Allowed locations",
+        "kind": "policy",
+        "policyType": "BuiltIn",
+        "scope": null,
+        "effect": "deny",
+        "effectIsParameter": false,
+        "policyCount": null
+      }
+    ],
+    "policyExemptions": [
+      {
+        "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rg-prod-data/providers/Microsoft.Sql/servers/sql-prod-atlas/providers/Microsoft.Authorization/policyExemptions/atlas-sql-migration",
+        "name": "atlas-sql-migration",
+        "displayName": "SQL public access during migration",
+        "scope": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rg-prod-data/providers/Microsoft.Sql/servers/sql-prod-atlas",
+        "exemptionCategory": "Waiver",
+        "policyAssignmentId": "/providers/Microsoft.Management/managementGroups/mg-atlas/providers/Microsoft.Authorization/policyAssignments/atlas-baseline",
+        "expiresOn": "2026-11-30T00:00:00Z",
+        "policyDefinitionReferenceIds": [
+          "sql-public-network-access"
+        ]
+      },
+      {
+        "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rg-prod-web/providers/Microsoft.Authorization/policyExemptions/atlas-web-tagging",
+        "name": "atlas-web-tagging",
+        "displayName": "Web tier tagging catch-up",
+        "scope": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rg-prod-web",
+        "exemptionCategory": "Waiver",
+        "policyAssignmentId": "/subscriptions/11111111-1111-1111-1111-111111111111/providers/Microsoft.Authorization/policyAssignments/atlas-tagging",
+        "expiresOn": "2026-12-20T00:00:00Z",
+        "policyDefinitionReferenceIds": []
+      },
+      {
+        "id": "/subscriptions/11111111-1111-1111-1111-111111111111/providers/Microsoft.Authorization/policyExemptions/atlas-legacy-tls",
+        "name": "atlas-legacy-tls",
+        "displayName": "Legacy TLS handled by the gateway",
+        "scope": "/subscriptions/11111111-1111-1111-1111-111111111111",
+        "exemptionCategory": "Mitigated",
+        "policyAssignmentId": "/providers/Microsoft.Management/managementGroups/mg-atlas/providers/Microsoft.Authorization/policyAssignments/atlas-baseline",
+        "expiresOn": null,
+        "policyDefinitionReferenceIds": [
+          "storage-minimum-tls"
+        ]
+      }
+    ],
+    "secureScores": [
+      {
+        "id": "/subscriptions/11111111-1111-1111-1111-111111111111/providers/Microsoft.Security/secureScores/ascScore",
+        "subscriptionId": "11111111-1111-1111-1111-111111111111",
+        "name": "ascScore",
+        "displayName": "ASC score",
+        "current": 38.5,
+        "max": 58,
+        "percentage": 0.6638,
+        "weight": 120
+      }
+    ],
+    "defenderPlans": [
+      {
+        "id": "/subscriptions/11111111-1111-1111-1111-111111111111/providers/Microsoft.Security/pricings/VirtualMachines",
+        "subscriptionId": "11111111-1111-1111-1111-111111111111",
+        "name": "VirtualMachines",
+        "pricingTier": "Standard",
+        "subPlan": "P2"
+      },
+      {
+        "id": "/subscriptions/11111111-1111-1111-1111-111111111111/providers/Microsoft.Security/pricings/StorageAccounts",
+        "subscriptionId": "11111111-1111-1111-1111-111111111111",
+        "name": "StorageAccounts",
+        "pricingTier": "Standard",
+        "subPlan": "DefenderForStorageV2"
+      },
+      {
+        "id": "/subscriptions/11111111-1111-1111-1111-111111111111/providers/Microsoft.Security/pricings/SqlServers",
+        "subscriptionId": "11111111-1111-1111-1111-111111111111",
+        "name": "SqlServers",
+        "pricingTier": "Free",
+        "subPlan": null
+      },
+      {
+        "id": "/subscriptions/22222222-2222-2222-2222-222222222222/providers/Microsoft.Security/pricings/VirtualMachines",
+        "subscriptionId": "22222222-2222-2222-2222-222222222222",
+        "name": "VirtualMachines",
+        "pricingTier": "Free",
+        "subPlan": null
+      },
+      {
+        "id": "/subscriptions/22222222-2222-2222-2222-222222222222/providers/Microsoft.Security/pricings/KeyVaults",
+        "subscriptionId": "22222222-2222-2222-2222-222222222222",
+        "name": "KeyVaults",
+        "pricingTier": "Standard",
+        "subPlan": "PerKeyVault"
+      }
+    ],
+    "roleDefinitions": [
+      {
+        "id": "/providers/Microsoft.Authorization/roleDefinitions/8e3af657-a8ff-443c-a75c-2fe8c4bcb635",
+        "name": "8e3af657-a8ff-443c-a75c-2fe8c4bcb635",
+        "roleName": "Owner",
+        "type": "BuiltInRole",
+        "custom": false,
+        "actionCount": 1,
+        "notActionCount": 0,
+        "dataActionCount": 0,
+        "notDataActionCount": 0,
+        "hasWildcardAction": true,
+        "allowsEveryAction": true,
+        "actions": [
+          "*"
+        ],
+        "notActions": [],
+        "dataActions": [],
+        "notDataActions": []
+      },
+      {
+        "id": "/providers/Microsoft.Authorization/roleDefinitions/b24988ac-6180-42a0-ab88-20f7382dd24c",
+        "name": "b24988ac-6180-42a0-ab88-20f7382dd24c",
+        "roleName": "Contributor",
+        "type": "BuiltInRole",
+        "custom": false,
+        "actionCount": 1,
+        "notActionCount": 3,
+        "dataActionCount": 0,
+        "notDataActionCount": 0,
+        "hasWildcardAction": true,
+        "allowsEveryAction": true,
+        "actions": [
+          "*"
+        ],
+        "notActions": [
+          "Microsoft.Authorization/*/Delete",
+          "Microsoft.Authorization/*/Write",
+          "Microsoft.Authorization/elevateAccess/Action"
+        ],
+        "dataActions": [],
+        "notDataActions": []
+      },
+      {
+        "id": "/providers/Microsoft.Authorization/roleDefinitions/acdd72a7-3385-48ef-bd42-f606fba81ae7",
+        "name": "acdd72a7-3385-48ef-bd42-f606fba81ae7",
+        "roleName": "Reader",
+        "type": "BuiltInRole",
+        "custom": false,
+        "actionCount": 1,
+        "notActionCount": 0,
+        "dataActionCount": 0,
+        "notDataActionCount": 0,
+        "hasWildcardAction": true,
+        "allowsEveryAction": false,
+        "actions": [
+          "*/read"
+        ],
+        "notActions": [],
+        "dataActions": [],
+        "notDataActions": []
+      },
+      {
+        "id": "/providers/Microsoft.Authorization/roleDefinitions/4633458b-17de-408a-b874-0445c86b69e6",
+        "name": "4633458b-17de-408a-b874-0445c86b69e6",
+        "roleName": "Key Vault Secrets User",
+        "type": "BuiltInRole",
+        "custom": false,
+        "actionCount": 0,
+        "notActionCount": 0,
+        "dataActionCount": 2,
+        "notDataActionCount": 0,
+        "hasWildcardAction": false,
+        "allowsEveryAction": false,
+        "actions": [],
+        "notActions": [],
+        "dataActions": [
+          "Microsoft.KeyVault/vaults/secrets/getSecret/action",
+          "Microsoft.KeyVault/vaults/secrets/readMetadata/action"
+        ],
+        "notDataActions": []
+      },
+      {
+        "id": "/providers/Microsoft.Authorization/roleDefinitions/2a2b9908-6ea1-4ae2-8e65-a410df84e7d1",
+        "name": "2a2b9908-6ea1-4ae2-8e65-a410df84e7d1",
+        "roleName": "Storage Blob Data Reader",
+        "type": "BuiltInRole",
+        "custom": false,
+        "actionCount": 2,
+        "notActionCount": 0,
+        "dataActionCount": 1,
+        "notDataActionCount": 0,
+        "hasWildcardAction": false,
+        "allowsEveryAction": false,
+        "actions": [
+          "Microsoft.Storage/storageAccounts/blobServices/containers/read",
+          "Microsoft.Storage/storageAccounts/blobServices/generateUserDelegationKey/action"
+        ],
+        "notActions": [],
+        "dataActions": [
+          "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/read"
+        ],
+        "notDataActions": []
+      }
+    ],
+    "locks": [
+      {
+        "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rg-prod-data/providers/Microsoft.Authorization/locks/atlas-data-nodelete",
+        "name": "atlas-data-nodelete",
+        "subscriptionId": "11111111-1111-1111-1111-111111111111",
+        "scope": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rg-prod-data",
+        "level": "CanNotDelete"
+      },
+      {
+        "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rg-prod-data/providers/Microsoft.KeyVault/vaults/kv-prod-atlas/providers/Microsoft.Authorization/locks/atlas-kv-readonly",
+        "name": "atlas-kv-readonly",
+        "subscriptionId": "11111111-1111-1111-1111-111111111111",
+        "scope": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rg-prod-data/providers/Microsoft.KeyVault/vaults/kv-prod-atlas",
+        "level": "ReadOnly"
+      },
+      {
+        "id": "/subscriptions/22222222-2222-2222-2222-222222222222/providers/Microsoft.Authorization/locks/atlas-shared-nodelete",
+        "name": "atlas-shared-nodelete",
+        "subscriptionId": "22222222-2222-2222-2222-222222222222",
+        "scope": "/subscriptions/22222222-2222-2222-2222-222222222222",
+        "level": "CanNotDelete"
+      }
+    ]
+  },
+  "cost": {
+    "kind": "actual",
+    "period": {
+      "name": "LastMonth",
+      "from": "2026-11-01",
+      "to": "2026-11-30"
+    },
+    "subscriptions": [
+      {
+        "subscriptionId": "11111111-1111-1111-1111-111111111111",
+        "currency": "USD",
+        "total": 957.22
+      },
+      {
+        "subscriptionId": "22222222-2222-2222-2222-222222222222",
+        "currency": "USD",
+        "total": 1277.8
+      }
+    ],
+    "resources": [
+      {
+        "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourcegroups/rg-prod-app/providers/microsoft.compute/disks/disk-vm-app-01-os",
+        "subscriptionId": "11111111-1111-1111-1111-111111111111",
+        "service": "Storage",
+        "cost": 13.14,
+        "currency": "USD"
+      },
+      {
+        "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourcegroups/rg-prod-app/providers/microsoft.compute/disks/disk-vm-legacy-01-os",
+        "subscriptionId": "11111111-1111-1111-1111-111111111111",
+        "service": "Storage",
+        "cost": 8.54,
+        "currency": "USD"
+      },
+      {
+        "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourcegroups/rg-prod-app/providers/microsoft.compute/virtualmachines/vm-app-01",
+        "subscriptionId": "11111111-1111-1111-1111-111111111111",
+        "service": "Virtual Machines",
+        "cost": 92.16,
+        "currency": "USD"
+      },
+      {
+        "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourcegroups/rg-prod-app/providers/microsoft.compute/virtualmachines/vm-legacy-01",
+        "subscriptionId": "11111111-1111-1111-1111-111111111111",
+        "service": "Virtual Machines",
+        "cost": 27.95,
+        "currency": "USD"
+      },
+      {
+        "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourcegroups/rg-prod-data/providers/microsoft.keyvault/vaults/kv-prod-atlas",
+        "subscriptionId": "11111111-1111-1111-1111-111111111111",
+        "service": "Key Vault",
+        "cost": 0.93,
+        "currency": "USD"
+      },
+      {
+        "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourcegroups/rg-prod-data/providers/microsoft.network/privateendpoints/pe-kv-prod-atlas",
+        "subscriptionId": "11111111-1111-1111-1111-111111111111",
+        "service": "Azure Private Link",
+        "cost": 7.2,
+        "currency": "USD"
+      },
+      {
+        "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourcegroups/rg-prod-data/providers/microsoft.network/privateendpoints/pe-stprodatlasdata",
+        "subscriptionId": "11111111-1111-1111-1111-111111111111",
+        "service": "Azure Private Link",
+        "cost": 7.2,
+        "currency": "USD"
+      },
+      {
+        "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourcegroups/rg-prod-data/providers/microsoft.sql/servers/sql-prod-atlas/databases/orders",
+        "subscriptionId": "11111111-1111-1111-1111-111111111111",
+        "service": "SQL Database",
+        "cost": 371.2,
+        "currency": "USD"
+      },
+      {
+        "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourcegroups/rg-prod-data/providers/microsoft.storage/storageaccounts/stprodatlasdata",
+        "subscriptionId": "11111111-1111-1111-1111-111111111111",
+        "service": "Bandwidth",
+        "cost": 4.12,
+        "currency": "USD"
+      },
+      {
+        "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourcegroups/rg-prod-data/providers/microsoft.storage/storageaccounts/stprodatlasdata",
+        "subscriptionId": "11111111-1111-1111-1111-111111111111",
+        "service": "Storage",
+        "cost": 86.4,
+        "currency": "USD"
+      },
+      {
+        "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourcegroups/rg-prod-network/providers/microsoft.network/publicipaddresses/pip-unused",
+        "subscriptionId": "11111111-1111-1111-1111-111111111111",
+        "service": "Virtual Network",
+        "cost": 3.6,
+        "currency": "USD"
+      },
+      {
+        "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourcegroups/rg-prod-network/providers/microsoft.network/virtualnetworks/vnet-prod",
+        "subscriptionId": "11111111-1111-1111-1111-111111111111",
+        "service": "Virtual Network",
+        "cost": 6.35,
+        "currency": "USD"
+      },
+      {
+        "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourcegroups/rg-prod-web/providers/microsoft.compute/disks/disk-old-data",
+        "subscriptionId": "11111111-1111-1111-1111-111111111111",
+        "service": "Storage",
+        "cost": 38.02,
+        "currency": "USD"
+      },
+      {
+        "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourcegroups/rg-prod-web/providers/microsoft.compute/disks/disk-vm-web-01-os",
+        "subscriptionId": "11111111-1111-1111-1111-111111111111",
+        "service": "Storage",
+        "cost": 19.71,
+        "currency": "USD"
+      },
+      {
+        "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourcegroups/rg-prod-web/providers/microsoft.compute/disks/disk-vm-web-02-os",
+        "subscriptionId": "11111111-1111-1111-1111-111111111111",
+        "service": "Storage",
+        "cost": 19.71,
+        "currency": "USD"
+      },
+      {
+        "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourcegroups/rg-prod-web/providers/microsoft.compute/virtualmachines/vm-web-01",
+        "subscriptionId": "11111111-1111-1111-1111-111111111111",
+        "service": "Bandwidth",
+        "cost": 6.18,
+        "currency": "USD"
+      },
+      {
+        "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourcegroups/rg-prod-web/providers/microsoft.compute/virtualmachines/vm-web-01",
+        "subscriptionId": "11111111-1111-1111-1111-111111111111",
+        "service": "Virtual Machines",
+        "cost": 138.24,
+        "currency": "USD"
+      },
+      {
+        "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourcegroups/rg-prod-web/providers/microsoft.compute/virtualmachines/vm-web-02",
+        "subscriptionId": "11111111-1111-1111-1111-111111111111",
+        "service": "Virtual Machines",
+        "cost": 69.12,
+        "currency": "USD"
+      },
+      {
+        "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourcegroups/rg-prod-web/providers/microsoft.network/loadbalancers/lb-web",
+        "subscriptionId": "11111111-1111-1111-1111-111111111111",
+        "service": "Load Balancer",
+        "cost": 18.25,
+        "currency": "USD"
+      },
+      {
+        "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourcegroups/rg-prod-web/providers/microsoft.network/publicipaddresses/pip-lb-web",
+        "subscriptionId": "11111111-1111-1111-1111-111111111111",
+        "service": "Virtual Network",
+        "cost": 3.6,
+        "currency": "USD"
+      },
+      {
+        "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourcegroups/rg-prod-web/providers/microsoft.network/publicipaddresses/pip-vm-web-01",
+        "subscriptionId": "11111111-1111-1111-1111-111111111111",
+        "service": "Virtual Network",
+        "cost": 3.6,
+        "currency": "USD"
+      },
+      {
+        "id": "/subscriptions/22222222-2222-2222-2222-222222222222/resourcegroups/rg-hub-monitor/providers/microsoft.operationalinsights/workspaces/law-atlas",
+        "subscriptionId": "22222222-2222-2222-2222-222222222222",
+        "service": "Log Analytics",
+        "cost": 212.75,
+        "currency": "USD"
+      },
+      {
+        "id": "/subscriptions/22222222-2222-2222-2222-222222222222/resourcegroups/rg-hub-network/providers/microsoft.network/azurefirewalls/afw-hub",
+        "subscriptionId": "22222222-2222-2222-2222-222222222222",
+        "service": "Azure Firewall",
+        "cost": 914.2,
+        "currency": "USD"
+      },
+      {
+        "id": "/subscriptions/22222222-2222-2222-2222-222222222222/resourcegroups/rg-hub-network/providers/microsoft.network/privatednszones/privatelink.blob.core.windows.net",
+        "subscriptionId": "22222222-2222-2222-2222-222222222222",
+        "service": "Azure DNS",
+        "cost": 0.5,
+        "currency": "USD"
+      },
+      {
+        "id": "/subscriptions/22222222-2222-2222-2222-222222222222/resourcegroups/rg-hub-network/providers/microsoft.network/publicipaddresses/pip-afw-hub",
+        "subscriptionId": "22222222-2222-2222-2222-222222222222",
+        "service": "Virtual Network",
+        "cost": 3.6,
+        "currency": "USD"
+      },
+      {
+        "id": "/subscriptions/22222222-2222-2222-2222-222222222222/resourcegroups/rg-hub-network/providers/microsoft.network/publicipaddresses/pip-vpn-hub",
+        "subscriptionId": "22222222-2222-2222-2222-222222222222",
+        "service": "Virtual Network",
+        "cost": 3.6,
+        "currency": "USD"
+      },
+      {
+        "id": "/subscriptions/22222222-2222-2222-2222-222222222222/resourcegroups/rg-hub-network/providers/microsoft.network/virtualnetworkgateways/vgw-hub",
+        "subscriptionId": "22222222-2222-2222-2222-222222222222",
+        "service": "VPN Gateway",
+        "cost": 136.8,
+        "currency": "USD"
+      },
+      {
+        "id": "/subscriptions/22222222-2222-2222-2222-222222222222/resourcegroups/rg-hub-network/providers/microsoft.network/virtualnetworks/vnet-hub",
+        "subscriptionId": "22222222-2222-2222-2222-222222222222",
+        "service": "Virtual Network",
+        "cost": 6.35,
+        "currency": "USD"
+      }
+    ],
+    "history": [
+      {
+        "from": "2026-06-01",
+        "to": "2026-06-30",
+        "subscriptionId": "11111111-1111-1111-1111-111111111111",
+        "currency": "USD",
+        "total": 768.35
+      },
+      {
+        "from": "2026-06-01",
+        "to": "2026-06-30",
+        "subscriptionId": "22222222-2222-2222-2222-222222222222",
+        "currency": "USD",
+        "total": 1236.9
+      },
+      {
+        "from": "2026-07-01",
+        "to": "2026-07-31",
+        "subscriptionId": "11111111-1111-1111-1111-111111111111",
+        "currency": "USD",
+        "total": 801.9
+      },
+      {
+        "from": "2026-07-01",
+        "to": "2026-07-31",
+        "subscriptionId": "22222222-2222-2222-2222-222222222222",
+        "currency": "USD",
+        "total": 1281.75
+      },
+      {
+        "from": "2026-08-01",
+        "to": "2026-08-31",
+        "subscriptionId": "11111111-1111-1111-1111-111111111111",
+        "currency": "USD",
+        "total": 826.44
+      },
+      {
+        "from": "2026-08-01",
+        "to": "2026-08-31",
+        "subscriptionId": "22222222-2222-2222-2222-222222222222",
+        "currency": "USD",
+        "total": 1290.3
+      },
+      {
+        "from": "2026-09-01",
+        "to": "2026-09-30",
+        "subscriptionId": "11111111-1111-1111-1111-111111111111",
+        "currency": "USD",
+        "total": 818.02
+      },
+      {
+        "from": "2026-09-01",
+        "to": "2026-09-30",
+        "subscriptionId": "22222222-2222-2222-2222-222222222222",
+        "currency": "USD",
+        "total": 1254.18
+      },
+      {
+        "from": "2026-10-01",
+        "to": "2026-10-31",
+        "subscriptionId": "11111111-1111-1111-1111-111111111111",
+        "currency": "USD",
+        "total": 835.96
+      },
+      {
+        "from": "2026-10-01",
+        "to": "2026-10-31",
+        "subscriptionId": "22222222-2222-2222-2222-222222222222",
+        "currency": "USD",
+        "total": 1285.3
+      },
+      {
+        "from": "2026-11-01",
+        "to": "2026-11-30",
+        "subscriptionId": "11111111-1111-1111-1111-111111111111",
+        "currency": "USD",
+        "total": 957.22
+      },
+      {
+        "from": "2026-11-01",
+        "to": "2026-11-30",
+        "subscriptionId": "22222222-2222-2222-2222-222222222222",
+        "currency": "USD",
+        "total": 1277.8
+      }
+    ]
+  },
+  "sections": {
+    "resources": {
+      "status": "ok",
+      "count": 40
+    },
+    "containers": {
+      "status": "ok",
+      "count": 12
+    },
+    "advisor": {
+      "status": "ok",
+      "count": 4
+    },
+    "policy": {
+      "status": "ok",
+      "count": 3
+    },
+    "security": {
+      "status": "ok",
+      "count": 4
+    },
+    "roleAssignments": {
+      "status": "ok",
+      "count": 7
+    },
+    "principals": {
+      "status": "ok",
+      "count": 2
+    },
+    "policyAssignments": {
+      "status": "ok",
+      "count": 3
+    },
+    "policyDefinitions": {
+      "status": "ok",
+      "count": 3
+    },
+    "policyExemptions": {
+      "status": "ok",
+      "count": 3
+    },
+    "secureScores": {
+      "status": "ok",
+      "count": 1
+    },
+    "defenderPlans": {
+      "status": "ok",
+      "count": 5
+    },
+    "roleDefinitions": {
+      "status": "ok",
+      "count": 5
+    },
+    "locks": {
+      "status": "ok",
+      "count": 3
+    },
+    "cost": {
+      "status": "ok",
+      "count": 28
+    }
+  }
+}

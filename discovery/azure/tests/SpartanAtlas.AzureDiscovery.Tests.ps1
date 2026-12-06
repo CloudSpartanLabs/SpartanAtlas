@@ -5,7 +5,7 @@
 BeforeAll {
     # Stubs so the module imports and mocks bind even where Az modules are not installed.
     if (-not (Get-Command Search-AzGraph -ErrorAction SilentlyContinue)) {
-        function global:Search-AzGraph { param($Query, $First, $SkipToken, $Subscription) }
+        function global:Search-AzGraph { param($Query, $First, $SkipToken, $Subscription, $ManagementGroup) }
     }
     if (-not (Get-Command Get-AzContext -ErrorAction SilentlyContinue)) {
         function global:Get-AzContext { param() }
@@ -35,14 +35,39 @@ Describe 'Initialize-SpartanAtlasAzModule' {
         Should -Invoke -ModuleName SpartanAtlas.AzureDiscovery Import-Module -Times 2
     }
     It 'installs a missing or too-old module for the current user when the user agrees' {
-        Mock -ModuleName SpartanAtlas.AzureDiscovery Get-Module { if ($Name -eq 'Az.Accounts') { [pscustomobject]@{ Name = $Name; Version = [version]'4.0.0' } } }
+        $script:Installed = @{}
+        Mock -ModuleName SpartanAtlas.AzureDiscovery Install-PSResource { $script:Installed["$Name"] = $true }
+        Mock -ModuleName SpartanAtlas.AzureDiscovery Get-Module { if ($script:Installed["$Name"]) { [pscustomobject]@{ Name = $Name; Version = [version]'9.9.9' } } elseif ($Name -eq 'Az.Accounts') { [pscustomobject]@{ Name = $Name; Version = [version]'4.0.0' } } }
         Mock -ModuleName SpartanAtlas.AzureDiscovery Read-Host { '' }
         Initialize-SpartanAtlasAzModule -Module $script:Need
         Should -Invoke -ModuleName SpartanAtlas.AzureDiscovery Install-PSResource -Times 2 -ParameterFilter { $Scope -eq 'CurrentUser' -and $Repository -eq 'PSGallery' }
         Should -Invoke -ModuleName SpartanAtlas.AzureDiscovery Install-PSResource -Times 1 -ParameterFilter { $Name -eq 'Az.Accounts' -and $Version -eq '[5.0.0, )' }
     }
-    It 'installs without asking when SPARTANATLAS_YES is 1' {
+    # Security review F18b.
+    It 'installs nothing when the input is closed and nothing said yes' {
         Mock -ModuleName SpartanAtlas.AzureDiscovery Get-Module { }
+        Mock -ModuleName SpartanAtlas.AzureDiscovery Read-Host { $null }
+        { Initialize-SpartanAtlasAzModule -Module $script:Need } | Should -Throw '*-Repository PSGallery*'
+        Should -Invoke -ModuleName SpartanAtlas.AzureDiscovery Install-PSResource -Times 0
+        Should -Invoke -ModuleName SpartanAtlas.AzureDiscovery Import-Module -Times 0
+    }
+    It 'does not install or update a module that already meets the minimum, so an exact version the user installed stays' {
+        Mock -ModuleName SpartanAtlas.AzureDiscovery Get-Module { [pscustomobject]@{ Name = $Name; Version = if ($Name -eq 'Az.Accounts') { [version]'5.0.0' } else { [version]'1.0.0' } } }
+        $env:SPARTANATLAS_YES = '1'
+        Initialize-SpartanAtlasAzModule -Module $script:Need
+        Should -Invoke -ModuleName SpartanAtlas.AzureDiscovery Install-PSResource -Times 0
+    }
+    It 'stops before importing when the install step did not leave the minimum version' {
+        Mock -ModuleName SpartanAtlas.AzureDiscovery Get-Module { }
+        $env:SPARTANATLAS_YES = '1'
+        { Initialize-SpartanAtlasAzModule -Module $script:Need } | Should -Throw '*still not installed after the install step*'
+        Should -Invoke -ModuleName SpartanAtlas.AzureDiscovery Install-PSResource -Times 1 -ParameterFilter { $Repository -eq 'PSGallery' -and $Scope -eq 'CurrentUser' }
+        Should -Invoke -ModuleName SpartanAtlas.AzureDiscovery Import-Module -Times 0
+    }
+    It 'installs without asking when SPARTANATLAS_YES is 1' {
+        $script:Installed = @{}
+        Mock -ModuleName SpartanAtlas.AzureDiscovery Install-PSResource { $script:Installed["$Name"] = $true }
+        Mock -ModuleName SpartanAtlas.AzureDiscovery Get-Module { if ($script:Installed["$Name"]) { [pscustomobject]@{ Name = $Name; Version = [version]'9.9.9' } } }
         Mock -ModuleName SpartanAtlas.AzureDiscovery Read-Host { throw 'should not ask' }
         $env:SPARTANATLAS_YES = '1'
         Initialize-SpartanAtlasAzModule -Module $script:Need
@@ -99,6 +124,8 @@ Describe 'ConvertFrom-SpartanAtlasResourceGroupId' {
 Describe 'Get-SpartanAtlasAzureInventory' {
     BeforeEach {
         Mock -ModuleName SpartanAtlas.AzureDiscovery Get-AzContext { [pscustomobject]@{ Name = 'fictional' } }
+        # A throttled request is retried after a pause; do not really wait in tests.
+        Mock -ModuleName SpartanAtlas.AzureDiscovery Wait-SpartanAtlasRetry { }
     }
 
     It 'follows the skip token across pages and keeps every resource' {
@@ -313,5 +340,37 @@ Describe 'Export-SpartanAtlasAzureInventory' {
             }
         }
         finally { Remove-Item -LiteralPath $out -ErrorAction SilentlyContinue }
+    }
+}
+
+Describe 'Fix round 1 regressions' {
+    # CR-34: a status number inside a name is not a status.
+    It 'classifies <Text> as <Kind>' -ForEach @(
+        @{ Text = "Resource 'vm-403' was not found"; Kind = 'other' }
+        @{ Text = 'The storage account st401 could not be read'; Kind = 'other' }
+        @{ Text = 'Status: 503 Service Unavailable while reading vm 429'; Kind = 'other' }
+        @{ Text = 'Response status code does not indicate success: 403 (Forbidden).'; Kind = 'permission' }
+        @{ Text = 'StatusCode: 403'; Kind = 'permission' }
+        @{ Text = 'HTTP 401'; Kind = 'authentication' }
+        @{ Text = 'Status: 429 (Too Many Requests)'; Kind = 'throttled' }
+        @{ Text = 'Operation returned an invalid status code 429'; Kind = 'throttled' }
+    ) {
+        $record = try { throw $Text } catch { $_ }
+        Get-SpartanAtlasErrorKind -ErrorRecord $record | Should -Be $Kind
+    }
+
+    # CR-29: a relative path is resolved by PowerShell, so a PowerShell drive works as the current location.
+    It 'writes to a relative path when the current location is a PowerShell drive' {
+        $root = Join-Path ([System.IO.Path]::GetTempPath()) "spartanatlas-drive-$([guid]::NewGuid())"
+        New-Item -ItemType Directory -Path $root | Out-Null
+        New-PSDrive -Name AtlasTest -PSProvider FileSystem -Root $root | Out-Null
+        Push-Location AtlasTest:/
+        try {
+            $file = [ordered]@{ format = 'spartanatlas.azure-inventory/v1'; resources = @() } | Export-SpartanAtlasAzureInventory -Path 'rel/inv.json'
+            $file.FullName | Should -Be (Join-Path $root 'rel' 'inv.json')
+            Test-Path -LiteralPath (Join-Path $root 'rel' 'inv.json') | Should -BeTrue
+            { [ordered]@{ format = 'x'; resources = @() } | Export-SpartanAtlasAzureInventory -Path 'rel/inv.json' } | Should -Throw '*exists*'
+        }
+        finally { Pop-Location; Remove-PSDrive -Name AtlasTest -ErrorAction SilentlyContinue; Remove-Item -LiteralPath $root -Recurse -Force -ErrorAction SilentlyContinue }
     }
 }

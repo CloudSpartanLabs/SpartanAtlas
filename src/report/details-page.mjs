@@ -7,8 +7,15 @@
 // the source of the PDF report (src/report/pdf.mjs). Self-contained: no scripts,
 // fonts or images from the network.
 
+import { scopeText as inventoryScopeText } from './shell.mjs';
+import { activeBranding, brandCoverHtml, brandCss, classificationSentence } from './branding.mjs';
 import { keyFacts, redact, flatten, SECRET_MARK } from './facts.mjs';
-import { RELATIONSHIP_TEXT } from '../providers/azure/normalize.mjs';
+import { nodeCosts, nodeCostText, costKindText } from '../analysis/cost.mjs';
+import { profileOf, sourceLabel } from '../providers/registry.mjs';
+import { scopeGovernanceHtml } from './governance-sections.mjs';
+import { governanceIndex } from '../analysis/access.mjs';
+import { runtimeHtml } from './runtime-table.mjs';
+import { childTables } from './child-table.mjs';
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
@@ -24,28 +31,14 @@ export function resourceAnchor(node) {
   return `r-${slug}-${hash(node.id)}`;
 }
 
-/** Map graph node id -> raw inventory record (subnets come from their virtual network). */
-export function recordsByNode(graph, inventory) {
-  const byArm = new Map(inventory.resources.map((r) => [String(r.id).toLowerCase(), r]));
-  const out = new Map();
-  for (const n of graph.nodes) {
-    const arm = String(n.nativeId).toLowerCase();
-    let rec = byArm.get(arm);
-    if (!rec && n.type === 'microsoft.network/virtualnetworks/subnets') {
-      const vnet = byArm.get(arm.replace(/\/subnets\/[^/]+$/, ''));
-      const s = vnet?.properties?.subnets?.find((x) => String(x.id).toLowerCase() === arm);
-      if (s) rec = { id: s.id, name: s.name, type: n.type, location: vnet.location, resourceGroup: vnet.resourceGroup, subscriptionId: vnet.subscriptionId, properties: s.properties ?? {} };
-    }
-    if (rec) out.set(n.id, rec);
-  }
-  return out;
+/** Map graph node id -> raw inventory record. How records are found is the provider's: the profile reads the inventory. */
+export function recordsByNode(graph, inventory, profile) {
+  return profileOf(profile ?? graph).inventory.recordsByNode(graph, inventory);
 }
 
-const TOP_LEVEL = ['id', 'name', 'type', 'location', 'resourceGroup', 'subscriptionId', 'kind', 'sku', 'zones', 'tags', 'identity', 'managedBy', 'plan'];
-
-function propertyTables(record) {
+function propertyTables(record, profile) {
   const { value, secrets } = redact(record);
-  const top = Object.fromEntries(TOP_LEVEL.filter((k) => value[k] !== undefined && value[k] !== null).map((k) => [k, value[k]]));
+  const top = Object.fromEntries(profile.inventory.topLevelFields.filter((k) => value[k] !== undefined && value[k] !== null).map((k) => [k, value[k]]));
   const sections = [{ title: 'Resource', rows: flatten(top) }];
   const props = value.properties ?? {};
   const scalars = Object.fromEntries(Object.entries(props).filter(([, v]) => v === null || typeof v !== 'object'));
@@ -82,7 +75,10 @@ const CATEGORY = new Map(CATEGORIES.map(([key, label]) => [key, label]));
 const catOf = (n) => (CATEGORY.has(n.category) ? n.category : 'other');
 const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
 // A CSS string for the running header; "<" is escaped so it cannot close the style element.
-const cssString = (s) => `"${String(s).slice(0, 90).replace(/[\\"]/g, '\\$&').replace(/[\r\n]+/g, ' ').replace(/</g, '\\3C ')}"`;
+// Everything outside plain printable ASCII, and the characters that could end a CSS
+// string or a style element (quote, backslash, <), is written as a CSS escape. A form
+// feed or other control character would otherwise end the string early.
+const cssString = (s) => `"${[...String(s).slice(0, 90).replace(/[\r\n]+/g, ' ')].map((ch) => (ch === '"' || ch === '\\' ? `\\${ch}` : ch === '<' ? '\\3C ' : /[ -~]/.test(ch) ? ch : `\\${ch.codePointAt(0).toString(16)} `)).join('')}"`;
 
 /**
  * @param opts.graph       validated graph (all groups, or one)
@@ -94,48 +90,77 @@ const cssString = (s) => `"${String(s).slice(0, 90).replace(/[\\"]/g, '\\$&').re
  * @param opts.generator   generator meta value
  * @param opts.iconDataUri optional page icon (a data: URI), also shown on the cover
  */
-export function detailsPage({ graph, inventory, title, subtitle, hrefFor, backLink, generator, iconDataUri }) {
+export function detailsPage({ graph, inventory, title, subtitle, hrefFor, backLink, generator, iconDataUri, profile: given }) {
+  const profile = profileOf(given ?? graph);
+  const t = profile.terms;
   const byId = new Map(graph.nodes.map((n) => [n.id, n]));
-  const records = recordsByNode(graph, inventory);
+  const records = recordsByNode(graph, inventory, profile);
   const members = new Set(graph.groups.flatMap((g) => g.members));
+  // With several subscriptions, two groups can share a name: say which subscription.
+  const accountNames = new Map((graph.containers ?? []).filter((c) => c.kind === 'account').map((c) => [String(c.nativeId ?? '').split('/').pop().toLowerCase(), c.name]));
+  const manyAccounts = new Set(graph.groups.map((g) => g.account).filter(Boolean)).size > 1;
   const groups = graph.groups
-    .map((g) => ({ name: g.name, nodes: g.members.map((m) => byId.get(m)).filter((n) => n && n.status === 'resolved') }))
+    .map((g) => ({ name: g.name, key: g.id, account: manyAccounts && g.account ? (accountNames.get(String(g.account).toLowerCase()) ?? g.account) : null, nodes: g.members.map((m) => byId.get(m)).filter((n) => n && n.status === 'resolved') }))
     .filter((g) => g.nodes.length)
-    .sort((a, b) => a.name.localeCompare(b.name));
+    .sort((a, b) => a.name.localeCompare(b.name) || String(a.account).localeCompare(String(b.account)));
+  const govIndex = graph.governance ? governanceIndex(graph) : null;
+  const findingsOf = new Map();
+  for (const f of graph.findings ?? []) {
+    if (f.node == null) continue;
+    if (!findingsOf.has(f.node)) findingsOf.set(f.node, []);
+    findingsOf.get(f.node).push(f);
+  }
+  const SEV_ORDER = ['high', 'medium', 'low', 'info'];
+  // Actual cost per resource, when the inventory has cost; shown as one more key fact.
+  const costOf = nodeCosts(graph);
+  const costPeriod = graph.costs?.period?.from && graph.costs?.period?.to ? `${graph.costs.period.from} to ${graph.costs.period.to}` : 'the period read';
   const ungrouped = graph.nodes.filter((n) => n.status === 'resolved' && !members.has(n.id) && graph.groups.length === 0);
-  if (ungrouped.length) groups.push({ name: 'No resource group', nodes: ungrouped, none: true });
+  if (ungrouped.length) groups.push({ name: `No ${t.group}`, nodes: ungrouped, none: true });
   const outside = graph.nodes.filter((n) => n.status === 'unresolved');
   for (const g of groups) g.nodes.sort((a, b) => a.typeLabel.localeCompare(b.typeLabel) || a.name.localeCompare(b.name));
 
   // Redact every record once, up front, so the summary pages can count secrets.
   const props = new Map();
-  for (const g of groups) for (const n of g.nodes) if (records.has(n.id)) props.set(n.id, propertyTables(records.get(n.id)));
+  for (const g of groups) for (const n of g.nodes) if (records.has(n.id)) props.set(n.id, propertyTables(records.get(n.id), profile));
   const secretsOf = (n) => props.get(n.id)?.secrets.length ?? 0;
   let secretResources = 0;
   let secretValues = 0;
   for (const p of props.values()) if (p.secrets.length) { secretResources++; secretValues += p.secrets.length; }
+  // Links per resource and per group, counted in one pass over the links: asking the
+  // whole list again for every resource is what made a large inventory slow.
+  const edgesOf = new Map(); // Map(node id -> its links, in the order of graph.edges)
+  const touch = (id, e) => { const list = edgesOf.get(id); if (list) list.push(e); else edgesOf.set(id, [e]); };
+  for (const e of graph.edges) { touch(e.from, e); if (e.to !== e.from) touch(e.to, e); }
+  const groupsOfNode = new Map();
+  for (const g of groups) for (const n of g.nodes) { const list = groupsOfNode.get(n.id); if (list) list.push(g); else groupsOfNode.set(n.id, [g]); }
+  for (const g of groups) g.links = 0;
+  for (const e of graph.edges) {
+    const from = groupsOfNode.get(e.from) ?? [];
+    for (const g of from) g.links++;
+    for (const g of groupsOfNode.get(e.to) ?? []) if (!from.includes(g)) g.links++;
+  }
   for (const g of groups) {
-    const ids = new Set(g.nodes.map((n) => n.id));
-    g.id = `g-${hash(g.name)}`;
-    g.links = graph.edges.filter((e) => ids.has(e.from) || ids.has(e.to)).length;
+    g.id = `g-${hash(g.key ?? g.name)}`;
     g.secrets = g.nodes.reduce((s, n) => s + secretsOf(n), 0);
     g.cats = CATEGORIES.map(([key]) => [key, g.nodes.filter((n) => catOf(n) === key).length]).filter(([, c]) => c);
   }
 
   const link = (n) => (records.has(n.id) && (members.has(n.id) || graph.groups.length === 0) ? `<a href="#${resourceAnchor(n)}">${esc(n.name)}</a>` : esc(n.name));
 
+  // Child and instance records are listed under the resource they belong to, not as resources of the group.
+  const kids = childTables(graph, { esc, table, factsOf: (c) => (records.has(c.id) ? keyFacts(records.get(c.id), profile) : []) });
   const resourceSection = (n) => {
     const rec = records.get(n.id);
     const cat = catOf(n);
-    const facts = rec ? keyFacts(rec) : [];
-    const factRows = [['Type', esc(n.typeLabel)], ['Resource group', esc(n.scope.group ?? '—')], ['Region', esc(n.scope.region ?? '—')], ...facts.map(([k, v]) => [esc(k), valueCell(v)])];
-    const links = graph.edges.filter((e) => e.from === n.id || e.to === n.id).map((e) => {
+    const facts = rec ? keyFacts(rec, profile) : [];
+    const factRows = [['Type', esc(n.typeLabel)], [t.Group, esc(n.scope.group ?? '—')], ['Region', esc(n.scope.region ?? '—')], ...facts.map(([k, v]) => [esc(k), valueCell(v)]), ...(costOf.has(n.id) ? [[esc(costKindText(graph.costs?.kind)), `${esc(nodeCostText(costOf.get(n.id)))}<span class="muted small"> · ${esc(costPeriod)}</span>`]] : [])];
+    const links = (edgesOf.get(n.id) ?? []).filter((e) => !(e.kind === 'parent' && kids.owns(n.id, e.from))).map((e) => {
       const out = e.from === n.id;
       const other = byId.get(out ? e.to : e.from);
-      const rel = RELATIONSHIP_TEXT[e.kind] ?? e.kind;
+      const rel = profile.relationshipText[e.kind] ?? e.kind;
       const text = out ? `${rel} →` : `← ${rel}`;
       const field = e.evidence.map((x) => x.field).join('; ');
-      const note = e.derivation === 'inferred' ? 'inferred from the resource ID' : other.status === 'unresolved' ? 'not in this inventory' : other.scope.group !== n.scope.group ? `in resource group ${esc(other.scope.group)}` : '';
+      const note = e.derivation === 'inferred' ? 'inferred from the resource ID' : other.status === 'unresolved' ? 'not in this inventory' : other.scope.group !== n.scope.group ? `in ${t.group} ${esc(other.scope.group)}` : '';
       return [`<span class="rel ${out ? 'out' : 'in'}">${esc(text)}</span>`, `${link(other)} <span class="muted type-note">${esc(other.typeLabel)}</span>`, `<code>${esc(field)}</code>${note ? ` <span class="muted">(${note})</span>` : ''}`];
     });
     let propsHtml = '';
@@ -149,6 +174,15 @@ export function detailsPage({ graph, inventory, title, subtitle, hrefFor, backLi
     }
     const diagram = hrefFor ? hrefFor(n) : null;
     const a = resourceAnchor(n);
+    const found = (findingsOf.get(n.id) ?? []).slice().sort((x, y) => SEV_ORDER.indexOf(x.severity) - SEV_ORDER.indexOf(y.severity));
+    const findingsHtml = found.length ? `<h4>Findings</h4>
+  ${table(found.map((f) => [`<span class="sev ${esc(f.severity)}">${esc(f.severity)}</span>`, `${esc(f.title)}${f.detail ? `<span class="muted type-note">${esc(f.detail)}</span>` : ''}`, esc(f.source === 'user-rule' ? 'Potential: your own rule' : f.certainty === 'reported' ? `Reported by ${sourceLabel(profile, f.source)}` : 'Potential: read from configuration')]), { head: ['Severity', 'Finding', 'Basis'], cls: 'links', cols: ['14%', '56%', '30%'] })}` : '';
+    // Only for an inventory with governance detail: role assignments, policy and locks that reach this resource.
+    let governanceHtml = '';
+    if (govIndex) {
+      const gv = scopeGovernanceHtml(graph, { kind: 'resource', id: n.id, node: n.id, name: n.name }, { profile, index: govIndex, table, tableClass: 'links' });
+      governanceHtml = `<h4>Access at or above this scope</h4>\n  ${gv.access}\n  <h4>Policy state</h4>\n  ${gv.policy}\n  <h4>Locks</h4>\n  ${gv.locks}`;
+    }
     return `<section class="resource cat-${cat}" id="${a}" aria-labelledby="${a}-h">
   <div class="res-top">
   <header class="res-head">
@@ -160,8 +194,11 @@ export function detailsPage({ graph, inventory, title, subtitle, hrefFor, backLi
   <h4>Key facts</h4>
   <dl class="facts">${factRows.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
   </div>
+  ${findingsHtml}
+  ${governanceHtml}
   <h4>Links</h4>
   ${links.length ? `${table(links, { head: ['Relationship', 'Resource', 'Field'], cls: 'links', cols: ['27%', '35%', '38%'] })}<p class="muted small">→ this resource names the other one. ← the other resource names this one.</p>` : '<p class="muted">No links found in the inventory.</p>'}
+  ${kids.under(n)}
   <details open><summary>All properties</summary>
   ${propsHtml || '<p class="muted">No properties recorded.</p>'}
   </details>
@@ -171,7 +208,7 @@ export function detailsPage({ graph, inventory, title, subtitle, hrefFor, backLi
   const catChips = (cats) => cats.map(([key, c]) => `<span class="chip cat-${key}">${esc(CATEGORY.get(key))} ${c}</span>`).join('');
   const body = groups.map((g) => `<section class="group" id="${g.id}" aria-labelledby="${g.id}-h">
 <header class="group-banner">
-<h2 id="${g.id}-h"><span class="eyebrow">${g.none ? 'Resources' : 'Resource group'}</span> ${esc(g.name)}</h2>
+<h2 id="${g.id}-h"><span class="eyebrow">${g.none ? 'Resources' : t.Group}${g.account ? ` · ${esc(g.account)}` : ''}</span> ${esc(g.name)}</h2>
 <p class="group-stats">${plural(g.nodes.length, 'resource')} · ${plural(g.links, 'link')} · ${g.secrets ? `${plural(g.secrets, 'secret')} hidden` : 'no secrets found'}</p>
 <p class="chips">${catChips(g.cats)}</p>
 </header>
@@ -180,21 +217,21 @@ ${g.nodes.map(resourceSection).join('\n')}
 
   const leader = (text, aside, href, cls = '') => `<a class="toc-row ${cls}" href="${href}"><span class="toc-text">${text}</span><span class="leader" aria-hidden="true"></span><span class="toc-aside">${aside}</span></a>`;
   const toc = groups.map((g) => `<li>${leader(esc(g.name), plural(g.nodes.length, 'resource'), `#${g.id}`, 'toc-group')}<ol>${g.nodes.map((n) => `<li>${leader(esc(n.name), esc(n.typeLabel), `#${resourceAnchor(n)}`, `cat-${catOf(n)}`)}</li>`).join('')}</ol></li>`).join('');
-  const outsideList = outside.length ? `<section class="group outside" aria-labelledby="outside-h"><header class="group-banner muted-banner"><h2 id="outside-h"><span class="eyebrow">Outside this inventory</span> Referenced resources</h2><p class="group-stats">A field in the inventory names these resources, but they were not read, usually because they are outside the scope or your account cannot read them.</p></header>${table(outside.map((n) => [esc(n.name), esc(n.typeLabel), esc(n.scope.group ?? '—')]), { head: ['Name', 'Type', 'Resource group'], cols: ['40%', '30%', '30%'], cls: 'list' })}</section>` : '';
+  const outsideList = outside.length ? `<section class="group outside" aria-labelledby="outside-h"><header class="group-banner muted-banner"><h2 id="outside-h"><span class="eyebrow">Outside this inventory</span> Referenced resources</h2><p class="group-stats">A field in the inventory names these resources, but they were not read, usually because they are outside the scope or your account cannot read them.</p></header>${table(outside.map((n) => [esc(n.name), esc(n.typeLabel), esc(n.scope.group ?? '—')]), { head: ['Name', 'Type', t.Group], cols: ['40%', '30%', '30%'], cls: 'list' })}</section>` : '';
 
   const count = groups.reduce((s, g) => s + g.nodes.length, 0);
   const scope = inventory.scope ?? {};
-  const scopeText = [scope.subscriptionName ?? scope.subscriptionId, scope.resourceGroup && `resource group ${scope.resourceGroup}`].filter(Boolean).join(', ') || 'not recorded';
+  const scopeText = inventoryScopeText(inventory);
   const summary = [
     ['Scope', esc(scopeText)],
     ['Retrieved', esc(inventory.retrievedAt ?? 'not recorded')],
-    ['Resources', `${count} in ${plural(groups.length, 'resource group')}`],
+    ['Resources', `${count} in ${plural(groups.length, t.group)}${kids.count ? `, and ${plural(kids.count, 'child record')} listed under them` : ''}`],
     ['Links', String(graph.edges.length)],
     ['Secrets', secretValues ? `${secretValues} value${secretValues === 1 ? '' : 's'} in ${plural(secretResources, 'resource')}, not shown` : 'None found'],
   ];
   const stats = [
     ['Resources', count],
-    ['Resource groups', groups.length],
+    [t.Groups, groups.length],
     ['Links', graph.edges.length],
     ['Secrets hidden', secretValues],
   ];
@@ -210,6 +247,7 @@ ${g.nodes.map(resourceSection).join('\n')}
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="generator" content="${esc(generator)}">
 ${iconDataUri ? `<link rel="icon" type="image/png" href="${iconDataUri}">\n` : ''}<title>${esc(title)}</title>
@@ -288,7 +326,7 @@ ${iconDataUri ? `<link rel="icon" type="image/png" href="${iconDataUri}">\n` : '
   .leader { flex: 1 1 1.5rem; min-width: 1.5rem; border-bottom: 1.5px dotted var(--line); transform: translateY(-0.28em); }
   .toc-aside { flex: 0 1 auto; max-width: 45%; text-align: right; color: var(--muted); font-size: 0.82rem; font-weight: 400; overflow-wrap: anywhere; }
 
-  /* Resource groups and resources */
+  /* Groups and resources */
   .group-banner { position: relative; margin: 3rem 0 1rem; padding: 1.1rem 1.35rem 1rem 1.6rem; border-radius: 0.75rem; background: linear-gradient(135deg, var(--brand) 0%, var(--brand-2) 100%); color: #f1f5f9; overflow: hidden; }
   .group-banner::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: var(--accent); }
   .group-banner h2 { color: #fff; }
@@ -331,6 +369,8 @@ ${iconDataUri ? `<link rel="icon" type="image/png" href="${iconDataUri}">\n` : '
   .rel.out { border-left: 3px solid var(--link); }
   .rel.in { border-left: 3px solid var(--muted); }
   .type-note { display: block; font-size: 0.78rem; }
+  .sev { display: inline-block; font-size: 0.7rem; font-weight: 700; padding: 0 0.5rem; border-radius: 999px; border: 1px solid currentColor; text-transform: uppercase; letter-spacing: 0.04em; }
+  .sev.high { color: #b91c1c; } .sev.medium { color: #b45309; } .sev.low { color: #1d4ed8; } .sev.info { color: var(--muted); }
   .secret { font-style: italic; color: var(--warn-fg); background: var(--warn-bg); padding: 0 0.3em; border-radius: 0.25rem; }
   .secrets { background: var(--warn-bg); color: var(--warn-fg); border-left: 4px solid var(--warn-line); border-radius: 0.4rem; padding: 0.55rem 0.8rem; margin: 0.75rem 0 0.25rem; font-size: 0.85rem; }
   .secrets code { background: rgb(255 255 255 / 45%); }
@@ -349,8 +389,8 @@ ${iconDataUri ? `<link rel="icon" type="image/png" href="${iconDataUri}">\n` : '
   @media print {
     :root { color-scheme: light; --fg: #0f172a; --muted: #4b5568; --bg: #fff; --panel: #fff; --line: #d5dce6; --zebra: #f6f8fb; --head: #eef2f7; --link: #0b5f73; --warn-bg: #fff3cd; --warn-fg: #5c3b00; --warn-line: #d69e2e; --code: #f1f4f8; --brand: #111c2e; --brand-2: #1b2a44; --shadow: none; ${catVars(2)} }
     @page { size: A4; margin: 17mm 13mm 16mm;
-      @top-left { content: ${cssString(title)}; font: 7.5pt system-ui, sans-serif; color: #64748b; vertical-align: bottom; padding-bottom: 3mm; }
-      @top-right { content: "Confidential – contains infrastructure details"; font: 7.5pt system-ui, sans-serif; color: #64748b; vertical-align: bottom; padding-bottom: 3mm; }
+      @top-left { content: ${activeBranding()?.organization ? `${cssString(activeBranding().organization)} " · " ` : ''}${cssString(title)}; font: 7.5pt system-ui, sans-serif; color: #64748b; vertical-align: bottom; padding-bottom: 3mm; }
+      @top-right { content: ${activeBranding()?.classification ? cssString(activeBranding().classification) : '"Confidential – contains infrastructure details"'}; font: 7.5pt system-ui, sans-serif; color: #64748b; vertical-align: bottom; padding-bottom: 3mm; }
       @bottom-left { content: ${cssString(generator ?? 'SpartanAtlas')} " · read-only"; font: 7.5pt system-ui, sans-serif; color: #64748b; vertical-align: top; padding-top: 3mm; }
       @bottom-right { content: "Page " counter(page) " of " counter(pages); font: 7.5pt system-ui, sans-serif; color: #64748b; vertical-align: top; padding-top: 3mm; }
     }
@@ -395,14 +435,14 @@ ${iconDataUri ? `<link rel="icon" type="image/png" href="${iconDataUri}">\n` : '
     table { font-size: 8.3pt; }
     th, td { padding: 1.2mm 2mm; }
   }
-</style>
+${brandCss(activeBranding())}</style>
 </head>
 <body>
 <main id="top">
 ${backLink ? `<p class="back"><a href="${esc(backLink.href)}">← ${esc(backLink.label)}</a></p>\n` : ''}<header class="cover" aria-labelledby="report-title">
 <div class="cover-band">
-<p class="brand">${iconDataUri ? `<img src="${iconDataUri}" alt="" width="48" height="48">` : ''}<span><span class="brand-name">SpartanAtlas</span><span class="brand-tag">Cloud inventory and dependency mapping</span></span></p>
-<span class="eyebrow">Azure resource report</span>
+${brandCoverHtml(activeBranding(), iconDataUri, 'Cloud inventory and dependency mapping')}
+<span class="eyebrow">${esc(t.resourceReport)}</span>
 <h1 id="report-title">${esc(title)}</h1>
 <p class="lede">${esc(subtitle)}</p>
 </div>
@@ -411,10 +451,10 @@ ${backLink ? `<p class="back"><a href="${esc(backLink.href)}">← ${esc(backLink
 <div><dt>Scope</dt><dd>${esc(scopeText)}</dd></div>
 <div><dt>Retrieved</dt><dd>${esc(inventory.retrievedAt ?? 'not recorded')}</dd></div>
 <div><dt>Generated by</dt><dd>${esc(generator ?? 'SpartanAtlas')}</dd></div>
-<div><dt>Method</dt><dd>Read-only Azure Resource Graph export</dd></div>
+<div><dt>Method</dt><dd>${esc(t.method)}</dd></div>
 </dl>
 <ul class="stats" aria-label="Totals">${stats.map(([label, v]) => `<li${label === 'Secrets hidden' && v ? ' class="warn"' : ''}><span class="stat-value">${v}</span><span class="stat-label">${label}</span></li>`).join('')}</ul>
-<p class="confidential" role="note"><span><strong>Confidential – contains infrastructure details.</strong> Names, addresses and settings in this report describe the infrastructure in scope. Share it only with people who need it. Secret values are never included.</span></p>
+<p class="confidential" role="note"><span><strong>${esc(classificationSentence(activeBranding()))}</strong> Names, addresses and settings in this report describe the infrastructure in scope. Share it only with people who need it. Secret values are never included.</span></p>
 </div>
 </header>
 <section class="exec" aria-labelledby="exec-h">
@@ -422,14 +462,16 @@ ${backLink ? `<p class="back"><a href="${esc(backLink.href)}">← ${esc(backLink
 <div class="panel">${table(summary, { cls: 'summary', cols: ['30%', '70%'] })}</div>
 <div class="exec-grid">
 <div class="panel"><h3>Resources by category</h3><ul class="bars" aria-label="Resources by category">${bars}</ul></div>
-<div class="panel rg-panel"><h3>Resources by resource group</h3>${table(rgRows, { head: ['Resource group', 'Resources', 'Links', 'Secrets'], cls: 'rg', cols: ['49%', '17%', '17%', '17%'] })}</div>
+<div class="panel rg-panel"><h3>Resources by ${esc(t.group)}</h3>${table(rgRows, { head: [t.Group, 'Resources', 'Links', 'Secrets'], cls: 'rg', cols: ['49%', '17%', '17%', '17%'] })}</div>
 </div>
-<p class="note">Values that look like passwords, keys, tokens or connection strings are replaced with “${esc(SECRET_MARK)}”. Only the names of those properties are listed. Everything else is shown as Azure Resource Graph returned it. A link counts once for each resource group it touches.</p>
+<p class="note">Values that look like passwords, keys, tokens or connection strings are replaced with “${esc(SECRET_MARK)}”. Only the names of those properties are listed. ${esc(profile.text.shownAsReturned)} A link counts once for each ${esc(t.group)} it touches.</p>
 </section>
-<nav class="toc panel" aria-labelledby="toc-h"><div class="page-head"><span class="eyebrow">${plural(groups.length, 'resource group')} · ${plural(count, 'resource')}</span><h2 id="toc-h">Contents</h2></div><ol>${toc}</ol></nav>
+<nav class="toc panel" aria-labelledby="toc-h"><div class="page-head"><span class="eyebrow">${plural(groups.length, t.group)} · ${plural(count, 'resource')}</span><h2 id="toc-h">Contents</h2></div><ol>${toc}</ol></nav>
 ${body}
+${runtimeHtml(graph, { esc })}
+${kids.orphans()}
 ${outsideList}
-<p class="muted end">Generated by SpartanAtlas. Read-only: nothing here was changed in Azure.</p>
+<p class="muted end">Generated by SpartanAtlas. ${esc(profile.text.nothingChanged)}</p>
 </main>
 </body>
 </html>

@@ -7,8 +7,16 @@ out/
 *.delivery.json
 # Real inventories never belong in the repository
 inventories/
+snapshots/
 *.inventory.json
 # Working notes and agent instructions stay outside the repository
 docs/HANDOFF.md
 AGENTS.md
 docs/decisions/0003-tooling-outside-runtime.md
+# What a scheduled run leaves in the folder it runs in, and its configuration (yours, not the project's)
+logs/
+run.json
+last-run.json
+spartanatlas.config.json
+# Local development notes
+.spartanatlas-dev/

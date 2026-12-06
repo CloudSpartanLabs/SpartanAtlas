@@ -1,0 +1,21 @@
+{
+  "schema": "spartanatlas.document-template/v1",
+  "name": "security-review",
+  "description": "Fictional example: a quarterly security review pack.",
+  "title": "Quarterly security review",
+  "subtitle": "Prepared from one read-only inventory. Findings marked potential are prompts to check, not confirmed issues.",
+  "profile": "security",
+  "detail": "standard",
+  "classification": "Internal - security team",
+  "pageBreaks": "sections",
+  "sections": [
+    "overview",
+    { "id": "findings", "title": "Findings to review this quarter", "intro": "Start here. Reported findings come from the provider's own services; potential findings were read from configuration and were not tested." },
+    { "id": "access", "title": "Who has access", "tables": ["access-counts", "by-scope", "role-assignments", "inherited"] },
+    "governance",
+    { "id": "network", "pageBreakBefore": true },
+    "changes",
+    "scope",
+    "limits"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "format": "spartanatlas.diagram-template/v1",
+  "description": "The default diagram template, written out. Copy it, change what you need, and pass it to render with --diagram-template.",
+  "diagrams": ["overview", "hierarchy", "accounts", "groups", "resource", "network", "identity", "security", "dependency", "cross-boundary", "applications", "by-region", "by-category"],
+  "overlays": { "security": false, "change": true, "cost": false, "crossBoundary": false },
+  "colours": {},
+  "limits": { "maxNodes": 400, "perBox": 48 },
+  "depth": 2
+}

@@ -1,0 +1,45 @@
+{
+  "note": "Fictional advisorresources rows, as projected by the discovery query.",
+  "data": [
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-demo/providers/Microsoft.Storage/storageAccounts/statlasdemo01/providers/Microsoft.Advisor/recommendations/aaaaaaaa-0000-0000-0000-000000000001",
+      "resourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-demo/providers/Microsoft.Storage/storageAccounts/statlasdemo01",
+      "category": "Security",
+      "impact": "High",
+      "problem": "Storage account allows public blob access",
+      "solution": "Disable public blob access"
+    },
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-demo/providers/Microsoft.Storage/storageAccounts/statlasdemo02/providers/Microsoft.Advisor/recommendations/aaaaaaaa-0000-0000-0000-000000000002",
+      "resourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-demo/providers/Microsoft.Storage/storageAccounts/statlasdemo02",
+      "category": "Cost",
+      "impact": "Medium",
+      "problem": "Storage account uses a costlier redundancy than needed",
+      "solution": "Review the redundancy setting"
+    },
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-demo-2/providers/Microsoft.Compute/virtualMachines/vm-atlas-other/providers/Microsoft.Advisor/recommendations/aaaaaaaa-0000-0000-0000-000000000003",
+      "resourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-demo-2/providers/Microsoft.Compute/virtualMachines/vm-atlas-other",
+      "category": "Reliability",
+      "impact": "Low",
+      "problem": "Virtual machine is not in an availability zone",
+      "solution": "Move the virtual machine to a zone"
+    },
+    {
+      "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rg-atlas-data/providers/Microsoft.Storage/storageAccounts/statlasdata01/providers/Microsoft.Advisor/recommendations/aaaaaaaa-0000-0000-0000-000000000004",
+      "resourceId": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rg-atlas-data/providers/Microsoft.Storage/storageAccounts/statlasdata01",
+      "category": "Performance",
+      "impact": "Medium",
+      "problem": "Storage account is throttled",
+      "solution": "Review the access pattern"
+    },
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/providers/Microsoft.Advisor/recommendations/aaaaaaaa-0000-0000-0000-000000000005",
+      "resourceId": "/subscriptions/00000000-0000-0000-0000-000000000000",
+      "category": "OperationalExcellence",
+      "impact": "Low",
+      "problem": "Subscription has no service health alert",
+      "solution": "Create a service health alert"
+    }
+  ]
+}

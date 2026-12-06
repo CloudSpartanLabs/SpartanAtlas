@@ -1,0 +1,32 @@
+{
+  "note": "Fictional recoveryservicesresources rows: a protected item and a backup policy.",
+  "data": [
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-demo/providers/Microsoft.RecoveryServices/vaults/rsv-atlas/backupFabrics/Azure/protectionContainers/IaasVMContainer;iaasvmcontainerv2;rg-atlas-demo;vm-atlas-web/protectedItems/VM;iaasvmcontainerv2;rg-atlas-demo;vm-atlas-web",
+      "name": "VM;iaasvmcontainerv2;rg-atlas-demo;vm-atlas-web",
+      "type": "microsoft.recoveryservices/vaults/backupfabrics/protectioncontainers/protecteditems",
+      "tenantId": "33333333-3333-3333-3333-333333333333",
+      "location": "westus2",
+      "resourceGroup": "rg-atlas-demo",
+      "subscriptionId": "00000000-0000-0000-0000-000000000000",
+      "properties": {
+        "protectedItemType": "Microsoft.Compute/virtualMachines",
+        "sourceResourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-demo/providers/Microsoft.Compute/virtualMachines/vm-atlas-web",
+        "policyId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-demo/providers/Microsoft.RecoveryServices/vaults/rsv-atlas/backupPolicies/DefaultPolicy",
+        "protectionState": "Protected"
+      }
+    },
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-atlas-demo/providers/Microsoft.RecoveryServices/vaults/rsv-atlas/backupPolicies/DefaultPolicy",
+      "name": "DefaultPolicy",
+      "type": "microsoft.recoveryservices/vaults/backuppolicies",
+      "tenantId": "33333333-3333-3333-3333-333333333333",
+      "location": "westus2",
+      "resourceGroup": "rg-atlas-demo",
+      "subscriptionId": "00000000-0000-0000-0000-000000000000",
+      "properties": {
+        "backupManagementType": "AzureIaasVM"
+      }
+    }
+  ]
+}

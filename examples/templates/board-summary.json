@@ -1,0 +1,15 @@
+{
+  "schema": "spartanatlas.document-template/v1",
+  "name": "board-summary",
+  "description": "Fictional example: a short summary with no page break between sections.",
+  "title": "Cloud estate summary",
+  "profile": "executive",
+  "detail": "summary",
+  "pageBreaks": "none",
+  "sections": [
+    "overview",
+    { "id": "cost", "tables": ["cost-totals", "cost-by-account", "cost-trend"] },
+    { "id": "findings", "title": "What needs a decision", "tables": ["by-severity", "by-basis"] },
+    "limits"
+  ]
+}

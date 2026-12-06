@@ -1,0 +1,25 @@
+{
+  "note": "Fictional Defender for Cloud secure scores, one per subscription.",
+  "data": [
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/providers/Microsoft.Security/secureScores/ascScore",
+      "name": "ascScore",
+      "subscriptionId": "00000000-0000-0000-0000-000000000000",
+      "displayName": "ASC score",
+      "current": 38.5,
+      "max": 58,
+      "percentage": 0.6638,
+      "weight": 120
+    },
+    {
+      "id": "/subscriptions/11111111-1111-1111-1111-111111111111/providers/Microsoft.Security/secureScores/ascScore",
+      "name": "ascScore",
+      "subscriptionId": "11111111-1111-1111-1111-111111111111",
+      "displayName": "ASC score",
+      "current": 0,
+      "max": 0,
+      "percentage": 0,
+      "weight": 0
+    }
+  ]
+}

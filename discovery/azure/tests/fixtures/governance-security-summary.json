@@ -1,0 +1,17 @@
+{
+  "note": "Fictional Defender for Cloud assessment counts by status.",
+  "data": [
+    {
+      "state": "Healthy",
+      "records": 25
+    },
+    {
+      "state": "Unhealthy",
+      "records": 3
+    },
+    {
+      "state": "NotApplicable",
+      "records": 6
+    }
+  ]
+}

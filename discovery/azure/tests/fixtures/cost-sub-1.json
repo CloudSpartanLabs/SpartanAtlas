@@ -1,0 +1,37 @@
+{
+  "note": "Fictional single-page answer for subscription 1, with one row.",
+  "body": {
+    "id": "subscriptions/11111111-1111-1111-1111-111111111111/providers/Microsoft.CostManagement/query/aaaaaaaa-0000-0000-0000-000000000001",
+    "name": "aaaaaaaa-0000-0000-0000-000000000001",
+    "type": "Microsoft.CostManagement/query",
+    "properties": {
+      "nextLink": null,
+      "columns": [
+        {
+          "name": "PreTaxCost",
+          "type": "Number"
+        },
+        {
+          "name": "ResourceId",
+          "type": "String"
+        },
+        {
+          "name": "ServiceName",
+          "type": "String"
+        },
+        {
+          "name": "Currency",
+          "type": "String"
+        }
+      ],
+      "rows": [
+        [
+          7.25,
+          "/subscriptions/11111111-1111-1111-1111-111111111111/resourcegroups/rg-atlas-data/providers/microsoft.storage/storageaccounts/statlasdata01",
+          "Storage",
+          "EUR"
+        ]
+      ]
+    }
+  }
+}

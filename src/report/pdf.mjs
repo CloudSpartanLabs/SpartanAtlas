@@ -9,6 +9,7 @@
 // never read or changed. The folder is removed afterwards.
 
 import { spawnSync } from 'node:child_process';
+import { childEnv } from '../util/child-env.mjs';
 import { existsSync, mkdtempSync, rmSync, statSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { join, posix, win32 } from 'node:path';
@@ -70,7 +71,7 @@ export function firstPathLine(stdout) {
 
 function onPath(cmd, platform = process.platform) {
   if (cmd.includes('/') || cmd.includes('\\')) return existsSync(cmd) ? cmd : null;
-  const r = spawnSync(platform === 'win32' ? 'where' : 'which', [cmd], { encoding: 'utf8', windowsHide: true });
+  const r = spawnSync(platform === 'win32' ? 'where' : 'which', [cmd], { encoding: 'utf8', windowsHide: true, env: childEnv() });
   if (r.status !== 0) return null;
   const found = firstPathLine(r.stdout);
   return found && existsSync(found) ? found : null;
@@ -145,6 +146,8 @@ export function printToPdf(htmlPath, pdfPath, { browser = findBrowser(), timeout
   try {
     r = spawnSync(browser, printArgs(htmlPath, pdfPath, profile), {
       encoding: 'utf8', timeout: timeoutMs, windowsHide: true, maxBuffer: 16 * 1024 * 1024,
+      // The browser needs no credential this process may have been given.
+      env: childEnv(),
     });
     // The browser has exited; allow a moment for the finished file to appear.
     if (!r.error) waitForFile(pdfPath, 5000);

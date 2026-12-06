@@ -1,0 +1,54 @@
+# What never goes into the image build context. Inventories, output and snapshots
+# reach a container only through volumes you mount at run time.
+.git
+.github
+.gitignore
+.dockerignore
+Dockerfile
+
+# Your data and generated files
+out/
+inventories/
+snapshots/
+logs/
+*.inventory.json
+spartanatlas.config.json
+run.json
+last-run.json
+
+# Working notes and tooling that are not part of the product
+.spartanatlas-dev/
+AGENTS.md
+CLAUDE.md
+docs/HANDOFF.md
+docs/decisions/0003-tooling-outside-runtime.md
+spartanatlas-meta-prompt.txt
+.claude/
+.vscode/
+.idea/
+
+# Fetched during the build (pinned and verified by scripts/setup.mjs), not copied in
+vendor/
+node_modules/
+
+# Not needed to run
+demo/
+docs/
+test/
+discovery/azure/tests/
+assets/screenshots/
+install.sh
+install.ps1
+*.md
+!LICENSE
+!THIRD_PARTY_NOTICES.md
+
+# Nothing that could be a credential
+.env
+.env.*
+*.pem
+*.pfx
+*.p12
+*.key
+*.cer
+*.crt

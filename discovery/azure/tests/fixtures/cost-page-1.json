@@ -1,0 +1,43 @@
+{
+  "note": "Fictional first page of a Cost Management query answer for subscription 0. Resource IDs are lower case, as Cost Management returns them.",
+  "body": {
+    "id": "subscriptions/00000000-0000-0000-0000-000000000000/providers/Microsoft.CostManagement/query/aaaaaaaa-0000-0000-0000-000000000001",
+    "name": "aaaaaaaa-0000-0000-0000-000000000001",
+    "type": "Microsoft.CostManagement/query",
+    "properties": {
+      "nextLink": "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000000/providers/Microsoft.CostManagement/query?api-version=2026-06-01&$skiptoken=AQAAAA%3D%3D",
+      "columns": [
+        {
+          "name": "PreTaxCost",
+          "type": "Number"
+        },
+        {
+          "name": "ResourceId",
+          "type": "String"
+        },
+        {
+          "name": "ServiceName",
+          "type": "String"
+        },
+        {
+          "name": "Currency",
+          "type": "String"
+        }
+      ],
+      "rows": [
+        [
+          12.345678,
+          "/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-demo/providers/microsoft.storage/storageaccounts/statlasdemo01",
+          "Storage",
+          "USD"
+        ],
+        [
+          0.5,
+          "/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-atlas-demo/providers/microsoft.storage/storageaccounts/statlasdemo01",
+          "Bandwidth",
+          "USD"
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,177 @@
+{
+  "format": "spartanatlas.azure-inventory/v1",
+  "provider": "azure",
+  "source": "fixture",
+  "note": "Fictional inventory for tests: two subscriptions billed in two currencies (USD and EUR). Every name and ID is invented.",
+  "scope": {
+    "subscriptions": [
+      {
+        "id": "11111111-1111-1111-1111-111111111111",
+        "name": "Contoso US (fictional)"
+      },
+      {
+        "id": "22222222-2222-2222-2222-222222222222",
+        "name": "Contoso Europe (fictional)"
+      }
+    ]
+  },
+  "retrievedAt": "2026-12-05T00:00:00Z",
+  "resources": [
+    {
+      "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rg-contoso-us/providers/Microsoft.Compute/virtualMachines/vm-contoso-us",
+      "name": "vm-contoso-us",
+      "type": "microsoft.compute/virtualmachines",
+      "location": "eastus2",
+      "resourceGroup": "rg-contoso-us",
+      "subscriptionId": "11111111-1111-1111-1111-111111111111",
+      "tags": {
+        "CostCenter": "CC-100",
+        "env": "prod"
+      },
+      "properties": {
+        "hardwareProfile": {
+          "vmSize": "Standard_D2s_v5"
+        }
+      }
+    },
+    {
+      "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rg-contoso-us/providers/Microsoft.Sql/servers/sql-contoso-us",
+      "name": "sql-contoso-us",
+      "type": "microsoft.sql/servers",
+      "location": "eastus2",
+      "resourceGroup": "rg-contoso-us",
+      "subscriptionId": "11111111-1111-1111-1111-111111111111",
+      "tags": {
+        "costcenter": "CC-200"
+      },
+      "properties": {
+        "version": "12.0",
+        "publicNetworkAccess": "Disabled"
+      }
+    },
+    {
+      "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rg-contoso-us/providers/Microsoft.Storage/storageAccounts/stcontosous",
+      "name": "stcontosous",
+      "type": "microsoft.storage/storageaccounts",
+      "location": "eastus2",
+      "resourceGroup": "rg-contoso-us",
+      "subscriptionId": "11111111-1111-1111-1111-111111111111",
+      "properties": {
+        "allowBlobPublicAccess": false,
+        "publicNetworkAccess": "Disabled",
+        "minimumTlsVersion": "TLS1_2"
+      }
+    },
+    {
+      "id": "/subscriptions/22222222-2222-2222-2222-222222222222/resourceGroups/rg-contoso-eu/providers/Microsoft.Compute/virtualMachines/vm-contoso-eu",
+      "name": "vm-contoso-eu",
+      "type": "microsoft.compute/virtualmachines",
+      "location": "westeurope",
+      "resourceGroup": "rg-contoso-eu",
+      "subscriptionId": "22222222-2222-2222-2222-222222222222",
+      "tags": {
+        "costCenter": "CC-100"
+      },
+      "properties": {
+        "hardwareProfile": {
+          "vmSize": "Standard_D2s_v5"
+        }
+      }
+    },
+    {
+      "id": "/subscriptions/22222222-2222-2222-2222-222222222222/resourceGroups/rg-contoso-eu/providers/Microsoft.Compute/disks/disk-contoso-eu-old",
+      "name": "disk-contoso-eu-old",
+      "type": "microsoft.compute/disks",
+      "location": "westeurope",
+      "resourceGroup": "rg-contoso-eu",
+      "subscriptionId": "22222222-2222-2222-2222-222222222222",
+      "sku": {
+        "name": "Premium_LRS"
+      },
+      "properties": {
+        "diskState": "Unattached",
+        "diskSizeGB": 128
+      }
+    }
+  ],
+  "cost": {
+    "kind": "actual",
+    "period": {
+      "name": "LastMonth",
+      "from": "2026-11-01",
+      "to": "2026-11-30"
+    },
+    "subscriptions": [
+      {
+        "subscriptionId": "11111111-1111-1111-1111-111111111111",
+        "currency": "USD",
+        "total": 335.5
+      },
+      {
+        "subscriptionId": "22222222-2222-2222-2222-222222222222",
+        "currency": "EUR",
+        "total": 120.25
+      }
+    ],
+    "resources": [
+      {
+        "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourcegroups/rg-contoso-us/providers/microsoft.compute/virtualmachines/vm-contoso-us",
+        "subscriptionId": "11111111-1111-1111-1111-111111111111",
+        "service": "Virtual Machines",
+        "cost": 100,
+        "currency": "USD"
+      },
+      {
+        "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourcegroups/rg-contoso-us/providers/microsoft.compute/virtualmachines/vm-contoso-us",
+        "subscriptionId": "11111111-1111-1111-1111-111111111111",
+        "service": "Bandwidth",
+        "cost": 5.5,
+        "currency": "USD"
+      },
+      {
+        "id": "/SUBSCRIPTIONS/11111111-1111-1111-1111-111111111111/RESOURCEGROUPS/RG-CONTOSO-US/PROVIDERS/MICROSOFT.STORAGE/STORAGEACCOUNTS/STCONTOSOUS",
+        "subscriptionId": "11111111-1111-1111-1111-111111111111",
+        "service": "Storage",
+        "cost": 20,
+        "currency": "USD"
+      },
+      {
+        "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourcegroups/rg-contoso-us/providers/microsoft.sql/servers/sql-contoso-us/databases/orders",
+        "subscriptionId": "11111111-1111-1111-1111-111111111111",
+        "service": "SQL Database",
+        "cost": 200,
+        "currency": "USD"
+      },
+      {
+        "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourcegroups/rg-contoso-us/providers/microsoft.compute/virtualmachines/vm-contoso-gone",
+        "subscriptionId": "11111111-1111-1111-1111-111111111111",
+        "service": "Virtual Machines",
+        "cost": 10,
+        "currency": "USD"
+      },
+      {
+        "id": "/subscriptions/22222222-2222-2222-2222-222222222222/resourcegroups/rg-contoso-eu/providers/microsoft.compute/virtualmachines/vm-contoso-eu",
+        "subscriptionId": "22222222-2222-2222-2222-222222222222",
+        "service": "Virtual Machines",
+        "cost": 90,
+        "currency": "EUR"
+      },
+      {
+        "id": "/subscriptions/22222222-2222-2222-2222-222222222222/resourcegroups/rg-contoso-eu/providers/microsoft.compute/disks/disk-contoso-eu-old",
+        "subscriptionId": "22222222-2222-2222-2222-222222222222",
+        "service": "Storage",
+        "cost": 30.25
+      }
+    ]
+  },
+  "sections": {
+    "resources": {
+      "status": "ok",
+      "count": 5
+    },
+    "cost": {
+      "status": "ok",
+      "count": 7
+    }
+  }
+}

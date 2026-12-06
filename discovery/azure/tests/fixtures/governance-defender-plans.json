@@ -1,0 +1,26 @@
+{
+  "note": "Fictional Defender for Cloud plans (pricing tiers) per subscription.",
+  "data": [
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/providers/Microsoft.Security/pricings/StorageAccounts",
+      "name": "StorageAccounts",
+      "subscriptionId": "00000000-0000-0000-0000-000000000000",
+      "pricingTier": "Standard",
+      "subPlan": "PerStorageAccount"
+    },
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/providers/Microsoft.Security/pricings/VirtualMachines",
+      "name": "VirtualMachines",
+      "subscriptionId": "00000000-0000-0000-0000-000000000000",
+      "pricingTier": "Free",
+      "subPlan": ""
+    },
+    {
+      "id": "/subscriptions/11111111-1111-1111-1111-111111111111/providers/Microsoft.Security/pricings/VirtualMachines",
+      "name": "VirtualMachines",
+      "subscriptionId": "11111111-1111-1111-1111-111111111111",
+      "pricingTier": "Standard",
+      "subPlan": "P2"
+    }
+  ]
+}
