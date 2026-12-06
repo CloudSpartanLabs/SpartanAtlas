@@ -416,9 +416,16 @@ test('serve: the command prints the address and token once, answers, and stops c
     assert.equal((await call(port, '/health', { token: TOKEN })).status, 401);
     child.kill('SIGTERM');
     const end = await exited;
-    assert.deepEqual(end, { code: 0, signal: null });
     const log = out.trim().split('\n').map((l) => JSON.parse(l));
-    assert.deepEqual(log.map((e) => e.message), ['Listening', 'Request', 'Request', 'Stopping', 'Stopped']);
+    if (process.platform === 'win32') {
+      // Windows has no signals: kill() ends the process at once and no handler runs, so the clean
+      // stop (which Ctrl+C and Ctrl+Break give in a terminal) cannot be asked for from here.
+      assert.deepEqual(end, { code: null, signal: 'SIGTERM' });
+      assert.deepEqual(log.map((e) => e.message), ['Listening', 'Request', 'Request']);
+    } else {
+      assert.deepEqual(end, { code: 0, signal: null });
+      assert.deepEqual(log.map((e) => e.message), ['Listening', 'Request', 'Request', 'Stopping', 'Stopped']);
+    }
     assert.deepEqual([log[0].data.host, log[0].data.remote], ['127.0.0.1', false]);
     assert.ok(!out.includes(token), 'the token is never in the log');
     await assert.rejects(call(port, '/health', { token }), (e) => e.code === 'ECONNREFUSED');

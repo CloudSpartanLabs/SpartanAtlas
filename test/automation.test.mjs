@@ -5,7 +5,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, utimesSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, realpathSync, rmSync, statSync, utimesSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -275,7 +275,9 @@ test('run: one command writes the configured reports and exports, a snapshot and
   assert.equal(run.schema, 'spartanatlas.run/v1');
   assert.deepEqual([run.status, run.exitCode, run.profile], ['ok', 0, null]);
   assert.match(run.runId, /^\d{8}-\d{6}Z$/);
-  assert.equal(run.output, join(dir, 'runs', run.runId));
+  // The temporary folder can be reached through a link (/var is /private/var on macOS), and the
+  // command reports the folder it really wrote to: compare the two as resolved paths.
+  assert.equal(realpathSync(run.output), realpathSync(join(dir, 'runs', run.runId)));
   assert.equal(run.inventory.file, 'baseline.json');
   assert.match(run.inventory.sha256, /^[0-9a-f]{64}$/);
   const graph = normalizeAzureInventory(readFileSync(BASELINE, 'utf8'), { sourcePath: 'baseline.json' });
@@ -602,7 +604,13 @@ test('schedule print: prints a crontab line, a systemd timer and a Task Schedule
   assert.ok(!existsSync(join(dir, 'xdg')) && !existsSync(join(dir, '.config')));
   const out = r.stdout;
   assert.match(out, /Nothing was installed, registered or changed\./);
-  assert.match(out, /^15 6 \* \* 5 cd .* scripts\/pwsh\.mjs -NoProfile -File discovery\/azure\/Invoke-SpartanAtlasAzureDiscovery\.ps1 -Profile '.*profiles\/weekly\.discovery\.json' -AllSubscriptions -Governance && .* bin\/spartanatlas\.mjs run inventories --profile=weekly --config=.* --log-format=json --log-file=.*out\/logs\/spartanatlas-weekly\.jsonl.* --quiet && .* snapshot prune --store=.* --keep=12 --yes$/m);
+  // On Windows the crontab and systemd entries are examples under $HOME/SpartanAtlas, and the Task
+  // Scheduler script carries the real paths; elsewhere it is the other way round.
+  const win = process.platform === 'win32';
+  if (win) assert.match(out, /-Profile '[^'\n]*\\profiles\\weekly\.discovery\.json' -AllSubscriptions -Governance$/m);
+  assert.match(out, win
+    ? /^15 6 \* \* 5 cd "\$HOME\/SpartanAtlas" && .* scripts\/pwsh\.mjs -NoProfile -File discovery\/azure\/Invoke-SpartanAtlasAzureDiscovery\.ps1 -Profile "\$HOME\/SpartanAtlas\/weekly\.discovery\.json" -AllSubscriptions -Governance && .* bin\/spartanatlas\.mjs run inventories --profile=weekly --config=.* --log-format=json --log-file=.*out\/logs\/spartanatlas-weekly\.jsonl.* --quiet && .* snapshot prune --store=.* --keep=12 --yes$/m
+    : /^15 6 \* \* 5 cd .* scripts\/pwsh\.mjs -NoProfile -File discovery\/azure\/Invoke-SpartanAtlasAzureDiscovery\.ps1 -Profile '.*profiles\/weekly\.discovery\.json' -AllSubscriptions -Governance && .* bin\/spartanatlas\.mjs run inventories --profile=weekly --config=.* --log-format=json --log-file=.*out\/logs\/spartanatlas-weekly\.jsonl.* --quiet && .* snapshot prune --store=.* --keep=12 --yes$/m);
   assert.match(out, /^OnCalendar=Fri \*-\*-\* 06:15:00$/m);
   assert.match(out, /^Type=oneshot$/m);
   assert.match(out, /^ExecStart=\/bin\/sh -c ".*run inventories --profile=weekly.*"$/m);
